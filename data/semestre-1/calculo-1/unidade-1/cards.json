@@ -1,1 +1,962 @@
-[]
+[
+  {
+    "id": "cal1-u1-c1",
+    "frente": "Qual é a diferença entre $(-3)^4$ e $-3^4$?",
+    "verso": "$(-3)^4 = 81$ (sinal na base)\n\n$-3^4 = -(3^4) = -81$ (sinal fora da potência)",
+    "anki": {
+      "frente": "Qual é a diferença entre \\((-3)^4\\) e \\(-3^4\\)?",
+      "verso": "\\((-3)^4 = 81\\) (sinal na base)<br><br>\\(-3^4 = -(3^4) = -81\\) (sinal fora)",
+      "tags": ["base-algebra"]
+    }
+  },
+  {
+    "id": "cal1-u1-c2",
+    "frente": "Como reescrever uma potência com expoente negativo $x^{-n}$ ($x \\neq 0$)?",
+    "verso": "$$x^{-n} = \\frac{1}{x^n}$$\n\nEx.: $2^{-3} = \\frac{1}{8}$",
+    "anki": {
+      "frente": "Como reescrever \\(x^{-n}\\) (\\(x \\neq 0\\))?",
+      "verso": "\\[x^{-n} = \\frac{1}{x^n}\\]<br>Ex.: \\(2^{-3} = \\frac{1}{8}\\)",
+      "tags": ["base-algebra"]
+    }
+  },
+  {
+    "id": "cal1-u1-c3",
+    "frente": "Como reescrever $\\left(\\frac{a}{b}\\right)^{-n}$ ($a, b \\neq 0$)?",
+    "verso": "$$\\left(\\frac{a}{b}\\right)^{-n} = \\left(\\frac{b}{a}\\right)^n$$\n\nEx.: $\\left(\\frac{2}{3}\\right)^{-2} = \\frac{9}{4}$",
+    "anki": {
+      "frente": "Como reescrever \\(\\left(\\frac{a}{b}\\right)^{-n}\\) (\\(a, b \\neq 0\\))?",
+      "verso": "\\[\\left(\\frac{a}{b}\\right)^{-n} = \\left(\\frac{b}{a}\\right)^n\\]<br>Ex.: \\(\\left(\\frac{2}{3}\\right)^{-2} = \\frac{9}{4}\\)",
+      "tags": ["base-algebra"]
+    }
+  },
+  {
+    "id": "cal1-u1-c4",
+    "frente": "Como converter $x^{m/n}$ para a forma de radical?",
+    "verso": "$$x^{m/n} = \\sqrt[n]{x^m} = (\\sqrt[n]{x})^m$$\n\nEx.: $16^{3/4} = (\\sqrt[4]{16})^3 = 8$",
+    "anki": {
+      "frente": "Como converter \\(x^{m/n}\\) em radical?",
+      "verso": "\\[x^{m/n} = \\sqrt[n]{x^m} = (\\sqrt[n]{x})^m\\]<br>Ex.: \\(16^{3/4} = (\\sqrt[4]{16})^3 = 8\\)",
+      "tags": ["base-algebra"]
+    }
+  },
+  {
+    "id": "cal1-u1-c5",
+    "frente": "Qual é a regra do produto de potências de mesma base $a^m \\cdot a^n$?",
+    "verso": "$$a^m \\cdot a^n = a^{m + n}$$",
+    "anki": {
+      "frente": "Qual é a regra para \\(a^m \\cdot a^n\\)?",
+      "verso": "\\[a^m \\cdot a^n = a^{m + n}\\]",
+      "tags": ["base-algebra"]
+    }
+  },
+  {
+    "id": "cal1-u1-c6",
+    "frente": "Qual é a regra do quociente de potências de mesma base $\\frac{a^m}{a^n}$ ($a \\neq 0$)?",
+    "verso": "$$\\frac{a^m}{a^n} = a^{m - n}$$",
+    "anki": {
+      "frente": "Qual é a regra para \\(\\frac{a^m}{a^n}\\) (\\(a \\neq 0\\))?",
+      "verso": "\\[\\frac{a^m}{a^n} = a^{m - n}\\]",
+      "tags": ["base-algebra"]
+    }
+  },
+  {
+    "id": "cal1-u1-c7",
+    "frente": "Qual é a regra da potência de potência $(a^m)^n$?",
+    "verso": "$$(a^m)^n = a^{mn}$$",
+    "anki": {
+      "frente": "Qual é a regra para \\((a^m)^n\\)?",
+      "verso": "\\[(a^m)^n = a^{mn}\\]",
+      "tags": ["base-algebra"]
+    }
+  },
+  {
+    "id": "cal1-u1-c8",
+    "frente": "Qual é a regra da potência de um produto $(ab)^n$?",
+    "verso": "$$(ab)^n = a^n b^n$$\n\nEx.: $(4x^2)^2 = 16x^4$",
+    "anki": {
+      "frente": "Qual é a regra para \\((ab)^n\\)?",
+      "verso": "\\[(ab)^n = a^n b^n\\]<br>Ex.: \\((4x^2)^2 = 16x^4\\)",
+      "tags": ["base-algebra"]
+    }
+  },
+  {
+    "id": "cal1-u1-c9",
+    "frente": "Como somar frações com denominadores distintos $\\frac{1}{a} + \\frac{1}{b}$ ($a, b \\neq 0$)?",
+    "verso": "$$\\frac{1}{a} + \\frac{1}{b} = \\frac{b + a}{ab}$$\n\nAtenção: $\\frac{1}{a} + \\frac{1}{b} \\neq \\frac{1}{a + b}$.",
+    "anki": {
+      "frente": "Como somar \\(\\frac{1}{a} + \\frac{1}{b}\\) (\\(a, b \\neq 0\\))?",
+      "verso": "\\[\\frac{1}{a} + \\frac{1}{b} = \\frac{b + a}{ab}\\]<br>Atenção: \\(\\neq \\frac{1}{a + b}\\).",
+      "tags": ["base-algebra"]
+    }
+  },
+  {
+    "id": "cal1-u1-c10",
+    "frente": "Como dividir duas frações $\\frac{a/b}{c/d}$ ($b, c, d \\neq 0$)?",
+    "verso": "$$\\frac{a/b}{c/d} = \\frac{a}{b} \\cdot \\frac{d}{c}$$",
+    "anki": {
+      "frente": "Como calcular \\(\\frac{a/b}{c/d}\\) (\\(b, c, d \\neq 0\\))?",
+      "verso": "\\[\\frac{a/b}{c/d} = \\frac{a}{b} \\cdot \\frac{d}{c}\\]",
+      "tags": ["base-algebra"]
+    }
+  },
+  {
+    "id": "cal1-u1-c11",
+    "frente": "Como separar $\\frac{a + b}{c}$ ($c \\neq 0$) sem erro de cancelamento?",
+    "verso": "$$\\frac{a + b}{c} = \\frac{a}{c} + \\frac{b}{c}$$\n\nSó se cancelam fatores (produto), nunca parcelas (soma).",
+    "anki": {
+      "frente": "Como separar \\(\\frac{a + b}{c}\\) (\\(c \\neq 0\\)) corretamente?",
+      "verso": "\\[\\frac{a + b}{c} = \\frac{a}{c} + \\frac{b}{c}\\]<br>Só se cancelam fatores (produto), nunca parcelas (soma).",
+      "tags": ["base-algebra"]
+    }
+  },
+  {
+    "id": "cal1-u1-c12",
+    "frente": "Qual é a expansão de $(a \\pm b)^2$?",
+    "verso": "$$(a \\pm b)^2 = a^2 \\pm 2ab + b^2$$\n\nAtenção: $(a + b)^2 \\neq a^2 + b^2$.",
+    "anki": {
+      "frente": "Qual é a expansão de \\((a \\pm b)^2\\)?",
+      "verso": "\\[(a \\pm b)^2 = a^2 \\pm 2ab + b^2\\]<br>Atenção: \\((a + b)^2 \\neq a^2 + b^2\\).",
+      "tags": ["base-algebra"]
+    }
+  },
+  {
+    "id": "cal1-u1-c13",
+    "frente": "A igualdade $\\sqrt{a^2 + b^2} = a + b$ é verdadeira para $a, b > 0$?",
+    "verso": "Não. Raiz não distribui na soma.\n\nContraexemplo: $\\sqrt{3^2 + 4^2} = 5 \\neq 3 + 4$.",
+    "anki": {
+      "frente": "\\(\\sqrt{a^2 + b^2} = a + b\\) é verdadeira para \\(a, b > 0\\)?",
+      "verso": "Não. Raiz não distribui na soma.<br><br>Contraexemplo: \\(\\sqrt{3^2 + 4^2} = 5 \\neq 3 + 4\\).",
+      "tags": ["base-algebra"]
+    }
+  },
+  {
+    "id": "cal1-u1-c14",
+    "frente": "Qual é a expansão de $(a \\pm b)^3$?",
+    "verso": "$$(a \\pm b)^3 = a^3 \\pm 3a^2b + 3ab^2 \\pm b^3$$",
+    "anki": {
+      "frente": "Qual é a expansão de \\((a \\pm b)^3\\)?",
+      "verso": "\\[(a \\pm b)^3 = a^3 \\pm 3a^2b + 3ab^2 \\pm b^3\\]",
+      "tags": ["base-algebra"]
+    }
+  },
+  {
+    "id": "cal1-u1-c15",
+    "frente": "Como fatorar $ab + ac$ por fator comum em evidência?",
+    "verso": "$$ab + ac = a(b + c)$$",
+    "anki": {
+      "frente": "Como fatorar \\(ab + ac\\) por evidência?",
+      "verso": "\\[ab + ac = a(b + c)\\]",
+      "tags": ["base-algebra"]
+    }
+  },
+  {
+    "id": "cal1-u1-c16",
+    "frente": "Como fatorar a diferença de quadrados $a^2 - b^2$?",
+    "verso": "$$a^2 - b^2 = (a - b)(a + b)$$",
+    "anki": {
+      "frente": "Como fatorar \\(a^2 - b^2\\)?",
+      "verso": "\\[a^2 - b^2 = (a - b)(a + b)\\]",
+      "tags": ["base-algebra"]
+    }
+  },
+  {
+    "id": "cal1-u1-c17",
+    "frente": "A soma de quadrados $a^2 + b^2$ ($a, b \\neq 0$) fatora em fatores lineares reais?",
+    "verso": "Não. Não possui raízes em $\\mathbb{R}$.",
+    "anki": {
+      "frente": "\\(a^2 + b^2\\) (\\(a, b \\neq 0\\)) fatora em fatores lineares reais?",
+      "verso": "Não. Não possui raízes em \\(\\mathbb{R}\\).",
+      "tags": ["base-algebra"]
+    }
+  },
+  {
+    "id": "cal1-u1-c18",
+    "frente": "Como fatorar $ax^2 + bx + c$ usando suas raízes reais $x_1$ e $x_2$?",
+    "verso": "$$ax^2 + bx + c = a(x - x_1)(x - x_2)$$",
+    "anki": {
+      "frente": "Como fatorar \\(ax^2 + bx + c\\) com raízes reais \\(x_1, x_2\\)?",
+      "verso": "\\[ax^2 + bx + c = a(x - x_1)(x - x_2)\\]",
+      "tags": ["base-algebra"]
+    }
+  },
+  {
+    "id": "cal1-u1-c19",
+    "frente": "Como fatorar a diferença de cubos $a^3 - b^3$?",
+    "verso": "$$a^3 - b^3 = (a - b)(a^2 + ab + b^2)$$",
+    "anki": {
+      "frente": "Como fatorar \\(a^3 - b^3\\)?",
+      "verso": "\\[a^3 - b^3 = (a - b)(a^2 + ab + b^2)\\]",
+      "tags": ["base-algebra"]
+    }
+  },
+  {
+    "id": "cal1-u1-c20",
+    "frente": "Como fatorar a soma de cubos $a^3 + b^3$?",
+    "verso": "$$a^3 + b^3 = (a + b)(a^2 - ab + b^2)$$",
+    "anki": {
+      "frente": "Como fatorar \\(a^3 + b^3\\)?",
+      "verso": "\\[a^3 + b^3 = (a + b)(a^2 - ab + b^2)\\]",
+      "tags": ["base-algebra"]
+    }
+  },
+  {
+    "id": "cal1-u1-c21",
+    "frente": "Quanto vale o produto pelo conjugado $(\\sqrt{u} - v)(\\sqrt{u} + v)$ ($u \\ge 0$)?",
+    "verso": "$$(\\sqrt{u} - v)(\\sqrt{u} + v) = u - v^2$$",
+    "anki": {
+      "frente": "Quanto vale \\((\\sqrt{u} - v)(\\sqrt{u} + v)\\) (\\(u \\ge 0\\))?",
+      "verso": "\\[(\\sqrt{u} - v)(\\sqrt{u} + v) = u - v^2\\]",
+      "tags": ["base-algebra"]
+    }
+  },
+  {
+    "id": "cal1-u1-c22",
+    "frente": "Qual é a diferença entre $\\frac{0}{k}$ e $\\frac{k}{0}$ ($k \\neq 0$) em $\\mathbb{R}$?",
+    "verso": "$\\frac{0}{k} = 0$\n\n$\\frac{k}{0}$: indefinida em $\\mathbb{R}$.",
+    "anki": {
+      "frente": "Qual a diferença entre \\(\\frac{0}{k}\\) e \\(\\frac{k}{0}\\) (\\(k \\neq 0\\)) em \\(\\mathbb{R}\\)?",
+      "verso": "\\(\\frac{0}{k} = 0\\)<br><br>\\(\\frac{k}{0}\\): indefinida em \\(\\mathbb{R}\\).",
+      "tags": ["base-algebra"]
+    }
+  },
+  {
+    "id": "cal1-u1-c23",
+    "frente": "O que ocorre ao multiplicar ou dividir uma inequação por um número negativo?",
+    "verso": "O sentido da desigualdade se inverte.\n\nEx.: $-3x < 6 \\implies x > -2$.",
+    "anki": {
+      "frente": "O que ocorre ao multiplicar ou dividir uma inequação por um negativo?",
+      "verso": "O sentido da desigualdade se inverte.<br><br>Ex.: \\(-3x < 6 \\implies x > -2\\).",
+      "tags": ["base-algebra"]
+    }
+  },
+  {
+    "id": "cal1-u1-c24",
+    "frente": "Qual é a definição por partes de $|x|$?",
+    "verso": "$$|x| = \\begin{cases} x, & x \\ge 0 \\\\ -x, & x < 0 \\end{cases}$$",
+    "anki": {
+      "frente": "Qual é a definição por partes de \\(|x|\\)?",
+      "verso": "\\[|x| = \\begin{cases} x, & x \\ge 0 \\\\ -x, & x < 0 \\end{cases}\\]",
+      "tags": ["base-algebra"]
+    }
+  },
+  {
+    "id": "cal1-u1-c25",
+    "frente": "O que representa geometricamente $|x - a|$ na reta real?",
+    "verso": "A distância entre $x$ e $a$.",
+    "anki": {
+      "frente": "O que representa geometricamente \\(|x - a|\\) na reta real?",
+      "verso": "A distância entre \\(x\\) e \\(a\\).",
+      "tags": ["base-algebra"]
+    }
+  },
+  {
+    "id": "cal1-u1-c26",
+    "frente": "Como reescrever $|x - a| < r$ ($r > 0$) na forma de intervalo?",
+    "verso": "$$a - r < x < a + r \\iff x \\in (a - r, a + r)$$",
+    "anki": {
+      "frente": "Como reescrever \\(|x - a| < r\\) (\\(r > 0\\)) como intervalo?",
+      "verso": "\\[a - r < x < a + r \\iff x \\in (a - r, a + r)\\]",
+      "tags": ["base-algebra"]
+    }
+  },
+  {
+    "id": "cal1-u1-c27",
+    "frente": "Qual é a identidade correta para $\\sqrt{x^2}$ válida em todo $\\mathbb{R}$?",
+    "verso": "$$\\sqrt{x^2} = |x|$$\n\n$x$ se $x \\ge 0$; $-x$ se $x < 0$.",
+    "anki": {
+      "frente": "Qual é a identidade válida para \\(\\sqrt{x^2}\\) em todo \\(\\mathbb{R}\\)?",
+      "verso": "\\[\\sqrt{x^2} = |x|\\]<br>\\(x\\) se \\(x \\ge 0\\); \\(-x\\) se \\(x < 0\\).",
+      "tags": ["base-algebra"]
+    }
+  },
+  {
+    "id": "cal1-u1-c28",
+    "frente": "No gráfico de $y = f(x)$, o que representa $f(a)$?",
+    "verso": "A coordenada $y$ (altura) do ponto sobre $x = a$.",
+    "anki": {
+      "frente": "No gráfico de \\(y = f(x)\\), o que representa \\(f(a)\\)?",
+      "verso": "A coordenada \\(y\\) (altura) sobre \\(x = a\\).",
+      "tags": ["base-funcoes"]
+    }
+  },
+  {
+    "id": "cal1-u1-c29",
+    "frente": "No gráfico de uma função, o que indicam bola cheia e bola vazia?",
+    "verso": "Bola cheia: ponto incluído.\n\nBola vazia: ponto excluído.",
+    "anki": {
+      "frente": "No gráfico de uma função, o que indicam bola cheia e bola vazia?",
+      "verso": "Bola cheia: ponto incluído.<br><br>Bola vazia: ponto excluído.",
+      "tags": ["base-funcoes"]
+    }
+  },
+  {
+    "id": "cal1-u1-c30",
+    "frente": "Quais são as três restrições do domínio natural em $\\mathbb{R}$?",
+    "verso": "1. Denominador $\\neq 0$\n\n2. Radicando de raiz par $\\ge 0$\n\n3. Argumento de logaritmo $> 0$",
+    "anki": {
+      "frente": "Quais são as 3 restrições do domínio natural em \\(\\mathbb{R}\\)?",
+      "verso": "1. Denominador \\(\\neq 0\\)<br><br>2. Radicando de raiz par \\(\\ge 0\\)<br><br>3. Argumento de logaritmo \\(> 0\\)",
+      "tags": ["base-funcoes"]
+    }
+  },
+  {
+    "id": "cal1-u1-c31",
+    "frente": "Qual é a diferença entre $f(a + h)$ e $f(a) + h$?",
+    "verso": "$f(a + h)$: substitui cada $x$ por $(a + h)$.\n\n$f(a) + h$: soma $h$ após calcular $f(a)$.",
+    "anki": {
+      "frente": "Qual a diferença entre \\(f(a + h)\\) e \\(f(a) + h\\)?",
+      "verso": "\\(f(a + h)\\): troca cada \\(x\\) por \\((a + h)\\).<br><br>\\(f(a) + h\\): soma \\(h\\) após avaliar \\(f(a)\\).",
+      "tags": ["base-funcoes"]
+    }
+  },
+  {
+    "id": "cal1-u1-c32",
+    "frente": "Como avaliar uma função definida por partes em $x_0$?",
+    "verso": "Identificar o intervalo que contém $x_0$ e aplicar somente a lei desse ramo.",
+    "anki": {
+      "frente": "Como avaliar uma função por partes em \\(x_0\\)?",
+      "verso": "Localizar o intervalo de \\(x_0\\) e usar apenas a lei desse ramo.",
+      "tags": ["base-funcoes"]
+    }
+  },
+  {
+    "id": "cal1-u1-c33",
+    "frente": "Por que $f(x) = \\frac{x^2 - 4}{x - 2}$ e $g(x) = x + 2$ não são a mesma função?",
+    "verso": "Domínios distintos:\n\n$D(f) = \\mathbb{R} - \\{2\\}$ e $D(g) = \\mathbb{R}$.",
+    "anki": {
+      "frente": "Por que \\(f(x) = \\frac{x^2 - 4}{x - 2}\\) e \\(g(x) = x + 2\\) são funções distintas?",
+      "verso": "Domínios distintos:<br><br>\\(D(f) = \\mathbb{R} - \\{2\\}\\) e \\(D(g) = \\mathbb{R}\\).",
+      "tags": ["base-funcoes"]
+    }
+  },
+  {
+    "id": "cal1-u1-c34",
+    "frente": "Na composição $(f \\circ g)(x) = f(g(x))$, qual função atua primeiro?",
+    "verso": "Primeiro a interna $g$; depois a externa $f$.",
+    "anki": {
+      "frente": "Em \\((f \\circ g)(x) = f(g(x))\\), qual função atua primeiro?",
+      "verso": "Primeiro a interna \\(g\\), depois a externa \\(f\\).",
+      "tags": ["base-funcoes"]
+    }
+  },
+  {
+    "id": "cal1-u1-c35",
+    "frente": "A composição de funções é comutativa em geral ($f \\circ g = g \\circ f$)?",
+    "verso": "Não. Em geral, $f(g(x)) \\neq g(f(x))$.",
+    "anki": {
+      "frente": "Em geral, vale \\(f \\circ g = g \\circ f\\)?",
+      "verso": "Não. Em geral, \\(f(g(x)) \\neq g(f(x))\\).",
+      "tags": ["base-funcoes"]
+    }
+  },
+  {
+    "id": "cal1-u1-c36",
+    "frente": "Qual é a diferença de notação entre $f^{-1}(x)$ e $[f(x)]^{-1}$?",
+    "verso": "$f^{-1}(x)$: função inversa.\n\n$[f(x)]^{-1} = \\frac{1}{f(x)}$: recíproco.",
+    "anki": {
+      "frente": "Qual a diferença entre \\(f^{-1}(x)\\) e \\([f(x)]^{-1}\\)?",
+      "verso": "\\(f^{-1}(x)\\): função inversa.<br><br>\\([f(x)]^{-1} = \\frac{1}{f(x)}\\): recíproco.",
+      "tags": ["base-funcoes"]
+    }
+  },
+  {
+    "id": "cal1-u1-c37",
+    "frente": "Qual é o conjunto imagem de $\\operatorname{sen} x$ e $\\cos x$ para $x \\in \\mathbb{R}$?",
+    "verso": "$$-1 \\le \\operatorname{sen} x \\le 1 \\quad \\text{e} \\quad -1 \\le \\cos x \\le 1$$",
+    "anki": {
+      "frente": "Qual é a imagem de \\(\\operatorname{sen} x\\) e \\(\\cos x\\) em \\(\\mathbb{R}\\)?",
+      "verso": "\\[-1 \\le \\operatorname{sen} x \\le 1, \\quad -1 \\le \\cos x \\le 1\\]",
+      "tags": ["base-funcoes"]
+    }
+  },
+  {
+    "id": "cal1-u1-c38",
+    "frente": "Qual é a definição de $\\operatorname{tg} x$ em termos de seno e cosseno?",
+    "verso": "$$\\operatorname{tg} x = \\frac{\\operatorname{sen} x}{\\cos x} \\quad (\\cos x \\neq 0)$$",
+    "anki": {
+      "frente": "Como definir \\(\\operatorname{tg} x\\) com seno e cosseno?",
+      "verso": "\\[\\operatorname{tg} x = \\frac{\\operatorname{sen} x}{\\cos x} \\quad (\\cos x \\neq 0)\\]",
+      "tags": ["base-funcoes"]
+    }
+  },
+  {
+    "id": "cal1-u1-c39",
+    "frente": "Qual é a identidade trigonométrica fundamental?",
+    "verso": "$$\\operatorname{sen}^2 x + \\cos^2 x = 1$$\n\nLogo, $1 - \\cos^2 x = \\operatorname{sen}^2 x$.",
+    "anki": {
+      "frente": "Qual é a identidade trigonométrica fundamental?",
+      "verso": "\\[\\operatorname{sen}^2 x + \\cos^2 x = 1\\]<br>Logo, \\(1 - \\cos^2 x = \\operatorname{sen}^2 x\\).",
+      "tags": ["base-funcoes"]
+    }
+  },
+  {
+    "id": "cal1-u1-c40",
+    "frente": "Quais são as identidades de cancelamento entre $\\ln x$ e $e^x$?",
+    "verso": "$\\ln(e^x) = x$ ($x \\in \\mathbb{R}$)\n\n$e^{\\ln x} = x$ ($x > 0$)",
+    "anki": {
+      "frente": "Quais são as identidades de cancelamento entre \\(\\ln x\\) e \\(e^x\\)?",
+      "verso": "\\(\\ln(e^x) = x\\) (\\(x \\in \\mathbb{R}\\))<br><br>\\(e^{\\ln x} = x\\) (\\(x > 0\\))",
+      "tags": ["base-funcoes"]
+    }
+  },
+  {
+    "id": "cal1-u1-c41",
+    "frente": "Como reescrever $\\ln a - \\ln b$ ($a, b > 0$) como um único logaritmo?",
+    "verso": "$$\\ln a - \\ln b = \\ln\\left(\\frac{a}{b}\\right)$$",
+    "anki": {
+      "frente": "Como reescrever \\(\\ln a - \\ln b\\) (\\(a, b > 0\\))?",
+      "verso": "\\[\\ln a - \\ln b = \\ln\\left(\\frac{a}{b}\\right)\\]",
+      "tags": ["base-funcoes"]
+    }
+  },
+  {
+    "id": "cal1-u1-c42",
+    "frente": "Qual é o significado intuitivo de $\\lim_{x \\to a} f(x) = L$?",
+    "verso": "$f(x)$ aproxima-se arbitrariamente de $L$ quando $x$ se aproxima de $a$ pelos dois lados, com $x \\neq a$.",
+    "anki": {
+      "frente": "Qual o significado intuitivo de \\(\\lim_{x \\to a} f(x) = L\\)?",
+      "verso": "\\(f(x)\\) fica arbitrariamente próximo de \\(L\\) quando \\(x \\to a\\) pelos dois lados, com \\(x \\neq a\\).",
+      "tags": ["limites-intuicao"]
+    }
+  },
+  {
+    "id": "cal1-u1-c43",
+    "frente": "O valor de $f(a)$ (ou sua ausência no domínio) altera $\\lim_{x \\to a} f(x)$?",
+    "verso": "Não. O limite depende apenas de $x \\neq a$ perto de $a$.",
+    "anki": {
+      "frente": "O valor de \\(f(a)\\) (ou sua inexistência) altera \\(\\lim_{x \\to a} f(x)\\)?",
+      "verso": "Não. O limite avalia apenas \\(x \\neq a\\) perto de \\(a\\).",
+      "tags": ["limites-intuicao"]
+    }
+  },
+  {
+    "id": "cal1-u1-c44",
+    "frente": "Se $f(x) = g(x)$ para todo $x \\neq a$ perto de $a$, o que vale para seus limites em $a$?",
+    "verso": "$$\\lim_{x \\to a} f(x) = \\lim_{x \\to a} g(x)$$\n\n(desde que o limite exista).",
+    "anki": {
+      "frente": "Se \\(f(x) = g(x)\\) para todo \\(x \\neq a\\) perto de \\(a\\), o que vale em \\(a\\)?",
+      "verso": "\\[\\lim_{x \\to a} f(x) = \\lim_{x \\to a} g(x)\\]<br>(desde que o limite exista).",
+      "tags": ["limites-intuicao"]
+    }
+  },
+  {
+    "id": "cal1-u1-c45",
+    "frente": "O que indica a notação $\\lim_{x \\to a^-} f(x) = M$?",
+    "verso": "Limite lateral à esquerda: $f(x) \\to M$ com $x \\to a$ por valores $x < a$.",
+    "anki": {
+      "frente": "O que indica \\(\\lim_{x \\to a^-} f(x) = M\\)?",
+      "verso": "Limite à esquerda: \\(f(x) \\to M\\) com \\(x < a\\).",
+      "tags": ["limites-intuicao"]
+    }
+  },
+  {
+    "id": "cal1-u1-c46",
+    "frente": "O que indica a notação $\\lim_{x \\to a^+} f(x) = L$?",
+    "verso": "Limite lateral à direita: $f(x) \\to L$ com $x \\to a$ por valores $x > a$.",
+    "anki": {
+      "frente": "O que indica \\(\\lim_{x \\to a^+} f(x) = L\\)?",
+      "verso": "Limite à direita: \\(f(x) \\to L\\) com \\(x > a\\).",
+      "tags": ["limites-intuicao"]
+    }
+  },
+  {
+    "id": "cal1-u1-c47",
+    "frente": "Qual é a condição de existência do limite bilateral $\\lim_{x \\to a} f(x) = L$?",
+    "verso": "$$\\lim_{x \\to a^-} f(x) = \\lim_{x \\to a^+} f(x) = L$$\n\nAmbos os limites laterais devem ser finitos e iguais.",
+    "anki": {
+      "frente": "Qual a condição de existência de \\(\\lim_{x \\to a} f(x) = L\\)?",
+      "verso": "\\[\\lim_{x \\to a^-} f(x) = \\lim_{x \\to a^+} f(x) = L\\]<br>Ambos finitos e iguais.",
+      "tags": ["limites-intuicao"]
+    }
+  },
+  {
+    "id": "cal1-u1-c48",
+    "frente": "O que afirma o Teorema da Unicidade do Limite?",
+    "verso": "Se $\\lim_{x \\to a} f(x) = L$ e $\\lim_{x \\to a} f(x) = M$, então $L = M$.",
+    "anki": {
+      "frente": "O que afirma o Teorema da Unicidade do Limite?",
+      "verso": "Se \\(\\lim_{x \\to a} f(x) = L\\) e \\(\\lim_{x \\to a} f(x) = M\\), então \\(L = M\\).",
+      "tags": ["limites-intuicao"]
+    }
+  },
+  {
+    "id": "cal1-u1-c49",
+    "frente": "Por que $\\lim_{x \\to 0} \\frac{|x|}{x}$ não existe?",
+    "verso": "Limites laterais distintos:\n\n$\\lim_{x \\to 0^+} \\frac{|x|}{x} = 1$ e $\\lim_{x \\to 0^-} \\frac{|x|}{x} = -1$.",
+    "anki": {
+      "frente": "Por que \\(\\lim_{x \\to 0} \\frac{|x|}{x}\\) não existe?",
+      "verso": "Limites laterais distintos:<br><br>\\(\\lim_{x \\to 0^+} \\frac{|x|}{x} = 1\\) e \\(\\lim_{x \\to 0^-} \\frac{|x|}{x} = -1\\).",
+      "tags": ["limites-intuicao"]
+    }
+  },
+  {
+    "id": "cal1-u1-c50",
+    "frente": "Por que $\\lim_{x \\to 0} \\operatorname{sen}\\left(\\frac{\\pi}{x}\\right)$ não existe?",
+    "verso": "Oscilação infinita entre $-1$ e $1$ sem convergir para valor fixo.",
+    "anki": {
+      "frente": "Por que \\(\\lim_{x \\to 0} \\operatorname{sen}\\left(\\frac{\\pi}{x}\\right)\\) não existe?",
+      "verso": "Oscilação infinita entre \\(-1\\) e \\(1\\) sem convergir para valor fixo.",
+      "tags": ["limites-intuicao"]
+    }
+  },
+  {
+    "id": "cal1-u1-c51",
+    "frente": "Quando vale a substituição direta $\\lim_{x \\to a} f(x) = f(a)$ em polinômios e racionais?",
+    "verso": "Polinômios: todo $a \\in \\mathbb{R}$.\n\nRacionais $\\frac{p(x)}{q(x)}$: sempre que $q(a) \\neq 0$.",
+    "anki": {
+      "frente": "Quando vale a substituição direta \\(\\lim_{x \\to a} f(x) = f(a)\\) em polinômios e racionais?",
+      "verso": "Polinômios: todo \\(a \\in \\mathbb{R}\\).<br><br>Racionais \\(\\frac{p(x)}{q(x)}\\): \\(q(a) \\neq 0\\).",
+      "tags": ["limites-calculo"]
+    }
+  },
+  {
+    "id": "cal1-u1-c52",
+    "frente": "Qual hipótese prévia é obrigatória para aplicar as propriedades operatórias de limites?",
+    "verso": "$\\lim_{x \\to a} f(x) = L$ e $\\lim_{x \\to a} g(x) = M$ devem existir (finitos).",
+    "anki": {
+      "frente": "Qual hipótese prévia é obrigatória nas propriedades operatórias de limites?",
+      "verso": "\\(\\lim_{x \\to a} f(x) = L\\) e \\(\\lim_{x \\to a} g(x) = M\\) devem existir (finitos).",
+      "tags": ["limites-calculo"]
+    }
+  },
+  {
+    "id": "cal1-u1-c53",
+    "frente": "Com $\\lim_{x \\to a} f(x) = L$ e $\\lim_{x \\to a} g(x) = M$, quanto vale $\\lim_{x \\to a} [f(x) \\pm g(x)]$?",
+    "verso": "$$\\lim_{x \\to a} [f(x) \\pm g(x)] = L \\pm M$$",
+    "anki": {
+      "frente": "Com \\(\\lim f = L\\) e \\(\\lim g = M\\), quanto vale \\(\\lim(f \\pm g)\\)?",
+      "verso": "\\[\\lim_{x \\to a} [f(x) \\pm g(x)] = L \\pm M\\]",
+      "tags": ["limites-calculo"]
+    }
+  },
+  {
+    "id": "cal1-u1-c54",
+    "frente": "Com $\\lim_{x \\to a} f(x) = L$ e $c \\in \\mathbb{R}$, quanto vale $\\lim_{x \\to a} [c \\cdot f(x)]$?",
+    "verso": "$$\\lim_{x \\to a} [c \\cdot f(x)] = c \\cdot L$$",
+    "anki": {
+      "frente": "Com \\(\\lim f = L\\) e \\(c \\in \\mathbb{R}\\), quanto vale \\(\\lim(c \\cdot f)\\)?",
+      "verso": "\\[\\lim_{x \\to a} [c \\cdot f(x)] = c \\cdot L\\]",
+      "tags": ["limites-calculo"]
+    }
+  },
+  {
+    "id": "cal1-u1-c55",
+    "frente": "Com $\\lim_{x \\to a} f(x) = L$ e $\\lim_{x \\to a} g(x) = M$, quanto vale $\\lim_{x \\to a} [f(x) \\cdot g(x)]$?",
+    "verso": "$$\\lim_{x \\to a} [f(x) \\cdot g(x)] = L \\cdot M$$",
+    "anki": {
+      "frente": "Com \\(\\lim f = L\\) e \\(\\lim g = M\\), quanto vale \\(\\lim(f \\cdot g)\\)?",
+      "verso": "\\[\\lim_{x \\to a} [f(x) \\cdot g(x)] = L \\cdot M\\]",
+      "tags": ["limites-calculo"]
+    }
+  },
+  {
+    "id": "cal1-u1-c56",
+    "frente": "Com $\\lim_{x \\to a} f(x) = L$ e $n \\in \\mathbb{Z}_+$, quanto vale $\\lim_{x \\to a} [f(x)]^n$?",
+    "verso": "$$\\lim_{x \\to a} [f(x)]^n = L^n$$",
+    "anki": {
+      "frente": "Com \\(\\lim f = L\\) e \\(n \\in \\mathbb{Z}_+\\), quanto vale \\(\\lim(f^n)\\)?",
+      "verso": "\\[\\lim_{x \\to a} [f(x)]^n = L^n\\]",
+      "tags": ["limites-calculo"]
+    }
+  },
+  {
+    "id": "cal1-u1-c57",
+    "frente": "Qual condição adicional é exigida na propriedade do quociente $\\lim_{x \\to a} \\frac{f(x)}{g(x)} = \\frac{L}{M}$?",
+    "verso": "$$\\lim_{x \\to a} g(x) = M \\neq 0$$",
+    "anki": {
+      "frente": "Qual condição adicional vale em \\(\\lim_{x \\to a} \\frac{f(x)}{g(x)} = \\frac{L}{M}\\)?",
+      "verso": "\\[\\lim_{x \\to a} g(x) = M \\neq 0\\]",
+      "tags": ["limites-calculo"]
+    }
+  },
+  {
+    "id": "cal1-u1-c58",
+    "frente": "Qual restrição se aplica a $\\lim_{x \\to a} \\sqrt[n]{f(x)} = \\sqrt[n]{L}$?",
+    "verso": "$n$ par: $L \\ge 0$ (com $f(x) \\ge 0$ perto de $a$).\n\n$n$ ímpar: qualquer $L \\in \\mathbb{R}$.",
+    "anki": {
+      "frente": "Qual restrição vale em \\(\\lim_{x \\to a} \\sqrt[n]{f(x)} = \\sqrt[n]{L}\\)?",
+      "verso": "\\(n\\) par: \\(L \\ge 0\\) (\\(f(x) \\ge 0\\) perto de \\(a\\)).<br><br>\\(n\\) ímpar: qualquer \\(L \\in \\mathbb{R}\\).",
+      "tags": ["limites-calculo"]
+    }
+  },
+  {
+    "id": "cal1-u1-c59",
+    "frente": "Ao substituir $x = a$ em um quociente, qual a diferença entre $\\frac{0}{0}$ e $\\frac{k}{0}$ ($k \\neq 0$)?",
+    "verso": "$\\frac{0}{0}$: indeterminação (reescrever).\n\n$\\frac{k}{0}$: diverge para $+\\infty$ ou $-\\infty$.",
+    "anki": {
+      "frente": "Qual a diferença entre \\(\\frac{0}{0}\\) e \\(\\frac{k}{0}\\) (\\(k \\neq 0\\)) ao substituir \\(x = a\\)?",
+      "verso": "\\(\\frac{0}{0}\\): indeterminação (reescrever).<br><br>\\(\\frac{k}{0}\\): diverge para \\(+\\infty\\) ou \\(-\\infty\\).",
+      "tags": ["limites-calculo"]
+    }
+  },
+  {
+    "id": "cal1-u1-c60",
+    "frente": "Qual é o método padrão para $\\frac{0}{0}$ em funções racionais ($x \\to a$)?",
+    "verso": "Fatorar numerador e denominador e cancelar o fator comum $(x - a)$.",
+    "anki": {
+      "frente": "Qual o método padrão para \\(\\frac{0}{0}\\) em funções racionais (\\(x \\to a\\))?",
+      "verso": "Fatorar numerador e denominador e cancelar \\((x - a)\\).",
+      "tags": ["limites-calculo"]
+    }
+  },
+  {
+    "id": "cal1-u1-c61",
+    "frente": "Por que é válido cancelar $(x - a)$ dentro de $\\lim_{x \\to a}$?",
+    "verso": "No limite $x \\to a$, tem-se $x \\neq a$, logo $x - a \\neq 0$.",
+    "anki": {
+      "frente": "Por que cancelar \\((x - a)\\) é válido dentro de \\(\\lim_{x \\to a}\\)?",
+      "verso": "No limite \\(x \\neq a\\), logo \\(x - a \\neq 0\\).",
+      "tags": ["limites-calculo"]
+    }
+  },
+  {
+    "id": "cal1-u1-c62",
+    "frente": "Qual é o método para $\\frac{0}{0}$ envolvendo diferença com raiz quadrada?",
+    "verso": "Multiplicar numerador e denominador pelo conjugado e cancelar o fator nulo.",
+    "anki": {
+      "frente": "Qual o método para \\(\\frac{0}{0}\\) com diferença de raiz quadrada?",
+      "verso": "Multiplicar numerador e denominador pelo conjugado e cancelar o fator nulo.",
+      "tags": ["limites-calculo"]
+    }
+  },
+  {
+    "id": "cal1-u1-c63",
+    "frente": "Qual é o método para $\\frac{0}{0}$ com raízes de índice $> 2$ (ex.: $\\sqrt[3]{x}$)?",
+    "verso": "Mudança de variável (ex.: $y = \\sqrt[3]{x}$), atualizando a tendência de $y$.",
+    "anki": {
+      "frente": "Qual o método para \\(\\frac{0}{0}\\) com raízes de índice \\(> 2\\) (ex.: \\(\\sqrt[3]{x}\\))?",
+      "verso": "Mudança de variável (ex.: \\(y = \\sqrt[3]{x}\\)), atualizando a tendência de \\(y\\).",
+      "tags": ["limites-calculo"]
+    }
+  },
+  {
+    "id": "cal1-u1-c64",
+    "frente": "Quais são as duas hipóteses do Teorema do Confronto em $a$?",
+    "verso": "1. $f(x) \\le g(x) \\le h(x)$ perto de $a$ ($x \\neq a$)\n\n2. $\\lim_{x \\to a} f(x) = \\lim_{x \\to a} h(x) = L$",
+    "anki": {
+      "frente": "Quais são as hipóteses do Teorema do Confronto em \\(a\\)?",
+      "verso": "1. \\(f(x) \\le g(x) \\le h(x)\\) perto de \\(a\\) (\\(x \\neq a\\))<br><br>2. \\(\\lim_{x \\to a} f(x) = \\lim_{x \\to a} h(x) = L\\)",
+      "tags": ["limites-calculo"]
+    }
+  },
+  {
+    "id": "cal1-u1-c65",
+    "frente": "Qual é a conclusão do Teorema do Confronto?",
+    "verso": "$$\\lim_{x \\to a} g(x) = L$$",
+    "anki": {
+      "frente": "Qual é a conclusão do Teorema do Confronto?",
+      "verso": "\\[\\lim_{x \\to a} g(x) = L\\]",
+      "tags": ["limites-calculo"]
+    }
+  },
+  {
+    "id": "cal1-u1-c66",
+    "frente": "Qual desigualdade resolve $\\lim_{x \\to 0} x \\operatorname{sen}\\left(\\frac{1}{x}\\right)$ pelo Teorema do Confronto?",
+    "verso": "$$-|x| \\le x \\operatorname{sen}\\left(\\frac{1}{x}\\right) \\le |x|$$\n\nOs extremos tendem a $0$, logo o limite é $0$.",
+    "anki": {
+      "frente": "Qual desigualdade resolve \\(\\lim_{x \\to 0} x \\operatorname{sen}(1/x)\\) pelo Confronto?",
+      "verso": "\\[-|x| \\le x \\operatorname{sen}(1/x) \\le |x|\\]<br>Os extremos vão a \\(0\\), logo o limite é \\(0\\).",
+      "tags": ["limites-calculo"]
+    }
+  },
+  {
+    "id": "cal1-u1-c67",
+    "frente": "Qual é o valor do limite trigonométrico fundamental $\\lim_{x \\to 0} \\frac{\\operatorname{sen} x}{x}$ (rad)?",
+    "verso": "$$\\lim_{x \\to 0} \\frac{\\operatorname{sen} x}{x} = 1$$",
+    "anki": {
+      "frente": "Quanto vale \\(\\lim_{x \\to 0} \\frac{\\operatorname{sen} x}{x}\\) (rad)?",
+      "verso": "\\[\\lim_{x \\to 0} \\frac{\\operatorname{sen} x}{x} = 1\\]",
+      "tags": ["limites-calculo"]
+    }
+  },
+  {
+    "id": "cal1-u1-c68",
+    "frente": "Quanto vale $\\lim_{x \\to 0} \\frac{\\operatorname{sen}(ax)}{x}$ ($a \\neq 0$)?",
+    "verso": "$$\\lim_{x \\to 0} \\frac{\\operatorname{sen}(ax)}{x} = a$$\n\nVia $a \\cdot \\frac{\\operatorname{sen}(ax)}{ax}$.",
+    "anki": {
+      "frente": "Quanto vale \\(\\lim_{x \\to 0} \\frac{\\operatorname{sen}(ax)}{x}\\) (\\(a \\neq 0\\))?",
+      "verso": "\\[\\lim_{x \\to 0} \\frac{\\operatorname{sen}(ax)}{x} = a\\]<br>Via \\(a \\cdot \\frac{\\operatorname{sen}(ax)}{ax}\\).",
+      "tags": ["limites-calculo"]
+    }
+  },
+  {
+    "id": "cal1-u1-c69",
+    "frente": "Quanto vale $\\lim_{h \\to 0} \\frac{\\cos h - 1}{h}$?",
+    "verso": "$$\\lim_{h \\to 0} \\frac{\\cos h - 1}{h} = 0$$\n\nArtifício: multiplicar por $\\frac{\\cos h + 1}{\\cos h + 1}$.",
+    "anki": {
+      "frente": "Quanto vale \\(\\lim_{h \\to 0} \\frac{\\cos h - 1}{h}\\)?",
+      "verso": "\\[\\lim_{h \\to 0} \\frac{\\cos h - 1}{h} = 0\\]<br>Artifício: multiplicar por \\(\\frac{\\cos h + 1}{\\cos h + 1}\\).",
+      "tags": ["limites-calculo"]
+    }
+  },
+  {
+    "id": "cal1-u1-c70",
+    "frente": "Qual é a diferença entre limite infinito e limite no infinito?",
+    "verso": "Limite infinito: $x \\to a$ e $f(x) \\to \\pm\\infty$.\n\nLimite no infinito: $x \\to \\pm\\infty$ e $f(x) \\to L$.",
+    "anki": {
+      "frente": "Qual a diferença entre limite infinito e limite no infinito?",
+      "verso": "Limite infinito: \\(x \\to a\\) e \\(f(x) \\to \\pm\\infty\\).<br><br>Limite no infinito: \\(x \\to \\pm\\infty\\) e \\(f(x) \\to L\\).",
+      "tags": ["infinito-assintotas"]
+    }
+  },
+  {
+    "id": "cal1-u1-c71",
+    "frente": "Escrever $\\lim_{x \\to a} f(x) = +\\infty$ significa que o limite existe?",
+    "verso": "Não. Indica divergência por crescimento ilimitado.",
+    "anki": {
+      "frente": "Escrever \\(\\lim_{x \\to a} f(x) = +\\infty\\) significa que o limite existe?",
+      "verso": "Não. Indica divergência por crescimento ilimitado.",
+      "tags": ["infinito-assintotas"]
+    }
+  },
+  {
+    "id": "cal1-u1-c72",
+    "frente": "Para $k > 0$, qual é o comportamento de $\\frac{k}{0^+}$ e $\\frac{k}{0^-}$ em limites?",
+    "verso": "$\\frac{k}{0^+} \\to +\\infty$\n\n$\\frac{k}{0^-} \\to -\\infty$\n\n(Para $k < 0$, sinais opostos.)",
+    "anki": {
+      "frente": "Para \\(k > 0\\), qual o sinal de \\(\\frac{k}{0^+}\\) e \\(\\frac{k}{0^-}\\)?",
+      "verso": "\\(\\frac{k}{0^+} \\to +\\infty\\)<br><br>\\(\\frac{k}{0^-} \\to -\\infty\\)<br><br>(Para \\(k < 0\\), sinais opostos.)",
+      "tags": ["infinito-assintotas"]
+    }
+  },
+  {
+    "id": "cal1-u1-c73",
+    "frente": "Quando a reta $x = a$ é assíntota vertical de $y = f(x)$?",
+    "verso": "Quando ao menos um entre $\\lim_{x \\to a} f(x)$, $\\lim_{x \\to a^-} f(x)$ ou $\\lim_{x \\to a^+} f(x)$ for $\\pm\\infty$.",
+    "anki": {
+      "frente": "Quando \\(x = a\\) é assíntota vertical de \\(y = f(x)\\)?",
+      "verso": "Quando \\(\\lim_{x \\to a} f(x)\\), \\(\\lim_{x \\to a^-} f(x)\\) ou \\(\\lim_{x \\to a^+} f(x)\\) for \\(\\pm\\infty\\).",
+      "tags": ["infinito-assintotas"]
+    }
+  },
+  {
+    "id": "cal1-u1-c74",
+    "frente": "Quando a reta $y = L$ é assíntota horizontal de $y = f(x)$?",
+    "verso": "Quando $\\lim_{x \\to +\\infty} f(x) = L$ ou $\\lim_{x \\to -\\infty} f(x) = L$ ($L \\in \\mathbb{R}$).",
+    "anki": {
+      "frente": "Quando \\(y = L\\) é assíntota horizontal de \\(y = f(x)\\)?",
+      "verso": "Quando \\(\\lim_{x \\to +\\infty} f(x) = L\\) ou \\(\\lim_{x \\to -\\infty} f(x) = L\\) (\\(L \\in \\mathbb{R}\\)).",
+      "tags": ["infinito-assintotas"]
+    }
+  },
+  {
+    "id": "cal1-u1-c75",
+    "frente": "Para $n \\in \\mathbb{Z}_+$, quanto vale $\\lim_{x \\to \\pm\\infty} \\frac{1}{x^n}$?",
+    "verso": "$$\\lim_{x \\to +\\infty} \\frac{1}{x^n} = \\lim_{x \\to -\\infty} \\frac{1}{x^n} = 0$$",
+    "anki": {
+      "frente": "Para \\(n \\in \\mathbb{Z}_+\\), quanto vale \\(\\lim_{x \\to \\pm\\infty} \\frac{1}{x^n}\\)?",
+      "verso": "\\[\\lim_{x \\to +\\infty} \\frac{1}{x^n} = \\lim_{x \\to -\\infty} \\frac{1}{x^n} = 0\\]",
+      "tags": ["infinito-assintotas"]
+    }
+  },
+  {
+    "id": "cal1-u1-c76",
+    "frente": "Qual é o método para $\\frac{\\infty}{\\infty}$ em funções racionais ($x \\to \\pm\\infty$)?",
+    "verso": "Dividir numerador e denominador pela maior potência de $x$ no denominador e aplicar $\\frac{1}{x^k} \\to 0$.",
+    "anki": {
+      "frente": "Qual o método para \\(\\frac{\\infty}{\\infty}\\) em racionais (\\(x \\to \\pm\\infty\\))?",
+      "verso": "Dividir pela maior potência de \\(x\\) do denominador e usar \\(\\frac{1}{x^k} \\to 0\\).",
+      "tags": ["infinito-assintotas"]
+    }
+  },
+  {
+    "id": "cal1-u1-c77",
+    "frente": "Como simplificar $\\sqrt{x^2}$ em um limite com $x \\to -\\infty$?",
+    "verso": "$$\\sqrt{x^2} = |x| = -x \\quad (x < 0)$$",
+    "anki": {
+      "frente": "Como simplificar \\(\\sqrt{x^2}\\) em um limite com \\(x \\to -\\infty\\)?",
+      "verso": "\\[\\sqrt{x^2} = |x| = -x \\quad (x < 0)\\]",
+      "tags": ["infinito-assintotas"]
+    }
+  },
+  {
+    "id": "cal1-u1-c78",
+    "frente": "Se $\\lim f = +\\infty$ e $\\lim g = +\\infty$, vale $\\lim(f - g) = 0$?",
+    "verso": "Não necessariamente: $\\infty - \\infty$ é indeterminação.\n\nReescrever (conjugado ou termo dominante em evidência).",
+    "anki": {
+      "frente": "Se \\(\\lim f = +\\infty\\) e \\(\\lim g = +\\infty\\), vale \\(\\lim(f - g) = 0\\)?",
+      "verso": "Não necessariamente: \\(\\infty - \\infty\\) é indeterminação.<br><br>Reescrever (conjugado ou termo dominante em evidência).",
+      "tags": ["infinito-assintotas"]
+    }
+  },
+  {
+    "id": "cal1-u1-c79",
+    "frente": "Quais são as três condições para $f$ ser contínua em $x = a$?",
+    "verso": "1. $f(a)$ definida\n\n2. $\\lim_{x \\to a} f(x)$ existe\n\n3. $\\lim_{x \\to a} f(x) = f(a)$",
+    "anki": {
+      "frente": "Quais são as 3 condições para \\(f\\) ser contínua em \\(a\\)?",
+      "verso": "1. \\(f(a)\\) definida<br><br>2. \\(\\lim_{x \\to a} f(x)\\) existe<br><br>3. \\(\\lim_{x \\to a} f(x) = f(a)\\)",
+      "tags": ["continuidade"]
+    }
+  },
+  {
+    "id": "cal1-u1-c80",
+    "frente": "O que define a continuidade de $f$ no intervalo fechado $[a, b]$?",
+    "verso": "Contínua em $(a, b)$, contínua à direita em $a$ e contínua à esquerda em $b$.",
+    "anki": {
+      "frente": "O que define a continuidade de \\(f\\) em \\([a, b]\\)?",
+      "verso": "Contínua em \\((a, b)\\), à direita em \\(a\\) e à esquerda em \\(b\\).",
+      "tags": ["continuidade"]
+    }
+  },
+  {
+    "id": "cal1-u1-c81",
+    "frente": "Quais classes de funções elementares são contínuas em todo o seu domínio?",
+    "verso": "Polinomiais, racionais, raízes, trigonométricas, trigonométricas inversas, exponenciais e logarítmicas.",
+    "anki": {
+      "frente": "Quais funções elementares são contínuas em todo o domínio?",
+      "verso": "Polinomiais, racionais, raízes, trigonométricas, trigonométricas inversas, exponenciais e logarítmicas.",
+      "tags": ["continuidade"]
+    }
+  },
+  {
+    "id": "cal1-u1-c82",
+    "frente": "Se $\\lim_{x \\to a} g(x) = b$ e $f$ é contínua em $b$, quanto vale $\\lim_{x \\to a} f(g(x))$?",
+    "verso": "$$\\lim_{x \\to a} f(g(x)) = f\\left(\\lim_{x \\to a} g(x)\\right) = f(b)$$",
+    "anki": {
+      "frente": "Se \\(\\lim_{x \\to a} g(x) = b\\) e \\(f\\) é contínua em \\(b\\), quanto vale \\(\\lim_{x \\to a} f(g(x))\\)?",
+      "verso": "\\[\\lim_{x \\to a} f(g(x)) = f\\left(\\lim_{x \\to a} g(x)\\right) = f(b)\\]",
+      "tags": ["continuidade"]
+    }
+  },
+  {
+    "id": "cal1-u1-c83",
+    "frente": "Quando a função composta $f \\circ g$ é contínua em $a$?",
+    "verso": "Quando $g$ é contínua em $a$ e $f$ é contínua em $g(a)$.",
+    "anki": {
+      "frente": "Quando a composta \\(f \\circ g\\) é contínua em \\(a\\)?",
+      "verso": "Quando \\(g\\) é contínua em \\(a\\) e \\(f\\) é contínua em \\(g(a)\\).",
+      "tags": ["continuidade"]
+    }
+  },
+  {
+    "id": "cal1-u1-c84",
+    "frente": "Se $f$ é contínua em um intervalo $I$ e admite inversa $f^{-1}: J \\to I$, o que vale para $f^{-1}$?",
+    "verso": "$f^{-1}$ é contínua em todo $J = \\operatorname{Im}(f)$.",
+    "anki": {
+      "frente": "Se \\(f\\) é contínua em \\(I\\) e admite inversa \\(f^{-1}: J \\to I\\), o que vale para \\(f^{-1}\\)?",
+      "verso": "\\(f^{-1}\\) é contínua em todo \\(J = \\operatorname{Im}(f)\\).",
+      "tags": ["continuidade"]
+    }
+  },
+  {
+    "id": "cal1-u1-c85",
+    "frente": "O que caracteriza uma descontinuidade removível em $x = a$?",
+    "verso": "$\\lim_{x \\to a} f(x)$ existe (finito), mas $f(a)$ não existe ou $\\lim_{x \\to a} f(x) \\neq f(a)$.",
+    "anki": {
+      "frente": "O que caracteriza uma descontinuidade removível em \\(x = a\\)?",
+      "verso": "\\(\\lim_{x \\to a} f(x)\\) existe (finito), mas \\(f(a)\\) não existe ou \\(\\neq\\) do limite.",
+      "tags": ["continuidade"]
+    }
+  },
+  {
+    "id": "cal1-u1-c86",
+    "frente": "Como remover uma descontinuidade removível em $x = a$?",
+    "verso": "Definir $f(a) = \\lim_{x \\to a} f(x)$.",
+    "anki": {
+      "frente": "Como remover uma descontinuidade removível em \\(x = a\\)?",
+      "verso": "Definir \\(f(a) = \\lim_{x \\to a} f(x)\\).",
+      "tags": ["continuidade"]
+    }
+  },
+  {
+    "id": "cal1-u1-c87",
+    "frente": "Qual é a diferença entre descontinuidade em salto e infinita em $x = a$?",
+    "verso": "Salto: laterais finitos e distintos.\n\nInfinita: ao menos um lateral é $\\pm\\infty$.",
+    "anki": {
+      "frente": "Qual a diferença entre descontinuidade em salto e infinita em \\(x = a\\)?",
+      "verso": "Salto: laterais finitos e distintos.<br><br>Infinita: ao menos um lateral é \\(\\pm\\infty\\).",
+      "tags": ["continuidade"]
+    }
+  },
+  {
+    "id": "cal1-u1-c88",
+    "frente": "Quais são as hipóteses do Teorema do Valor Intermediário (TVI)?",
+    "verso": "1. $f$ contínua em $[a, b]$\n\n2. $N$ entre $f(a)$ e $f(b)$ ($f(a) \\neq f(b)$)",
+    "anki": {
+      "frente": "Quais são as hipóteses do Teorema do Valor Intermediário (TVI)?",
+      "verso": "1. \\(f\\) contínua em \\([a, b]\\)<br><br>2. \\(N\\) entre \\(f(a)\\) e \\(f(b)\\) (\\(f(a) \\neq f(b)\\))",
+      "tags": ["continuidade"]
+    }
+  },
+  {
+    "id": "cal1-u1-c89",
+    "frente": "Qual é a conclusão do Teorema do Valor Intermediário (TVI)?",
+    "verso": "Existe ao menos um $c \\in (a, b)$ tal que $f(c) = N$.",
+    "anki": {
+      "frente": "Qual é a conclusão do Teorema do Valor Intermediário (TVI)?",
+      "verso": "Existe ao menos um \\(c \\in (a, b)\\) com \\(f(c) = N\\).",
+      "tags": ["continuidade"]
+    }
+  },
+  {
+    "id": "cal1-u1-c90",
+    "frente": "O que estabelece o Teorema de Bolzano?",
+    "verso": "Se $f$ é contínua em $[a, b]$ e $f(a) \\cdot f(b) < 0$, existe ao menos um $c \\in (a, b)$ com $f(c) = 0$.",
+    "anki": {
+      "frente": "O que estabelece o Teorema de Bolzano?",
+      "verso": "Se \\(f\\) é contínua em \\([a, b]\\) e \\(f(a) \\cdot f(b) < 0\\), existe raiz \\(c \\in (a, b)\\) com \\(f(c) = 0\\).",
+      "tags": ["continuidade"]
+    }
+  },
+  {
+    "id": "cal1-u1-c91",
+    "frente": "Pelo Teorema de Bolzano, em quais pontos uma função pode mudar de sinal?",
+    "verso": "Apenas em raízes ($f(x) = 0$) ou pontos de descontinuidade.",
+    "anki": {
+      "frente": "Pelo Teorema de Bolzano, onde uma função pode mudar de sinal?",
+      "verso": "Apenas em raízes (\\(f(x) = 0\\)) ou pontos de descontinuidade.",
+      "tags": ["continuidade"]
+    }
+  },
+  {
+    "id": "cal1-u1-c92",
+    "frente": "O que representam $\\varepsilon > 0$ e $\\delta > 0$ na definição formal de limite?",
+    "verso": "$\\varepsilon$: margem de erro em $y$ (em torno de $L$).\n\n$\\delta$: precisão em $x$ (em torno de $a$).",
+    "anki": {
+      "frente": "O que representam \\(\\varepsilon > 0\\) e \\(\\delta > 0\\) na definição de limite?",
+      "verso": "\\(\\varepsilon\\): margem de erro em \\(y\\) (em torno de \\(L\\)).<br><br>\\(\\delta\\): precisão em \\(x\\) (em torno de \\(a\\)).",
+      "tags": ["rigor-formal"]
+    }
+  },
+  {
+    "id": "cal1-u1-c93",
+    "frente": "Qual é a função de $0 < |x - a|$ em $0 < |x - a| < \\delta$?",
+    "verso": "Impõe $x \\neq a$, excluindo o ponto $a$.",
+    "anki": {
+      "frente": "Qual a função de \\(0 < |x - a|\\) em \\(0 < |x - a| < \\delta\\)?",
+      "verso": "Impõe \\(x \\neq a\\), excluindo o ponto \\(a\\).",
+      "tags": ["rigor-formal"]
+    }
+  },
+  {
+    "id": "cal1-u1-c94",
+    "frente": "Qual é a definição formal ($\\varepsilon$-$\\delta$) de $\\lim_{x \\to a} f(x) = L$?",
+    "verso": "$$\\forall \\varepsilon > 0, \\exists \\delta > 0 : 0 < |x - a| < \\delta \\implies |f(x) - L| < \\varepsilon$$",
+    "anki": {
+      "frente": "Qual é a definição formal (\\(\\varepsilon\\)-\\(\\delta\\)) de \\(\\lim_{x \\to a} f(x) = L\\)?",
+      "verso": "\\[\\forall \\varepsilon > 0, \\exists \\delta > 0 : 0 < |x - a| < \\delta \\implies |f(x) - L| < \\varepsilon\\]",
+      "tags": ["rigor-formal"]
+    }
+  },
+  {
+    "id": "cal1-u1-c95",
+    "frente": "Na definição $\\varepsilon$-$\\delta$, do que $\\delta$ pode depender?",
+    "verso": "De $\\varepsilon$ (e de $a$); nunca de $x$.",
+    "anki": {
+      "frente": "Na definição \\(\\varepsilon\\)-\\(\\delta\\), do que \\(\\delta\\) pode depender?",
+      "verso": "De \\(\\varepsilon\\) (e de \\(a\\)); nunca de \\(x\\).",
+      "tags": ["rigor-formal"]
+    }
+  },
+  {
+    "id": "cal1-u1-c96",
+    "frente": "Qual é a definição formal ($\\varepsilon$-$N$) de $\\lim_{x \\to +\\infty} f(x) = L$?",
+    "verso": "$$\\forall \\varepsilon > 0, \\exists N > 0 : x > N \\implies |f(x) - L| < \\varepsilon$$",
+    "anki": {
+      "frente": "Qual é a definição formal (\\(\\varepsilon\\)-\\(N\\)) de \\(\\lim_{x \\to +\\infty} f(x) = L\\)?",
+      "verso": "\\[\\forall \\varepsilon > 0, \\exists N > 0 : x > N \\implies |f(x) - L| < \\varepsilon\\]",
+      "tags": ["rigor-formal"]
+    }
+  }
+]

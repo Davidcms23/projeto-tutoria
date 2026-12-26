@@ -1,15 +1,62 @@
 [
   {
     "id": "cal1-u1-q1",
-    "unidade": 1,
-    "enunciado": "Qual é o valor do limite $\\lim_{x \\to 2} \\frac{x^2 - 4}{x - 2}$?",
+    "enunciado": "Qual é o valor de $\\lim_{x \\to 9} \\frac{\\sqrt{x} - 3}{x - 9}$?",
     "alternativas": [
       "$0$",
-      "$2$",
-      "$4$",
+      "$\\frac{1}{6}$",
+      "$\\frac{1}{3}$",
       "O limite não existe"
     ],
+    "correta": 1,
+    "explicacao": "A substituição direta resulta na indeterminação $\\frac{0}{0}$. Multiplicando numerador e denominador pelo conjugado $\\sqrt{x} + 3$, obtemos $\\frac{x - 9}{(x - 9)(\\sqrt{x} + 3)} = \\frac{1}{\\sqrt{x} + 3}$ para $x \\neq 9$. Aplicando o limite, $\\frac{1}{\\sqrt{9} + 3} = \\frac{1}{6}$."
+  },
+  {
+    "id": "cal1-u1-q2",
+    "enunciado": "Qual é o valor de $\\lim_{x \\to -\\infty} \\frac{2x + 5}{\\sqrt{2x^2 - 5}}$?",
+    "alternativas": [
+      "$\\sqrt{2}$",
+      "$-\\sqrt{2}$",
+      "$1$",
+      "$-1$"
+    ],
+    "correta": 1,
+    "explicacao": "Para $x \\to -\\infty$, temos $x < 0$, logo $\\sqrt{x^2} = |x| = -x$. Colocando $x$ em evidência no numerador e $x^2$ dentro da raiz no denominador, obtemos $\\frac{x(2 + 5/x)}{(-x)\\sqrt{2 - 5/x^2}} = \\frac{-(2 + 5/x)}{\\sqrt{2 - 5/x^2}}$. Quando $x \\to -\\infty$, o limite é $-\\frac{2}{\\sqrt{2}} = -\\sqrt{2}$. Um erro comum é assumir $\\sqrt{x^2} = x$ e obter $+\\sqrt{2}$."
+  },
+  {
+    "id": "cal1-u1-q3",
+    "enunciado": "Qual é o valor de $\\lim_{x \\to 0} \\frac{\\operatorname{sen}(5x)}{7x}$?",
+    "alternativas": [
+      "$1$",
+      "$\\frac{7}{5}$",
+      "$\\frac{5}{7}$",
+      "$0$"
+    ],
     "correta": 2,
-    "explicacao": "A substituição direta gera a indeterminação $\\frac{0}{0}$. Fatorando o numerador como diferença de quadrados, obtém-se $\\frac{(x - 2)(x + 2)}{x - 2} = x + 2$ para $x \\neq 2$. Logo, $\\lim_{x \\to 2} (x + 2) = 4$."
+    "explicacao": "Reescrevendo a expressão como $\\frac{5}{7} \\cdot \\frac{\\operatorname{sen}(5x)}{5x}$ e fazendo $u = 5x$ (com $u \\to 0$ quando $x \\to 0$), pelo limite fundamental trigonométrico $\\lim_{u \\to 0} \\frac{\\operatorname{sen} u}{u} = 1$, obtemos $\\frac{5}{7} \\cdot 1 = \\frac{5}{7}$."
+  },
+  {
+    "id": "cal1-u1-q4",
+    "enunciado": "Considere a função $f(x) = \\begin{cases} 5x - 3, & x \\le 1 \\\\ kx^3, & x > 1 \\end{cases}$. Qual valor de $k$ torna $f$ contínua em $x = 1$?",
+    "alternativas": [
+      "$k = -3$",
+      "$k = 1$",
+      "$k = 2$",
+      "$k = 5$"
+    ],
+    "correta": 2,
+    "explicacao": "Para que $f$ seja contínua em $x = 1$, devemos ter $\\lim_{x \\to 1^-} f(x) = \\lim_{x \\to 1^+} f(x) = f(1)$. Pela esquerda, $\\lim_{x \\to 1^-} (5x - 3) = 2 = f(1)$. Pela direita, $\\lim_{x \\to 1^+} (kx^3) = k$. Igualando, temos $k = 2$."
+  },
+  {
+    "id": "cal1-u1-q5",
+    "enunciado": "Sobre a função $g(x) = \\begin{cases} \\frac{x^2 - 4}{x - 2}, & x \\neq 2 \\\\ 6, & x = 2 \\end{cases}$ no ponto $x = 2$, é correto afirmar que:",
+    "alternativas": [
+      "$g$ é contínua em $x = 2$, pois $\\lim_{x \\to 2} g(x)$ e $g(2)$ existem.",
+      "$g$ tem uma descontinuidade infinita em $x = 2$.",
+      "$g$ é descontínua em $x = 2$, pois $\\lim_{x \\to 2} g(x)$ não existe.",
+      "$g$ tem uma descontinuidade removível em $x = 2$, pois $\\lim_{x \\to 2} g(x) = 4 \\neq g(2) = 6$."
+    ],
+    "correta": 3,
+    "explicacao": "Fatorando para $x \\neq 2$, $\\lim_{x \\to 2} g(x) = \\lim_{x \\to 2} (x + 2) = 4$. Como o limite existe e $g(2) = 6$, mas $\\lim_{x \\to 2} g(x) \\neq g(2)$, a função é descontínua em $x = 2$. A descontinuidade é removível porque basta redefinir $g(2) = 4$ para tornar $g$ contínua."
   }
 ]
