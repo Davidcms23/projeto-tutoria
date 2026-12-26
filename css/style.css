@@ -146,13 +146,15 @@ body {
   transform: translateX(-3px);
 }
 
-/* ===== 6. Cards de semestre (centralizados) ===== */
-.lista-semestres {
+/* ===== 6. Cards de semestre e de modo (centralizados) ===== */
+.lista-semestres,
+.lista-modos {
   display: grid;
   gap: 0.9rem;
 }
 
-.card-semestre {
+.card-semestre,
+.card-modo {
   position: relative;
   display: flex;
   align-items: center;
@@ -168,7 +170,8 @@ body {
   transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
-.card-semestre h2 {
+.card-semestre h2,
+.card-modo h2 {
   margin: 0 0 0.25rem;
   font-size: 1.3rem;
   font-weight: 500;
@@ -224,8 +227,9 @@ body {
   transition: transform 0.16s ease, color 0.16s ease;
 }
 
-/* Mantém o texto centralizado no retângulo do semestre */
-.card-semestre .icone-seta {
+/* Mantém o texto centralizado no retângulo do semestre e do modo */
+.card-semestre .icone-seta,
+.card-modo .icone-seta {
   position: absolute;
   right: 1.25rem;
   top: 50%;
@@ -259,6 +263,8 @@ body {
 
 .card-semestre:hover,
 .card-semestre:active,
+.card-modo:hover,
+.card-modo:active,
 .card-disciplina:hover,
 .card-disciplina:active {
   border-color: var(--borda-ativa);
@@ -266,7 +272,9 @@ body {
 }
 
 .card-semestre:hover .icone-seta,
-.card-semestre:active .icone-seta {
+.card-semestre:active .icone-seta,
+.card-modo:hover .icone-seta,
+.card-modo:active .icone-seta {
   color: var(--tinta);
   transform: translate(4px, -50%);
 }
@@ -279,6 +287,8 @@ body {
 
 .card-semestre:hover .canto,
 .card-semestre:active .canto,
+.card-modo:hover .canto,
+.card-modo:active .canto,
 .card-disciplina:hover .canto,
 .card-disciplina:active .canto {
   opacity: 1;
@@ -304,69 +314,52 @@ mjx-container[display="true"] {
 
 /* ===== 10. Telas maiores ===== */
 @media (min-width: 640px) {
-  .lista-semestres {
+  .lista-semestres,
+  .lista-modos {
     grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
   }
 
-  .card-semestre {
+  .card-semestre,
+  .card-modo {
     min-height: 150px;
   }
 }
 
-/* ===== 11. Tela de estudo (Modo, Unidades, Quiz e Cards) ===== */
+/* ===== 11. Telas de estudo (Unidades, Quiz e Cards) ===== */
 .intro-compacta {
   margin-bottom: 1.5rem;
 }
 
-.seletor-modo {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  border: 1px solid var(--borda);
-  border-radius: 6px;
-  overflow: hidden;
-  margin-bottom: 0.75rem;
-}
-
-.btn-modo {
-  min-height: 44px;
-  border: 0;
-  background: transparent;
+.subtitulo-estudo {
+  margin: 0;
+  font-family: var(--fonte-mono);
+  font-size: 0.78rem;
   color: var(--tinta-media);
-  font-family: var(--fonte-ui);
-  font-size: 0.92rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.16s ease, color 0.16s ease;
-}
-
-.btn-modo + .btn-modo {
-  border-left: 1px solid var(--borda);
-}
-
-.btn-modo.ativo {
-  background-color: var(--tinta);
-  color: var(--fundo);
-  font-weight: 600;
 }
 
 .filtro-unidades {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.45rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
   margin-bottom: 1.5rem;
 }
 
 .btn-unidade {
-  min-height: 38px;
-  padding: 0.4rem 0.25rem;
+  min-height: 44px;
+  padding: 0.5rem 0.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
   border: 1px solid var(--borda);
   border-radius: 6px;
   background: transparent;
   color: var(--tinta-media);
   font-family: var(--fonte-mono);
-  font-size: 0.74rem;
+  font-size: 0.76rem;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
 }
 
@@ -376,10 +369,47 @@ mjx-container[display="true"] {
   color: var(--tinta);
 }
 
+/* Seleção única (Cards) */
 .btn-unidade.ativo {
   border-color: var(--tinta);
-  color: var(--tinta);
+  background-color: var(--tinta);
+  color: var(--fundo);
+  font-weight: 600;
+}
+
+/* Seleção múltipla (Quiz) */
+.btn-unidade-multi.ativo {
+  border-color: var(--tinta);
   background-color: var(--superficie-hover);
+  color: var(--tinta);
+  font-weight: 600;
+}
+
+.caixa-marca {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  border: 1px solid var(--borda-ativa);
+  border-radius: 3px;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.btn-unidade-multi.ativo .caixa-marca {
+  border-color: var(--tinta);
+  background-color: var(--tinta);
+}
+
+.btn-unidade-multi.ativo .caixa-marca::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 4px;
+  height: 8px;
+  border-right: 1.8px solid var(--fundo);
+  border-bottom: 1.8px solid var(--fundo);
+  transform: rotate(40deg);
 }
 
 .bloco-conteudo {

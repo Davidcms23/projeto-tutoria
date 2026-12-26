@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cards — Tutoria</title>
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- MathJax v3 (Apache 2.0) -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      }
+    };
+  </script>
+  <script id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+  </script>
+</head>
+<body>
+  <header class="barra-topo">
+    <div class="largura-padrao barra-conteudo">
+      <a href="index.html" class="marca">
+        <svg class="marca-icone" viewBox="0 0 48 26" fill="none" aria-hidden="true">
+          <path d="M3 20.5C13 20.5 16.5 3.5 24 3.5C31.5 3.5 35 20.5 45 20.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="2" y1="23" x2="46" y2="23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>TUTORIA</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="principal principal-lista largura-padrao">
+    <a href="estudo.html?semestre=1" id="link-voltar" class="link-voltar">
+      <svg class="icone-voltar" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M16 10H4M9 5L4 10L9 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Modo de estudo</span>
+    </a>
+
+    <section class="intro intro-compacta">
+      <h1 id="titulo-disciplina">Carregando...</h1>
+      <p class="subtitulo-estudo">Cards · revisão sequencial por unidade</p>
+    </section>
+
+    <div class="filtro-unidades" role="radiogroup" aria-label="Selecionar unidade">
+      <button type="button" class="btn-unidade ativo" data-unidade="1" role="radio" aria-checked="true">Unid. 1</button>
+      <button type="button" class="btn-unidade" data-unidade="2" role="radio" aria-checked="false">Unid. 2</button>
+      <button type="button" class="btn-unidade" data-unidade="3" role="radio" aria-checked="false">Unid. 3</button>
+    </div>
+
+    <section id="area-estudo" class="area-estudo" aria-live="polite"></section>
+  </main>
+
+  <script src="js/comum.js"></script>
+  <script src="js/cards.js"></script>
+</body>
+</html>
