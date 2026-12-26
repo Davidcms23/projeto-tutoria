@@ -428,7 +428,8 @@ mjx-container[display="true"] {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
   margin-bottom: 1.15rem;
 }
 
@@ -882,4 +883,128 @@ mjx-container[display="true"] {
   .btn-instalar-app {
     display: none;
   }
+}
+
+/* ===== 14. Modo tela cheia nos Cards ===== */
+body.cards-tela-cheia-ativa {
+  overflow: hidden;
+}
+
+.bloco-acoes-topo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.btn-tela-cheia {
+  min-height: 44px;
+  padding: 0.45rem 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--tinta-media);
+  font-family: var(--fonte-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.btn-tela-cheia:hover,
+.btn-tela-cheia:active {
+  border-color: var(--borda-ativa);
+  background-color: var(--superficie-hover);
+  color: var(--tinta);
+}
+
+.icone-tela-cheia {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.tela-cheia-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--fundo);
+  color: var(--tinta);
+}
+
+.tela-cheia-topo {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: calc(0.75rem + env(safe-area-inset-top)) 1.25rem 0.75rem;
+  border-bottom: 1px solid var(--borda);
+}
+
+.tela-cheia-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.tela-cheia-corpo {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.25rem;
+}
+
+.tela-cheia-conteudo {
+  width: 100%;
+  max-width: 680px;
+  margin: auto;
+}
+
+.tela-cheia-frente {
+  margin-bottom: 0;
+  font-size: clamp(1.08rem, 3.6vw, 1.3rem);
+  line-height: 1.65;
+}
+
+.tela-cheia-rodape {
+  flex-shrink: 0;
+  border-top: 1px solid var(--borda);
+  background-color: var(--fundo);
+  padding: 0.85rem 1.25rem calc(1rem + env(safe-area-inset-bottom));
+}
+
+.tela-cheia-controles {
+  width: 100%;
+  max-width: 440px;
+  margin: 0 auto;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.btn-tela-cheia-acao {
+  margin-top: 0;
+  min-height: 46px;
+}
+
+.tela-cheia-nav {
+  margin-top: 0;
+  gap: 0.75rem;
+}
+
+.tela-cheia-nav .btn-nav {
+  min-height: 48px;
 }
