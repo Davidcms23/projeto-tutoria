@@ -1,6 +1,71 @@
 (function () {
   const Tutoria = window.Tutoria;
   const cacheSemestres = new Map();
+  let eventoInstalacao = null;
+
+  function appEstaInstalado() {
+    return (
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.matchMedia("(display-mode: fullscreen)").matches ||
+      window.navigator.standalone === true
+    );
+  }
+
+  function configurarBotaoInstalacao() {
+    const btnInstalar = document.getElementById("btn-instalar-app");
+    if (!btnInstalar) return;
+
+    const atualizarVisibilidade = () => {
+      if (appEstaInstalado() || !eventoInstalacao) {
+        btnInstalar.hidden = true;
+      } else {
+        btnInstalar.hidden = false;
+      }
+    };
+
+    atualizarVisibilidade();
+
+    window.addEventListener("beforeinstallprompt", (evento) => {
+      evento.preventDefault();
+      if (appEstaInstalado()) {
+        eventoInstalacao = null;
+        btnInstalar.hidden = true;
+        return;
+      }
+      eventoInstalacao = evento;
+      atualizarVisibilidade();
+    });
+
+    window.addEventListener("appinstalled", () => {
+      eventoInstalacao = null;
+      btnInstalar.hidden = true;
+    });
+
+    btnInstalar.addEventListener("click", async () => {
+      if (!eventoInstalacao || appEstaInstalado()) {
+        btnInstalar.hidden = true;
+        return;
+      }
+
+      const promptAtual = eventoInstalacao;
+      eventoInstalacao = null;
+      btnInstalar.disabled = true;
+
+      try {
+        await promptAtual.prompt();
+        const escolha = await promptAtual.userChoice;
+        if (escolha && escolha.outcome === "accepted") {
+          btnInstalar.hidden = true;
+        } else {
+          btnInstalar.hidden = true;
+        }
+      } catch {
+        btnInstalar.hidden = true;
+      } finally {
+        btnInstalar.disabled = false;
+      }
+    });
+  }
 
   function renderizarSemestres() {
     const ankiExportados = Tutoria.lerProgresso().ankiExportados;
@@ -50,5 +115,6 @@
     }
   });
 
+  configurarBotaoInstalacao();
   carregarProgressoSemestres();
 })();

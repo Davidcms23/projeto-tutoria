@@ -273,6 +273,23 @@
     return nav;
   }
 
+  /* ===== Registro do Service Worker (PWA) ===== */
+  function registrarServiceWorker() {
+    if (!("serviceWorker" in navigator)) return;
+
+    const registrar = () => {
+      navigator.serviceWorker.register("./sw.js").catch((erro) => {
+        console.error("Erro ao registrar Service Worker:", erro);
+      });
+    };
+
+    if (document.readyState === "complete") {
+      registrar();
+    } else {
+      window.addEventListener("load", registrar, { once: true });
+    }
+  }
+
   window.Tutoria = {
     CHAVE_STORAGE,
     UNIDADES_PADRAO,
@@ -293,6 +310,9 @@
     embaralhar,
     formatarUnidades,
     mostrarAviso,
-    criarNavegacao
+    criarNavegacao,
+    registrarServiceWorker
   };
+
+  registrarServiceWorker();
 })();

@@ -829,3 +829,57 @@ mjx-container[display="true"] {
     gap: 1.25rem;
   }
 }
+
+/* ===== 13. Botão discreto de instalação PWA ===== */
+.acoes-instalar {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.acoes-instalar:has(.btn-instalar-app[hidden]) {
+  display: none;
+}
+
+.btn-instalar-app {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--tinta-media);
+  font-family: var(--fonte-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.btn-instalar-app[hidden] {
+  display: none;
+}
+
+.btn-instalar-app:hover,
+.btn-instalar-app:active {
+  border-color: var(--borda-ativa);
+  background-color: var(--superficie-hover);
+  color: var(--tinta);
+}
+
+.icone-instalar {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+@media (display-mode: standalone), (display-mode: fullscreen) {
+  .acoes-instalar,
+  .btn-instalar-app {
+    display: none;
+  }
+}

@@ -1,0 +1,107 @@
+const CACHE_VERSAO = "tutoria-v1";
+const SHELL_APP = [
+  "./",
+  "./index.html",
+  "./disciplinas.html",
+  "./estudo.html",
+  "./cards.html",
+  "./quiz.html",
+  "./css/style.css?v=4",
+  "./js/comum.js?v=4",
+  "./js/index.js?v=4",
+  "./js/disciplinas.js?v=4",
+  "./js/estudo.js?v=4",
+  "./js/cards.js?v=4",
+  "./js/quiz.js?v=4",
+  "./js/anki.js?v=4",
+  "./manifest.webmanifest",
+  "./icons/icon.svg",
+  "./icons/icon-192.png",
+  "./icons/icon-512.png",
+  "./icons/icon-maskable-512.png"
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches
+      .open(CACHE_VERSAO)
+      .then((cache) => cache.addAll(SHELL_APP))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((nomes) =>
+        Promise.all(
+          nomes
+            .filter((nome) => nome !== CACHE_VERSAO)
+            .map((nome) => caches.delete(nome))
+        )
+      )
+      .then(() => self.clients.claim())
+  );
+});
+
+async function redePrimeiro(request, ignorarQueryNoFallback) {
+  const cache = await caches.open(CACHE_VERSAO);
+  try {
+    const resposta = await fetch(request);
+    if (resposta && resposta.ok) {
+      cache.put(request, resposta.clone()).catch(() => {});
+    }
+    return resposta;
+  } catch {
+    const exato = await cache.match(request);
+    if (exato) return exato;
+    if (ignorarQueryNoFallback) {
+      const semQuery = await cache.match(request, { ignoreSearch: true });
+      if (semQuery) return semQuery;
+      const inicio = await cache.match("./index.html");
+      if (inicio) return inicio;
+    }
+    throw new Error("Recurso indisponível offline.");
+  }
+}
+
+async function cachePrimeiro(request) {
+  const cache = await caches.open(CACHE_VERSAO);
+  const salvo = await cache.match(request);
+  if (salvo) return salvo;
+
+  const resposta = await fetch(request);
+  if (resposta && (resposta.ok || resposta.type === "opaque")) {
+    cache.put(request, resposta.clone()).catch(() => {});
+  }
+  return resposta;
+}
+
+self.addEventListener("fetch", (event) => {
+  const { request } = event;
+  if (request.method !== "GET") return;
+
+  const url = new URL(request.url);
+  if (url.protocol !== "http:" && url.protocol !== "https:") return;
+
+  if (url.origin === self.location.origin) {
+    const ehNavegacaoHtml =
+      request.mode === "navigate" ||
+      url.pathname.endsWith(".html") ||
+      url.pathname.endsWith("/");
+    const ehDadosJson = url.pathname.includes("/data/");
+
+    if (ehNavegacaoHtml || ehDadosJson) {
+      event.respondWith(redePrimeiro(request, ehNavegacaoHtml));
+      return;
+    }
+
+    event.respondWith(cachePrimeiro(request));
+    return;
+  }
+
+  if (url.origin === "https://cdn.jsdelivr.net") {
+    event.respondWith(cachePrimeiro(request));
+  }
+});

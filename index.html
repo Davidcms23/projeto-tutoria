@@ -3,8 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0b">
   <title>Tutoria</title>
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css?v=4">
 
   <!-- MathJax v3 (Apache 2.0) -->
   <script>
@@ -70,9 +74,18 @@
         </svg>
       </a>
     </nav>
+
+    <div class="acoes-instalar">
+      <button type="button" id="btn-instalar-app" class="btn-instalar-app" hidden>
+        <svg class="icone-instalar" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+          <path d="M10 3.5V12.5M6.5 9.5L10 13L13.5 9.5M4 15.5H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Instalar aplicativo</span>
+      </button>
+    </div>
   </main>
 
-  <script src="js/comum.js?v=3"></script>
-  <script src="js/index.js?v=3"></script>
+  <script src="js/comum.js?v=4"></script>
+  <script src="js/index.js?v=4"></script>
 </body>
 </html>
