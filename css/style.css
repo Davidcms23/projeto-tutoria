@@ -170,6 +170,11 @@ body {
   transition: border-color 0.16s ease, background-color 0.16s ease;
 }
 
+.card-semestre-texto {
+  width: 100%;
+  max-width: 240px;
+}
+
 .card-semestre h2,
 .card-modo h2 {
   margin: 0 0 0.25rem;
@@ -207,6 +212,7 @@ body {
 }
 
 .card-disciplina-info {
+  flex: 1;
   min-width: 0;
 }
 
@@ -599,4 +605,227 @@ mjx-container[display="true"] {
   color: var(--tinta-suave);
   opacity: 0.45;
   cursor: default;
+}
+
+/* ===== 12. Progresso de exportação (Anki) e painel lateral ===== */
+.progresso-slot:empty {
+  display: none;
+}
+
+.progresso-slot {
+  margin-top: 0.75rem;
+}
+
+.progresso-geral {
+  margin-bottom: 0.9rem;
+}
+
+.progresso-geral:empty {
+  display: none;
+}
+
+.progresso-bloco {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.progresso-bloco-compacto {
+  gap: 0.3rem;
+}
+
+.progresso-cabecalho {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-family: var(--fonte-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+}
+
+.progresso-rotulo {
+  color: var(--tinta-media);
+}
+
+.progresso-valor {
+  color: var(--tinta);
+  white-space: nowrap;
+}
+
+.progresso-trilha {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background-color: var(--borda);
+  overflow: hidden;
+}
+
+.progresso-bloco-compacto .progresso-trilha {
+  height: 4px;
+}
+
+.progresso-preenchimento {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--tinta);
+  transition: width 0.2s ease;
+}
+
+/* Botão de unidade com mini barra em Cards */
+.btn-unidade-progresso {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.55rem;
+}
+
+.btn-unidade-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem;
+  width: 100%;
+  font-size: 0.73rem;
+}
+
+.btn-unidade-pct {
+  font-size: 0.68rem;
+  opacity: 0.78;
+}
+
+.btn-unidade-trilha {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 3px;
+  border-radius: 999px;
+  overflow: hidden;
+  background-color: var(--borda);
+}
+
+.btn-unidade-preenchimento {
+  position: relative;
+  z-index: 1;
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--tinta);
+  transition: width 0.2s ease;
+}
+
+.btn-unidade-progresso.ativo .btn-unidade-trilha {
+  background-color: transparent;
+}
+
+.btn-unidade-progresso.ativo .btn-unidade-trilha::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--fundo);
+  opacity: 0.22;
+}
+
+.btn-unidade-progresso.ativo .btn-unidade-preenchimento {
+  background-color: var(--fundo);
+}
+
+.bloco-selos {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.35rem;
+}
+
+/* Layout do card + painel AnkiConnect */
+.layout-cards {
+  display: grid;
+  gap: 1rem;
+  align-items: start;
+}
+
+.painel-anki {
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  padding: 1.15rem 1.1rem;
+}
+
+.painel-anki-titulo {
+  margin: 0 0 0.85rem;
+  font-family: var(--fonte-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--tinta-suave);
+}
+
+.campo-rotulo {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-size: 0.84rem;
+  color: var(--tinta-media);
+}
+
+.campo-baralho {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  background-color: var(--fundo);
+  color: var(--tinta);
+  font-family: var(--fonte-ui);
+  font-size: 0.9rem;
+  transition: border-color 0.16s ease;
+}
+
+.campo-baralho:focus {
+  outline: none;
+  border-color: var(--tinta);
+}
+
+.campo-dica {
+  margin: 0.4rem 0 0;
+  font-family: var(--fonte-mono);
+  font-size: 0.7rem;
+  color: var(--tinta-suave);
+}
+
+.btn-exportar-anki {
+  margin-top: 0.9rem;
+}
+
+.btn-exportar-anki:not(:disabled):hover,
+.btn-exportar-anki:not(:disabled):active {
+  border-color: var(--tinta);
+  background-color: var(--superficie-hover);
+}
+
+.btn-exportar-anki:disabled {
+  color: var(--tinta-suave);
+  opacity: 0.45;
+  cursor: default;
+}
+
+.status-anki {
+  margin: 0.75rem 0 0;
+  font-family: var(--fonte-mono);
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--tinta-media);
+}
+
+.status-anki:empty {
+  display: none;
+}
+
+@media (min-width: 860px) {
+  .largura-cards {
+    max-width: 960px;
+  }
+
+  .layout-cards {
+    grid-template-columns: minmax(0, 1fr) 268px;
+    gap: 1.25rem;
+  }
 }

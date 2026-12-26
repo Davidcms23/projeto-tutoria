@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cards — Tutoria</title>
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
 
   <!-- MathJax v3 (Apache 2.0) -->
   <script>
@@ -33,7 +33,7 @@
     </div>
   </header>
 
-  <main class="principal principal-lista largura-padrao">
+  <main class="principal principal-lista largura-padrao largura-cards">
     <a href="estudo.html?semestre=1" id="link-voltar" class="link-voltar">
       <svg class="icone-voltar" viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <path d="M16 10H4M9 5L4 10L9 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -46,16 +46,63 @@
       <p class="subtitulo-estudo">Cards · revisão sequencial por unidade</p>
     </section>
 
+    <section id="progresso-geral" class="progresso-geral" aria-label="Conclusão geral de exportação para o Anki"></section>
+
     <div class="filtro-unidades" role="radiogroup" aria-label="Selecionar unidade">
-      <button type="button" class="btn-unidade ativo" data-unidade="1" role="radio" aria-checked="true">Unid. 1</button>
-      <button type="button" class="btn-unidade" data-unidade="2" role="radio" aria-checked="false">Unid. 2</button>
-      <button type="button" class="btn-unidade" data-unidade="3" role="radio" aria-checked="false">Unid. 3</button>
+      <button type="button" class="btn-unidade btn-unidade-progresso ativo" data-unidade="1" role="radio" aria-checked="true">
+        <span class="btn-unidade-topo">
+          <span>Unid. 1</span>
+          <span class="btn-unidade-pct">0%</span>
+        </span>
+        <span class="btn-unidade-trilha" aria-hidden="true">
+          <span class="btn-unidade-preenchimento" style="width: 0%"></span>
+        </span>
+      </button>
+      <button type="button" class="btn-unidade btn-unidade-progresso" data-unidade="2" role="radio" aria-checked="false">
+        <span class="btn-unidade-topo">
+          <span>Unid. 2</span>
+          <span class="btn-unidade-pct">0%</span>
+        </span>
+        <span class="btn-unidade-trilha" aria-hidden="true">
+          <span class="btn-unidade-preenchimento" style="width: 0%"></span>
+        </span>
+      </button>
+      <button type="button" class="btn-unidade btn-unidade-progresso" data-unidade="3" role="radio" aria-checked="false">
+        <span class="btn-unidade-topo">
+          <span>Unid. 3</span>
+          <span class="btn-unidade-pct">0%</span>
+        </span>
+        <span class="btn-unidade-trilha" aria-hidden="true">
+          <span class="btn-unidade-preenchimento" style="width: 0%"></span>
+        </span>
+      </button>
     </div>
 
-    <section id="area-estudo" class="area-estudo" aria-live="polite"></section>
+    <div class="layout-cards" id="layout-cards">
+      <section id="area-estudo" class="area-estudo" aria-live="polite"></section>
+
+      <aside id="painel-anki" class="painel-anki" aria-label="Exportação para o Anki">
+        <p class="painel-anki-titulo">ANKICONNECT</p>
+        <label class="campo-rotulo" for="input-baralho">Baralho de destino</label>
+        <input
+          id="input-baralho"
+          class="campo-baralho"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Ex.: Cálculo I"
+        >
+        <p class="campo-dica">Use :: para subbaralhos.</p>
+        <button type="button" id="btn-exportar-anki" class="btn-acao-secundaria btn-exportar-anki">
+          Exportar para o Anki
+        </button>
+        <p id="status-anki" class="status-anki" aria-live="polite"></p>
+      </aside>
+    </div>
   </main>
 
-  <script src="js/comum.js?v=2"></script>
-  <script src="js/cards.js?v=2"></script>
+  <script src="js/comum.js?v=3"></script>
+  <script src="js/anki.js?v=3"></script>
+  <script src="js/cards.js?v=3"></script>
 </body>
 </html>
