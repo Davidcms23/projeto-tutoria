@@ -26,22 +26,27 @@
     const wrap = document.createElement("div");
     wrap.className = "view-fade";
 
+    const barraVoltar = document.createElement("div");
+    barraVoltar.className = "barra-voltar-topo";
+
     const voltar = document.createElement("a");
-    voltar.className = "link-voltar";
+    voltar.className = "btn-voltar-circulo";
     voltar.href = `#disciplina/${encodeURIComponent(disciplinaId)}`;
-    voltar.append(Icones.criar("arrow-left", "icone-voltar"));
-    const spanVoltar = document.createElement("span");
-    spanVoltar.textContent = "Disciplina";
-    voltar.appendChild(spanVoltar);
+    voltar.setAttribute("aria-label", "Voltar para a disciplina");
+    voltar.title = "Voltar";
+    voltar.appendChild(Icones.criar("arrow-left", "icone-ui"));
+
+    const tagQuiz = document.createElement("span");
+    tagQuiz.className = "selo-status";
+    tagQuiz.textContent = "QUIZ";
+
+    barraVoltar.append(voltar, tagQuiz);
 
     const intro = document.createElement("section");
     intro.className = "intro intro-compacta";
     const h1 = document.createElement("h1");
     h1.textContent = disc.nome;
-    const sub = document.createElement("p");
-    sub.className = "subtitulo-estudo";
-    sub.textContent = "Quiz";
-    intro.append(h1, sub);
+    intro.appendChild(h1);
 
     const filtro = document.createElement("div");
     filtro.className = "filtro-unidades filtro-unidades-multi";
@@ -82,7 +87,7 @@
     elArea.className = "area-estudo";
     elArea.setAttribute("aria-live", "polite");
 
-    wrap.append(voltar, intro, filtro, elArea);
+    wrap.append(barraVoltar, intro, filtro, elArea);
     container.replaceChildren(wrap);
 
     function atualizarBotoes() {

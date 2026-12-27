@@ -35,7 +35,7 @@
       : (disciplinas.some((d) => d.id === ultimaDisciplinaId) ? ultimaDisciplinaId : disciplinas[0].id);
 
     registrarUltimaDisciplina(disciplinaId);
-    document.title = "Plano diário — Tutoria";
+    document.title = "Plano — Tutoria";
 
     const estado = {
       disciplinaId,
@@ -43,7 +43,7 @@
       cardsPorUnidade: { 1: [], 2: [], 3: [] },
       mapaFsrs: {},
       revlog: [],
-      plano: null
+      sim: null
     };
 
     const wrap = document.createElement("div");
@@ -53,7 +53,7 @@
     intro.className = "intro intro-compacta";
 
     const h1 = document.createElement("h1");
-    h1.textContent = "Plano diário";
+    h1.textContent = "Plano";
 
     const selectDisc = document.createElement("select");
     selectDisc.id = "seletor-disciplina-plano";
@@ -73,17 +73,20 @@
     const doc = document.createElement("div");
     doc.className = "est-documento";
 
-    // 1. Meta diária
+    // 1. Meta de cards novos por dia
     const secMeta = document.createElement("section");
     secMeta.className = "est-secao est-secao-primeira";
     const rotMeta = document.createElement("p");
     rotMeta.className = "rotulo-secao";
-    rotMeta.textContent = "META DIÁRIA";
+    rotMeta.textContent = "META DE CARDS NOVOS / DIA";
+
     const elHojeTexto = document.createElement("p");
     elHojeTexto.id = "plano-hoje-texto";
     elHojeTexto.className = "meta-resumo-principal";
+
     const elBarraHoje = document.createElement("div");
     elBarraHoje.className = "meta-barra-wrap";
+
     const elDivisaoTexto = document.createElement("p");
     elDivisaoTexto.id = "plano-divisao-texto";
     elDivisaoTexto.className = "meta-detalhe";
@@ -94,14 +97,14 @@
     const presetsWrap = document.createElement("div");
     presetsWrap.className = "meta-presets";
     const btnsPreset = [];
-    [10, 20, 30].forEach((val) => {
+    [5, 10, 15, 20].forEach((val) => {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "btn-preset-meta";
       b.dataset.planoMeta = String(val);
       b.textContent = `${val}/dia`;
       b.addEventListener("click", () => {
-        Tutoria.salvarMetaDiaria(estado.disciplinaId, val);
+        Tutoria.salvarMetaNovos(estado.disciplinaId, val);
         elInputMeta.value = String(val);
         recalcularERenderizar();
       });
@@ -115,10 +118,10 @@
     elInputMeta.id = "input-plano-meta";
     elInputMeta.className = "campo-baralho";
     elInputMeta.type = "number";
-    elInputMeta.min = "5";
-    elInputMeta.max = "200";
+    elInputMeta.min = "1";
+    elInputMeta.max = "100";
     elInputMeta.step = "1";
-    elInputMeta.setAttribute("aria-label", "Cards por dia");
+    elInputMeta.setAttribute("aria-label", "Cards novos por dia");
 
     const btnSalvar = document.createElement("button");
     btnSalvar.type = "button";
@@ -126,7 +129,7 @@
     btnSalvar.className = "btn-acao-primaria btn-salvar-meta";
     btnSalvar.textContent = "Salvar";
     btnSalvar.addEventListener("click", () => {
-      const salvo = Tutoria.salvarMetaDiaria(estado.disciplinaId, elInputMeta.value);
+      const salvo = Tutoria.salvarMetaNovos(estado.disciplinaId, elInputMeta.value);
       elInputMeta.value = String(salvo);
       recalcularERenderizar();
     });
@@ -135,7 +138,7 @@
     editor.append(presetsWrap, linhaInput);
     secMeta.append(rotMeta, elHojeTexto, elBarraHoje, elDivisaoTexto, editor);
 
-    // 2. Gráfico de projeção
+    // 2. Gráfico de projeção probabilística FSRS-5
     const secGraf = document.createElement("section");
     secGraf.className = "est-secao";
 
@@ -143,7 +146,7 @@
     topoGraf.className = "est-secao-topo";
     const rotGraf = document.createElement("p");
     rotGraf.className = "rotulo-secao";
-    rotGraf.textContent = "PROJEÇÃO DE CONCLUSÃO";
+    rotGraf.textContent = "PROJEÇÃO PROBABILÍSTICA (FSRS-5)";
 
     const btnFs = document.createElement("button");
     btnFs.type = "button";
@@ -184,6 +187,10 @@
     elResumoEscopo.id = "plano-resumo-escopo";
     elResumoEscopo.className = "meta-previsao plano-resumo-escopo";
 
+    const elCargaTexto = document.createElement("p");
+    elCargaTexto.id = "plano-carga-texto";
+    elCargaTexto.className = "meta-previsao plano-carga-texto";
+
     const elGrafico = document.createElement("div");
     elGrafico.id = "grafico-plano";
     elGrafico.className = "est-grafico-wrap";
@@ -192,7 +199,7 @@
     legenda.className = "progresso-legenda plano-legenda";
     legenda.setAttribute("aria-hidden", "true");
     [
-      { cls: "legenda-linha legenda-linha-solida", txt: "Consolidados" },
+      { cls: "legenda-linha legenda-linha-solida", txt: "Consolidados (S ≥ 21d)" },
       { cls: "legenda-linha legenda-linha-tracejada", txt: "Vistos" }
     ].forEach((item) => {
       const sp = document.createElement("span");
@@ -205,7 +212,7 @@
       legenda.appendChild(sp);
     });
 
-    secGraf.append(topoGraf, abas, elResumoEscopo, elGrafico, legenda);
+    secGraf.append(topoGraf, abas, elResumoEscopo, elCargaTexto, elGrafico, legenda);
 
     // 3. Lista Geral e por Unidade
     const secLista = document.createElement("section");
@@ -218,63 +225,92 @@
     elLista.className = "est-tabela-aberta plano-lista-unidades";
     secLista.append(rotLista, elLista);
 
-    doc.append(secMeta, secGraf, secLista);
+    // 4. Probabilidade de dificuldade por tema / assunto
+    const secTemas = document.createElement("section");
+    secTemas.className = "est-secao";
+    const rotTemas = document.createElement("p");
+    rotTemas.className = "rotulo-secao";
+    rotTemas.textContent = "PROBABILIDADE DE DIFICULDADE POR TEMA";
+
+    const elResumoProbs = document.createElement("p");
+    elResumoProbs.id = "plano-probs-geral";
+    elResumoProbs.className = "meta-previsao plano-resumo-escopo";
+
+    const elListaTemas = document.createElement("div");
+    elListaTemas.id = "lista-dificuldade-temas";
+    elListaTemas.className = "est-tabela-aberta plano-lista-unidades";
+
+    const legendaProbs = document.createElement("div");
+    legendaProbs.className = "progresso-legenda plano-legenda";
+    legendaProbs.setAttribute("aria-hidden", "true");
+    [
+      { cls: "amostra-prob prob-errei", txt: "Errei" },
+      { cls: "amostra-prob prob-dificil", txt: "Difícil" },
+      { cls: "amostra-prob prob-bom", txt: "Bom" },
+      { cls: "amostra-prob prob-facil", txt: "Fácil" }
+    ].forEach((item) => {
+      const sp = document.createElement("span");
+      sp.className = "progresso-legenda-item";
+      const dot = document.createElement("span");
+      dot.className = item.cls;
+      const lb = document.createElement("span");
+      lb.textContent = item.txt;
+      sp.append(dot, lb);
+      legendaProbs.appendChild(sp);
+    });
+
+    secTemas.append(rotTemas, elResumoProbs, elListaTemas, legendaProbs);
+
+    doc.append(secMeta, secGraf, secLista, secTemas);
     wrap.append(intro, doc);
     container.replaceChildren(wrap);
 
     function obterAlvoEscopo() {
-      if (!estado.plano) return null;
+      if (!estado.sim) return null;
       if (estado.escopo === "geral") {
-        return {
-          rotulo: "GERAL",
-          dados: estado.plano.geral,
-          inicioDia: 0,
-          concluido: estado.plano.geral.concluido,
-          novos: estado.plano.geral.novosTotal
-        };
+        return { rotulo: "GERAL", dados: estado.sim.geral };
       }
       const u = Number(estado.escopo);
-      const du = estado.plano.unidades[u];
-      return {
-        rotulo: `UNIDADE ${u}`,
-        dados: du,
-        inicioDia: du ? du.inicioDia : 0,
-        concluido: Boolean(du && du.concluida),
-        novos: du ? du.novos : 0
-      };
+      return { rotulo: `UNIDADE ${u}`, dados: estado.sim.unidades[u] };
     }
 
     function renderizarMeta() {
-      const g = estado.plano.geral;
-      elHojeTexto.textContent = `Hoje: ${g.feitosHoje}/${g.metaDiaria} cards`;
+      const s = estado.sim;
+      const totalSessaoHoje = s.pendentesHoje + s.novosRestantesHoje;
+      const pctNovosHoje = s.metaNovos > 0
+        ? Math.min(100, Math.round((s.novosFeitosHoje / s.metaNovos) * 100))
+        : 100;
+
+      elHojeTexto.textContent = `Novos hoje: ${s.novosFeitosHoje}/${s.metaNovos} cards`;
       elBarraHoje.replaceChildren(
         Tutoria.criarBarraProgresso({
-          rotulo: "Meta de hoje",
-          revisados: Math.min(g.feitosHoje, g.metaDiaria),
-          total: g.metaDiaria,
-          porcentagem: g.pctMetaHoje,
+          rotulo: "Meta de novos hoje",
+          revisados: Math.min(s.novosFeitosHoje, s.metaNovos),
+          total: s.metaNovos,
+          porcentagem: pctNovosHoje,
           compacta: true
         })
       );
-      if (g.total === 0) {
+
+      if (s.geral.total === 0) {
         elDivisaoTexto.textContent = "Sem cards cadastrados nesta disciplina.";
-      } else if (g.feitosHoje >= g.metaDiaria) {
-        elDivisaoTexto.textContent = "Meta de hoje atingida.";
+      } else if (totalSessaoHoje === 0) {
+        elDivisaoTexto.textContent = `Sessão de hoje concluída (${s.feitosHoje} revisados hoje).`;
       } else {
-        elDivisaoTexto.textContent = `Restante hoje: ${g.pendentesHoje} pendente(s) · ${g.novosHoje} novo(s)`;
+        elDivisaoTexto.textContent = `Sessão restante hoje: ${s.pendentesHoje} pendente(s) + ${s.novosRestantesHoje} novo(s) = ${totalSessaoHoje} cards`;
       }
 
       if (document.activeElement !== elInputMeta) {
-        elInputMeta.value = String(g.metaDiaria);
+        elInputMeta.value = String(s.metaNovos);
       }
       btnsPreset.forEach((b) => {
-        b.classList.toggle("ativo", Number(b.dataset.planoMeta) === g.metaDiaria);
+        b.classList.toggle("ativo", Number(b.dataset.planoMeta) === s.metaNovos);
       });
     }
 
     function renderizarGrafico() {
       const alvo = obterAlvoEscopo();
-      const g = estado.plano.geral;
+      const s = estado.sim;
 
       btnsAba.forEach((b) => {
         const ativo = b.dataset.escopo === estado.escopo;
@@ -282,8 +318,9 @@
         b.setAttribute("aria-selected", String(ativo));
       });
 
-      if (!alvo || !alvo.dados || alvo.dados.total === 0) {
+      if (!alvo || !alvo.dados || alvo.dados.total === 0 || !alvo.dados.serie.length) {
         elResumoEscopo.textContent = "Sem cards cadastrados neste escopo.";
+        elCargaTexto.textContent = "";
         elGrafico.replaceChildren();
         btnFs.hidden = true;
         return;
@@ -291,24 +328,20 @@
 
       btnFs.hidden = false;
       const d = alvo.dados;
-      if (alvo.concluido) {
+      const sufixoDom = d.estimativaAlemHorizonte ? "+" : "";
+      if (d.concluido) {
         elResumoEscopo.textContent = `Concluída (${d.total}/${d.total} consolidados).`;
-      } else if (alvo.novos > 0) {
-        elResumoEscopo.textContent = `~${g.ritmoNovosDia} novos/dia · vistos até ${formatarDataCurta(d.dataVerTodos)} (${d.diasVerTodos}d) · domínio em ${formatarDataCurta(d.dataConsolidar)}`;
+      } else if (d.novos > 0) {
+        elResumoEscopo.textContent = `Vistos até ${formatarDataCurta(d.dataVerTodos)} (${d.diasVerTodos}d) · domínio em ${formatarDataCurta(d.dataConsolidar)}${sufixoDom}`;
       } else {
-        elResumoEscopo.textContent = `Todos vistos · domínio estimado em ${formatarDataCurta(d.dataConsolidar)}`;
+        elResumoEscopo.textContent = `Todos vistos · domínio estimado em ${formatarDataCurta(d.dataConsolidar)}${sufixoDom}`;
       }
 
-      const serie = Tutoria.gerarSerieProjecaoPlano({
-        total: d.total,
-        consolidados: d.consolidados,
-        aprendendo: d.aprendendo,
-        novos: alvo.novos,
-        ritmoNovosDia: g.ritmoNovosDia,
-        inicioDia: alvo.inicioDia,
-        diasConsolidar: d.diasConsolidar
-      });
+      const est = s.estimativaNotas;
+      const origemProb = est.usaPrior ? "base inicial" : `${est.totalReal} avaliações`;
+      elCargaTexto.textContent = `Carga estimada: média ~${s.cargaMediaDia}/dia · pico ~${s.picoRevisoesDia}/dia (${origemProb})`;
 
+      const serie = d.serie;
       const agora = Date.now();
       const diasMax = Math.max(1, serie[serie.length - 1].dia);
       const largura = 560;
@@ -326,7 +359,7 @@
         class: "est-svg",
         viewBox: `0 0 ${largura} ${altura}`,
         role: "img",
-        "aria-label": `Projeção de conclusão (${alvo.rotulo})`
+        "aria-label": `Projeção probabilística (${alvo.rotulo})`
       });
 
       [100, 50, 0].forEach((nivel) => {
@@ -342,7 +375,7 @@
 
       if (estado.escopo === "geral") {
         const unidadesComNovos = Tutoria.UNIDADES_PADRAO
-          .map((u) => estado.plano.unidades[u])
+          .map((u) => s.unidades[u])
           .filter((du) => du && du.novos > 0);
         if (unidadesComNovos.length > 1) {
           unidadesComNovos.forEach((du) => {
@@ -366,14 +399,15 @@
       const ptsCons = serie.map((p) => `${mapX(p.dia).toFixed(1)},${mapY(p.pctConsolidados).toFixed(1)}`).join(" ");
       svg.appendChild(criarSvg("polyline", { points: ptsCons, fill: "none", class: "svg-curva" }));
 
-      if (alvo.novos > 0 && d.diasVerTodos > 0 && d.diasVerTodos <= diasMax) {
+      if (d.novos > 0 && d.diasVerTodos > 0 && d.diasVerTodos <= diasMax) {
         svg.appendChild(criarSvg("circle", {
           cx: mapX(d.diasVerTodos).toFixed(1), cy: mapY(100).toFixed(1), r: 3.6, class: "svg-ponto-meta"
         }));
       }
-      if (!alvo.concluido && d.diasConsolidar > 0 && d.diasConsolidar <= diasMax) {
+      if (!d.concluido && d.diasConsolidar > 0 && d.diasConsolidar <= diasMax) {
+        const ptFinal = serie[Math.min(serie.length - 1, d.diasConsolidar)];
         svg.appendChild(criarSvg("circle", {
-          cx: mapX(d.diasConsolidar).toFixed(1), cy: mapY(100).toFixed(1), r: 4.4, class: "svg-ponto-atual"
+          cx: mapX(d.diasConsolidar).toFixed(1), cy: mapY(ptFinal.pctConsolidados).toFixed(1), r: 4.4, class: "svg-ponto-atual"
         }));
       }
 
@@ -391,7 +425,7 @@
       elGrafico.replaceChildren(svg);
     }
 
-    function criarLinhaEscopo(idEscopo, titulo, dados, concluido, novosQtd) {
+    function criarLinhaEscopo(idEscopo, titulo, dados) {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = estado.escopo === idEscopo ? "est-linha-aberta ativo" : "est-linha-aberta";
@@ -423,8 +457,8 @@
       const prev = document.createElement("p");
       prev.className = "est-linha-metricas";
       if (dados.total === 0) prev.textContent = "Sem cards";
-      else if (concluido) prev.textContent = "Concluída";
-      else if (novosQtd > 0) prev.textContent = `Vistos até ${formatarDataCurta(dados.dataVerTodos)} · Domínio ${formatarDataCurta(dados.dataConsolidar)}`;
+      else if (dados.concluido) prev.textContent = "Concluída";
+      else if (dados.novos > 0) prev.textContent = `Vistos até ${formatarDataCurta(dados.dataVerTodos)} · Domínio ${formatarDataCurta(dados.dataConsolidar)}`;
       else prev.textContent = `Todos vistos · Domínio ${formatarDataCurta(dados.dataConsolidar)}`;
 
       btn.append(topo, barraWrap, prev);
@@ -437,21 +471,85 @@
     }
 
     function renderizarListaUnidades() {
-      const g = estado.plano.geral;
+      const s = estado.sim;
       const itens = [
-        criarLinhaEscopo("geral", "Geral (todas as unidades)", g, g.concluido, g.novosTotal)
+        criarLinhaEscopo("geral", "Geral (todas as unidades)", s.geral)
       ];
       Tutoria.UNIDADES_PADRAO.forEach((u) => {
-        const du = estado.plano.unidades[u];
-        itens.push(criarLinhaEscopo(String(u), `Unidade ${u}`, du, du.concluida, du.novos));
+        itens.push(criarLinhaEscopo(String(u), `Unidade ${u}`, s.unidades[u]));
       });
       elLista.replaceChildren(...itens);
     }
 
+    function renderizarDificuldadeTemas() {
+      const s = estado.sim;
+      const est = s.estimativaNotas;
+      elResumoProbs.textContent = est.usaPrior
+        ? `Disciplina (estimativa inicial): Errei ${est.pct[1]}% · Difícil ${est.pct[2]}% · Bom ${est.pct[3]}% · Fácil ${est.pct[4]}%`
+        : `Disciplina (${est.totalReal} revisões): Errei ${est.pct[1]}% · Difícil ${est.pct[2]}% · Bom ${est.pct[3]}% · Fácil ${est.pct[4]}%`;
+
+      if (!s.perfilTemas || s.perfilTemas.length === 0) {
+        const p = document.createElement("p");
+        p.className = "est-nota-rodape";
+        p.textContent = "Sem temas cadastrados nesta disciplina.";
+        elListaTemas.replaceChildren(p);
+        return;
+      }
+
+      const linhas = s.perfilTemas.map((tema) => {
+        const row = document.createElement("div");
+        row.className = "tema-prob-linha";
+
+        const topo = document.createElement("div");
+        topo.className = "est-linha-topo";
+
+        const nome = document.createElement("span");
+        nome.className = "est-linha-id";
+        nome.textContent = tema.rotulo;
+
+        const meta = document.createElement("span");
+        meta.className = "est-linha-metricas";
+        meta.textContent = tema.totalRevisoes > 0
+          ? `${tema.totalCards} cards · ${tema.totalRevisoes} rev.`
+          : `${tema.totalCards} cards · inicial`;
+
+        topo.append(nome, meta);
+
+        // Barra empilhada 4 cores (Errei / Difícil / Bom / Fácil)
+        const barra = document.createElement("div");
+        barra.className = "barra-prob-4";
+        barra.setAttribute(
+          "aria-label",
+          `${tema.rotulo}: Errei ${tema.pct[1]}%, Difícil ${tema.pct[2]}%, Bom ${tema.pct[3]}%, Fácil ${tema.pct[4]}%`
+        );
+
+        [
+          { cls: "prob-seg prob-errei", val: tema.probs[1] * 100 },
+          { cls: "prob-seg prob-dificil", val: tema.probs[2] * 100 },
+          { cls: "prob-seg prob-bom", val: tema.probs[3] * 100 },
+          { cls: "prob-seg prob-facil", val: tema.probs[4] * 100 }
+        ].forEach((seg) => {
+          const sp = document.createElement("span");
+          sp.className = seg.cls;
+          sp.style.width = `${seg.val.toFixed(1)}%`;
+          barra.appendChild(sp);
+        });
+
+        const detalhes = document.createElement("p");
+        detalhes.className = "est-linha-metricas";
+        detalhes.textContent = `Errei ${tema.pct[1]}% · Difícil ${tema.pct[2]}% · Bom ${tema.pct[3]}% · Fácil ${tema.pct[4]}%`;
+
+        row.append(topo, barra, detalhes);
+        return row;
+      });
+
+      elListaTemas.replaceChildren(...linhas);
+    }
+
     function recalcularERenderizar() {
-      const metaDiaria = Tutoria.obterMetaDiaria(estado.disciplinaId);
-      estado.plano = Tutoria.calcularPlanoDisciplina({
-        metaDiaria,
+      const metaNovos = Tutoria.obterMetaNovos(estado.disciplinaId);
+      estado.sim = Tutoria.simularProjecaoFSRS({
+        metaNovos,
         cardsPorUnidade: estado.cardsPorUnidade,
         mapaFsrs: estado.mapaFsrs,
         revlog: estado.revlog
@@ -459,6 +557,7 @@
       renderizarMeta();
       renderizarGrafico();
       renderizarListaUnidades();
+      renderizarDificuldadeTemas();
     }
 
     async function carregarDisciplina(novaDiscId) {
@@ -490,7 +589,7 @@
       abrirGraficoFullscreen({
         tag: "PLANO",
         titulo: `PROJEÇÃO · ${alvo.rotulo}`,
-        desc: elResumoEscopo.textContent,
+        desc: `${elResumoEscopo.textContent} · ${elCargaTexto.textContent}`,
         svg
       });
     });

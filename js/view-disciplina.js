@@ -20,31 +20,32 @@
     const wrap = document.createElement("div");
     wrap.className = "view-fade";
 
+    // Botão voltar circular só com ícone (sem texto redundante)
+    const barraVoltar = document.createElement("div");
+    barraVoltar.className = "barra-voltar-topo";
+
     const voltar = document.createElement("a");
-    voltar.className = "link-voltar";
+    voltar.className = "btn-voltar-circulo";
     voltar.href = "#disciplinas";
-    voltar.append(Icones.criar("arrow-left", "icone-voltar"));
-    const spanVoltar = document.createElement("span");
-    spanVoltar.textContent = "Disciplinas";
-    voltar.appendChild(spanVoltar);
-
-    const intro = document.createElement("section");
-    intro.className = "intro intro-disciplina";
-
-    const cab = document.createElement("div");
-    cab.className = "disciplina-cabecalho-limpo";
-
-    const h1 = document.createElement("h1");
-    h1.id = "titulo-disciplina";
-    h1.textContent = disc.nome;
+    voltar.setAttribute("aria-label", "Voltar para disciplinas");
+    voltar.title = "Voltar";
+    voltar.appendChild(Icones.criar("arrow-left", "icone-ui"));
 
     const selo = document.createElement("span");
     selo.id = "selo-pendentes";
     selo.className = "selo-status";
     selo.textContent = "...";
 
-    cab.append(h1, selo);
-    intro.appendChild(cab);
+    barraVoltar.append(voltar, selo);
+
+    const intro = document.createElement("section");
+    intro.className = "intro intro-disciplina";
+
+    const h1 = document.createElement("h1");
+    h1.id = "titulo-disciplina";
+    h1.textContent = disc.nome;
+
+    intro.appendChild(h1);
 
     const hub = document.createElement("div");
     hub.className = "hub-aberto";
@@ -57,6 +58,10 @@
     const slotProgresso = document.createElement("div");
     slotProgresso.id = "hub-progresso-cards";
 
+    const resumoSessao = document.createElement("p");
+    resumoSessao.id = "resumo-sessao-dia";
+    resumoSessao.className = "resumo-sessao-dia";
+
     const acoes = document.createElement("div");
     acoes.className = "hub-acoes";
 
@@ -67,6 +72,16 @@
     btnSessao.disabled = true;
     btnSessao.textContent = "Carregando sessão...";
 
+    const btnRefazer = document.createElement("button");
+    btnRefazer.type = "button";
+    btnRefazer.id = "btn-refazer-sessao";
+    btnRefazer.className = "btn-acao-secundaria btn-com-icone";
+    btnRefazer.hidden = true;
+    btnRefazer.append(Icones.criar("refresh-cw", "icone-ui-sm"));
+    const txtRefazer = document.createElement("span");
+    txtRefazer.textContent = "Refazer sessão de hoje";
+    btnRefazer.appendChild(txtRefazer);
+
     const btnPersonalizado = document.createElement("button");
     btnPersonalizado.type = "button";
     btnPersonalizado.id = "btn-estudo-personalizado";
@@ -76,63 +91,36 @@
     txtPers.textContent = "Estudo personalizado";
     btnPersonalizado.appendChild(txtPers);
 
-    acoes.append(btnSessao, btnPersonalizado);
-    secCards.append(slotProgresso, acoes);
+    acoes.append(btnSessao, btnRefazer, btnPersonalizado);
+    secCards.append(slotProgresso, resumoSessao, acoes);
 
-    // Eixo secundário de prática: Quiz
+    // Eixo secundário de prática: Quiz (card amigável arredondado)
     const secQuiz = document.createElement("section");
     secQuiz.className = "secao-aberta secao-dividida secao-quiz-hub";
     secQuiz.setAttribute("aria-label", "Prática com questões");
 
     const linkQuiz = document.createElement("a");
     linkQuiz.id = "link-quiz";
-    linkQuiz.className = "acao-quiz";
+    linkQuiz.className = "card-quiz-amigavel";
     linkQuiz.href = `#quiz/${encodeURIComponent(disciplinaId)}`;
 
-    const quizInfo = document.createElement("div");
-    quizInfo.className = "acao-quiz-info";
+    const quizEsq = document.createElement("div");
+    quizEsq.className = "card-quiz-esq";
+    quizEsq.appendChild(Icones.criar("quiz", "icone-ui"));
 
     const h2Quiz = document.createElement("h2");
     h2Quiz.textContent = "Quiz";
+    quizEsq.appendChild(h2Quiz);
 
     const metaQuiz = document.createElement("span");
     metaQuiz.id = "resumo-quiz";
-    metaQuiz.className = "acao-quiz-meta";
+    metaQuiz.className = "pill-contagem-cards";
 
-    quizInfo.append(h2Quiz, metaQuiz);
-    linkQuiz.append(quizInfo, Icones.criar("chevron-right", "icone-seta"));
+    linkQuiz.append(quizEsq, metaQuiz);
     secQuiz.appendChild(linkQuiz);
 
-    // Atalhos discretos para Plano e Estatísticas já filtrados nessa disciplina
-    const util = document.createElement("nav");
-    util.className = "links-utilitarios";
-    util.setAttribute("aria-label", "Planejamento e estatísticas da disciplina");
-
-    const linkPlano = document.createElement("a");
-    linkPlano.id = "link-plano";
-    linkPlano.className = "link-utilitario";
-    linkPlano.href = `#plano/${encodeURIComponent(disciplinaId)}`;
-    linkPlano.append(Icones.criar("calendar", "icone-utilitario"));
-    const rotPlano = document.createElement("span");
-    rotPlano.textContent = "Plano diário";
-    const valPlano = document.createElement("span");
-    valPlano.id = "resumo-plano-hoje";
-    valPlano.className = "link-utilitario-valor";
-    linkPlano.append(rotPlano, valPlano);
-
-    const linkEst = document.createElement("a");
-    linkEst.id = "link-estatisticas";
-    linkEst.className = "link-utilitario";
-    linkEst.href = `#estatisticas/${encodeURIComponent(disciplinaId)}`;
-    linkEst.append(Icones.criar("bar-chart", "icone-utilitario"));
-    const rotEst = document.createElement("span");
-    rotEst.textContent = "Estatísticas FSRS";
-    linkEst.appendChild(rotEst);
-
-    util.append(linkPlano, linkEst);
-
-    hub.append(secCards, secQuiz, util);
-    wrap.append(voltar, intro, hub);
+    hub.append(secCards, secQuiz);
+    wrap.append(barraVoltar, intro, hub);
     container.replaceChildren(wrap);
 
     const [cardsPorUnidade, quizzesPorUnidade] = await Promise.all([
@@ -154,9 +142,9 @@
 
       ultimoMapaFsrs = mapaFsrs;
       const { geral } = Tutoria.calcularProgressoFSRSDisciplina(cardsPorUnidade, mapaFsrs);
-      const metaDiaria = Tutoria.obterMetaDiaria(disciplinaId);
+      const metaNovos = Tutoria.obterMetaNovos(disciplinaId);
       const sessaoInfo = Tutoria.montarFilaSessaoDiaria({
-        metaDiaria,
+        metaNovos,
         cardsPorUnidade,
         mapaFsrs,
         revlog
@@ -174,32 +162,49 @@
 
       if (geral.pendentes > 0) {
         selo.textContent = geral.pendentes === 1 ? "1 PENDENTE" : `${geral.pendentes} PENDENTES`;
+      } else if (sessaoInfo.metaConcluida) {
+        selo.textContent = "META CONCLUÍDA";
       } else {
         selo.textContent = geral.iniciados > 0 ? "EM DIA" : `${geral.total} CARDS`;
       }
 
-      btnSessao.replaceChildren(Icones.criar("play", "icone-ui-sm"));
-      const txtBtn = document.createElement("span");
       if (geral.total === 0) {
+        resumoSessao.textContent = "";
         btnSessao.disabled = true;
-        txtBtn.textContent = "Sem cards cadastrados";
-      } else if (sessaoInfo.metaConcluida) {
-        btnSessao.disabled = true;
-        txtBtn.textContent = `Meta de hoje concluída (${sessaoInfo.feitosHoje}/${metaDiaria})`;
-      } else if (sessaoInfo.fila.length === 0) {
-        btnSessao.disabled = true;
-        txtBtn.textContent = "Revisões em dia";
-      } else if (sessaoInfo.feitosHoje > 0) {
+        btnSessao.replaceChildren(Icones.criar("play", "icone-ui-sm"));
+        const sp = document.createElement("span");
+        sp.textContent = "Sem cards cadastrados";
+        btnSessao.appendChild(sp);
+        btnRefazer.hidden = true;
+      } else if (sessaoInfo.fila.length > 0) {
+        const partes = [];
+        if (sessaoInfo.totalPendentesNaFila > 0) {
+          partes.push(`${sessaoInfo.totalPendentesNaFila} pendente${sessaoInfo.totalPendentesNaFila > 1 ? "s" : ""}`);
+        }
+        if (sessaoInfo.totalNovosNaFila > 0) {
+          partes.push(`${sessaoInfo.totalNovosNaFila} novo${sessaoInfo.totalNovosNaFila > 1 ? "s" : ""}`);
+        }
+        resumoSessao.textContent = `Sessão de hoje: ${partes.join(" · ")}`;
+
         btnSessao.disabled = false;
-        txtBtn.textContent = `Continuar sessão (${sessaoInfo.fila.length} restantes)`;
+        btnSessao.replaceChildren(Icones.criar("play", "icone-ui-sm"));
+        const sp = document.createElement("span");
+        sp.textContent = sessaoInfo.feitosHoje > 0
+          ? `Continuar sessão (${sessaoInfo.fila.length})`
+          : `Iniciar sessão (${sessaoInfo.fila.length} cards)`;
+        btnSessao.appendChild(sp);
+        btnRefazer.hidden = sessaoInfo.cardsFeitosHoje.length === 0;
       } else {
-        btnSessao.disabled = false;
-        txtBtn.textContent = `Iniciar sessão (${sessaoInfo.fila.length} cards)`;
+        resumoSessao.textContent = `${sessaoInfo.feitosHoje} card(s) concluído(s) hoje · meta de ${metaNovos} novos/dia`;
+        btnSessao.disabled = true;
+        btnSessao.replaceChildren(Icones.criar("check", "icone-ui-sm"));
+        const sp = document.createElement("span");
+        sp.textContent = "Sessão de hoje concluída";
+        btnSessao.appendChild(sp);
+        btnRefazer.hidden = sessaoInfo.cardsFeitosHoje.length === 0;
       }
-      btnSessao.appendChild(txtBtn);
 
       btnPersonalizado.disabled = geral.total === 0;
-      valPlano.textContent = `${sessaoInfo.feitosHoje}/${metaDiaria} hoje`;
 
       const progQuiz = Tutoria.calcularProgressoQuizDisciplina(
         quizzesPorUnidade,
@@ -208,18 +213,33 @@
       metaQuiz.textContent =
         progQuiz.total > 0
           ? `${progQuiz.acertadas}/${progQuiz.total} acertadas`
-          : "Sem questões";
+          : "0 questões";
     }
 
     btnSessao.addEventListener("click", () => {
       if (!ultimaSessaoInfo || ultimaSessaoInfo.fila.length === 0) return;
       Sessao.iniciarSessao({
         tipo: "diaria",
+        gravarFsrs: true,
         disciplinaId,
         nomeDisciplina: disc.nome,
         cardsPorUnidade,
         mapaFsrs: ultimoMapaFsrs,
         fila: ultimaSessaoInfo.fila,
+        aoEncerrar: atualizarEstado
+      });
+    });
+
+    btnRefazer.addEventListener("click", () => {
+      if (!ultimaSessaoInfo || ultimaSessaoInfo.cardsFeitosHoje.length === 0) return;
+      Sessao.iniciarSessao({
+        tipo: "treino",
+        gravarFsrs: false,
+        disciplinaId,
+        nomeDisciplina: disc.nome,
+        cardsPorUnidade,
+        mapaFsrs: ultimoMapaFsrs,
+        fila: ultimaSessaoInfo.cardsFeitosHoje,
         aoEncerrar: atualizarEstado
       });
     });

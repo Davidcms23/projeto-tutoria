@@ -16,6 +16,12 @@
   --borda-ativa: rgba(var(--tinta-rgb), 0.42);
   --superficie-hover: rgba(var(--tinta-rgb), 0.045);
 
+  /* Cores semânticas calibradas (contadores Anki + probabilidades por tema) */
+  --cor-novos: #60a5fa;
+  --cor-errei: #f87171;
+  --cor-revisados: #4ade80;
+  --cor-dificil: #fbbf24;
+
   --fonte-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --fonte-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
@@ -56,6 +62,10 @@
   --borda: rgba(var(--tinta-rgb), 0.14);
   --borda-ativa: rgba(var(--tinta-rgb), 0.36);
   --superficie-hover: rgba(var(--tinta-rgb), 0.05);
+  --cor-novos: #2563eb;
+  --cor-errei: #dc2626;
+  --cor-revisados: #16a34a;
+  --cor-dificil: #d97706;
 }
 
 /* ===== 2. Base ===== */
@@ -477,7 +487,7 @@ mjx-container[display="true"] {
   max-width: 100%;
   overflow-x: hidden;
   border: 1px solid var(--borda);
-  border-radius: 6px;
+  border-radius: 16px;
   padding: 1.35rem 1.25rem;
 }
 
@@ -501,9 +511,9 @@ mjx-container[display="true"] {
   font-family: var(--fonte-mono);
   font-size: 0.68rem;
   letter-spacing: 0.06em;
-  padding: 0.15rem 0.45rem;
+  padding: 0.22rem 0.6rem;
   border: 1px solid var(--borda-ativa);
-  border-radius: 4px;
+  border-radius: 999px;
   color: var(--tinta);
 }
 
@@ -613,15 +623,15 @@ mjx-container[display="true"] {
 .btn-acao-primaria,
 .btn-acao-secundaria {
   width: 100%;
-  min-height: 44px;
+  min-height: 46px;
   margin-top: 1rem;
-  padding: 0.7rem 1rem;
-  border-radius: 6px;
+  padding: 0.72rem 1.1rem;
+  border-radius: 12px;
   font-family: var(--fonte-ui);
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   font-weight: 500;
   cursor: pointer;
-  transition: opacity 0.16s ease, border-color 0.16s ease;
+  transition: opacity 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
 }
 
 .btn-acao-primaria {
@@ -646,7 +656,7 @@ mjx-container[display="true"] {
 .btn-nav {
   min-height: 44px;
   border: 1px solid var(--borda);
-  border-radius: 6px;
+  border-radius: 12px;
   background: transparent;
   color: var(--tinta);
   font-family: var(--fonte-ui);
@@ -809,9 +819,9 @@ mjx-container[display="true"] {
 .campo-baralho {
   width: 100%;
   min-height: 44px;
-  padding: 0.6rem 0.75rem;
+  padding: 0.6rem 0.85rem;
   border: 1px solid var(--borda);
-  border-radius: 6px;
+  border-radius: 12px;
   background-color: var(--fundo);
   color: var(--tinta);
   font-family: var(--fonte-ui);
@@ -951,7 +961,7 @@ body.cards-tela-cheia-ativa {
   align-items: center;
   justify-content: center;
   border: 1px solid var(--borda);
-  border-radius: 6px;
+  border-radius: 999px;
   background: transparent;
   color: var(--tinta-media);
   cursor: pointer;
@@ -1656,7 +1666,7 @@ body.cards-tela-cheia-ativa {
   justify-content: center;
   gap: 0.12rem;
   border: 1px solid var(--borda-ativa);
-  border-radius: 6px;
+  border-radius: 12px;
   background: transparent;
   color: var(--tinta);
   font-family: var(--fonte-ui);
@@ -2585,4 +2595,282 @@ body.cards-tela-cheia-ativa {
   background-color: var(--acento);
   color: var(--tinta-sobre-acento);
   font-weight: 600;
+}
+
+/* ===== 20. Visual amigável, arredondado, gamificado + Contadores Anki + Probabilidades ===== */
+.btn-preset-meta,
+.btn-aba-plano,
+.btn-chip,
+.btn-unidade,
+.btn-alternativa {
+  border-radius: 12px;
+}
+
+.menu-popover {
+  border-radius: 18px;
+}
+
+.btn-menu-semestre {
+  border-radius: 14px;
+}
+
+.sheet-painel {
+  border-radius: 22px 22px 0 0;
+}
+
+@media (min-width: 600px) {
+  .sheet-painel {
+    border-radius: 20px;
+  }
+}
+
+/* Cabeçalho gamificado da aba Disciplinas */
+.resumo-gamificado {
+  margin-bottom: 1.5rem;
+  padding: 1.05rem 1.15rem;
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+  background-color: var(--superficie-hover);
+}
+
+.streak-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pill-streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--borda);
+  font-family: var(--fonte-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--tinta-media);
+}
+
+.pill-streak.ativo {
+  border-color: var(--cor-dificil);
+  color: var(--cor-dificil);
+}
+
+.pill-meta-dia {
+  font-family: var(--fonte-mono);
+  font-size: 0.74rem;
+  color: var(--tinta-media);
+}
+
+/* Cards de disciplina amigáveis (arredondados, sem seta e sem cantos pontudos) */
+.lista-disciplinas-amigavel {
+  gap: 0.85rem;
+}
+
+.card-disciplina-amigavel {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 0.25rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: 18px;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+}
+
+.card-disciplina-amigavel:hover,
+.card-disciplina-amigavel:active {
+  transform: translateY(-1px);
+}
+
+.card-disciplina-amigavel h2 {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 600;
+}
+
+.card-disciplina-pills {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.pill-contagem-cards {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--borda);
+  font-family: var(--fonte-mono);
+  font-size: 0.7rem;
+  color: var(--tinta-media);
+  white-space: nowrap;
+}
+
+.pill-pendentes {
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background-color: var(--acento);
+  color: var(--tinta-sobre-acento);
+  font-family: var(--fonte-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Botão voltar circular só com ícone */
+.barra-voltar-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+}
+
+.btn-voltar-circulo {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 999px;
+  border: 1px solid var(--borda);
+  background-color: var(--superficie-hover);
+  color: var(--tinta);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+}
+
+.btn-voltar-circulo:hover,
+.btn-voltar-circulo:active {
+  border-color: var(--borda-ativa);
+  transform: translateX(-2px);
+}
+
+.resumo-sessao-dia {
+  margin: 0.95rem 0 0;
+  font-family: var(--fonte-mono);
+  font-size: 0.76rem;
+  color: var(--tinta-media);
+}
+
+/* Card de Quiz amigável na disciplina */
+.card-quiz-amigavel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  min-height: 62px;
+  padding: 0.95rem 1.15rem;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  color: var(--tinta);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.card-quiz-amigavel:hover,
+.card-quiz-amigavel:active {
+  border-color: var(--borda-ativa);
+  background-color: var(--superficie-hover);
+}
+
+.card-quiz-esq {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.card-quiz-esq h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+/* Contadores coloridos estilo Anki na sessão fullscreen */
+.sessao-contadores {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--fonte-mono);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.sessao-contador {
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+  line-height: 1.1;
+}
+
+.sessao-contador-novos {
+  color: var(--cor-novos);
+}
+
+.sessao-contador-errei {
+  color: var(--cor-errei);
+}
+
+.sessao-contador-revisados {
+  color: var(--cor-revisados);
+}
+
+.sessao-contador.ativo {
+  border-bottom-color: currentColor;
+}
+
+/* Carga esperada + Probabilidade por tema (plano) */
+.plano-carga-texto {
+  margin-bottom: 0.9rem;
+}
+
+.tema-prob-linha {
+  padding: 0.8rem 0.25rem;
+  border-bottom: 1px solid var(--borda);
+}
+
+.barra-prob-4 {
+  display: flex;
+  width: 100%;
+  height: 7px;
+  margin: 0.45rem 0 0.4rem;
+  border-radius: 999px;
+  overflow: hidden;
+  background-color: var(--borda);
+}
+
+.prob-seg {
+  display: block;
+  height: 100%;
+  transition: width 0.2s ease;
+}
+
+.amostra-prob {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.prob-errei {
+  background-color: var(--cor-errei);
+}
+
+.prob-dificil {
+  background-color: var(--cor-dificil);
+}
+
+.prob-bom {
+  background-color: var(--cor-novos);
+}
+
+.prob-facil {
+  background-color: var(--cor-revisados);
 }

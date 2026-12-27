@@ -3,9 +3,11 @@
   const CHAVE_TEMA = "tutoria_tema_v1";
   const CHAVE_SEMESTRE = "tutoria_semestre_v1";
   const UNIDADES_PADRAO = [1, 2, 3];
-  const META_DIARIA_PADRAO = 20;
+  const META_NOVOS_PADRAO = 10;
+  const META_DIARIA_PADRAO = META_NOVOS_PADRAO;
   const TEMAS_DISPONIVEIS = ["grafite", "azul", "musgo", "ambar", "claro"];
   const SEMESTRES_DISPONIVEIS = ["1", "2"];
+  const PRIOR_NOTAS = [0.8, 1.2, 4.8, 1.2]; // Dirichlet prior (10% Errei, 15% Difícil, 60% Bom, 15% Fácil)
 
   function lerSemestreAtivo() {
     try {
@@ -65,11 +67,11 @@
     try {
       const bruto = localStorage.getItem(CHAVE_STORAGE);
       if (!bruto) {
-        return { quiz: {}, cards: {}, ankiExportados: {}, ankiDecks: {}, metasDiarias: {} };
+        return { quiz: {}, cards: {}, ankiExportados: {}, ankiDecks: {}, metasDiarias: {}, metasNovos: {} };
       }
       const parsed = JSON.parse(bruto);
       if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-        return { quiz: {}, cards: {}, ankiExportados: {}, ankiDecks: {}, metasDiarias: {} };
+        return { quiz: {}, cards: {}, ankiExportados: {}, ankiDecks: {}, metasDiarias: {}, metasNovos: {} };
       }
       return {
         ...parsed,
@@ -77,29 +79,38 @@
         cards: objetoSeguro(parsed.cards),
         ankiExportados: objetoSeguro(parsed.ankiExportados),
         ankiDecks: objetoSeguro(parsed.ankiDecks),
-        metasDiarias: objetoSeguro(parsed.metasDiarias)
+        metasDiarias: objetoSeguro(parsed.metasDiarias),
+        metasNovos: objetoSeguro(parsed.metasNovos)
       };
     } catch {
-      return { quiz: {}, cards: {}, ankiExportados: {}, ankiDecks: {}, metasDiarias: {} };
+      return { quiz: {}, cards: {}, ankiExportados: {}, ankiDecks: {}, metasDiarias: {}, metasNovos: {} };
     }
+  }
+
+  function obterMetaNovos(disciplinaId) {
+    const metas = lerProgresso().metasNovos;
+    const salvo = Number(metas[disciplinaId]);
+    if (Number.isFinite(salvo) && salvo >= 1 && salvo <= 100) {
+      return Math.round(salvo);
+    }
+    return META_NOVOS_PADRAO;
+  }
+
+  function salvarMetaNovos(disciplinaId, valor) {
+    const num = Math.round(Number(valor));
+    const limpo = Number.isFinite(num) ? Math.min(100, Math.max(1, num)) : META_NOVOS_PADRAO;
+    if (disciplinaId) {
+      salvarProgresso("metasNovos", disciplinaId, limpo);
+    }
+    return limpo;
   }
 
   function obterMetaDiaria(disciplinaId) {
-    const metas = lerProgresso().metasDiarias;
-    const salvo = Number(metas[disciplinaId]);
-    if (Number.isFinite(salvo) && salvo >= 5 && salvo <= 200) {
-      return Math.round(salvo);
-    }
-    return META_DIARIA_PADRAO;
+    return obterMetaNovos(disciplinaId);
   }
 
   function salvarMetaDiaria(disciplinaId, valor) {
-    const num = Math.round(Number(valor));
-    const limpo = Number.isFinite(num) ? Math.min(200, Math.max(5, num)) : META_DIARIA_PADRAO;
-    if (disciplinaId) {
-      salvarProgresso("metasDiarias", disciplinaId, limpo);
-    }
-    return limpo;
+    return salvarMetaNovos(disciplinaId, valor);
   }
 
   function salvarProgresso(tipo, id, valor) {
@@ -528,63 +539,469 @@
     const hojeMs = inicioHoje.getTime();
 
     const idsNoEscopo = new Set((cards || []).map((c) => c.id));
+    const primeiraRevisao = new Map();
     const ultimaNotaHoje = new Map();
 
     (revlog || []).forEach((log) => {
-      if (
-        !log ||
-        typeof log.timestamp !== "number" ||
-        log.timestamp < hojeMs ||
-        (idsNoEscopo.size > 0 && !idsNoEscopo.has(log.cardId))
-      ) {
-        return;
+      if (!log || typeof log.timestamp !== "number") return;
+      if (idsNoEscopo.size > 0 && !idsNoEscopo.has(log.cardId)) return;
+
+      const prevMin = primeiraRevisao.get(log.cardId);
+      if (prevMin === undefined || log.timestamp < prevMin) {
+        primeiraRevisao.set(log.cardId, log.timestamp);
       }
-      const prev = ultimaNotaHoje.get(log.cardId);
-      if (!prev || log.timestamp >= prev.timestamp) {
-        ultimaNotaHoje.set(log.cardId, log);
+
+      if (log.timestamp >= hojeMs) {
+        const prevHoje = ultimaNotaHoje.get(log.cardId);
+        if (!prevHoje || log.timestamp >= prevHoje.timestamp) {
+          ultimaNotaHoje.set(log.cardId, log);
+        }
       }
     });
 
     const concluidos = new Set();
+    const novosConcluidos = new Set();
     ultimaNotaHoje.forEach((log, cardId) => {
       if (log.rating >= 2) {
         concluidos.add(cardId);
+        if ((primeiraRevisao.get(cardId) || 0) >= hojeMs) {
+          novosConcluidos.add(cardId);
+        }
       }
     });
-    return concluidos;
+    return { concluidos, novosConcluidos };
   }
 
-  function calcularPlanoDiario({ metaDiaria, cards, mapaFsrs, revlog, agoraMs = Date.now() }) {
+  function calcularSequenciaDias(revlog, agoraMs = Date.now()) {
     const MS_DIA = 24 * 60 * 60 * 1000;
-    const meta = Math.min(200, Math.max(5, Math.round(Number(metaDiaria) || META_DIARIA_PADRAO)));
-    const prog = calcularProgressoFSRSLista(cards, mapaFsrs, agoraMs);
+    const inicioDia = (ms) => {
+      const d = new Date(ms);
+      d.setHours(0, 0, 0, 0);
+      return d.getTime();
+    };
 
-    const feitosHojeSet = obterConcluidosHoje(cards, revlog, agoraMs);
-    const feitosHoje = feitosHojeSet.size;
-    const restanteHoje = Math.max(0, meta - feitosHoje);
-    const pendentesHoje = Math.min(prog.pendentes, restanteHoje);
-    const novosHoje = Math.min(prog.novos, Math.max(0, restanteHoje - pendentesHoje));
-    const pctMetaHoje = meta > 0 ? Math.min(100, Math.round((feitosHoje / meta) * 100)) : 0;
+    const diasComEstudo = new Set();
+    let revisoesHoje = 0;
+    const hojeMs = inicioDia(agoraMs);
 
-    // Ritmo sustentável de novos/dia (40% da meta diária na média, pois revisões crescem junto)
-    const ritmoNovosDia = Math.max(1, Math.round(meta * 0.4));
-    const concluido = prog.total > 0 && prog.consolidados === prog.total;
+    (revlog || []).forEach((log) => {
+      if (!log || typeof log.timestamp !== "number") return;
+      const dMs = inicioDia(log.timestamp);
+      diasComEstudo.add(dMs);
+      if (dMs === hojeMs) revisoesHoje += 1;
+    });
 
-    let diasVerTodos = 0;
-    let diasConsolidar = 0;
+    const ativoHoje = diasComEstudo.has(hojeMs);
+    let cursor = ativoHoje ? hojeMs : hojeMs - MS_DIA;
+    let diasSeguidos = 0;
 
-    if (prog.novos > 0) {
-      diasVerTodos = Math.ceil(prog.novos / ritmoNovosDia);
-      diasConsolidar = diasVerTodos + 18;
-    } else if (prog.aprendendo > 0) {
-      diasVerTodos = 0;
-      diasConsolidar = 14;
+    while (diasComEstudo.has(cursor)) {
+      diasSeguidos += 1;
+      cursor -= MS_DIA;
+    }
+
+    return { diasSeguidos, ativoHoje, revisoesHoje };
+  }
+
+  function obterTemasCard(card) {
+    if (!card) return [];
+    const lista = Array.isArray(card.tags)
+      ? card.tags
+      : (Array.isArray(card.anki?.tags) ? card.anki.tags : []);
+    return lista.map((t) => String(t).trim()).filter(Boolean);
+  }
+
+  function formatarNomeTema(tag) {
+    const limpo = String(tag || "").replace(/[-_]+/g, " ").trim();
+    if (!limpo) return "Geral";
+    return limpo.charAt(0).toUpperCase() + limpo.slice(1);
+  }
+
+  function estimarProbabilidadesNotas(revlog, prior = PRIOR_NOTAS) {
+    const contagens = { 1: 0, 2: 0, 3: 0, 4: 0 };
+    (revlog || []).forEach((log) => {
+      const r = Number(log && log.rating);
+      if (r >= 1 && r <= 4) contagens[r] += 1;
+    });
+
+    const totalReal = contagens[1] + contagens[2] + contagens[3] + contagens[4];
+    const somaPost =
+      (prior[0] + contagens[1]) +
+      (prior[1] + contagens[2]) +
+      (prior[2] + contagens[3]) +
+      (prior[3] + contagens[4]);
+
+    const probs = {
+      1: (prior[0] + contagens[1]) / somaPost,
+      2: (prior[1] + contagens[2]) / somaPost,
+      3: (prior[2] + contagens[3]) / somaPost,
+      4: (prior[3] + contagens[4]) / somaPost
+    };
+
+    return {
+      probs,
+      contagens,
+      totalReal,
+      usaPrior: totalReal === 0,
+      pct: {
+        1: Math.round(probs[1] * 100),
+        2: Math.round(probs[2] * 100),
+        3: Math.round(probs[3] * 100),
+        4: Math.round(probs[4] * 100)
+      },
+      indiceDificuldade: probs[1] * 1.0 + probs[2] * 0.6
+    };
+  }
+
+  function calcularPerfilDificuldadePorTema(cards, revlog) {
+    const grupos = new Map(); // tema -> { tema, cardIds: Set, totalCards }
+
+    (cards || []).forEach((card) => {
+      if (!card) return;
+      const temas = obterTemasCard(card);
+      const chaves = temas.length > 0 ? temas : [`unidade-${card.unidade || 1}`];
+      chaves.forEach((tema) => {
+        if (!grupos.has(tema)) {
+          grupos.set(tema, { tema, rotulo: formatarNomeTema(tema), cardIds: new Set(), totalCards: 0 });
+        }
+        const g = grupos.get(tema);
+        if (!g.cardIds.has(card.id)) {
+          g.cardIds.add(card.id);
+          g.totalCards += 1;
+        }
+      });
+    });
+
+    const logsPorCard = new Map();
+    (revlog || []).forEach((log) => {
+      if (!log || !log.cardId) return;
+      if (!logsPorCard.has(log.cardId)) logsPorCard.set(log.cardId, []);
+      logsPorCard.get(log.cardId).push(log);
+    });
+
+    const resultado = [];
+    grupos.forEach((g) => {
+      const logsTema = [];
+      g.cardIds.forEach((cid) => {
+        const arr = logsPorCard.get(cid);
+        if (arr) logsTema.push(...arr);
+      });
+      const est = estimarProbabilidadesNotas(logsTema);
+      resultado.push({
+        tema: g.tema,
+        rotulo: g.rotulo,
+        totalCards: g.totalCards,
+        totalRevisoes: est.totalReal,
+        usaPrior: est.usaPrior,
+        probs: est.probs,
+        pct: est.pct,
+        contagens: est.contagens,
+        indiceDificuldade: est.indiceDificuldade
+      });
+    });
+
+    resultado.sort((a, b) =>
+      (b.totalRevisoes > 0 ? 1 : 0) - (a.totalRevisoes > 0 ? 1 : 0) ||
+      (b.indiceDificuldade - a.indiceDificuldade) ||
+      (b.totalCards - a.totalCards)
+    );
+
+    return resultado;
+  }
+
+  function criarPrngDeterministico(semente) {
+    let a = semente >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function sortearNota(probs, rand) {
+    const u = rand();
+    if (u < probs[1]) return 1;
+    if (u < probs[1] + probs[2]) return 2;
+    if (u < probs[1] + probs[2] + probs[3]) return 3;
+    return 4;
+  }
+
+  function simularProjecaoFSRS({
+    metaNovos,
+    cardsPorUnidade,
+    mapaFsrs,
+    revlog,
+    agoraMs = Date.now()
+  }) {
+    const FSRS = window.TutoriaFSRS;
+    const MS_DIA = 24 * 60 * 60 * 1000;
+    const meta = Math.min(100, Math.max(1, Math.round(Number(metaNovos) || META_NOVOS_PADRAO)));
+    const mapa = objetoSeguro(mapaFsrs);
+
+    const todosCards = [];
+    UNIDADES_PADRAO.forEach((u) => {
+      (cardsPorUnidade?.[u] || []).forEach((c) => todosCards.push({ ...c, unidade: u }));
+    });
+
+    const progGeral = calcularProgressoFSRSLista(todosCards, mapa, agoraMs);
+    const { concluidos, novosConcluidos } = obterConcluidosHoje(todosCards, revlog, agoraMs);
+    const estimativaGeral = estimarProbabilidadesNotas(revlog);
+    const perfilTemas = calcularPerfilDificuldadePorTema(todosCards, revlog);
+
+    // Mapeia probabilidades por tema quando houver >= 3 revisões reais no tema
+    const probsPorTema = new Map();
+    perfilTemas.forEach((t) => {
+      if (t.totalRevisoes >= 3) probsPorTema.set(t.tema, t.probs);
+    });
+
+    const probsPorCard = new Map();
+    todosCards.forEach((c) => {
+      const temas = obterTemasCard(c);
+      const match = temas.find((t) => probsPorTema.has(t));
+      probsPorCard.set(c.id, match ? probsPorTema.get(match) : estimativaGeral.probs);
+    });
+
+    const unidadesBase = {};
+    UNIDADES_PADRAO.forEach((u) => {
+      const listaU = cardsPorUnidade?.[u] || [];
+      unidadesBase[u] = {
+        unidade: u,
+        ...calcularProgressoFSRSLista(listaU, mapa, agoraMs)
+      };
+    });
+
+    if (todosCards.length === 0 || !FSRS) {
+      return {
+        metaNovos: meta,
+        feitosHoje: concluidos.size,
+        novosFeitosHoje: novosConcluidos.size,
+        pendentesHoje: progGeral.pendentes,
+        novosRestantesHoje: Math.min(progGeral.novos, Math.max(0, meta - novosConcluidos.size)),
+        estimativaNotas: estimativaGeral,
+        perfilTemas,
+        cargaMediaDia: 0,
+        picoRevisoesDia: 0,
+        horizonteDias: 14,
+        geral: {
+          ...progGeral,
+          diasVerTodos: 0,
+          dataVerTodos: null,
+          diasConsolidar: 0,
+          dataConsolidar: null,
+          concluido: false,
+          serie: []
+        },
+        unidades: Object.fromEntries(
+          UNIDADES_PADRAO.map((u) => [
+            u,
+            { ...unidadesBase[u], diasVerTodos: 0, dataVerTodos: null, diasConsolidar: 0, dataConsolidar: null, concluida: false, serie: [] }
+          ])
+        )
+      };
+    }
+
+    const total = todosCards.length;
+    const diasTodosNovosTeorico = progGeral.novos > 0 ? Math.ceil(progGeral.novos / meta) : 0;
+    const maxDiasSim = Math.min(180, Math.max(60, diasTodosNovosTeorico + 100));
+    const K = 16;
+
+    const accGeralVistos = new Float64Array(maxDiasSim + 1);
+    const accGeralCons = new Float64Array(maxDiasSim + 1);
+    const accRevisoesDia = new Float64Array(maxDiasSim + 1);
+    const accUnidVistos = {
+      1: new Float64Array(maxDiasSim + 1),
+      2: new Float64Array(maxDiasSim + 1),
+      3: new Float64Array(maxDiasSim + 1)
+    };
+    const accUnidCons = {
+      1: new Float64Array(maxDiasSim + 1),
+      2: new Float64Array(maxDiasSim + 1),
+      3: new Float64Array(maxDiasSim + 1)
+    };
+
+    const novosRestHoje = Math.max(0, meta - novosConcluidos.size);
+
+    for (let run = 0; run < K; run += 1) {
+      const rand = criarPrngDeterministico(1337 + run * 7919);
+      const estados = new Map();
+      const filaNovos = [];
+
+      todosCards.forEach((c) => {
+        const st = mapa[c.id];
+        if (st && st.state !== "new" && st.reps > 0) {
+          estados.set(c.id, { ...st });
+        } else {
+          estados.set(c.id, FSRS.criarEstadoInicial(c.id, c.disciplinaId || "", c.unidade));
+          filaNovos.push(c);
+        }
+      });
+
+      let idxNovo = 0;
+
+      for (let d = 0; d <= maxDiasSim; d += 1) {
+        const diaMs = agoraMs + d * MS_DIA;
+        let revHoje = 0;
+
+        if (d > 0) {
+          // 1. Revisões pendentes do dia
+          todosCards.forEach((c) => {
+            let st = estados.get(c.id);
+            if (st.state !== "new" && typeof st.due === "number" && st.due <= diaMs) {
+              const g = sortearNota(probsPorCard.get(c.id), rand);
+              st = FSRS.agendar(st, g, diaMs);
+              revHoje += 1;
+              if (g === 1) {
+                // Recuperação dentro da mesma sessão (Errei volta minutos depois e passa)
+                st = FSRS.agendar(st, 3, diaMs + 10 * 60 * 1000);
+                revHoje += 1;
+              }
+              estados.set(c.id, st);
+            }
+          });
+
+          // 2. Novos cards do dia conforme metaNovos (no dia 1 respeita o restante de hoje se já iniciou)
+          const cotaNovos = d === 1 ? Math.max(novosRestHoje, meta) : meta;
+          let adicionados = 0;
+          while (adicionados < cotaNovos && idxNovo < filaNovos.length) {
+            const c = filaNovos[idxNovo++];
+            let st = estados.get(c.id);
+            const g = sortearNota(probsPorCard.get(c.id), rand);
+            st = FSRS.agendar(st, g, diaMs);
+            revHoje += 1;
+            if (g === 1) {
+              st = FSRS.agendar(st, 3, diaMs + 10 * 60 * 1000);
+              revHoje += 1;
+            }
+            estados.set(c.id, st);
+            adicionados += 1;
+          }
+        }
+
+        accRevisoesDia[d] += revHoje;
+
+        let gV = 0, gC = 0;
+        const uV = { 1: 0, 2: 0, 3: 0 };
+        const uC = { 1: 0, 2: 0, 3: 0 };
+
+        todosCards.forEach((c) => {
+          const st = estados.get(c.id);
+          const nivel = FSRS.classificarDominio(st);
+          if (nivel !== "novo") {
+            gV += 1;
+            uV[c.unidade] += 1;
+          }
+          if (nivel === "consolidado") {
+            gC += 1;
+            uC[c.unidade] += 1;
+          }
+        });
+
+        accGeralVistos[d] += gV;
+        accGeralCons[d] += gC;
+        UNIDADES_PADRAO.forEach((u) => {
+          accUnidVistos[u][d] += uV[u];
+          accUnidCons[u][d] += uC[u];
+        });
+      }
+    }
+
+    function extrairResumoEscopo(totEscopo, accV, accC, baseProg) {
+      if (totEscopo === 0) {
+        return {
+          ...baseProg,
+          diasVerTodos: 0,
+          dataVerTodos: null,
+          diasConsolidar: 0,
+          dataConsolidar: null,
+          concluido: false,
+          concluida: false,
+          serie: []
+        };
+      }
+      let diasV = null;
+      let diasC = null;
+      const serieBruta = [];
+
+      for (let d = 0; d <= maxDiasSim; d += 1) {
+        const pctV = Math.min(100, (accV[d] / (K * totEscopo)) * 100);
+        const pctC = Math.min(100, (accC[d] / (K * totEscopo)) * 100);
+        if (diasV === null && pctV >= 99.5) diasV = d;
+        if (diasC === null && pctC >= 95.0) diasC = d;
+        serieBruta.push({ dia: d, pctVistos: pctV, pctConsolidados: pctC });
+      }
+
+      const jaConcluido = baseProg.consolidados === totEscopo;
+      const horizonte = jaConcluido
+        ? 14
+        : Math.min(maxDiasSim, Math.max(14, (diasC !== null ? diasC + 2 : maxDiasSim)));
+
+      return {
+        ...baseProg,
+        diasVerTodos: baseProg.novos > 0 ? (diasV !== null ? diasV : maxDiasSim) : 0,
+        dataVerTodos: baseProg.novos > 0 ? agoraMs + (diasV !== null ? diasV : maxDiasSim) * MS_DIA : null,
+        diasConsolidar: jaConcluido ? 0 : (diasC !== null ? diasC : maxDiasSim),
+        dataConsolidar: jaConcluido ? null : agoraMs + (diasC !== null ? diasC : maxDiasSim) * MS_DIA,
+        estimativaAlemHorizonte: !jaConcluido && diasC === null,
+        concluido: jaConcluido,
+        concluida: jaConcluido,
+        serie: serieBruta.slice(0, horizonte + 1)
+      };
+    }
+
+    const geralResumo = extrairResumoEscopo(total, accGeralVistos, accGeralCons, progGeral);
+    const unidadesResumo = {};
+    UNIDADES_PADRAO.forEach((u) => {
+      unidadesResumo[u] = extrairResumoEscopo(
+        unidadesBase[u].total,
+        accUnidVistos[u],
+        accUnidCons[u],
+        unidadesBase[u]
+      );
+    });
+
+    const janelaCarga = Math.min(maxDiasSim, Math.max(14, geralResumo.diasConsolidar || 30));
+    let somaRev = 0;
+    let picoRev = 0;
+    for (let d = 1; d <= janelaCarga; d += 1) {
+      const mediaDia = accRevisoesDia[d] / K;
+      somaRev += mediaDia;
+      if (mediaDia > picoRev) picoRev = mediaDia;
     }
 
     return {
-      metaDiaria: meta,
-      feitosHoje,
-      pendentesHoje,
+      metaNovos: meta,
+      feitosHoje: concluidos.size,
+      novosFeitosHoje: novosConcluidos.size,
+      pendentesHoje: progGeral.pendentes,
+      novosRestantesHoje: Math.min(progGeral.novos, novosRestHoje),
+      estimativaNotas: estimativaGeral,
+      perfilTemas,
+      cargaMediaDia: janelaCarga > 0 ? Math.round(somaRev / janelaCarga) : 0,
+      picoRevisoesDia: Math.round(picoRev),
+      horizonteDias: geralResumo.serie.length - 1,
+      geral: geralResumo,
+      unidades: unidadesResumo
+    };
+  }
+
+  function calcularPlanoDiario({ metaDiaria, cards, mapaFsrs, revlog, agoraMs = Date.now() }) {
+    const metaNovos = Math.min(100, Math.max(1, Math.round(Number(metaDiaria) || META_NOVOS_PADRAO)));
+    const prog = calcularProgressoFSRSLista(cards, mapaFsrs, agoraMs);
+    const { concluidos, novosConcluidos } = obterConcluidosHoje(cards, revlog, agoraMs);
+    const novosHoje = Math.min(prog.novos, Math.max(0, metaNovos - novosConcluidos.size));
+    const totalHojeAlvo = concluidos.size + prog.pendentes + novosHoje;
+    const pctMetaHoje = totalHojeAlvo > 0
+      ? Math.min(100, Math.round((concluidos.size / totalHojeAlvo) * 100))
+      : 100;
+
+    return {
+      metaDiaria: metaNovos,
+      metaNovos,
+      feitosHoje: concluidos.size,
+      novosFeitosHoje: novosConcluidos.size,
+      pendentesHoje: prog.pendentes,
       novosHoje,
       pendentesTotal: prog.pendentes,
       novosTotal: prog.novos,
@@ -595,107 +1012,13 @@
       pctIniciado: prog.pctIniciado,
       pctAprendendo: prog.pctAprendendo,
       pctMetaHoje,
-      ritmoNovosDia,
-      diasVerTodos,
-      dataVerTodos: diasVerTodos > 0 ? agoraMs + diasVerTodos * MS_DIA : null,
-      diasConsolidar,
-      dataConsolidar: diasConsolidar > 0 ? agoraMs + diasConsolidar * MS_DIA : null,
-      concluido
+      concluido: prog.total > 0 && prog.consolidados === prog.total
     };
-  }
-
-  function calcularPlanoDisciplina({ metaDiaria, cardsPorUnidade, mapaFsrs, revlog, agoraMs = Date.now() }) {
-    const MS_DIA = 24 * 60 * 60 * 1000;
-    const todosCards = [];
-    UNIDADES_PADRAO.forEach((u) => {
-      if (Array.isArray(cardsPorUnidade?.[u])) {
-        todosCards.push(...cardsPorUnidade[u]);
-      }
-    });
-
-    const geral = calcularPlanoDiario({
-      metaDiaria,
-      cards: todosCards,
-      mapaFsrs,
-      revlog,
-      agoraMs
-    });
-
-    const ritmo = geral.ritmoNovosDia;
-    const unidades = {};
-    let diaOffset = 0;
-
-    UNIDADES_PADRAO.forEach((u) => {
-      const lista = Array.isArray(cardsPorUnidade?.[u]) ? cardsPorUnidade[u] : [];
-      const prog = calcularProgressoFSRSLista(lista, mapaFsrs, agoraMs);
-      const diasPropriosNovos = prog.novos > 0 ? Math.ceil(prog.novos / ritmo) : 0;
-      const inicioDia = diaOffset;
-      const fimNovosDia = diaOffset + diasPropriosNovos;
-      const concluida = prog.total > 0 && prog.consolidados === prog.total;
-
-      let diasConsolidar = 0;
-      if (prog.total > 0 && !concluida) {
-        diasConsolidar = prog.novos > 0 ? fimNovosDia + 18 : 14;
-      }
-
-      unidades[u] = {
-        unidade: u,
-        ...prog,
-        inicioDia,
-        diasPropriosNovos,
-        diasVerTodos: prog.novos > 0 ? fimNovosDia : 0,
-        dataVerTodos: prog.novos > 0 ? agoraMs + fimNovosDia * MS_DIA : null,
-        diasConsolidar,
-        dataConsolidar: diasConsolidar > 0 ? agoraMs + diasConsolidar * MS_DIA : null,
-        concluida
-      };
-
-      diaOffset = fimNovosDia;
-    });
-
-    return { geral, unidades };
-  }
-
-  function gerarSerieProjecaoPlano({
-    total,
-    consolidados,
-    aprendendo,
-    novos,
-    ritmoNovosDia,
-    inicioDia = 0,
-    diasConsolidar = 0
-  }) {
-    if (!total || total <= 0) return [];
-
-    const ritmo = Math.max(1, ritmoNovosDia || 1);
-    const iniciadosBase = consolidados + aprendendo;
-    const horizonte = Math.max(14, diasConsolidar || 0);
-    const pontos = [];
-
-    for (let dia = 0; dia <= horizonte; dia += 1) {
-      const diasAtivosNovos = Math.max(0, dia - inicioDia);
-      const novosVistos = Math.min(novos, diasAtivosNovos * ritmo);
-      const vistos = Math.min(total, iniciadosBase + novosVistos);
-
-      const consDeAprendendo = aprendendo > 0 ? aprendendo * Math.min(1, dia / 14) : 0;
-      const diasPosJanela = Math.max(0, dia - inicioDia - 18);
-      const consDeNovos = Math.min(novos, diasPosJanela * ritmo);
-      const cons = Math.min(total, consolidados + consDeAprendendo + consDeNovos);
-
-      pontos.push({
-        dia,
-        vistos,
-        consolidados: cons,
-        pctVistos: Math.min(100, (vistos / total) * 100),
-        pctConsolidados: Math.min(100, (cons / total) * 100)
-      });
-    }
-
-    return pontos;
   }
 
   function montarFilaSessaoDiaria({
     metaDiaria,
+    metaNovos,
     cardsPorUnidade,
     mapaFsrs,
     revlog,
@@ -703,22 +1026,23 @@
   }) {
     const FSRS = window.TutoriaFSRS;
     const mapa = objetoSeguro(mapaFsrs);
-    const meta = Math.min(200, Math.max(5, Math.round(Number(metaDiaria) || META_DIARIA_PADRAO)));
+    const meta = Math.min(100, Math.max(1, Math.round(Number(metaNovos ?? metaDiaria) || META_NOVOS_PADRAO)));
 
     const todosLineares = [];
     UNIDADES_PADRAO.forEach((u) => {
       (cardsPorUnidade?.[u] || []).forEach((c) => todosLineares.push(c));
     });
 
-    const concluidosHoje = obterConcluidosHoje(todosLineares, revlog, agoraMs);
-    const feitosHoje = concluidosHoje.size;
-    const restanteMeta = Math.max(0, meta - feitosHoje);
+    const { concluidos, novosConcluidos } = obterConcluidosHoje(todosLineares, revlog, agoraMs);
+    const feitosHoje = concluidos.size;
+    const novosFeitosHoje = novosConcluidos.size;
+    const restanteNovos = Math.max(0, meta - novosFeitosHoje);
 
     const pendentes = [];
     const novos = [];
 
     todosLineares.forEach((card) => {
-      if (concluidosHoje.has(card.id)) return;
+      if (concluidos.has(card.id)) return;
       const st = mapa[card.id];
       const emReaprendizado = Boolean(st && (st.state === "learning" || st.state === "relearning"));
       const venceu = Boolean(FSRS && FSRS.estaPendente(st, agoraMs));
@@ -736,20 +1060,23 @@
 
     pendentes.sort((a, b) => (a.prioridade - b.prioridade) || (a.due - b.due));
 
-    const selecionadosPendentes = pendentes.slice(0, restanteMeta).map((p) => p.card);
-    const vagasNovos = Math.max(0, restanteMeta - selecionadosPendentes.length);
-    const selecionadosNovos = novos.slice(0, vagasNovos);
+    const selecionadosPendentes = pendentes.map((p) => p.card);
+    const selecionadosNovos = novos.slice(0, restanteNovos);
     const fila = [...selecionadosPendentes, ...selecionadosNovos];
+    const cardsFeitosHoje = todosLineares.filter((c) => concluidos.has(c.id));
 
     return {
+      metaNovos: meta,
       metaDiaria: meta,
       feitosHoje,
-      restanteMeta,
+      novosFeitosHoje,
+      restanteNovos,
       fila,
+      cardsFeitosHoje,
       totalPendentesNaFila: selecionadosPendentes.length,
       totalNovosNaFila: selecionadosNovos.length,
       totalCardsDisciplina: todosLineares.length,
-      metaConcluida: restanteMeta === 0,
+      metaConcluida: fila.length === 0 && feitosHoje > 0,
       semCardsDisponiveis: fila.length === 0
     };
   }
@@ -831,6 +1158,7 @@
     CHAVE_TEMA,
     CHAVE_SEMESTRE,
     UNIDADES_PADRAO,
+    META_NOVOS_PADRAO,
     META_DIARIA_PADRAO,
     TEMAS_DISPONIVEIS,
     SEMESTRES_DISPONIVEIS,
@@ -841,8 +1169,16 @@
     aplicarTema,
     lerProgresso,
     salvarProgresso,
+    obterMetaNovos,
+    salvarMetaNovos,
     obterMetaDiaria,
     salvarMetaDiaria,
+    calcularSequenciaDias,
+    obterTemasCard,
+    formatarNomeTema,
+    estimarProbabilidadesNotas,
+    calcularPerfilDificuldadePorTema,
+    simularProjecaoFSRS,
     renderizarMath,
     obterParametrosEstudo,
     montarQueryEstudo,
@@ -860,8 +1196,6 @@
     calcularProgressoFSRSDisciplina,
     calcularProgressoFSRSSemestre,
     calcularPlanoDiario,
-    calcularPlanoDisciplina,
-    gerarSerieProjecaoPlano,
     montarFilaSessaoDiaria,
     montarFilaPersonalizada,
     reinserirCardErrei,

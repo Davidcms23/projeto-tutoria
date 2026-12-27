@@ -12,11 +12,13 @@
 
   const estado = {
     ativa: false,
-    tipo: "diaria", // "diaria" | "personalizada" | "preview"
+    tipo: "diaria", // "diaria" | "personalizada" | "treino" | "preview"
+    gravarFsrs: true,
     disciplinaId: "",
     nomeDisciplina: "",
     cardsPorUnidade: null,
     mapaFsrs: {},
+    filaOriginal: [],
     fila: [],
     totalInicial: 0,
     concluidos: 0,
@@ -104,18 +106,20 @@
   }
 
   async function avaliarAtual(nota) {
-    if (!estado.ativa || estado.salvando || estado.fila.length === 0 || !Banco) return;
+    if (!estado.ativa || estado.salvando || estado.fila.length === 0) return;
     const card = estado.fila[0];
     estado.salvando = true;
 
     try {
-      const { estado: novoEstado } = await Banco.registrarRevisao(
-        card,
-        estado.disciplinaId,
-        card.unidade,
-        nota
-      );
-      estado.mapaFsrs[card.id] = novoEstado;
+      if (estado.gravarFsrs && Banco) {
+        const { estado: novoEstado } = await Banco.registrarRevisao(
+          card,
+          estado.disciplinaId,
+          card.unidade,
+          nota
+        );
+        estado.mapaFsrs[card.id] = novoEstado;
+      }
 
       const atual = estado.fila.shift();
       if (nota === 1 && atual) {
@@ -137,9 +141,56 @@
     }
   }
 
+  function criarContadoresAnki(cardAtual) {
+    let naoVistos = 0;
+    let paraRever = 0;
+
+    estado.fila.forEach((c) => {
+      if (estado.errouNaSessao.has(c.id)) paraRever += 1;
+      else naoVistos += 1;
+    });
+
+    const revisados = estado.concluidos;
+    const atualEhRever = Boolean(cardAtual && estado.errouNaSessao.has(cardAtual.id));
+
+    const grupo = document.createElement("div");
+    grupo.className = "sessao-contadores";
+    grupo.setAttribute(
+      "aria-label",
+      `${naoVistos} não vistos, ${paraRever} para rever, ${revisados} concluídos`
+    );
+
+    const elNovos = document.createElement("span");
+    elNovos.className = cardAtual && !atualEhRever
+      ? "sessao-contador sessao-contador-novos ativo"
+      : "sessao-contador sessao-contador-novos";
+    elNovos.dataset.contador = "novos";
+    elNovos.title = "Ainda não vistos na sessão";
+    elNovos.textContent = String(naoVistos);
+
+    const elErrei = document.createElement("span");
+    elErrei.className = atualEhRever
+      ? "sessao-contador sessao-contador-errei ativo"
+      : "sessao-contador sessao-contador-errei";
+    elErrei.dataset.contador = "errei";
+    elErrei.title = "Marcados como Errei (voltam nesta sessão)";
+    elErrei.textContent = String(paraRever);
+
+    const elRev = document.createElement("span");
+    elRev.className = "sessao-contador sessao-contador-revisados";
+    elRev.dataset.contador = "revisados";
+    elRev.title = "Concluídos nesta sessão";
+    elRev.textContent = String(revisados);
+
+    grupo.append(elNovos, elErrei, elRev);
+    return grupo;
+  }
+
   function renderizarSessao() {
     const ov = obterOverlaySessao();
     if (!ov) return;
+
+    const cardAtual = estado.fila[0] || null;
 
     const topo = document.createElement("header");
     topo.className = "tela-cheia-topo";
@@ -147,25 +198,19 @@
     const info = document.createElement("div");
     info.className = "tela-cheia-info";
 
-    const meta = document.createElement("span");
-    meta.className = "bloco-meta";
-
-    const cardAtual = estado.fila[0] || null;
     if (estado.tipo === "preview") {
+      const meta = document.createElement("span");
+      meta.className = "bloco-meta";
       meta.textContent = estado.nomeDisciplina || "CARD";
-    } else if (cardAtual) {
-      const atualPos = Math.min(estado.totalInicial, estado.concluidos + 1);
-      meta.textContent = `${atualPos} / ${estado.totalInicial}`;
+      info.appendChild(meta);
     } else {
-      meta.textContent = `${estado.concluidos} / ${estado.totalInicial}`;
-    }
-    info.appendChild(meta);
-
-    if (cardAtual && estado.errouNaSessao.has(cardAtual.id)) {
-      const seloRev = document.createElement("span");
-      seloRev.className = "selo-status";
-      seloRev.textContent = "REVER";
-      info.appendChild(seloRev);
+      info.appendChild(criarContadoresAnki(cardAtual));
+      if (estado.tipo === "treino") {
+        const seloTreino = document.createElement("span");
+        seloTreino.className = "selo-status";
+        seloTreino.textContent = "TREINO";
+        info.appendChild(seloTreino);
+      }
     }
 
     const centro = document.createElement("span");
@@ -202,7 +247,6 @@
     conteudo.className = "tela-cheia-conteudo";
 
     if (!cardAtual) {
-      // Tela de conclusão da sessão
       const blocoFim = document.createElement("div");
       blocoFim.className = "sessao-concluida";
 
@@ -214,7 +258,7 @@
       titulo.className = "concluido-titulo";
       titulo.textContent = estado.tipo === "diaria"
         ? "Sessão do dia concluída"
-        : "Sessão concluída";
+        : (estado.tipo === "treino" ? "Treino concluído" : "Sessão concluída");
 
       const pctAcerto = estado.totalInicial > 0
         ? Math.round((estado.acertosPrimeira / estado.totalInicial) * 100)
@@ -233,23 +277,30 @@
       btnVoltar.textContent = "Concluir";
       btnVoltar.addEventListener("click", fecharSessao);
 
-      const btnPers = document.createElement("button");
-      btnPers.type = "button";
-      btnPers.className = "btn-acao-secundaria";
-      btnPers.textContent = "Estudo personalizado";
-      btnPers.addEventListener("click", () => {
-        const dados = {
+      const btnRefazer = document.createElement("button");
+      btnRefazer.type = "button";
+      btnRefazer.id = "btn-refazer-sessao-fim";
+      btnRefazer.className = "btn-acao-secundaria btn-com-icone";
+      btnRefazer.append(Icones.criar("refresh-cw", "icone-ui-sm"));
+      const spRef = document.createElement("span");
+      spRef.textContent = "Refazer sessão (treino)";
+      btnRefazer.appendChild(spRef);
+      btnRefazer.addEventListener("click", () => {
+        const cardsReplay = estado.filaOriginal.slice();
+        const cb = estado.aoEncerrar;
+        iniciarSessao({
+          tipo: "treino",
+          gravarFsrs: false,
           disciplinaId: estado.disciplinaId,
           nomeDisciplina: estado.nomeDisciplina,
           cardsPorUnidade: estado.cardsPorUnidade,
           mapaFsrs: estado.mapaFsrs,
-          aoEncerrar: estado.aoEncerrar
-        };
-        fecharSessao();
-        abrirEstudoPersonalizado(dados);
+          fila: cardsReplay,
+          aoEncerrar: cb
+        });
       });
 
-      acoes.append(btnVoltar, btnPers);
+      acoes.append(btnVoltar, btnRefazer);
       blocoFim.append(iconeWrap, titulo, resumo, acoes);
       conteudo.appendChild(blocoFim);
       corpo.appendChild(conteudo);
@@ -310,7 +361,6 @@
       });
       controles.appendChild(btnMostrar);
     } else {
-      // 4 botões limpos SEM indicadores de intervalo (18d / 10m)
       const grade = document.createElement("div");
       grade.className = "grade-fsrs btn-tela-cheia-acao";
       grade.setAttribute("role", "group");
@@ -341,6 +391,7 @@
 
   function iniciarSessao({
     tipo = "diaria",
+    gravarFsrs = true,
     disciplinaId,
     nomeDisciplina = "",
     cardsPorUnidade = null,
@@ -354,10 +405,12 @@
 
     estado.ativa = true;
     estado.tipo = tipo;
+    estado.gravarFsrs = tipo === "treino" ? false : Boolean(gravarFsrs);
     estado.disciplinaId = disciplinaId || "";
     estado.nomeDisciplina = nomeDisciplina;
     estado.cardsPorUnidade = cardsPorUnidade;
     estado.mapaFsrs = { ...mapaFsrs };
+    estado.filaOriginal = fila.slice();
     estado.fila = fila.slice();
     estado.totalInicial = fila.length;
     estado.concluidos = 0;
@@ -375,6 +428,7 @@
   function abrirPreviewCard({ card, disciplinaId, nomeDisciplina }) {
     iniciarSessao({
       tipo: "preview",
+      gravarFsrs: false,
       disciplinaId,
       nomeDisciplina,
       fila: [card]
@@ -424,7 +478,6 @@
 
     topo.append(titulo, btnFechar);
 
-    // 1. Unidades
     const secUnid = document.createElement("div");
     secUnid.className = "sheet-grupo";
     const rotUnid = document.createElement("p");
@@ -454,7 +507,6 @@
     });
     secUnid.append(rotUnid, gradeUnid);
 
-    // 2. Filtro
     const secFiltro = document.createElement("div");
     secFiltro.className = "sheet-grupo";
     const rotFiltro = document.createElement("p");
@@ -463,14 +515,13 @@
     const gradeFiltro = document.createElement("div");
     gradeFiltro.className = "sheet-chips sheet-chips-2";
 
-    const opcoesFiltro = [
+    const btnsFiltro = [];
+    [
       { id: "todos", label: "Todos" },
       { id: "novos", label: "Só novos" },
       { id: "pendentes", label: "Pendentes" },
       { id: "aprendendo", label: "Aprendendo" }
-    ];
-    const btnsFiltro = [];
-    opcoesFiltro.forEach((f) => {
+    ].forEach((f) => {
       const b = document.createElement("button");
       b.type = "button";
       b.className = f.id === cfg.filtro ? "btn-chip ativo" : "btn-chip";
@@ -485,7 +536,6 @@
     });
     secFiltro.append(rotFiltro, gradeFiltro);
 
-    // 3. Quantidade
     const secQtd = document.createElement("div");
     secQtd.className = "sheet-grupo";
     const rotQtd = document.createElement("p");
@@ -494,14 +544,13 @@
     const gradeQtd = document.createElement("div");
     gradeQtd.className = "sheet-chips sheet-chips-4";
 
-    const opcoesQtd = [
+    const btnsQtd = [];
+    [
       { val: 10, label: "10" },
       { val: 20, label: "20" },
       { val: 30, label: "30" },
       { val: 0, label: "Todos" }
-    ];
-    const btnsQtd = [];
-    opcoesQtd.forEach((q) => {
+    ].forEach((q) => {
       const b = document.createElement("button");
       b.type = "button";
       b.className = q.val === cfg.limite ? "btn-chip ativo" : "btn-chip";
@@ -516,7 +565,6 @@
     });
     secQtd.append(rotQtd, gradeQtd);
 
-    // 4. Ordem
     const secOrdem = document.createElement("div");
     secOrdem.className = "sheet-grupo";
     const rotOrdem = document.createElement("p");
@@ -588,6 +636,7 @@
       fecharPersonalizado();
       iniciarSessao({
         tipo: "personalizada",
+        gravarFsrs: true,
         disciplinaId,
         nomeDisciplina,
         cardsPorUnidade,
