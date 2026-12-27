@@ -22,14 +22,14 @@
   }
 
   function renderizarProgressoDisciplinas() {
-    const ankiExportados = Tutoria.lerProgresso().ankiExportados;
+    const revisados = Tutoria.lerProgresso().cards;
 
     cacheDisciplinas.forEach((cardsPorUnidade, disciplinaId) => {
       const slot = document.querySelector(`[data-progresso-disciplina="${disciplinaId}"]`);
       if (!slot) return;
-      const { geral } = Tutoria.calcularProgressoDisciplina(cardsPorUnidade, ankiExportados);
+      const { geral } = Tutoria.calcularProgressoDisciplina(cardsPorUnidade, revisados);
       const barra = Tutoria.criarBarraProgresso({
-        rotulo: "Cards no Anki",
+        rotulo: "Revisados",
         ...geral,
         compacta: true
       });

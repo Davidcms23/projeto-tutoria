@@ -159,7 +159,7 @@
 
     elVoltar.href = `estudo.html?${Tutoria.montarQueryEstudo(semestreId, disciplinaId)}`;
     const disc = await Tutoria.carregarTituloDisciplina(semestreId, disciplinaId, elTitulo, "Cards");
-    estado.nomePadraoBaralho = disc ? disc.nome : disciplinaId;
+    estado.nomePadraoBaralho = (disc ? disc.nome : disciplinaId).replace(/\u00A0/g, " ");
 
     configurarPainelAnki();
     configurarControlesUnidade();
@@ -235,15 +235,15 @@
   }
 
   function atualizarProgressoVisual() {
-    const ankiExportados = Tutoria.lerProgresso().ankiExportados;
+    const revisados = Tutoria.lerProgresso().cards;
     const { geral, unidades } = Tutoria.calcularProgressoDisciplina(
       estado.cardsPorUnidade,
-      ankiExportados
+      revisados
     );
 
     if (elProgressoGeral) {
       const barraGeral = Tutoria.criarBarraProgresso({
-        rotulo: "IMPORTAÇÃO ANKI",
+        rotulo: "REVISADOS",
         ...geral,
         compacta: false
       });
@@ -252,7 +252,7 @@
 
     botoesUnidade.forEach((btn) => {
       const u = Number(btn.dataset.unidade);
-      const dados = unidades[u] || { exportados: 0, total: 0, porcentagem: 0 };
+      const dados = unidades[u] || { revisados: 0, total: 0, porcentagem: 0 };
       const elPct = btn.querySelector(".btn-unidade-pct");
       const elFill = btn.querySelector(".btn-unidade-preenchimento");
 
@@ -260,7 +260,7 @@
       if (elFill) elFill.style.width = `${dados.porcentagem}%`;
       btn.setAttribute(
         "aria-label",
-        `Unidade ${u}: ${dados.porcentagem}% (${dados.exportados} de ${dados.total} cards exportados)`
+        `Unidade ${u}: ${dados.porcentagem}% (${dados.revisados} de ${dados.total} cards revisados)`
       );
     });
   }
@@ -314,7 +314,6 @@
         definirStatusAnki(`Card adicionado ao baralho "${resultado.deckName}".`);
       }
 
-      atualizarProgressoVisual();
       renderizarTela();
     } catch (erro) {
       definirStatusAnki(erro?.message || "Erro ao exportar card para o Anki.");
@@ -324,25 +323,16 @@
     }
   }
 
-  function criarSelosCard(revisado, exportado) {
-    if (!revisado && !exportado) return null;
+  function criarSelosCard(revisado) {
+    if (!revisado) return null;
 
     const selos = document.createElement("div");
     selos.className = "bloco-selos";
 
-    if (exportado) {
-      const seloAnki = document.createElement("span");
-      seloAnki.className = "selo-status";
-      seloAnki.textContent = "NO ANKI";
-      selos.appendChild(seloAnki);
-    }
-
-    if (revisado) {
-      const seloRev = document.createElement("span");
-      seloRev.className = "selo-status";
-      seloRev.textContent = "REVISADO";
-      selos.appendChild(seloRev);
-    }
+    const seloRev = document.createElement("span");
+    seloRev.className = "selo-status";
+    seloRev.textContent = "REVISADO";
+    selos.appendChild(seloRev);
 
     return selos;
   }
@@ -380,6 +370,7 @@
       btn.textContent = revisado ? "Desmarcar revisão" : "Marcar como revisado";
       btn.addEventListener("click", () => {
         Tutoria.salvarProgresso("cards", card.id, !revisado);
+        atualizarProgressoVisual();
         renderizarTela();
       });
     }
@@ -412,41 +403,35 @@
   function renderizarCard(card, total) {
     const progresso = Tutoria.lerProgresso();
     const revisado = progresso.cards[card.id] === true;
-    const exportado = progresso.ankiExportados[card.id] === true;
 
     const caixa = document.createElement("article");
-    caixa.className = "bloco-conteudo";
+    caixa.className = "bloco-conteudo bloco-card-minimizado";
+
+    const btnTelaCheia = document.createElement("button");
+    btnTelaCheia.type = "button";
+    btnTelaCheia.className = "btn-tela-cheia";
+    btnTelaCheia.setAttribute("aria-label", "Abrir em tela cheia");
+    btnTelaCheia.title = "Tela cheia";
+    btnTelaCheia.appendChild(criarIconeExpandir());
+    btnTelaCheia.addEventListener("click", abrirTelaCheia);
 
     const cabecalho = document.createElement("div");
     cabecalho.className = "bloco-topo";
 
     const meta = document.createElement("span");
     meta.className = "bloco-meta";
-    meta.textContent = `UNIDADE ${card.unidade} · ${estado.indiceAtual + 1} / ${total}`;
+    meta.textContent = `${estado.indiceAtual + 1}/${total}`;
 
-    const acoesTopo = document.createElement("div");
-    acoesTopo.className = "bloco-acoes-topo";
+    cabecalho.appendChild(meta);
 
-    const selos = criarSelosCard(revisado, exportado);
-    if (selos) acoesTopo.appendChild(selos);
-
-    const btnTelaCheia = document.createElement("button");
-    btnTelaCheia.type = "button";
-    btnTelaCheia.className = "btn-tela-cheia";
-    btnTelaCheia.setAttribute("aria-label", "Abrir em tela cheia");
-    const rotuloTelaCheia = document.createElement("span");
-    rotuloTelaCheia.textContent = "Tela cheia";
-    btnTelaCheia.append(criarIconeExpandir(), rotuloTelaCheia);
-    btnTelaCheia.addEventListener("click", abrirTelaCheia);
-
-    acoesTopo.appendChild(btnTelaCheia);
-    cabecalho.append(meta, acoesTopo);
+    const selos = criarSelosCard(revisado);
+    if (selos) cabecalho.appendChild(selos);
 
     const frente = document.createElement("p");
     frente.className = "texto-principal";
     frente.textContent = card.frente;
 
-    caixa.append(cabecalho, frente);
+    caixa.append(btnTelaCheia, cabecalho, frente);
 
     if (estado.revelado) {
       caixa.appendChild(criarVersoCard(card));
@@ -460,7 +445,6 @@
   function renderizarCardTelaCheia(card, total) {
     const progresso = Tutoria.lerProgresso();
     const revisado = progresso.cards[card.id] === true;
-    const exportado = progresso.ankiExportados[card.id] === true;
 
     const overlay = document.createElement("div");
     overlay.className = "tela-cheia-overlay";
@@ -476,22 +460,25 @@
 
     const meta = document.createElement("span");
     meta.className = "bloco-meta";
-    meta.textContent = `UNIDADE ${card.unidade} · ${estado.indiceAtual + 1} / ${total}`;
+    meta.textContent = `${estado.indiceAtual + 1}/${total}`;
     info.appendChild(meta);
 
-    const selos = criarSelosCard(revisado, exportado);
+    const selos = criarSelosCard(revisado);
     if (selos) info.appendChild(selos);
+
+    const unidadeTitulo = document.createElement("span");
+    unidadeTitulo.className = "tela-cheia-unidade";
+    unidadeTitulo.textContent = `UNIDADE ${card.unidade}`;
 
     const btnSair = document.createElement("button");
     btnSair.type = "button";
     btnSair.className = "btn-tela-cheia btn-sair-tela-cheia";
     btnSair.setAttribute("aria-label", "Sair da tela cheia");
-    const rotuloSair = document.createElement("span");
-    rotuloSair.textContent = "Sair";
-    btnSair.append(criarIconeFechar(), rotuloSair);
+    btnSair.title = "Sair";
+    btnSair.appendChild(criarIconeFechar());
     btnSair.addEventListener("click", fecharTelaCheia);
 
-    topo.append(info, btnSair);
+    topo.append(info, unidadeTitulo, btnSair);
 
     const corpo = document.createElement("div");
     corpo.className = "tela-cheia-corpo";

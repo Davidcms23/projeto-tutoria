@@ -68,14 +68,14 @@
   }
 
   function renderizarSemestres() {
-    const ankiExportados = Tutoria.lerProgresso().ankiExportados;
+    const revisados = Tutoria.lerProgresso().cards;
 
     cacheSemestres.forEach((listaCardsPorDisciplina, semestreId) => {
       const slot = document.querySelector(`[data-progresso-semestre="${semestreId}"]`);
       if (!slot) return;
-      const progresso = Tutoria.calcularProgressoSemestre(listaCardsPorDisciplina, ankiExportados);
+      const progresso = Tutoria.calcularProgressoSemestre(listaCardsPorDisciplina, revisados);
       const barra = Tutoria.criarBarraProgresso({
-        rotulo: "Cards no Anki",
+        rotulo: "Revisados",
         ...progresso,
         compacta: true
       });

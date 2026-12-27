@@ -1,4 +1,4 @@
-const CACHE_VERSAO = "tutoria-v2";
+const CACHE_VERSAO = "tutoria-v3";
 const SHELL_APP = [
   "./",
   "./index.html",
@@ -6,14 +6,14 @@ const SHELL_APP = [
   "./estudo.html",
   "./cards.html",
   "./quiz.html",
-  "./css/style.css?v=5",
-  "./js/comum.js?v=5",
-  "./js/index.js?v=5",
-  "./js/disciplinas.js?v=5",
-  "./js/estudo.js?v=5",
-  "./js/cards.js?v=5",
-  "./js/quiz.js?v=5",
-  "./js/anki.js?v=5",
+  "./css/style.css?v=6",
+  "./js/comum.js?v=6",
+  "./js/index.js?v=6",
+  "./js/disciplinas.js?v=6",
+  "./js/estudo.js?v=6",
+  "./js/cards.js?v=6",
+  "./js/quiz.js?v=6",
+  "./js/anki.js?v=6",
   "./manifest.webmanifest",
   "./icons/icon.svg",
   "./icons/icon-192.png",

@@ -25,7 +25,7 @@
       {
         "id": "calculo-1",
         "ordem": "04",
-        "nome": "Cálculo Diferencial e Integral I",
+        "nome": "Cálculo\u00A0Diferencial e Integral\u00A0I",
         "cargaHoraria": 90
       },
       {
@@ -62,7 +62,7 @@
       {
         "id": "calculo-2",
         "ordem": "04",
-        "nome": "Cálculo Diferencial e Integral II",
+        "nome": "Cálculo\u00A0Diferencial e Integral\u00A0II",
         "cargaHoraria": 90
       }
     ]

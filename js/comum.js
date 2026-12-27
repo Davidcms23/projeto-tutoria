@@ -147,34 +147,34 @@
     };
   }
 
-  /* ===== Progresso hierárquico (somente cards exportados ao Anki) ===== */
-  function calcularProgressoLista(cards, ankiExportados) {
-    const mapa = objetoSeguro(ankiExportados);
+  /* ===== Progresso hierárquico (somente cards revisados) ===== */
+  function calcularProgressoLista(cards, mapaRevisados) {
+    const mapa = objetoSeguro(mapaRevisados);
     const total = Array.isArray(cards) ? cards.length : 0;
-    const exportados = total > 0
+    const revisados = total > 0
       ? cards.reduce((acc, card) => acc + (card && mapa[card.id] === true ? 1 : 0), 0)
       : 0;
-    const porcentagem = total > 0 ? Math.round((exportados / total) * 100) : 0;
-    return { exportados, total, porcentagem };
+    const porcentagem = total > 0 ? Math.round((revisados / total) * 100) : 0;
+    return { revisados, total, porcentagem };
   }
 
-  function calcularProgressoDisciplina(cardsPorUnidade, ankiExportados) {
+  function calcularProgressoDisciplina(cardsPorUnidade, mapaRevisados) {
     const unidades = {};
     const todos = [];
 
     UNIDADES_PADRAO.forEach((u) => {
       const lista = Array.isArray(cardsPorUnidade?.[u]) ? cardsPorUnidade[u] : [];
-      unidades[u] = calcularProgressoLista(lista, ankiExportados);
+      unidades[u] = calcularProgressoLista(lista, mapaRevisados);
       todos.push(...lista);
     });
 
     return {
-      geral: calcularProgressoLista(todos, ankiExportados),
+      geral: calcularProgressoLista(todos, mapaRevisados),
       unidades
     };
   }
 
-  function calcularProgressoSemestre(listaCardsPorDisciplina, ankiExportados) {
+  function calcularProgressoSemestre(listaCardsPorDisciplina, mapaRevisados) {
     const todos = [];
     (listaCardsPorDisciplina || []).forEach((cardsPorUnidade) => {
       UNIDADES_PADRAO.forEach((u) => {
@@ -183,10 +183,10 @@
         }
       });
     });
-    return calcularProgressoLista(todos, ankiExportados);
+    return calcularProgressoLista(todos, mapaRevisados);
   }
 
-  function criarBarraProgresso({ rotulo, exportados, total, porcentagem, compacta = false }) {
+  function criarBarraProgresso({ rotulo, revisados, total, porcentagem, compacta = false }) {
     const bloco = document.createElement("div");
     bloco.className = compacta ? "progresso-bloco progresso-bloco-compacto" : "progresso-bloco";
 
@@ -199,14 +199,14 @@
 
     const elValor = document.createElement("span");
     elValor.className = "progresso-valor";
-    elValor.textContent = `${porcentagem}% · ${exportados}/${total}`;
+    elValor.textContent = `${porcentagem}% · ${revisados}/${total}`;
 
     cabecalho.append(elRotulo, elValor);
 
     const trilha = document.createElement("div");
     trilha.className = "progresso-trilha";
     trilha.setAttribute("role", "progressbar");
-    trilha.setAttribute("aria-label", `${rotulo}: ${porcentagem}% (${exportados} de ${total} cards)`);
+    trilha.setAttribute("aria-label", `${rotulo}: ${porcentagem}% (${revisados} de ${total} cards)`);
     trilha.setAttribute("aria-valuemin", "0");
     trilha.setAttribute("aria-valuemax", "100");
     trilha.setAttribute("aria-valuenow", String(porcentagem));
