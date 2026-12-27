@@ -102,31 +102,40 @@
       .trim();
 
     if (!limpo) {
-      return { disciplinas: [], unidade: null, cardNum: null, textoLivre: "" };
+      return { disciplinas: [], unidade: null, cardNum: null, pedeCards: false, textoLivre: "" };
     }
 
     let trabalho = limpo;
     let unidade = null;
     let cardNum = null;
+    let pedeCards = false;
 
     // 1. Extrai unidade (u1, u2, u3, unid 2, unidade 3)
     const mUnid = trabalho.match(/(?:^|\s)(?:unidade|unid|und|u)\s*([123])(?=\s|$)/);
     if (mUnid) {
       unidade = Number(mUnid[1]);
+      pedeCards = true;
       trabalho = trabalho.replace(mUnid[0], " ").replace(/\s+/g, " ").trim();
     }
 
-    // 2. Extrai número do card (card 2, crd 3, cd 4, cartao 5, #2)
+    // 2. Extrai número do card (card 2, crd 3, cd 4, cartao 5, #2) ou intenção genérica de cards ("cal card", "cal crd")
     const mCardExplicit = trabalho.match(/(?:^|\s)(?:cards?|crd|cd|cartao|#)\s*(\d+)(?=\s|$)/);
     if (mCardExplicit) {
       cardNum = Number(mCardExplicit[1]);
+      pedeCards = true;
       trabalho = trabalho.replace(mCardExplicit[0], " ").replace(/\s+/g, " ").trim();
     } else {
-      // Também aceita padrão compacto após a disciplina, ex.: "c1 c2", "cal 1 c3", "est c1"
       const mCardCurto = trabalho.match(/\s+c\s*(\d+)$/);
       if (mCardCurto) {
         cardNum = Number(mCardCurto[1]);
+        pedeCards = true;
         trabalho = trabalho.slice(0, mCardCurto.index).trim();
+      } else {
+        const mCardPalavra = trabalho.match(/(?:^|\s)(?:cards?|crd|cd|cartao)(?=\s|$)/);
+        if (mCardPalavra) {
+          pedeCards = true;
+          trabalho = trabalho.replace(mCardPalavra[0], " ").replace(/\s+/g, " ").trim();
+        }
       }
     }
 
@@ -196,12 +205,14 @@
       });
     });
 
-    resultados.sort((a, b) => b.score - a.score);
+    // Ordena por relevância e, no empate, em ordem natural (S1 antes de S2 / nome curto)
+    resultados.sort((a, b) => (b.score - a.score) || a.semestreId.localeCompare(b.semestreId) || a.nomeCurto.localeCompare(b.nomeCurto, "pt-BR"));
 
     return {
       disciplinas: resultados,
       unidade,
       cardNum,
+      pedeCards,
       textoLivre: trabalho
     };
   }

@@ -2,6 +2,18 @@
   const Tutoria = window.Tutoria;
   const Icones = window.TutoriaIcones;
 
+  const MAPA_DISCIPLINAS_WIKI = {
+    "calculo-1": "Cálculo diferencial e integral",
+    "calculo-2": "Cálculo multivariável",
+    "estatistica-descritiva": "Estatística descritiva",
+    "algoritmos": "Algoritmo",
+    "geometria-analitica": "Geometria analítica",
+    "orientacao-profissional": "Estatística",
+    "algebra-linear": "Álgebra linear",
+    "probabilidade": "Teoria das probabilidades",
+    "estruturas-de-dados": "Estrutura de dados"
+  };
+
   const MAPA_TEMAS_WIKI = {
     "base-algebra": "Álgebra elementar",
     "base-funcoes": "Função (matemática)",
@@ -276,6 +288,122 @@
     carregar(termoInicial);
   }
 
+  function derivarTermoWikiDaDisciplina(disciplinaId, nomeDisciplina = "") {
+    if (disciplinaId && MAPA_DISCIPLINAS_WIKI[disciplinaId]) {
+      return MAPA_DISCIPLINAS_WIKI[disciplinaId];
+    }
+    return String(nomeDisciplina || "Matemática").replace(/\u00A0/g, " ").trim();
+  }
+
+  function renderizarPaginaDisciplinaNoContainer(container, { disciplinaId, nomeDisciplina, nomeCurto, aoIrDisciplina }) {
+    if (!container) return;
+    const palco = document.createElement("div");
+    palco.className = "wiki-embutido";
+
+    const secDisc = document.createElement("section");
+    secDisc.className = "est-secao est-secao-primeira";
+
+    const h2 = document.createElement("h2");
+    h2.className = "wiki-titulo";
+    h2.textContent = nomeCurto || nomeDisciplina || "Disciplina";
+
+    const sub = document.createElement("p");
+    sub.className = "wiki-subtitulo";
+    sub.textContent = String(nomeDisciplina || "").replace(/\u00A0/g, " ");
+
+    const btnIr = document.createElement("button");
+    btnIr.type = "button";
+    btnIr.className = "btn-acao-primaria wiki-btn-ir";
+    btnIr.dataset.wikiIrDisciplina = disciplinaId || "";
+    btnIr.textContent = `Ir para ${nomeCurto || nomeDisciplina}`;
+    btnIr.addEventListener("click", () => {
+      if (typeof aoIrDisciplina === "function") aoIrDisciplina(disciplinaId);
+    });
+
+    secDisc.append(h2);
+    if (sub.textContent && sub.textContent !== h2.textContent) secDisc.appendChild(sub);
+    secDisc.appendChild(btnIr);
+
+    const secWiki = document.createElement("section");
+    secWiki.className = "est-secao";
+    const slotWiki = document.createElement("div");
+    slotWiki.id = "wiki-conteudo-slot";
+    secWiki.appendChild(slotWiki);
+
+    palco.append(secDisc, secWiki);
+    container.replaceChildren(palco);
+
+    const termo = derivarTermoWikiDaDisciplina(disciplinaId, nomeDisciplina);
+    renderizarSecaoWiki(slotWiki, termo);
+  }
+
+  function renderizarPaginaCardNoContainer(container, { card, disciplinaId, nomeDisciplina, unidade, numeroCard, aoIrDisciplina }) {
+    if (!container || !card) return;
+    const palco = document.createElement("div");
+    palco.className = "wiki-embutido";
+
+    const secCard = document.createElement("section");
+    secCard.className = "est-secao est-secao-primeira";
+
+    const meta = document.createElement("p");
+    meta.className = "wiki-subtitulo wiki-card-ref";
+    meta.textContent = numeroCard
+      ? `${nomeDisciplina || ""} · Unid. ${unidade || card.unidade} · Card ${numeroCard}`.replace(/^\s*·\s*/, "")
+      : `${nomeDisciplina || ""} · Unidade ${unidade || card.unidade}`.replace(/^\s*·\s*/, "");
+
+    const frente = document.createElement("p");
+    frente.className = "texto-principal";
+    frente.textContent = card.frente;
+
+    const verso = document.createElement("div");
+    verso.className = "bloco-explicacao";
+    const rotResp = document.createElement("p");
+    rotResp.className = "explicacao-titulo";
+    rotResp.textContent = "RESPOSTA";
+    const txtResp = document.createElement("p");
+    txtResp.className = "explicacao-texto";
+    txtResp.textContent = card.verso;
+    verso.append(rotResp, txtResp);
+
+    secCard.append(meta, frente, verso);
+
+    if (disciplinaId) {
+      const btnIrDisc = document.createElement("button");
+      btnIrDisc.type = "button";
+      btnIrDisc.className = "btn-acao-primaria wiki-btn-ir";
+      btnIrDisc.dataset.wikiIrDisciplina = disciplinaId;
+      btnIrDisc.textContent = `Ir para ${nomeDisciplina}`;
+      btnIrDisc.addEventListener("click", () => {
+        if (typeof aoIrDisciplina === "function") aoIrDisciplina(disciplinaId);
+      });
+      secCard.appendChild(btnIrDisc);
+    }
+
+    const secWiki = document.createElement("section");
+    secWiki.className = "est-secao";
+    const slotWiki = document.createElement("div");
+    slotWiki.id = "wiki-conteudo-slot";
+    secWiki.appendChild(slotWiki);
+
+    palco.append(secCard, secWiki);
+    container.replaceChildren(palco);
+    Tutoria.renderizarMath(secCard);
+
+    const termoWiki = derivarTermoWikiDoCard(card, nomeDisciplina);
+    renderizarSecaoWiki(slotWiki, termoWiki);
+  }
+
+  function renderizarArtigoNoContainer(container, termo) {
+    if (!container) return;
+    const palco = document.createElement("div");
+    palco.className = "wiki-embutido";
+    const slotWiki = document.createElement("div");
+    slotWiki.id = "wiki-conteudo-slot";
+    palco.appendChild(slotWiki);
+    container.replaceChildren(palco);
+    renderizarSecaoWiki(slotWiki, termo);
+  }
+
   function abrirPaginaCard({ card, disciplinaId, nomeDisciplina, unidade, numeroCard }) {
     configurarTeclado();
     const ov = obterOverlay();
@@ -405,7 +533,11 @@
 
   window.TutoriaWiki = {
     derivarTermoWikiDoCard,
+    derivarTermoWikiDaDisciplina,
     buscarArtigo,
+    renderizarPaginaDisciplinaNoContainer,
+    renderizarPaginaCardNoContainer,
+    renderizarArtigoNoContainer,
     abrirPaginaCard,
     abrirArtigoDireto,
     fechar

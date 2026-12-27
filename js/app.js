@@ -15,6 +15,8 @@
     eventoInstalacao: null,
     graficoFsAberto: false,
     buscaAberta: false,
+    buscaLimite: 5,
+    buscaModoDetalhe: false,
     renderSeq: 0
   };
 
@@ -402,15 +404,108 @@
     }
   }
 
-  /* ===== Busca Inteligente (aliases, fuzzy, atalhos de card, trava de outro semestre) ===== */
+  /* ===== Busca Inteligente (aliases, fuzzy, combinações de cards, limite 5->10, Wikipédia sempre acessível) ===== */
+  function abrirDetalheNaBusca(renderFn) {
+    estado.buscaModoDetalhe = true;
+    const corpo = elOverlayBusca?.querySelector(".busca-corpo");
+    if (corpo) corpo.scrollTop = 0;
+    renderFn();
+  }
+
+  function irParaDisciplinaDaBusca(disciplinaId) {
+    fecharBusca();
+    if (disciplinaId) {
+      window.location.hash = `#disciplina/${encodeURIComponent(disciplinaId)}`;
+    }
+  }
+
+  function criarItemDisciplinaBloqueada(match) {
+    const box = document.createElement("div");
+    box.className = "est-linha-aberta busca-item busca-item-bloqueado";
+    box.dataset.buscaBloqueada = match.disc.id;
+    box.setAttribute("aria-disabled", "true");
+
+    const linha = document.createElement("div");
+    linha.className = "busca-linha-topo";
+    const nome = document.createElement("span");
+    nome.className = "busca-item-titulo";
+    nome.textContent = match.nomeCurto;
+
+    const lockBadge = document.createElement("span");
+    lockBadge.className = "pill-bloqueado";
+    lockBadge.append(Icones.criar("lock", "icone-lock-xs"));
+    const spLock = document.createElement("span");
+    spLock.textContent = `S${match.semestreId}`;
+    lockBadge.appendChild(spLock);
+
+    linha.append(nome, lockBadge);
+    const dica = document.createElement("span");
+    dica.className = "est-linha-metricas";
+    dica.textContent = `Troque o perfil para S${match.semestreId} para acessar`;
+    box.append(linha, dica);
+    return box;
+  }
+
+  function criarItemDisciplinaAtiva(match) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "est-linha-aberta busca-item";
+    btn.dataset.buscaDisciplina = match.disc.id;
+
+    const linha = document.createElement("div");
+    linha.className = "busca-linha-topo";
+    const nome = document.createElement("span");
+    nome.className = "busca-item-titulo";
+    nome.textContent = match.nomeCurto;
+
+    const sigla = document.createElement("span");
+    sigla.className = "pill-contagem-cards";
+    sigla.textContent = match.sigla;
+
+    linha.append(nome, sigla);
+    btn.appendChild(linha);
+    btn.addEventListener("click", () => {
+      if (Wiki && typeof Wiki.renderizarPaginaDisciplinaNoContainer === "function") {
+        abrirDetalheNaBusca(() => {
+          Wiki.renderizarPaginaDisciplinaNoContainer(elBuscaResultados, {
+            disciplinaId: match.disc.id,
+            nomeDisciplina: match.disc.nome,
+            nomeCurto: match.nomeCurto,
+            aoIrDisciplina: irParaDisciplinaDaBusca
+          });
+        });
+      } else {
+        irParaDisciplinaDaBusca(match.disc.id);
+      }
+    });
+    return btn;
+  }
+
+  function criarBotaoExpandirBusca(totalDisponivel, termoBruto) {
+    const btnMais = document.createElement("button");
+    btnMais.type = "button";
+    btnMais.id = "btn-busca-mais";
+    btnMais.className = "btn-acao-secundaria busca-btn-mais";
+    btnMais.dataset.buscaExpandir = "10";
+    const prox = Math.min(10, totalDisponivel);
+    btnMais.textContent = `Ver mais sugestões (${prox})`;
+    btnMais.addEventListener("click", () => {
+      estado.buscaLimite = 10;
+      executarBusca(termoBruto);
+    });
+    return btnMais;
+  }
+
   async function executarBusca(termoBruto) {
+    estado.buscaModoDetalhe = false;
     const semAtual = estado.catalogo?.[estado.semestreId];
     const queryLimpa = Tutoria.normalizarBusca(termoBruto);
+    const limiteAtual = Math.min(10, Math.max(5, estado.buscaLimite || 5));
 
     if (!queryLimpa) {
       const p = document.createElement("p");
       p.className = "est-nota-rodape";
-      p.textContent = "Tente: cal 1, c1 card 2, cal u1 crd 3 ou um conceito (ex.: limite).";
+      p.textContent = "Tente: cal card, cal 1, c1 card 2, cal u1 crd 3 ou um conceito (ex.: limite).";
       elBuscaResultados.replaceChildren(p);
       return;
     }
@@ -421,61 +516,78 @@
     const frag = document.createDocumentFragment();
     let totalSugestoes = 0;
 
-    // 1. Sugestões diretas de card (ex.: "cal 1 card 2", "cal u1 crd 3", "c1 u2 c3")
-    if (parsed.cardNum && parsed.disciplinas.length > 0) {
-      const sugestoesCard = [];
-      parsed.disciplinas.slice(0, 3).forEach((m) => {
-        if (m.bloqueada) {
-          sugestoesCard.push({ bloqueada: true, match: m, unidade: parsed.unidade, cardNum: parsed.cardNum });
-          return;
-        }
+    // 1. Modo cards/combinações ("cal card", "cal u1", "cal 1 card 2", "cal u1 crd 3", "card")
+    if (parsed.pedeCards) {
+      const matchesDisc = parsed.disciplinas.slice();
+      const bloqueadas = matchesDisc.filter((m) => m.bloqueada);
+      let ativas = matchesDisc.filter((m) => !m.bloqueada);
+
+      // Se o usuário digitou apenas "card" ou "u1" sem nome de disciplina, busca nas disciplinas do semestre ativo
+      if (matchesDisc.length === 0 && !parsed.textoLivre) {
+        ativas = (semAtual?.disciplinas || []).map((disc) => {
+          const meta = Tutoria.obterMetaDisciplina(disc.id, disc.nome);
+          return {
+            disc,
+            semestreId: estado.semestreId,
+            nomeCurto: meta.nomeCurto,
+            sigla: meta.sigla,
+            bloqueada: false,
+            score: 50
+          };
+        });
+      }
+
+      // Disciplinas correspondentes em ordem natural (ex.: Cálculo I, Cálculo II [bloqueada em S1])
+      if (matchesDisc.length > 0) {
+        const ordenadas = matchesDisc
+          .slice()
+          .sort((a, b) => a.semestreId.localeCompare(b.semestreId) || a.nomeCurto.localeCompare(b.nomeCurto, "pt-BR"));
+        const rotDisc = document.createElement("h3");
+        rotDisc.className = "titulo-popover busca-secao-rotulo";
+        rotDisc.textContent = "Disciplinas";
+        frag.appendChild(rotDisc);
+
+        ordenadas.forEach((m) => {
+          totalSugestoes += 1;
+          frag.appendChild(m.bloqueada ? criarItemDisciplinaBloqueada(m) : criarItemDisciplinaAtiva(m));
+        });
+      }
+
+      // Gera combinações possíveis de cards APENAS para as disciplinas do semestre ativo
+      const sugestoesExatas = [];
+      const sugestoesPrefixo = [];
+      const prefixoStr = parsed.cardNum ? String(parsed.cardNum) : "";
+
+      ativas.forEach((m) => {
         const porUnid = mapaCardsAtivo.get(m.disc.id) || { 1: [], 2: [], 3: [] };
         const unidadesBusca = parsed.unidade ? [parsed.unidade] : Tutoria.UNIDADES_PADRAO;
         unidadesBusca.forEach((u) => {
           const lista = porUnid[u] || [];
-          const idx = parsed.cardNum - 1;
-          if (idx >= 0 && idx < lista.length) {
-            sugestoesCard.push({ bloqueada: false, match: m, unidade: u, cardNum: parsed.cardNum, card: lista[idx] });
+          for (let i = 0; i < lista.length; i += 1) {
+            const num = i + 1;
+            const c = lista[i];
+            if (!parsed.cardNum) {
+              sugestoesExatas.push({ match: m, unidade: u, cardNum: num, card: c });
+            } else if (num === parsed.cardNum) {
+              sugestoesExatas.push({ match: m, unidade: u, cardNum: num, card: c });
+            } else if (String(num).startsWith(prefixoStr)) {
+              sugestoesPrefixo.push({ match: m, unidade: u, cardNum: num, card: c });
+            }
           }
         });
       });
 
-      if (sugestoesCard.length > 0) {
+      const todosCardsCombinados = [...sugestoesExatas, ...sugestoesPrefixo];
+
+      if (todosCardsCombinados.length > 0) {
         const rot = document.createElement("h3");
         rot.className = "titulo-popover busca-secao-rotulo";
         rot.textContent = "Cards";
         frag.appendChild(rot);
 
-        sugestoesCard.forEach((item) => {
+        const visiveis = todosCardsCombinados.slice(0, limiteAtual);
+        visiveis.forEach((item) => {
           totalSugestoes += 1;
-          if (item.bloqueada) {
-            const box = document.createElement("div");
-            box.className = "est-linha-aberta busca-item busca-item-bloqueado";
-            box.setAttribute("aria-disabled", "true");
-
-            const linha = document.createElement("div");
-            linha.className = "busca-linha-topo";
-            const titulo = document.createElement("span");
-            titulo.className = "busca-item-titulo";
-            const unidTxt = item.unidade ? ` · Unid. ${item.unidade}` : "";
-            titulo.textContent = `${item.match.nomeCurto}${unidTxt} · Card ${item.cardNum}`;
-
-            const lockBadge = document.createElement("span");
-            lockBadge.className = "pill-bloqueado";
-            lockBadge.append(Icones.criar("lock", "icone-lock-xs"));
-            const spLock = document.createElement("span");
-            spLock.textContent = `S${item.match.semestreId}`;
-            lockBadge.appendChild(spLock);
-
-            linha.append(titulo, lockBadge);
-            const dica = document.createElement("span");
-            dica.className = "est-linha-metricas";
-            dica.textContent = `Troque o perfil para S${item.match.semestreId} para acessar`;
-            box.append(linha, dica);
-            frag.appendChild(box);
-            return;
-          }
-
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "est-linha-aberta busca-item";
@@ -491,16 +603,19 @@
 
           btn.append(titulo, frente);
           btn.addEventListener("click", () => {
-            fecharBusca();
-            if (Wiki) {
-              Wiki.abrirPaginaCard({
-                card: item.card,
-                disciplinaId: item.match.disc.id,
-                nomeDisciplina: item.match.nomeCurto,
-                unidade: item.unidade,
-                numeroCard: item.cardNum
+            if (Wiki && typeof Wiki.renderizarPaginaCardNoContainer === "function") {
+              abrirDetalheNaBusca(() => {
+                Wiki.renderizarPaginaCardNoContainer(elBuscaResultados, {
+                  card: item.card,
+                  disciplinaId: item.match.disc.id,
+                  nomeDisciplina: item.match.nomeCurto,
+                  unidade: item.unidade,
+                  numeroCard: item.cardNum,
+                  aoIrDisciplina: irParaDisciplinaDaBusca
+                });
               });
             } else {
+              fecharBusca();
               Sessao.abrirPreviewCard({
                 card: item.card,
                 disciplinaId: item.match.disc.id,
@@ -510,73 +625,33 @@
           });
           frag.appendChild(btn);
         });
+
+        if (todosCardsCombinados.length > limiteAtual && limiteAtual < 10) {
+          frag.appendChild(criarBotaoExpandirBusca(todosCardsCombinados.length, termoBruto));
+        }
+      } else if (bloqueadas.length > 0 && ativas.length === 0) {
+        // Disciplina somente de outro semestre: já foi exibida bloqueada acima, sem listar cards
       }
     }
 
-    // 2. Sugestões de disciplina (usando nome curto corrigido + trava para outro semestre)
-    if (parsed.disciplinas.length > 0 && !parsed.cardNum) {
+    // 2. Sugestões de disciplina quando NÃO está no modo cards
+    if (parsed.disciplinas.length > 0 && !parsed.pedeCards) {
+      const ordenadas = parsed.disciplinas
+        .slice()
+        .sort((a, b) => a.semestreId.localeCompare(b.semestreId) || a.nomeCurto.localeCompare(b.nomeCurto, "pt-BR"));
       const rot = document.createElement("h3");
       rot.className = "titulo-popover busca-secao-rotulo";
       rot.textContent = "Disciplinas";
       frag.appendChild(rot);
 
-      parsed.disciplinas.forEach((m) => {
+      ordenadas.slice(0, limiteAtual).forEach((m) => {
         totalSugestoes += 1;
-        if (m.bloqueada) {
-          const box = document.createElement("div");
-          box.className = "est-linha-aberta busca-item busca-item-bloqueado";
-          box.dataset.buscaBloqueada = m.disc.id;
-          box.setAttribute("aria-disabled", "true");
-
-          const linha = document.createElement("div");
-          linha.className = "busca-linha-topo";
-          const nome = document.createElement("span");
-          nome.className = "busca-item-titulo";
-          nome.textContent = m.nomeCurto;
-
-          const lockBadge = document.createElement("span");
-          lockBadge.className = "pill-bloqueado";
-          lockBadge.append(Icones.criar("lock", "icone-lock-xs"));
-          const spLock = document.createElement("span");
-          spLock.textContent = `S${m.semestreId}`;
-          lockBadge.appendChild(spLock);
-
-          linha.append(nome, lockBadge);
-          const dica = document.createElement("span");
-          dica.className = "est-linha-metricas";
-          dica.textContent = `Troque o perfil para S${m.semestreId} para acessar`;
-          box.append(linha, dica);
-          frag.appendChild(box);
-          return;
-        }
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "est-linha-aberta busca-item";
-        btn.dataset.buscaDisciplina = m.disc.id;
-
-        const linha = document.createElement("div");
-        linha.className = "busca-linha-topo";
-        const nome = document.createElement("span");
-        nome.className = "busca-item-titulo";
-        nome.textContent = m.nomeCurto;
-
-        const sigla = document.createElement("span");
-        sigla.className = "pill-contagem-cards";
-        sigla.textContent = m.sigla;
-
-        linha.append(nome, sigla);
-        btn.appendChild(linha);
-        btn.addEventListener("click", () => {
-          fecharBusca();
-          window.location.hash = `#disciplina/${encodeURIComponent(m.disc.id)}`;
-        });
-        frag.appendChild(btn);
+        frag.appendChild(m.bloqueada ? criarItemDisciplinaBloqueada(m) : criarItemDisciplinaAtiva(m));
       });
     }
 
-    // 3. Busca textual livre em cards do semestre ativo (quando usuário busca conceito, ex.: "limite")
-    if (!parsed.cardNum && queryLimpa.length >= 2) {
+    // 3. Busca textual livre em cards do semestre ativo (ex.: "limite", "derivada")
+    if (!parsed.pedeCards && queryLimpa.length >= 2) {
       const disciplinasAtivas = semAtual?.disciplinas || [];
       const cardsEncontrados = [];
 
@@ -586,16 +661,16 @@
         for (const u of Tutoria.UNIDADES_PADRAO) {
           const lista = porUnid[u] || [];
           for (let i = 0; i < lista.length; i += 1) {
-            if (cardsEncontrados.length >= 20) break;
+            if (cardsEncontrados.length >= 12) break;
             const c = lista[i];
             const texto = Tutoria.normalizarBusca(`${c.id} ${c.frente} ${c.verso}`);
             if (texto.includes(queryLimpa)) {
               cardsEncontrados.push({ card: c, disc: d, nomeCurto: meta.nomeCurto, num: i + 1 });
             }
           }
-          if (cardsEncontrados.length >= 20) break;
+          if (cardsEncontrados.length >= 12) break;
         }
-        if (cardsEncontrados.length >= 20) break;
+        if (cardsEncontrados.length >= 12) break;
       }
 
       if (cardsEncontrados.length > 0) {
@@ -604,11 +679,12 @@
         rot.textContent = "Cards";
         frag.appendChild(rot);
 
-        cardsEncontrados.forEach(({ card, disc, nomeCurto, num }) => {
+        cardsEncontrados.slice(0, limiteAtual).forEach(({ card, disc, nomeCurto, num }) => {
           totalSugestoes += 1;
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = "est-linha-aberta busca-item";
+          btn.dataset.buscaCardSugestao = card.id;
 
           const metaTxt = document.createElement("span");
           metaTxt.className = "est-linha-metricas";
@@ -620,16 +696,19 @@
 
           btn.append(metaTxt, frente);
           btn.addEventListener("click", () => {
-            fecharBusca();
-            if (Wiki) {
-              Wiki.abrirPaginaCard({
-                card,
-                disciplinaId: disc.id,
-                nomeDisciplina: nomeCurto,
-                unidade: card.unidade,
-                numeroCard: num
+            if (Wiki && typeof Wiki.renderizarPaginaCardNoContainer === "function") {
+              abrirDetalheNaBusca(() => {
+                Wiki.renderizarPaginaCardNoContainer(elBuscaResultados, {
+                  card,
+                  disciplinaId: disc.id,
+                  nomeDisciplina: nomeCurto,
+                  unidade: card.unidade,
+                  numeroCard: num,
+                  aoIrDisciplina: irParaDisciplinaDaBusca
+                });
               });
             } else {
+              fecharBusca();
               Sessao.abrirPreviewCard({
                 card,
                 disciplinaId: disc.id,
@@ -639,12 +718,16 @@
           });
           frag.appendChild(btn);
         });
+
+        if (cardsEncontrados.length > limiteAtual && limiteAtual < 10) {
+          frag.appendChild(criarBotaoExpandirBusca(cardsEncontrados.length, termoBruto));
+        }
       }
     }
 
-    // 4. Busca direta na Wikipédia (pt) dentro do app
+    // 4. Busca direta na Wikipédia (pt) dentro da própria aba de busca
     const temApenasBloqueada = parsed.disciplinas.length > 0 && parsed.disciplinas.every((m) => m.bloqueada);
-    if (Wiki && !parsed.cardNum && !temApenasBloqueada && queryLimpa.length >= 2) {
+    if (Wiki && !parsed.pedeCards && !temApenasBloqueada && queryLimpa.length >= 2) {
       const rotW = document.createElement("h3");
       rotW.className = "titulo-popover busca-secao-rotulo";
       rotW.textContent = "Wikipédia";
@@ -669,8 +752,9 @@
       linhaW.appendChild(esqW);
       btnWiki.appendChild(linhaW);
       btnWiki.addEventListener("click", () => {
-        fecharBusca();
-        Wiki.abrirArtigoDireto(termoBruto.trim());
+        abrirDetalheNaBusca(() => {
+          Wiki.renderizarArtigoNoContainer(elBuscaResultados, termoBruto.trim());
+        });
       });
       frag.appendChild(btnWiki);
       totalSugestoes += 1;
@@ -692,6 +776,8 @@
     fecharMenuSemestre();
     fecharMenuStreak();
     estado.buscaAberta = true;
+    estado.buscaLimite = 5;
+    estado.buscaModoDetalhe = false;
     elOverlayBusca.hidden = false;
     document.body.classList.add("cards-tela-cheia-ativa");
     elInputBusca.value = "";
@@ -703,14 +789,28 @@
   function fecharBusca() {
     if (!estado.buscaAberta) return;
     estado.buscaAberta = false;
+    estado.buscaModoDetalhe = false;
+    estado.buscaLimite = 5;
     elOverlayBusca.hidden = true;
     document.body.classList.remove("cards-tela-cheia-ativa");
   }
 
+  function voltarOuFecharBusca() {
+    if (estado.buscaModoDetalhe) {
+      estado.buscaModoDetalhe = false;
+      executarBusca(elInputBusca.value);
+      return;
+    }
+    fecharBusca();
+  }
+
   function configurarBuscaEOverlays() {
     elBtnAbrirBusca.addEventListener("click", abrirBusca);
-    elBtnFecharBusca.addEventListener("click", fecharBusca);
-    elInputBusca.addEventListener("input", () => executarBusca(elInputBusca.value));
+    elBtnFecharBusca.addEventListener("click", voltarOuFecharBusca);
+    elInputBusca.addEventListener("input", () => {
+      estado.buscaLimite = 5;
+      executarBusca(elInputBusca.value);
+    });
     elBtnFecharGraficoFs.addEventListener("click", fecharGraficoFullscreen);
 
     window.addEventListener("keydown", (evento) => {
@@ -724,7 +824,7 @@
         fecharGraficoFullscreen();
       } else if (estado.buscaAberta) {
         evento.preventDefault();
-        fecharBusca();
+        voltarOuFecharBusca();
       } else if (!elMenuStreak.hidden) {
         evento.preventDefault();
         fecharMenuStreak();
