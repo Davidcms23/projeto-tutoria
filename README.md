@@ -5,7 +5,7 @@ O **Tutoria** funciona como um aplicativo instalável (PWA): depois de instalado
 ## Android (Google Chrome)
 
 1. Abra o site do **Tutoria** no Google Chrome.
-2. Na tela inicial, toque no botão **Instalar aplicativo** logo abaixo dos semestres.
+2. Toque no ícone do semestre (`S1` ou `S2`, no canto superior direito) e escolha **Instalar aplicativo**.
    - Se o botão não aparecer, toque no menu **⋮** (canto superior direito) e escolha **Instalar aplicativo** ou **Adicionar à tela inicial**.
 3. Confirme tocando em **Instalar**.
 4. Pronto: o ícone do **Tutoria** aparecerá junto aos seus aplicativos.

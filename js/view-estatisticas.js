@@ -1,0 +1,665 @@
+(function () {
+  const Tutoria = window.Tutoria;
+  const FSRS = window.TutoriaFSRS;
+  const Banco = window.TutoriaBanco;
+  const Icones = window.TutoriaIcones;
+  const SVG_NS = "http://www.w3.org/2000/svg";
+
+  function criarSvg(tag, attrs = {}, texto = null) {
+    const el = document.createElementNS(SVG_NS, tag);
+    Object.keys(attrs).forEach((k) => el.setAttribute(k, String(attrs[k])));
+    if (texto !== null) el.textContent = texto;
+    return el;
+  }
+
+  function criarKpi(rotulo, valor) {
+    const item = document.createElement("div");
+    item.className = "kpi-limpo";
+    const v = document.createElement("p");
+    v.className = "kpi-valor";
+    v.textContent = valor;
+    const r = document.createElement("p");
+    r.className = "kpi-rotulo";
+    r.textContent = rotulo;
+    item.append(v, r);
+    return item;
+  }
+
+  function formatarDataCurta(ms) {
+    if (!ms) return "—";
+    const d = new Date(ms);
+    const dia = String(d.getDate()).padStart(2, "0");
+    const mes = String(d.getMonth() + 1).padStart(2, "0");
+    return `${dia}/${mes}`;
+  }
+
+  function inicioDoDiaMs(ms) {
+    const d = new Date(ms);
+    d.setHours(0, 0, 0, 0);
+    return d.getTime();
+  }
+
+  async function renderizar(container, ctx, disciplinaInicialId) {
+    const { semestreId, catalogo, obterCardsSemestre, abrirGraficoFullscreen, registrarUltimaDisciplina } = ctx;
+    const semestre = catalogo[semestreId];
+    const disciplinas = semestre?.disciplinas || [];
+
+    const escopoInicial = disciplinas.some((d) => d.id === disciplinaInicialId)
+      ? disciplinaInicialId
+      : "__semestre__";
+
+    if (escopoInicial !== "__semestre__") {
+      registrarUltimaDisciplina(escopoInicial);
+    }
+    document.title = "Estatísticas & FSRS — Tutoria";
+
+    const estado = {
+      escopoId: escopoInicial, // "__semestre__" | disciplinaId
+      cardsEscopo: [],
+      mapaFsrs: {},
+      revlog: [],
+      cardSelecionadoId: "__media__"
+    };
+
+    const wrap = document.createElement("div");
+    wrap.className = "view-fade";
+
+    const intro = document.createElement("section");
+    intro.className = "intro intro-compacta";
+
+    const h1 = document.createElement("h1");
+    h1.textContent = "Estatísticas & FSRS";
+
+    const selectEscopo = document.createElement("select");
+    selectEscopo.id = "seletor-escopo-est";
+    selectEscopo.className = "campo-baralho seletor-escopo-topo";
+    selectEscopo.setAttribute("aria-label", "Selecionar escopo das estatísticas");
+
+    const optSem = document.createElement("option");
+    optSem.value = "__semestre__";
+    optSem.textContent = `${semestre ? semestre.titulo : "Semestre"} (todas as disciplinas)`;
+    selectEscopo.appendChild(optSem);
+
+    disciplinas.forEach((d) => {
+      const opt = document.createElement("option");
+      opt.value = d.id;
+      opt.textContent = d.nome;
+      selectEscopo.appendChild(opt);
+    });
+    selectEscopo.value = estado.escopoId;
+
+    intro.append(h1, selectEscopo);
+
+    const doc = document.createElement("div");
+    doc.className = "est-documento";
+
+    // 1. Domínio e Retenção
+    const secDom = document.createElement("section");
+    secDom.className = "est-secao est-secao-primeira";
+    const rotDom = document.createElement("p");
+    rotDom.className = "rotulo-secao";
+    rotDom.textContent = "DOMÍNIO E RETENÇÃO";
+    const elBarraGeral = document.createElement("div");
+    const elKpis = document.createElement("div");
+    elKpis.id = "est-kpis";
+    elKpis.className = "grade-kpis-aberta";
+    const elPersistencia = document.createElement("p");
+    elPersistencia.className = "est-nota-rodape";
+    secDom.append(rotDom, elBarraGeral, elKpis, elPersistencia);
+
+    // 2. Previsão 14 dias
+    const secPrev = document.createElement("section");
+    secPrev.className = "est-secao";
+    const topoPrev = document.createElement("div");
+    topoPrev.className = "est-secao-topo";
+    const rotPrev = document.createElement("p");
+    rotPrev.className = "rotulo-secao";
+    rotPrev.textContent = "PREVISÃO DE REVISÕES (14 DIAS)";
+    const btnFsPrev = document.createElement("button");
+    btnFsPrev.type = "button";
+    btnFsPrev.className = "btn-tela-cheia";
+    btnFsPrev.dataset.graficoFs = "previsao";
+    btnFsPrev.setAttribute("aria-label", "Ampliar gráfico de previsão");
+    btnFsPrev.appendChild(Icones.criar("maximize", "icone-tela-cheia"));
+    topoPrev.append(rotPrev, btnFsPrev);
+    const elPrevisaoResumo = document.createElement("p");
+    elPrevisaoResumo.className = "est-descricao";
+    const elGraficoPrevisao = document.createElement("div");
+    elGraficoPrevisao.id = "grafico-previsao";
+    elGraficoPrevisao.className = "est-grafico-wrap";
+    secPrev.append(topoPrev, elPrevisaoResumo, elGraficoPrevisao);
+
+    // 3. Curva FSRS-5
+    const secCurva = document.createElement("section");
+    secCurva.className = "est-secao";
+    const topoCurva = document.createElement("div");
+    topoCurva.className = "est-secao-topo";
+    const rotCurva = document.createElement("p");
+    rotCurva.className = "rotulo-secao";
+    rotCurva.textContent = "MODELO FSRS-5 · CURVA DE ESQUECIMENTO";
+    const btnFsCurva = document.createElement("button");
+    btnFsCurva.type = "button";
+    btnFsCurva.className = "btn-tela-cheia";
+    btnFsCurva.dataset.graficoFs = "curva";
+    btnFsCurva.setAttribute("aria-label", "Ampliar curva de esquecimento");
+    btnFsCurva.appendChild(Icones.criar("maximize", "icone-tela-cheia"));
+    topoCurva.append(rotCurva, btnFsCurva);
+
+    const elFormula = document.createElement("p");
+    elFormula.className = "est-formula";
+    elFormula.textContent = "$$R(t) = \\left(1 + \\frac{19}{81}\\cdot\\frac{t}{S}\\right)^{-0.5}$$";
+
+    const elMetricasFsrs = document.createElement("div");
+    elMetricasFsrs.className = "grade-kpis-aberta grade-kpis-3";
+
+    const lblCurva = document.createElement("label");
+    lblCurva.className = "campo-rotulo est-seletor-rotulo";
+    lblCurva.htmlFor = "seletor-card-curva";
+    lblCurva.textContent = "Inspecionar curva de retenção";
+
+    const elSeletorCurva = document.createElement("select");
+    elSeletorCurva.id = "seletor-card-curva";
+    elSeletorCurva.className = "campo-baralho est-select";
+
+    const elGraficoCurva = document.createElement("div");
+    elGraficoCurva.id = "grafico-curva";
+    elGraficoCurva.className = "est-grafico-wrap";
+
+    const elTabelaCards = document.createElement("div");
+    elTabelaCards.id = "tabela-cards-fsrs";
+    elTabelaCards.className = "est-lista-cards";
+
+    secCurva.append(topoCurva, elFormula, elMetricasFsrs, lblCurva, elSeletorCurva, elGraficoCurva, elTabelaCards);
+
+    // 4. Fixação 28 dias
+    const secFix = document.createElement("section");
+    secFix.className = "est-secao";
+    const topoFix = document.createElement("div");
+    topoFix.className = "est-secao-topo";
+    const rotFix = document.createElement("p");
+    rotFix.className = "rotulo-secao";
+    rotFix.textContent = "FIXAÇÃO E CONSTÂNCIA (28 DIAS)";
+    const btnFsFix = document.createElement("button");
+    btnFsFix.type = "button";
+    btnFsFix.className = "btn-tela-cheia";
+    btnFsFix.dataset.graficoFs = "fixacao";
+    btnFsFix.setAttribute("aria-label", "Ampliar gráfico de fixação");
+    btnFsFix.appendChild(Icones.criar("maximize", "icone-tela-cheia"));
+    topoFix.append(rotFix, btnFsFix);
+    const elFixacaoResumo = document.createElement("p");
+    elFixacaoResumo.className = "est-descricao";
+    const elGraficoFixacao = document.createElement("div");
+    elGraficoFixacao.id = "grafico-fixacao";
+    elGraficoFixacao.className = "est-grafico-wrap";
+    secFix.append(topoFix, elFixacaoResumo, elGraficoFixacao);
+
+    // 5. Backup local
+    const secBackup = document.createElement("section");
+    secBackup.className = "est-secao";
+    const rotBk = document.createElement("p");
+    rotBk.className = "rotulo-secao";
+    rotBk.textContent = "BACKUP LOCAL (.JSON)";
+    const descBk = document.createElement("p");
+    descBk.className = "est-descricao";
+    descBk.textContent = "Exporte ou restaure seu histórico FSRS, metas e quizzes em .json.";
+    const elUltimoBackup = document.createElement("p");
+    elUltimoBackup.className = "est-nota-rodape";
+
+    const acoesBk = document.createElement("div");
+    acoesBk.className = "acoes-backup";
+    const btnExp = document.createElement("button");
+    btnExp.type = "button";
+    btnExp.id = "btn-exportar-backup";
+    btnExp.className = "btn-acao-primaria btn-com-icone";
+    btnExp.append(Icones.criar("download", "icone-ui-sm"));
+    const spExp = document.createElement("span");
+    spExp.textContent = "Exportar backup";
+    btnExp.appendChild(spExp);
+
+    const btnImp = document.createElement("button");
+    btnImp.type = "button";
+    btnImp.id = "btn-importar-backup";
+    btnImp.className = "btn-acao-secundaria btn-com-icone";
+    btnImp.append(Icones.criar("upload", "icone-ui-sm"));
+    const spImp = document.createElement("span");
+    spImp.textContent = "Importar backup";
+    btnImp.appendChild(spImp);
+
+    const inputImp = document.createElement("input");
+    inputImp.type = "file";
+    inputImp.accept = "application/json,.json";
+    inputImp.hidden = true;
+
+    const elStatusBackup = document.createElement("p");
+    elStatusBackup.className = "status-anki";
+    elStatusBackup.setAttribute("aria-live", "polite");
+
+    acoesBk.append(btnExp, btnImp, inputImp);
+    secBackup.append(rotBk, descBk, elUltimoBackup, acoesBk, elStatusBackup);
+
+    // 6. Reset FSRS
+    const secReset = document.createElement("section");
+    secReset.className = "est-secao";
+    const rotReset = document.createElement("p");
+    rotReset.className = "rotulo-secao";
+    rotReset.textContent = "RESETAR CÁLCULOS FSRS";
+    const descReset = document.createElement("p");
+    descReset.className = "est-descricao";
+    descReset.textContent = "Zera estabilidade, dificuldade e histórico FSRS do escopo atual. Quizzes e metas são mantidos.";
+
+    const acoesResetIni = document.createElement("div");
+    acoesResetIni.id = "acoes-reset-inicial";
+    const btnPedirReset = document.createElement("button");
+    btnPedirReset.type = "button";
+    btnPedirReset.id = "btn-pedir-reset-fsrs";
+    btnPedirReset.className = "btn-acao-secundaria btn-com-icone";
+    btnPedirReset.append(Icones.criar("rotate-ccw", "icone-ui-sm"));
+    const spReset = document.createElement("span");
+    spReset.textContent = "Resetar cálculos FSRS";
+    btnPedirReset.appendChild(spReset);
+    acoesResetIni.appendChild(btnPedirReset);
+
+    const acoesResetConf = document.createElement("div");
+    acoesResetConf.id = "acoes-reset-confirmar";
+    acoesResetConf.className = "acoes-reset-confirmar";
+    acoesResetConf.hidden = true;
+    const txtConf = document.createElement("p");
+    txtConf.className = "est-nota-rodape";
+    const btnsConf = document.createElement("div");
+    btnsConf.className = "acoes-backup";
+    const btnConfReset = document.createElement("button");
+    btnConfReset.type = "button";
+    btnConfReset.id = "btn-confirmar-reset-fsrs";
+    btnConfReset.className = "btn-acao-primaria";
+    btnConfReset.textContent = "Confirmar reset";
+    const btnCancReset = document.createElement("button");
+    btnCancReset.type = "button";
+    btnCancReset.id = "btn-cancelar-reset-fsrs";
+    btnCancReset.className = "btn-acao-secundaria";
+    btnCancReset.textContent = "Cancelar";
+    btnsConf.append(btnConfReset, btnCancReset);
+    acoesResetConf.append(txtConf, btnsConf);
+
+    const elStatusReset = document.createElement("p");
+    elStatusReset.id = "status-reset";
+    elStatusReset.className = "status-anki";
+    elStatusReset.setAttribute("aria-live", "polite");
+
+    secReset.append(rotReset, descReset, acoesResetIni, acoesResetConf, elStatusReset);
+
+    doc.append(secDom, secPrev, secCurva, secFix, secBackup, secReset);
+    wrap.append(intro, doc);
+    container.replaceChildren(wrap);
+
+    function fecharConfirmacao() {
+      acoesResetConf.hidden = true;
+      acoesResetIni.hidden = false;
+    }
+
+    async function recarregarTudo() {
+      const [mapaCardsSem, mapaFsrs, revlogTodos, persistInfo, ultimoBackup] = await Promise.all([
+        obterCardsSemestre(semestreId),
+        Banco.obterMapaCards(),
+        Banco.listarRevlog(),
+        Banco.obterStatusPersistencia(),
+        Banco.obterMeta("ultimo_backup")
+      ]);
+      if (!container.contains(wrap)) return;
+
+      const cardsEscopo = [];
+      const listaDisc = estado.escopoId === "__semestre__"
+        ? disciplinas
+        : disciplinas.filter((d) => d.id === estado.escopoId);
+
+      listaDisc.forEach((d) => {
+        const porUnid = mapaCardsSem.get(d.id) || { 1: [], 2: [], 3: [] };
+        Tutoria.UNIDADES_PADRAO.forEach((u) => {
+          (porUnid[u] || []).forEach((c) => cardsEscopo.push({ ...c, disciplinaId: d.id }));
+        });
+      });
+
+      estado.cardsEscopo = cardsEscopo;
+      estado.mapaFsrs = mapaFsrs;
+      const idsEscopo = new Set(cardsEscopo.map((c) => c.id));
+      estado.revlog = revlogTodos.filter((l) => idsEscopo.has(l.cardId) || (estado.escopoId !== "__semestre__" && l.disciplinaId === estado.escopoId));
+
+      renderizarResumo(persistInfo);
+      renderizarPrevisao14Dias();
+      renderizarModeloECurva();
+      renderizarFixacao28Dias();
+      renderizarInfoBackup(ultimoBackup);
+      Tutoria.renderizarMath(elFormula);
+    }
+
+    function renderizarResumo(persistInfo) {
+      const prog = Tutoria.calcularProgressoFSRSLista(estado.cardsEscopo, estado.mapaFsrs);
+      elBarraGeral.replaceChildren(
+        Tutoria.criarBarraProgressoDupla({
+          rotulo: "Domínio de memória",
+          ...prog,
+          compacta: false,
+          mostrarLegenda: true
+        })
+      );
+      const totalRev = estado.revlog.length;
+      const acertosRev = estado.revlog.filter((l) => l.rating >= 2).length;
+      const retTexto = totalRev > 0 ? `${Math.round((acertosRev / totalRev) * 100)}%` : "—";
+      elKpis.replaceChildren(
+        criarKpi("Consolidados (S ≥ 21d)", String(prog.consolidados)),
+        criarKpi("Aprendendo", String(prog.aprendendo)),
+        criarKpi("Novos", String(prog.novos)),
+        criarKpi("Retenção real", retTexto)
+      );
+      if (!persistInfo.suportado) elPersistencia.textContent = "Dados locais (IndexedDB).";
+      else if (persistInfo.persistente) elPersistencia.textContent = "IndexedDB com persistência protegida ativa.";
+      else elPersistencia.textContent = "Dados locais (IndexedDB) · recomenda-se backup .json periódico.";
+    }
+
+    function renderizarPrevisao14Dias() {
+      const hojeInicio = inicioDoDiaMs(Date.now());
+      const contagens = new Array(14).fill(0);
+      estado.cardsEscopo.forEach((card) => {
+        const st = estado.mapaFsrs[card.id];
+        if (!st || st.state === "new" || typeof st.due !== "number") return;
+        const diff = Math.floor((inicioDoDiaMs(st.due) - hojeInicio) / FSRS.MS_POR_DIA);
+        if (diff <= 0) contagens[0] += 1;
+        else if (diff < 14) contagens[diff] += 1;
+      });
+      const total14 = contagens.reduce((a, b) => a + b, 0);
+      elPrevisaoResumo.textContent = total14 > 0
+        ? `${contagens[0]} pendente(s) hoje · ${total14} nos próximos 14 dias.`
+        : "Sem revisões previstas nos próximos 14 dias.";
+
+      const largura = 560, altura = 190, padL = 24, padR = 14, padT = 24, padB = 30;
+      const areaW = largura - padL - padR, areaH = altura - padT - padB;
+      const maxVal = Math.max(1, ...contagens);
+      const passo = areaW / 14, barW = Math.max(12, passo * 0.6);
+
+      const svg = criarSvg("svg", { class: "est-svg", viewBox: `0 0 ${largura} ${altura}`, role: "img", "aria-label": "Revisões previstas nos próximos 14 dias" });
+      svg.appendChild(criarSvg("line", { x1: padL, y1: padT + areaH, x2: largura - padR, y2: padT + areaH, class: "svg-eixo" }));
+      svg.appendChild(criarSvg("line", { x1: padL, y1: padT + areaH / 2, x2: largura - padR, y2: padT + areaH / 2, class: "svg-grade" }));
+
+      contagens.forEach((qtd, i) => {
+        const x = padL + i * passo + (passo - barW) / 2;
+        const h = qtd > 0 ? Math.max(4, (qtd / maxVal) * areaH) : 2;
+        const y = padT + areaH - h;
+        svg.appendChild(criarSvg("rect", { x: x.toFixed(1), y: y.toFixed(1), width: barW.toFixed(1), height: h.toFixed(1), rx: 2, class: qtd > 0 ? "svg-barra" : "svg-barra-vazia" }));
+        if (qtd > 0) svg.appendChild(criarSvg("text", { x: (x + barW / 2).toFixed(1), y: (y - 6).toFixed(1), "text-anchor": "middle", class: "svg-valor" }, String(qtd)));
+        if (i === 0 || i === 3 || i === 6 || i === 9 || i === 13) {
+          svg.appendChild(criarSvg("text", { x: (x + barW / 2).toFixed(1), y: altura - 8, "text-anchor": "middle", class: "svg-rotulo" }, i === 0 ? "Hoje" : `+${i}d`));
+        }
+      });
+      elGraficoPrevisao.replaceChildren(svg);
+    }
+
+    function renderizarModeloECurva() {
+      const agora = Date.now();
+      const estudados = estado.cardsEscopo
+        .map((card) => ({ card, st: estado.mapaFsrs[card.id] }))
+        .filter(({ st }) => st && st.state !== "new" && st.stability > 0);
+
+      let mediaS = 0, mediaD = 0, mediaR = 0;
+      if (estudados.length > 0) {
+        mediaS = estudados.reduce((a, x) => a + x.st.stability, 0) / estudados.length;
+        mediaD = estudados.reduce((a, x) => a + (x.st.difficulty || 5), 0) / estudados.length;
+        mediaR = estudados.reduce((a, x) => a + (FSRS.calcularRetentividade(x.st, agora) || 0), 0) / estudados.length;
+      }
+
+      elMetricasFsrs.replaceChildren(
+        criarKpi("Estab. (S)", estudados.length > 0 ? `${mediaS.toFixed(1)}d` : "—"),
+        criarKpi("Dific. (D)", estudados.length > 0 ? mediaD.toFixed(1) : "—"),
+        criarKpi("Retenção (R)", estudados.length > 0 ? `${Math.round(mediaR * 100)}%` : "—")
+      );
+
+      const optMedia = document.createElement("option");
+      optMedia.value = "__media__";
+      optMedia.textContent = estudados.length > 0 ? `Média do escopo (S = ${mediaS.toFixed(1)}d)` : "Exemplo FSRS inicial (S = 3.2d)";
+      const opcoes = [optMedia];
+      estudados.slice(0, 40).forEach(({ card, st }) => {
+        const opt = document.createElement("option");
+        opt.value = card.id;
+        opt.textContent = `${card.id} · S=${st.stability.toFixed(1)}d · ${(card.frente || card.id).slice(0, 40)}`;
+        opcoes.push(opt);
+      });
+      if (!opcoes.some((o) => o.value === estado.cardSelecionadoId)) estado.cardSelecionadoId = "__media__";
+      elSeletorCurva.replaceChildren(...opcoes);
+      elSeletorCurva.value = estado.cardSelecionadoId;
+
+      desenharCurva(estudados, mediaS, agora);
+      renderizarTabela(estudados, agora);
+    }
+
+    function desenharCurva(estudados, mediaS, agora) {
+      let sAlvo = estudados.length > 0 ? mediaS : 3.173;
+      let diasDecorridosPonto = null;
+      if (estado.cardSelecionadoId !== "__media__") {
+        const enc = estudados.find((x) => x.card.id === estado.cardSelecionadoId);
+        if (enc) {
+          sAlvo = enc.st.stability;
+          if (enc.st.lastReview) diasDecorridosPonto = Math.max(0, (agora - enc.st.lastReview) / FSRS.MS_POR_DIA);
+        }
+      }
+
+      const diasMax = Math.max(30, Math.min(180, Math.ceil(sAlvo * 1.5)));
+      const serie = FSRS.gerarCurvaEsquecimento(sAlvo, diasMax, 41);
+      const largura = 560, altura = 210, padL = 38, padR = 16, padT = 20, padB = 30;
+      const areaW = largura - padL - padR, areaH = altura - padT - padB;
+      const mapX = (dia) => padL + (dia / diasMax) * areaW;
+      const mapY = (r) => padT + (1 - r) * areaH;
+
+      const svg = criarSvg("svg", { class: "est-svg", viewBox: `0 0 ${largura} ${altura}`, role: "img", "aria-label": `Curva de esquecimento FSRS (S = ${sAlvo.toFixed(1)}d)` });
+      [1, 0.5, 0].forEach((nivel) => {
+        const y = mapY(nivel);
+        svg.appendChild(criarSvg("line", { x1: padL, y1: y.toFixed(1), x2: largura - padR, y2: y.toFixed(1), class: nivel === 0 ? "svg-eixo" : "svg-grade" }));
+        svg.appendChild(criarSvg("text", { x: padL - 6, y: (y + 3).toFixed(1), "text-anchor": "end", class: "svg-rotulo" }, `${Math.round(nivel * 100)}%`));
+      });
+      const y90 = mapY(0.9);
+      svg.appendChild(criarSvg("line", { x1: padL, y1: y90.toFixed(1), x2: largura - padR, y2: y90.toFixed(1), class: "svg-meta-90" }));
+      svg.appendChild(criarSvg("text", { x: largura - padR, y: (y90 - 5).toFixed(1), "text-anchor": "end", class: "svg-rotulo" }, "meta 90%"));
+
+      const pts = serie.map((p) => `${mapX(p.dia).toFixed(1)},${mapY(p.retentividade).toFixed(1)}`).join(" ");
+      svg.appendChild(criarSvg("polyline", { points: pts, fill: "none", class: "svg-curva" }));
+      if (sAlvo <= diasMax) svg.appendChild(criarSvg("circle", { cx: mapX(sAlvo).toFixed(1), cy: mapY(0.9).toFixed(1), r: 3.8, class: "svg-ponto-meta" }));
+      if (diasDecorridosPonto !== null && diasDecorridosPonto <= diasMax) {
+        const rHoje = Math.pow(1 + (FSRS.FATOR * diasDecorridosPonto) / sAlvo, FSRS.DECAIMENTO);
+        svg.appendChild(criarSvg("circle", { cx: mapX(diasDecorridosPonto).toFixed(1), cy: mapY(rHoje).toFixed(1), r: 4.8, class: "svg-ponto-atual" }));
+      }
+      [0, Math.round(diasMax / 2), diasMax].forEach((dia) => {
+        svg.appendChild(criarSvg("text", { x: mapX(dia).toFixed(1), y: altura - 8, "text-anchor": "middle", class: "svg-rotulo" }, `${dia}d`));
+      });
+      elGraficoCurva.replaceChildren(svg);
+    }
+
+    function renderizarTabela(estudados, agora) {
+      if (estudados.length === 0) {
+        const p = document.createElement("p");
+        p.className = "est-nota-rodape";
+        p.textContent = "Nenhum card avaliado ainda.";
+        elTabelaCards.replaceChildren(p);
+        return;
+      }
+      const lista = document.createElement("div");
+      lista.className = "est-tabela-aberta";
+      estudados.slice().sort((a, b) => (a.st.due || 0) - (b.st.due || 0)).slice(0, 20).forEach(({ card, st }) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = estado.cardSelecionadoId === card.id ? "est-linha-aberta ativo" : "est-linha-aberta";
+        const nivel = FSRS.classificarDominio(st);
+        const rHoje = FSRS.calcularRetentividade(st, agora);
+        const rPct = rHoje === null ? "—" : `${Math.round(rHoje * 100)}%`;
+
+        const topo = document.createElement("div");
+        topo.className = "est-linha-topo";
+        const idEl = document.createElement("span");
+        idEl.className = "est-linha-id";
+        idEl.textContent = `${card.id} · Unid. ${card.unidade}`;
+        const selo = document.createElement("span");
+        selo.className = nivel === "consolidado" ? "selo-status selo-consolidado" : "selo-status";
+        selo.textContent = nivel === "consolidado" ? "CONSOLIDADO" : "APRENDENDO";
+        topo.append(idEl, selo);
+
+        const dados = document.createElement("p");
+        dados.className = "est-linha-metricas";
+        dados.textContent = `S ${st.stability.toFixed(1)}d · D ${st.difficulty.toFixed(1)} · R ${rPct} · Próx. ${formatarDataCurta(st.due)}`;
+
+        btn.append(topo, dados);
+        btn.addEventListener("click", () => {
+          estado.cardSelecionadoId = card.id;
+          elSeletorCurva.value = card.id;
+          renderizarModeloECurva();
+        });
+        lista.appendChild(btn);
+      });
+      elTabelaCards.replaceChildren(lista);
+    }
+
+    function renderizarFixacao28Dias() {
+      const hojeInicio = inicioDoDiaMs(Date.now());
+      const dias = Array.from({ length: 28 }, () => ({ acertos: 0, lapsos: 0 }));
+      estado.revlog.forEach((log) => {
+        if (typeof log.timestamp !== "number") return;
+        const diff = Math.floor((hojeInicio - inicioDoDiaMs(log.timestamp)) / FSRS.MS_POR_DIA);
+        if (diff >= 0 && diff < 28) {
+          const idx = 27 - diff;
+          if (log.rating >= 2) dias[idx].acertos += 1;
+          else dias[idx].lapsos += 1;
+        }
+      });
+
+      const total = dias.reduce((a, d) => a + d.acertos + d.lapsos, 0);
+      const acertos = dias.reduce((a, d) => a + d.acertos, 0);
+      const pct = total > 0 ? Math.round((acertos / total) * 100) : 0;
+      elFixacaoResumo.textContent = total > 0
+        ? `${total} revisão(ões) nos últimos 28 dias · ${acertos} acertos (${pct}%).`
+        : "Sem revisões nos últimos 28 dias.";
+
+      const largura = 560, altura = 170, padL = 20, padR = 14, padT = 18, padB = 28;
+      const areaW = largura - padL - padR, areaH = altura - padT - padB;
+      const maxVal = Math.max(1, ...dias.map((d) => d.acertos + d.lapsos));
+      const passo = areaW / 28, barW = Math.max(8, passo * 0.68);
+      const svg = criarSvg("svg", { class: "est-svg", viewBox: `0 0 ${largura} ${altura}`, role: "img", "aria-label": "Fixação nos últimos 28 dias" });
+      svg.appendChild(criarSvg("line", { x1: padL, y1: padT + areaH, x2: largura - padR, y2: padT + areaH, class: "svg-eixo" }));
+
+      dias.forEach((d, i) => {
+        const soma = d.acertos + d.lapsos;
+        const x = padL + i * passo + (passo - barW) / 2;
+        if (soma === 0) {
+          svg.appendChild(criarSvg("rect", { x: x.toFixed(1), y: (padT + areaH - 2).toFixed(1), width: barW.toFixed(1), height: 2, class: "svg-barra-vazia" }));
+        } else {
+          const hTotal = Math.max(4, (soma / maxVal) * areaH);
+          const hAcertos = (d.acertos / soma) * hTotal;
+          const hLapsos = hTotal - hAcertos;
+          const yTopo = padT + areaH - hTotal;
+          if (hLapsos > 0.5) svg.appendChild(criarSvg("rect", { x: x.toFixed(1), y: yTopo.toFixed(1), width: barW.toFixed(1), height: hLapsos.toFixed(1), rx: 1.5, class: "svg-barra-lapso" }));
+          if (hAcertos > 0.5) svg.appendChild(criarSvg("rect", { x: x.toFixed(1), y: (yTopo + hLapsos).toFixed(1), width: barW.toFixed(1), height: hAcertos.toFixed(1), rx: 1.5, class: "svg-barra" }));
+        }
+        if (i === 0 || i === 13 || i === 27) {
+          svg.appendChild(criarSvg("text", { x: (x + barW / 2).toFixed(1), y: altura - 8, "text-anchor": "middle", class: "svg-rotulo" }, i === 27 ? "Hoje" : `-${27 - i}d`));
+        }
+      });
+      elGraficoFixacao.replaceChildren(svg);
+    }
+
+    function renderizarInfoBackup(ultimoBackup) {
+      if (!ultimoBackup) {
+        elUltimoBackup.textContent = "Nenhum backup realizado.";
+        return;
+      }
+      const d = new Date(ultimoBackup);
+      elUltimoBackup.textContent = `Último backup: ${isNaN(d.getTime()) ? String(ultimoBackup) : d.toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}`;
+    }
+
+    selectEscopo.addEventListener("change", () => {
+      estado.escopoId = selectEscopo.value;
+      estado.cardSelecionadoId = "__media__";
+      if (estado.escopoId !== "__semestre__") registrarUltimaDisciplina(estado.escopoId);
+      fecharConfirmacao();
+      recarregarTudo();
+    });
+
+    elSeletorCurva.addEventListener("change", () => {
+      estado.cardSelecionadoId = elSeletorCurva.value;
+      renderizarModeloECurva();
+    });
+
+    [
+      { btn: btnFsPrev, titulo: "PREVISÃO (14 DIAS)", getDesc: () => elPrevisaoResumo.textContent, el: elGraficoPrevisao },
+      { btn: btnFsCurva, titulo: "CURVA FSRS-5", getDesc: () => elSeletorCurva.selectedOptions[0]?.textContent || "Curva R(t)", el: elGraficoCurva },
+      { btn: btnFsFix, titulo: "FIXAÇÃO (28 DIAS)", getDesc: () => elFixacaoResumo.textContent, el: elGraficoFixacao }
+    ].forEach((cfg) => {
+      cfg.btn.addEventListener("click", () => {
+        const svg = cfg.el.querySelector("svg");
+        if (!svg) return;
+        abrirGraficoFullscreen({ tag: "GRÁFICO", titulo: cfg.titulo, desc: cfg.getDesc(), svg });
+      });
+    });
+
+    btnExp.addEventListener("click", async () => {
+      try {
+        const dados = await Banco.exportarBackup();
+        const blob = new Blob([JSON.stringify(dados, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `tutoria-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        renderizarInfoBackup(dados.exportadoEm);
+        elStatusBackup.textContent = `Backup exportado (${dados.cardsFsrs.length} cards e ${dados.revlog.length} revisões).`;
+      } catch (erro) {
+        elStatusBackup.textContent = `Erro ao exportar backup: ${erro.message}`;
+      }
+    });
+
+    btnImp.addEventListener("click", () => {
+      inputImp.value = "";
+      inputImp.click();
+    });
+
+    inputImp.addEventListener("change", async () => {
+      const arquivo = inputImp.files && inputImp.files[0];
+      if (!arquivo) return;
+      try {
+        const dados = JSON.parse(await arquivo.text());
+        const res = await Banco.importarBackup(dados);
+        elStatusBackup.textContent = `Backup restaurado: ${res.cardsImportados} cards e ${res.revisoesImportadas} revisões.`;
+        await recarregarTudo();
+      } catch (erro) {
+        elStatusBackup.textContent = `Erro ao importar backup: ${erro.message}`;
+      }
+    });
+
+    btnPedirReset.addEventListener("click", () => {
+      const alvoTexto = estado.escopoId === "__semestre__"
+        ? (semestre ? semestre.titulo : "este semestre")
+        : (disciplinas.find((d) => d.id === estado.escopoId)?.nome || estado.escopoId);
+      txtConf.textContent = `Tem certeza? Isso apagará os cálculos e histórico FSRS de ${alvoTexto}.`;
+      acoesResetIni.hidden = true;
+      acoesResetConf.hidden = false;
+      elStatusReset.textContent = "";
+    });
+
+    btnCancReset.addEventListener("click", fecharConfirmacao);
+
+    btnConfReset.addEventListener("click", async () => {
+      try {
+        const idsEscopo = estado.cardsEscopo.map((c) => c.id);
+        const discAlvo = estado.escopoId === "__semestre__" ? null : estado.escopoId;
+        const res = await Banco.resetarDadosFsrs(discAlvo, idsEscopo);
+        fecharConfirmacao();
+        estado.cardSelecionadoId = "__media__";
+        elStatusReset.textContent = `Cálculos FSRS resetados (${res.cardsRemovidos} card(s) e ${res.revisoesRemovidas} revisão(ões) removidos).`;
+        await recarregarTudo();
+      } catch (erro) {
+        elStatusReset.textContent = `Erro ao resetar FSRS: ${erro.message}`;
+      }
+    });
+
+    await recarregarTudo();
+  }
+
+  window.TutoriaViews = window.TutoriaViews || {};
+  window.TutoriaViews.estatisticas = { renderizar };
+})();

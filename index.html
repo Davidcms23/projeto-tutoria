@@ -2,14 +2,14 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0a0a0b">
   <title>Tutoria</title>
   <script>try{var t=localStorage.getItem("tutoria_tema_v1");if(t)document.documentElement.dataset.tema=t;}catch(e){}</script>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="css/style.css?v=10">
+  <link rel="stylesheet" href="css/style.css?v=11">
 
   <!-- MathJax v3 (Apache 2.0) -->
   <script>
@@ -25,91 +25,187 @@
     src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
   </script>
 </head>
-<body>
-    <header class="barra-topo">
-        <div class="largura-padrao barra-conteudo">
-          <a href="index.html" class="marca">
-            <svg class="marca-icone" viewBox="0 0 48 26" fill="none" aria-hidden="true">
-              <path d="M3 20.5C13 20.5 16.5 3.5 24 3.5C31.5 3.5 35 20.5 45 20.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-              <line x1="2" y1="23" x2="46" y2="23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-            <span>TUTORIA</span>
-          </a>
-        </div>
-    </header>
-
-  <main class="principal largura-padrao">
-    <section class="intro">
-      <h1>Escolha o semestre</h1>
-      <p class="subtitulo">Cards de revisão e quizzes organizados por unidade.</p>
-    </section>
-
-    <nav class="lista-semestres" aria-label="Seleção de semestre">
-      <a href="disciplinas.html?semestre=1" class="card-semestre">
-        <span class="canto canto-se" aria-hidden="true"></span>
-        <span class="canto canto-id" aria-hidden="true"></span>
-
-        <div class="card-semestre-texto">
-          <h2>1º Semestre</h2>
-          <p class="card-detalhe">5 disciplinas</p>
-          <div class="progresso-slot" data-progresso-semestre="1"></div>
-        </div>
-
-        <svg class="icone-seta" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M4 10H16M11 5L16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<body class="app-shell">
+  <!-- Barra superior compacta fixa (sempre preta) -->
+  <header class="barra-topo barra-topo-app">
+    <div class="largura-padrao barra-conteudo-app">
+      <a href="#disciplinas" class="marca marca-horizontal" aria-label="Tutoria — Início">
+        <svg class="marca-icone" viewBox="0 0 48 26" fill="none" aria-hidden="true">
+          <path d="M3 20.5C13 20.5 16.5 3.5 24 3.5C31.5 3.5 35 20.5 45 20.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="2" y1="23" x2="46" y2="23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
         </svg>
+        <span>TUTORIA</span>
       </a>
 
-      <a href="disciplinas.html?semestre=2" class="card-semestre">
-        <span class="canto canto-se" aria-hidden="true"></span>
-        <span class="canto canto-id" aria-hidden="true"></span>
+      <div class="barra-acoes">
+        <button type="button" id="btn-abrir-busca" class="btn-topo-icone" aria-label="Buscar disciplinas e cards" title="Buscar">
+          <svg class="icone-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.3-4.3"/>
+          </svg>
+        </button>
 
-        <div class="card-semestre-texto">
-          <h2>2º Semestre</h2>
-          <p class="card-detalhe">4 disciplinas</p>
-          <div class="progresso-slot" data-progresso-semestre="2"></div>
-        </div>
-
-        <svg class="icone-seta" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M4 10H16M11 5L16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
-    </nav>
-
-    <section class="seletor-temas" id="seletor-temas" aria-label="Escolher tema de cor">
-      <span class="seletor-temas-rotulo">TEMA</span>
-      <div class="lista-temas" role="group" aria-label="Paletas de cor">
-        <button type="button" class="btn-tema" data-tema-opcao="grafite" aria-label="Tema Grafite" title="Grafite" aria-pressed="true">
-          <span class="amostra-tema amostra-grafite" aria-hidden="true"></span>
-        </button>
-        <button type="button" class="btn-tema" data-tema-opcao="azul" aria-label="Tema Azul-noite" title="Azul-noite" aria-pressed="false">
-          <span class="amostra-tema amostra-azul" aria-hidden="true"></span>
-        </button>
-        <button type="button" class="btn-tema" data-tema-opcao="musgo" aria-label="Tema Musgo" title="Musgo" aria-pressed="false">
-          <span class="amostra-tema amostra-musgo" aria-hidden="true"></span>
-        </button>
-        <button type="button" class="btn-tema" data-tema-opcao="ambar" aria-label="Tema Âmbar" title="Âmbar" aria-pressed="false">
-          <span class="amostra-tema amostra-ambar" aria-hidden="true"></span>
-        </button>
-        <button type="button" class="btn-tema" data-tema-opcao="claro" aria-label="Tema Papel claro" title="Papel claro" aria-pressed="false">
-          <span class="amostra-tema amostra-claro" aria-hidden="true"></span>
+        <button type="button" id="btn-menu-semestre" class="btn-semestre-avatar" aria-label="Trocar semestre e tema" aria-haspopup="true" aria-expanded="false" title="Semestre e tema">
+          <span id="badge-semestre-atual">S1</span>
         </button>
       </div>
-    </section>
-
-    <div class="acoes-instalar">
-      <button type="button" id="btn-instalar-app" class="btn-instalar-app" hidden>
-        <svg class="icone-instalar" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M10 3.5V12.5M6.5 9.5L10 13L13.5 9.5M4 15.5H16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-        <span>Instalar aplicativo</span>
-      </button>
     </div>
-  </main>
+  </header>
 
-  <script src="js/comum.js?v=10"></script>
-  <script src="js/fsrs.js?v=10"></script>
-  <script src="js/banco.js?v=10"></script>
-  <script src="js/index.js?v=10"></script>
+  <!-- Conteúdo dinâmico das telas -->
+  <main id="app-conteudo" class="principal principal-app largura-padrao" aria-live="polite"></main>
+
+  <!-- Barra de navegação inferior fixa (estilo app Google) -->
+  <nav id="barra-inferior" class="barra-inferior" aria-label="Navegação principal">
+    <div class="largura-padrao barra-inferior-grade">
+      <a href="#disciplinas" class="aba-inferior ativo" data-aba="disciplinas" aria-current="page">
+        <span class="aba-icone-wrap" aria-hidden="true">
+          <svg class="icone-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/>
+            <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>
+            <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/>
+          </svg>
+        </span>
+        <span class="aba-rotulo">Disciplinas</span>
+      </a>
+
+      <a href="#plano" class="aba-inferior" data-aba="plano">
+        <span class="aba-icone-wrap" aria-hidden="true">
+          <svg class="icone-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 2v4"/>
+            <path d="M16 2v4"/>
+            <rect width="18" height="18" x="3" y="4" rx="2"/>
+            <path d="M3 10h18"/>
+          </svg>
+        </span>
+        <span class="aba-rotulo">Plano</span>
+      </a>
+
+      <a href="#estatisticas" class="aba-inferior" data-aba="estatisticas">
+        <span class="aba-icone-wrap" aria-hidden="true">
+          <svg class="icone-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v18h18"/>
+            <path d="M18 17V9"/>
+            <path d="M13 17V5"/>
+            <path d="M8 17v-3"/>
+          </svg>
+        </span>
+        <span class="aba-rotulo">Estatísticas</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Menu do Semestre + Temas + Instalar App (estilo conta do YouTube) -->
+  <div id="menu-semestre" class="menu-popover-wrap" hidden>
+    <div id="menu-semestre-backdrop" class="menu-popover-backdrop"></div>
+    <div class="menu-popover" role="dialog" aria-modal="true" aria-label="Semestre e aparência">
+      <div class="menu-secao">
+        <p class="rotulo-secao">SEMESTRE ATIVO</p>
+        <div class="menu-semestres" role="radiogroup" aria-label="Escolher semestre">
+          <button type="button" class="btn-menu-semestre" data-semestre-opcao="1" role="radio" aria-checked="true">
+            <span class="menu-sem-avatar">S1</span>
+            <span class="menu-sem-texto">
+              <strong>1º Semestre</strong>
+              <small>5 disciplinas</small>
+            </span>
+          </button>
+          <button type="button" class="btn-menu-semestre" data-semestre-opcao="2" role="radio" aria-checked="false">
+            <span class="menu-sem-avatar">S2</span>
+            <span class="menu-sem-texto">
+              <strong>2º Semestre</strong>
+              <small>4 disciplinas</small>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="menu-secao menu-secao-dividida">
+        <p class="rotulo-secao">TEMA</p>
+        <div class="lista-temas" role="group" aria-label="Paletas de cor">
+          <button type="button" class="btn-tema" data-tema-opcao="grafite" aria-label="Tema Grafite" title="Grafite" aria-pressed="true">
+            <span class="amostra-tema amostra-grafite" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="btn-tema" data-tema-opcao="azul" aria-label="Tema Azul-noite" title="Azul-noite" aria-pressed="false">
+            <span class="amostra-tema amostra-azul" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="btn-tema" data-tema-opcao="musgo" aria-label="Tema Musgo" title="Musgo" aria-pressed="false">
+            <span class="amostra-tema amostra-musgo" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="btn-tema" data-tema-opcao="ambar" aria-label="Tema Âmbar" title="Âmbar" aria-pressed="false">
+            <span class="amostra-tema amostra-ambar" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="btn-tema" data-tema-opcao="claro" aria-label="Tema Papel claro" title="Papel claro" aria-pressed="false">
+            <span class="amostra-tema amostra-claro" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <div id="menu-secao-instalar" class="menu-secao menu-secao-dividida" hidden>
+        <button type="button" id="btn-instalar-app" class="btn-instalar-app btn-instalar-menu" hidden>
+          <svg class="icone-instalar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="14" height="20" x="5" y="2" rx="2" ry="2"/>
+            <path d="M12 18h.01"/>
+          </svg>
+          <span>Instalar aplicativo</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Overlay de Busca Rápida -->
+  <div id="overlay-busca" class="tela-cheia-overlay overlay-busca" role="dialog" aria-modal="true" aria-label="Buscar disciplinas e cards" hidden>
+    <header class="busca-topo">
+      <div class="largura-padrao busca-topo-linha">
+        <button type="button" id="btn-fechar-busca" class="btn-icone-compacto" aria-label="Fechar busca">
+          <svg class="icone-ui" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m12 19-7-7 7-7"/>
+            <path d="M19 12H5"/>
+          </svg>
+        </button>
+        <input id="input-busca" class="busca-input" type="search" autocomplete="off" spellcheck="false" placeholder="Buscar disciplinas ou cards do semestre...">
+      </div>
+    </header>
+    <div class="busca-corpo">
+      <div id="busca-resultados" class="largura-padrao busca-resultados" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <!-- Overlay Fullscreen de Sessão de Cards -->
+  <div id="overlay-sessao" class="tela-cheia-overlay" role="dialog" aria-modal="true" aria-label="Sessão de cards" hidden></div>
+
+  <!-- Sheet de Estudo Personalizado -->
+  <div id="overlay-personalizado" class="sheet-overlay" hidden></div>
+
+  <!-- Overlay Fullscreen de Gráficos (compartilhado entre Plano e Estatísticas) -->
+  <div id="overlay-grafico-fs" class="tela-cheia-overlay" role="dialog" aria-modal="true" aria-label="Gráfico em tela cheia" hidden>
+    <header class="tela-cheia-topo">
+      <span class="bloco-meta" id="grafico-fs-tag">GRÁFICO</span>
+      <span class="tela-cheia-unidade" id="grafico-fs-titulo"></span>
+      <button type="button" id="btn-fechar-grafico-fs" class="btn-tela-cheia btn-sair-tela-cheia" aria-label="Fechar gráfico em tela cheia" title="Sair">
+        <svg class="icone-tela-cheia" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"/>
+          <path d="m6 6 12 12"/>
+        </svg>
+      </button>
+    </header>
+    <div class="tela-cheia-corpo grafico-fs-corpo">
+      <div class="grafico-fs-palco">
+        <p class="est-descricao" id="grafico-fs-desc"></p>
+        <div id="grafico-fs-slot" class="est-grafico-wrap grafico-fs-slot"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/comum.js?v=11"></script>
+  <script src="js/icones.js?v=11"></script>
+  <script src="js/fsrs.js?v=11"></script>
+  <script src="js/banco.js?v=11"></script>
+  <script src="js/sessao.js?v=11"></script>
+  <script src="js/view-disciplinas.js?v=11"></script>
+  <script src="js/view-disciplina.js?v=11"></script>
+  <script src="js/view-quiz.js?v=11"></script>
+  <script src="js/view-plano.js?v=11"></script>
+  <script src="js/view-estatisticas.js?v=11"></script>
+  <script src="js/app.js?v=11"></script>
 </body>
 </html>

@@ -5,120 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0a0b">
   <title>Cards — Tutoria</title>
-  <script>try{var t=localStorage.getItem("tutoria_tema_v1");if(t)document.documentElement.dataset.tema=t;}catch(e){}</script>
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="css/style.css?v=10">
-
-  <!-- MathJax v3 (Apache 2.0) -->
   <script>
-    window.MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
-        displayMath: [['$$', '$$'], ['\\[', '\\]']],
-        processEscapes: true
-      }
-    };
-  </script>
-  <script id="MathJax-script" async
-    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+    (function(){
+      var p = new URLSearchParams(window.location.search);
+      var s = p.get("semestre");
+      var d = p.get("disciplina");
+      if (s === "1" || s === "2") try { localStorage.setItem("tutoria_semestre_v1", s); } catch(e) {}
+      window.location.replace(d ? "./index.html#disciplina/" + encodeURIComponent(d) : "./index.html#disciplinas");
+    })();
   </script>
 </head>
-<body>
-  <header class="barra-topo">
-    <div class="largura-padrao barra-conteudo">
-      <a href="index.html" class="marca">
-        <svg class="marca-icone" viewBox="0 0 48 26" fill="none" aria-hidden="true">
-          <path d="M3 20.5C13 20.5 16.5 3.5 24 3.5C31.5 3.5 35 20.5 45 20.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          <line x1="2" y1="23" x2="46" y2="23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
-        <span>TUTORIA</span>
-      </a>
-    </div>
-  </header>
-
-  <main class="principal principal-lista largura-padrao largura-cards">
-    <a href="estudo.html?semestre=1" id="link-voltar" class="link-voltar">
-      <svg class="icone-voltar" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <path d="M16 10H4M9 5L4 10L9 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span>Disciplina</span>
-    </a>
-
-    <section class="intro intro-compacta">
-      <h1 id="titulo-disciplina">Carregando...</h1>
-    </section>
-
-    <section id="progresso-geral" class="progresso-geral" aria-label="Domínio geral de memória"></section>
-
-    <div class="barra-visao-cards" id="barra-visao-cards">
-      <button type="button" id="btn-modo-revisao" class="btn-revisao-hoje" aria-pressed="false">
-        <span>Revisão de hoje</span>
-        <span id="contador-pendentes" class="contador-pendentes">0</span>
-      </button>
-
-      <div class="filtro-unidades" role="radiogroup" aria-label="Selecionar unidade">
-        <button type="button" class="btn-unidade btn-unidade-progresso ativo" data-unidade="1" role="radio" aria-checked="true">
-          <span class="btn-unidade-topo">
-            <span>Unid. 1</span>
-            <span class="btn-unidade-pct">0%</span>
-          </span>
-          <span class="btn-unidade-trilha" aria-hidden="true">
-            <span class="btn-unidade-camada-aprendendo" style="width: 0%"></span>
-            <span class="btn-unidade-preenchimento" style="width: 0%"></span>
-          </span>
-        </button>
-        <button type="button" class="btn-unidade btn-unidade-progresso" data-unidade="2" role="radio" aria-checked="false">
-          <span class="btn-unidade-topo">
-            <span>Unid. 2</span>
-            <span class="btn-unidade-pct">0%</span>
-          </span>
-          <span class="btn-unidade-trilha" aria-hidden="true">
-            <span class="btn-unidade-camada-aprendendo" style="width: 0%"></span>
-            <span class="btn-unidade-preenchimento" style="width: 0%"></span>
-          </span>
-        </button>
-        <button type="button" class="btn-unidade btn-unidade-progresso" data-unidade="3" role="radio" aria-checked="false">
-          <span class="btn-unidade-topo">
-            <span>Unid. 3</span>
-            <span class="btn-unidade-pct">0%</span>
-          </span>
-          <span class="btn-unidade-trilha" aria-hidden="true">
-            <span class="btn-unidade-camada-aprendendo" style="width: 0%"></span>
-            <span class="btn-unidade-preenchimento" style="width: 0%"></span>
-          </span>
-        </button>
-      </div>
-    </div>
-
-    <div class="layout-cards" id="layout-cards">
-      <section id="area-estudo" class="area-estudo" aria-live="polite"></section>
-
-      <aside id="painel-anki" class="painel-anki" aria-label="Exportação para o Anki">
-        <p class="painel-anki-titulo">ANKICONNECT</p>
-        <label class="campo-rotulo" for="input-baralho">Baralho de destino</label>
-        <input
-          id="input-baralho"
-          class="campo-baralho"
-          type="text"
-          autocomplete="off"
-          spellcheck="false"
-          placeholder="Ex.: Cálculo I"
-        >
-        <p class="campo-dica">Use :: para subbaralhos.</p>
-        <button type="button" id="btn-exportar-anki" class="btn-acao-secundaria btn-exportar-anki">
-          Exportar para o Anki
-        </button>
-        <p id="status-anki" class="status-anki" aria-live="polite"></p>
-      </aside>
-    </div>
-  </main>
-
-  <script src="js/comum.js?v=10"></script>
-  <script src="js/fsrs.js?v=10"></script>
-  <script src="js/banco.js?v=10"></script>
-  <script src="js/anki.js?v=10"></script>
-  <script src="js/cards.js?v=10"></script>
-</body>
+<body></body>
 </html>

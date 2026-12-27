@@ -1,7 +1,7 @@
 {
   "name": "Tutoria",
   "short_name": "Tutoria",
-  "description": "Cards de revisão com exportação para o Anki e quizzes organizados por unidade.",
+  "description": "Cards de revisão espaçada FSRS e quizzes organizados por unidade.",
   "lang": "pt-BR",
   "start_url": "./index.html",
   "scope": "./",

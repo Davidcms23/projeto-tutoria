@@ -5,71 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0a0b">
   <title>Quiz — Tutoria</title>
-  <script>try{var t=localStorage.getItem("tutoria_tema_v1");if(t)document.documentElement.dataset.tema=t;}catch(e){}</script>
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="css/style.css?v=10">
-
-  <!-- MathJax v3 (Apache 2.0) -->
   <script>
-    window.MathJax = {
-      tex: {
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
-        displayMath: [['$$', '$$'], ['\\[', '\\]']],
-        processEscapes: true
-      }
-    };
-  </script>
-  <script id="MathJax-script" async
-    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+    (function(){
+      var p = new URLSearchParams(window.location.search);
+      var s = p.get("semestre");
+      var d = p.get("disciplina");
+      if (s === "1" || s === "2") try { localStorage.setItem("tutoria_semestre_v1", s); } catch(e) {}
+      window.location.replace(d ? "./index.html#quiz/" + encodeURIComponent(d) : "./index.html#disciplinas");
+    })();
   </script>
 </head>
-<body>
-  <header class="barra-topo">
-    <div class="largura-padrao barra-conteudo">
-      <a href="index.html" class="marca">
-        <svg class="marca-icone" viewBox="0 0 48 26" fill="none" aria-hidden="true">
-          <path d="M3 20.5C13 20.5 16.5 3.5 24 3.5C31.5 3.5 35 20.5 45 20.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          <line x1="2" y1="23" x2="46" y2="23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
-        <span>TUTORIA</span>
-      </a>
-    </div>
-  </header>
-
-  <main class="principal principal-lista largura-padrao">
-    <a href="estudo.html?semestre=1" id="link-voltar" class="link-voltar">
-      <svg class="icone-voltar" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <path d="M16 10H4M9 5L4 10L9 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span>Disciplina</span>
-    </a>
-
-    <section class="intro intro-compacta">
-      <h1 id="titulo-disciplina">Carregando...</h1>
-      <p class="subtitulo-estudo">Quiz</p>
-    </section>
-
-    <div class="filtro-unidades filtro-unidades-multi" role="group" aria-label="Selecionar unidades">
-      <button type="button" class="btn-unidade btn-unidade-multi ativo" data-unidade="1" aria-pressed="true">
-        <span class="caixa-marca" aria-hidden="true"></span>
-        <span>Unid. 1</span>
-      </button>
-      <button type="button" class="btn-unidade btn-unidade-multi" data-unidade="2" aria-pressed="false">
-        <span class="caixa-marca" aria-hidden="true"></span>
-        <span>Unid. 2</span>
-      </button>
-      <button type="button" class="btn-unidade btn-unidade-multi" data-unidade="3" aria-pressed="false">
-        <span class="caixa-marca" aria-hidden="true"></span>
-        <span>Unid. 3</span>
-      </button>
-    </div>
-
-    <section id="area-estudo" class="area-estudo" aria-live="polite"></section>
-  </main>
-
-  <script src="js/comum.js?v=10"></script>
-  <script src="js/quiz.js?v=10"></script>
-</body>
+<body></body>
 </html>

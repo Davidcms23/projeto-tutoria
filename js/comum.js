@@ -1,9 +1,38 @@
 (function () {
   const CHAVE_STORAGE = "tutoria_progresso_v1";
   const CHAVE_TEMA = "tutoria_tema_v1";
+  const CHAVE_SEMESTRE = "tutoria_semestre_v1";
   const UNIDADES_PADRAO = [1, 2, 3];
   const META_DIARIA_PADRAO = 20;
   const TEMAS_DISPONIVEIS = ["grafite", "azul", "musgo", "ambar", "claro"];
+  const SEMESTRES_DISPONIVEIS = ["1", "2"];
+
+  function lerSemestreAtivo() {
+    try {
+      const salvo = localStorage.getItem(CHAVE_SEMESTRE);
+      return SEMESTRES_DISPONIVEIS.includes(salvo) ? salvo : "1";
+    } catch {
+      return "1";
+    }
+  }
+
+  function salvarSemestreAtivo(semId) {
+    const valido = SEMESTRES_DISPONIVEIS.includes(String(semId)) ? String(semId) : "1";
+    try {
+      localStorage.setItem(CHAVE_SEMESTRE, valido);
+    } catch {
+      // Ignora bloqueio de localStorage
+    }
+    return valido;
+  }
+
+  function normalizarBusca(texto) {
+    return String(texto || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .trim();
+  }
 
   function lerTema() {
     try {
@@ -493,28 +522,44 @@
     return nav;
   }
 
-  function calcularPlanoDiario({ metaDiaria, cards, mapaFsrs, revlog, agoraMs = Date.now() }) {
-    const MS_DIA = 24 * 60 * 60 * 1000;
-    const meta = Math.min(200, Math.max(5, Math.round(Number(metaDiaria) || META_DIARIA_PADRAO)));
-    const prog = calcularProgressoFSRSLista(cards, mapaFsrs, agoraMs);
-
+  function obterConcluidosHoje(cards, revlog, agoraMs = Date.now()) {
     const inicioHoje = new Date(agoraMs);
     inicioHoje.setHours(0, 0, 0, 0);
     const hojeMs = inicioHoje.getTime();
 
     const idsNoEscopo = new Set((cards || []).map((c) => c.id));
-    const feitosHojeSet = new Set();
+    const ultimaNotaHoje = new Map();
+
     (revlog || []).forEach((log) => {
       if (
-        log &&
-        typeof log.timestamp === "number" &&
-        log.timestamp >= hojeMs &&
-        (idsNoEscopo.size === 0 || idsNoEscopo.has(log.cardId))
+        !log ||
+        typeof log.timestamp !== "number" ||
+        log.timestamp < hojeMs ||
+        (idsNoEscopo.size > 0 && !idsNoEscopo.has(log.cardId))
       ) {
-        feitosHojeSet.add(log.cardId);
+        return;
+      }
+      const prev = ultimaNotaHoje.get(log.cardId);
+      if (!prev || log.timestamp >= prev.timestamp) {
+        ultimaNotaHoje.set(log.cardId, log);
       }
     });
 
+    const concluidos = new Set();
+    ultimaNotaHoje.forEach((log, cardId) => {
+      if (log.rating >= 2) {
+        concluidos.add(cardId);
+      }
+    });
+    return concluidos;
+  }
+
+  function calcularPlanoDiario({ metaDiaria, cards, mapaFsrs, revlog, agoraMs = Date.now() }) {
+    const MS_DIA = 24 * 60 * 60 * 1000;
+    const meta = Math.min(200, Math.max(5, Math.round(Number(metaDiaria) || META_DIARIA_PADRAO)));
+    const prog = calcularProgressoFSRSLista(cards, mapaFsrs, agoraMs);
+
+    const feitosHojeSet = obterConcluidosHoje(cards, revlog, agoraMs);
     const feitosHoje = feitosHojeSet.size;
     const restanteHoje = Math.max(0, meta - feitosHoje);
     const pendentesHoje = Math.min(prog.pendentes, restanteHoje);
@@ -649,6 +694,121 @@
     return pontos;
   }
 
+  function montarFilaSessaoDiaria({
+    metaDiaria,
+    cardsPorUnidade,
+    mapaFsrs,
+    revlog,
+    agoraMs = Date.now()
+  }) {
+    const FSRS = window.TutoriaFSRS;
+    const mapa = objetoSeguro(mapaFsrs);
+    const meta = Math.min(200, Math.max(5, Math.round(Number(metaDiaria) || META_DIARIA_PADRAO)));
+
+    const todosLineares = [];
+    UNIDADES_PADRAO.forEach((u) => {
+      (cardsPorUnidade?.[u] || []).forEach((c) => todosLineares.push(c));
+    });
+
+    const concluidosHoje = obterConcluidosHoje(todosLineares, revlog, agoraMs);
+    const feitosHoje = concluidosHoje.size;
+    const restanteMeta = Math.max(0, meta - feitosHoje);
+
+    const pendentes = [];
+    const novos = [];
+
+    todosLineares.forEach((card) => {
+      if (concluidosHoje.has(card.id)) return;
+      const st = mapa[card.id];
+      const emReaprendizado = Boolean(st && (st.state === "learning" || st.state === "relearning"));
+      const venceu = Boolean(FSRS && FSRS.estaPendente(st, agoraMs));
+
+      if (emReaprendizado || venceu) {
+        pendentes.push({
+          card,
+          prioridade: emReaprendizado ? 0 : 1,
+          due: (st && typeof st.due === "number") ? st.due : 0
+        });
+      } else if (!st || (FSRS && FSRS.classificarDominio(st) === "novo")) {
+        novos.push(card);
+      }
+    });
+
+    pendentes.sort((a, b) => (a.prioridade - b.prioridade) || (a.due - b.due));
+
+    const selecionadosPendentes = pendentes.slice(0, restanteMeta).map((p) => p.card);
+    const vagasNovos = Math.max(0, restanteMeta - selecionadosPendentes.length);
+    const selecionadosNovos = novos.slice(0, vagasNovos);
+    const fila = [...selecionadosPendentes, ...selecionadosNovos];
+
+    return {
+      metaDiaria: meta,
+      feitosHoje,
+      restanteMeta,
+      fila,
+      totalPendentesNaFila: selecionadosPendentes.length,
+      totalNovosNaFila: selecionadosNovos.length,
+      totalCardsDisciplina: todosLineares.length,
+      metaConcluida: restanteMeta === 0,
+      semCardsDisponiveis: fila.length === 0
+    };
+  }
+
+  function montarFilaPersonalizada({
+    cardsPorUnidade,
+    mapaFsrs,
+    unidades = [1, 2, 3],
+    filtro = "todos",
+    limite = 20,
+    ordem = "linear",
+    agoraMs = Date.now()
+  }) {
+    const FSRS = window.TutoriaFSRS;
+    const mapa = objetoSeguro(mapaFsrs);
+    const unids = (Array.isArray(unidades) && unidades.length > 0 ? unidades : UNIDADES_PADRAO)
+      .map(Number)
+      .filter((u) => UNIDADES_PADRAO.includes(u))
+      .sort((a, b) => a - b);
+
+    const candidatos = [];
+    unids.forEach((u) => {
+      (cardsPorUnidade?.[u] || []).forEach((card) => {
+        const st = mapa[card.id];
+        const nivel = FSRS ? FSRS.classificarDominio(st) : (st ? "aprendendo" : "novo");
+        const pendente = Boolean(
+          (FSRS && FSRS.estaPendente(st, agoraMs)) ||
+          (st && (st.state === "learning" || st.state === "relearning"))
+        );
+
+        if (filtro === "novos" && nivel !== "novo") return;
+        if (filtro === "pendentes" && !pendente) return;
+        if (filtro === "aprendendo" && nivel !== "aprendendo") return;
+        candidatos.push(card);
+      });
+    });
+
+    const ordenados = ordem === "aleatoria" ? embaralhar(candidatos) : candidatos;
+    const lim = Number(limite);
+    if (Number.isFinite(lim) && lim > 0) {
+      return ordenados.slice(0, Math.round(lim));
+    }
+    return ordenados;
+  }
+
+  function reinserirCardErrei(filaRestante, card, aleatorioFn = Math.random) {
+    const copia = Array.isArray(filaRestante) ? filaRestante.slice() : [];
+    if (!card) return copia;
+    if (copia.length === 0) {
+      copia.push(card);
+      return copia;
+    }
+    // Reinsere 3 a 5 posições à frente (ou no fim se houver menos de 3 cards restantes)
+    const deslocamento = 3 + Math.floor(aleatorioFn() * 3);
+    const pos = Math.min(copia.length, deslocamento);
+    copia.splice(pos, 0, card);
+    return copia;
+  }
+
   /* ===== Registro do Service Worker (PWA) ===== */
   function registrarServiceWorker() {
     if (!("serviceWorker" in navigator)) return;
@@ -669,9 +829,14 @@
   window.Tutoria = {
     CHAVE_STORAGE,
     CHAVE_TEMA,
+    CHAVE_SEMESTRE,
     UNIDADES_PADRAO,
     META_DIARIA_PADRAO,
     TEMAS_DISPONIVEIS,
+    SEMESTRES_DISPONIVEIS,
+    lerSemestreAtivo,
+    salvarSemestreAtivo,
+    normalizarBusca,
     lerTema,
     aplicarTema,
     lerProgresso,
@@ -697,6 +862,9 @@
     calcularPlanoDiario,
     calcularPlanoDisciplina,
     gerarSerieProjecaoPlano,
+    montarFilaSessaoDiaria,
+    montarFilaPersonalizada,
+    reinserirCardErrei,
     criarBarraProgresso,
     criarBarraProgressoDupla,
     embaralhar,

@@ -5,46 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0a0b">
   <title>Disciplinas — Tutoria</title>
-  <script>try{var t=localStorage.getItem("tutoria_tema_v1");if(t)document.documentElement.dataset.tema=t;}catch(e){}</script>
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="css/style.css?v=10">
+  <script>
+    (function(){
+      var p = new URLSearchParams(window.location.search);
+      var s = p.get("semestre");
+      if (s === "1" || s === "2") try { localStorage.setItem("tutoria_semestre_v1", s); } catch(e) {}
+      window.location.replace("./index.html#disciplinas");
+    })();
+  </script>
 </head>
-<body>
-    <header class="barra-topo">
-        <div class="largura-padrao barra-conteudo">
-          <a href="index.html" class="marca">
-            <svg class="marca-icone" viewBox="0 0 48 26" fill="none" aria-hidden="true">
-              <path d="M3 20.5C13 20.5 16.5 3.5 24 3.5C31.5 3.5 35 20.5 45 20.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-              <line x1="2" y1="23" x2="46" y2="23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            </svg>
-            <span>TUTORIA</span>
-          </a>
-        </div>
-    </header>
-
-  <main class="principal principal-lista largura-padrao">
-    <a href="index.html" class="link-voltar">
-      <svg class="icone-voltar" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <path d="M16 10H4M9 5L4 10L9 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span>Semestres</span>
-    </a>
-
-    <section class="intro">
-      <h1 id="titulo-semestre">Disciplinas</h1>
-      <p class="subtitulo" id="desc-semestre"></p>
-    </section>
-
-    <nav class="lista-disciplinas" id="lista-disciplinas" aria-label="Disciplinas do semestre">
-      <!-- Preenchido via js/disciplinas.js -->
-    </nav>
-  </main>
-
-  <script src="js/comum.js?v=10"></script>
-  <script src="js/fsrs.js?v=10"></script>
-  <script src="js/banco.js?v=10"></script>
-  <script src="js/disciplinas.js?v=10"></script>
-</body>
+<body></body>
 </html>

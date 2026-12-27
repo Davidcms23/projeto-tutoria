@@ -5,94 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0a0b">
   <title>Disciplina — Tutoria</title>
-  <script>try{var t=localStorage.getItem("tutoria_tema_v1");if(t)document.documentElement.dataset.tema=t;}catch(e){}</script>
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="css/style.css?v=10">
+  <script>
+    (function(){
+      var p = new URLSearchParams(window.location.search);
+      var s = p.get("semestre");
+      var d = p.get("disciplina");
+      if (s === "1" || s === "2") try { localStorage.setItem("tutoria_semestre_v1", s); } catch(e) {}
+      window.location.replace(d ? "./index.html#disciplina/" + encodeURIComponent(d) : "./index.html#disciplinas");
+    })();
+  </script>
 </head>
-<body>
-  <header class="barra-topo">
-    <div class="largura-padrao barra-conteudo">
-      <a href="index.html" class="marca">
-        <svg class="marca-icone" viewBox="0 0 48 26" fill="none" aria-hidden="true">
-          <path d="M3 20.5C13 20.5 16.5 3.5 24 3.5C31.5 3.5 35 20.5 45 20.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          <line x1="2" y1="23" x2="46" y2="23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
-        <span>TUTORIA</span>
-      </a>
-    </div>
-  </header>
-
-  <main class="principal principal-lista largura-padrao">
-    <a href="disciplinas.html?semestre=1" id="link-voltar" class="link-voltar">
-      <svg class="icone-voltar" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-        <path d="M16 10H4M9 5L4 10L9 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-      </svg>
-      <span>Disciplinas</span>
-    </a>
-
-    <section class="intro intro-disciplina">
-      <div class="disciplina-cabecalho-limpo">
-        <h1 id="titulo-disciplina">Carregando...</h1>
-        <span id="selo-pendentes" class="selo-status">CARREGANDO</span>
-      </div>
-    </section>
-
-    <div class="hub-aberto" id="lista-modos">
-      <!-- Eixo principal: Cards & FSRS -->
-      <section class="secao-aberta" aria-label="Domínio de memória e cards">
-        <div id="hub-progresso-cards"></div>
-
-        <div class="hub-acoes">
-          <a href="cards.html" id="link-revisar-hoje" class="btn-acao-primaria link-botao" hidden>
-            Revisar agora
-          </a>
-          <a href="cards.html" id="link-cards" class="btn-acao-primaria link-botao">
-            Explorar unidades
-          </a>
-        </div>
-      </section>
-
-      <!-- Eixo secundário de prática: Quiz -->
-      <section class="secao-aberta secao-dividida secao-quiz-hub" aria-label="Prática com questões">
-        <a href="quiz.html" id="link-quiz" class="acao-quiz">
-          <div class="acao-quiz-info">
-            <h2>Quiz</h2>
-            <span class="acao-quiz-meta" id="resumo-quiz"></span>
-          </div>
-          <svg class="icone-seta" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="M4 10H16M11 5L16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </a>
-      </section>
-
-      <!-- Utilitários discretos em tom suave: Plano diário e Estatísticas -->
-      <nav class="links-utilitarios" aria-label="Planejamento e acompanhamento">
-        <a href="plano.html" id="link-plano" class="link-utilitario">
-          <svg class="icone-utilitario" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <rect x="3.5" y="4.5" width="13" height="12" rx="2" stroke="currentColor" stroke-width="1.4"/>
-            <path d="M6.5 2.5V5.5M13.5 2.5V5.5M3.5 8.5H16.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-          </svg>
-          <span class="link-utilitario-rotulo">Plano diário</span>
-          <span class="link-utilitario-valor" id="resumo-plano-hoje"></span>
-        </a>
-
-        <a href="estatisticas.html" id="link-estatisticas" class="link-utilitario">
-          <svg class="icone-utilitario" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <path d="M3.5 15.5V9.5M8 15.5V6.5M12.5 15.5V11M17 15.5V4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-          <span class="link-utilitario-rotulo">Estatísticas FSRS</span>
-        </a>
-      </nav>
-    </div>
-
-    <section id="area-aviso" aria-live="polite"></section>
-  </main>
-
-  <script src="js/comum.js?v=10"></script>
-  <script src="js/fsrs.js?v=10"></script>
-  <script src="js/banco.js?v=10"></script>
-  <script src="js/estudo.js?v=10"></script>
-</body>
+<body></body>
 </html>
