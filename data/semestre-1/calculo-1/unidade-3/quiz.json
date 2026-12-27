@@ -1,1 +1,386 @@
-[]
+[
+  {
+    "id": "cal1-u3-q1",
+    "enunciado": "Sabendo que $f'(x) = \\frac{(x - 1)(x + 2)^2}{x - 3}$, em qual conjunto de valores de $x$ temos $f'(x) > 0$?",
+    "alternativas": [
+      "$(-\\infty, -2) \\cup (-2, 1) \\cup (3, +\\infty)$",
+      "$(-2, 1) \\cup (3, +\\infty)$",
+      "$(1, 3)$",
+      "$(-\\infty, 1) \\cup (3, +\\infty)$"
+    ],
+    "correta": 0,
+    "explicacao": "Os pontos onde $f'$ se anula ou não está definida são $x = -2$, $x = 1$ e $x = 3$. Como $(x + 2)^2$ tem expoente par, ele é positivo para todo $x \\neq -2$ (e zero em $x = -2$), não alterando o sinal. Assim, o sinal de $f'(x)$ coincide com o de $\\frac{x - 1}{x - 3}$ fora de $x = -2$: positivo em $(-\\infty, 1) \\cup (3, +\\infty)$. Excluindo $x = -2$ (onde $f'(-2) = 0$), obtemos $(-\\infty, -2) \\cup (-2, 1) \\cup (3, +\\infty)$."
+  },
+  {
+    "id": "cal1-u3-q2",
+    "enunciado": "Sobre a simetria e os interceptos com o eixo $x$ da função $f(x) = \\frac{x^3 - 4x}{x^2 + 1}$, é correto afirmar que:",
+    "alternativas": [
+      "É par e corta o eixo $x$ apenas em $x = -2$ e $x = 2$.",
+      "É ímpar e corta o eixo $x$ em $x = -2$, $x = 0$ e $x = 2$.",
+      "É ímpar e corta o eixo $x$ apenas em $x = -2$ e $x = 2$.",
+      "Não é par nem ímpar e corta o eixo $x$ em $x = 0$ e $x = 4$."
+    ],
+    "correta": 1,
+    "explicacao": "Testando simetria, $f(-x) = \\frac{(-x)^3 - 4(-x)}{(-x)^2 + 1} = \\frac{-x^3 + 4x}{x^2 + 1} = -f(x)$, logo $f$ é ímpar. Para os interceptos no eixo $x$, resolvemos $x^3 - 4x = 0 \\implies x(x - 2)(x + 2) = 0$ (já que $x^2 + 1 \\neq 0$), obtendo $x = -2$, $x = 0$ e $x = 2$. Dividir a equação por $x$ descartaria incorretamente $x = 0$."
+  },
+  {
+    "id": "cal1-u3-q3",
+    "enunciado": "Uma caixa sem tampa de base quadrada de lado $x$ e altura $h$ deve ter volume $V = 32\\text{ m}^3$. Qual função expressa sua área superficial total $A(x)$ apenas em termos de $x$ ($x > 0$)?",
+    "alternativas": [
+      "$A(x) = 2x^2 + \\frac{128}{x}$",
+      "$A(x) = x^2 + \\frac{32}{x}$",
+      "$A(x) = x^2 + \\frac{128}{x}$",
+      "$A(x) = x^2 + \\frac{128}{x^2}$"
+    ],
+    "correta": 2,
+    "explicacao": "Como a caixa é aberta no topo, a área superficial é a soma da base com as quatro laterais: $A = x^2 + 4xh$. Da restrição de volume $x^2 h = 32$, isolamos $h = \\frac{32}{x^2}$. Substituindo na área, obtemos $A(x) = x^2 + 4x\\left(\\frac{32}{x^2}\\right) = x^2 + \\frac{128}{x}$. O primeiro distrator considera tampa ($2x^2$) e o segundo esquece as $4$ faces laterais."
+  },
+  {
+    "id": "cal1-u3-q4",
+    "enunciado": "Qual é o conjunto solução da equação $\\frac{x^2 - x - 6}{x^2 - 9} = 0$ em $\\mathbb{R}$?",
+    "alternativas": [
+      "$\\{-2, 3\\}$",
+      "$\\{-3, -2, 3\\}$",
+      "$\\{3\\}$",
+      "$\\{-2\\}$"
+    ],
+    "correta": 3,
+    "explicacao": "Fatorando numerador e denominador, temos $\\frac{(x - 3)(x + 2)}{(x - 3)(x + 3)} = 0$. Uma fração se anula se e somente se o numerador é zero e o denominador é diferente de zero. Embora $x = 3$ zere o numerador, ele também zera o denominador ($x^2 - 9 = 0$), estando fora do domínio. Logo, a única solução é $x = -2$."
+  },
+  {
+    "id": "cal1-u3-q5",
+    "enunciado": "Quais são todos os números críticos da função $f(x) = x^{5/3} - 5x^{2/3}$ (cujo domínio é $\\mathbb{R}$)?",
+    "alternativas": [
+      "$x = 0$ e $x = 2$",
+      "$x = 2$ apenas",
+      "$x = 0$ e $x = 5$",
+      "$x = 0$, $x = 2$ e $x = 5$"
+    ],
+    "correta": 0,
+    "explicacao": "Derivando, $f'(x) = \\frac{5}{3}x^{2/3} - \\frac{10}{3}x^{-1/3} = \\frac{5(x - 2)}{3x^{1/3}}$. Temos $f'(x) = 0$ em $x = 2$ e $f'(x)$ não existe em $x = 0$. Como ambos $0$ e $2$ pertencem ao domínio $D(f) = \\mathbb{R}$, ambos são números críticos. O distrator \"$x = 2$ apenas\" esquece pontos onde $f'$ não existe."
+  },
+  {
+    "id": "cal1-u3-q6",
+    "enunciado": "Quais são todos os números críticos da função $f(x) = x + \\frac{4}{x}$?",
+    "alternativas": [
+      "$x = -2$, $x = 0$ e $x = 2$",
+      "$x = -2$ e $x = 2$",
+      "$x = 2$ apenas",
+      "$x = 0$ e $x = 2$"
+    ],
+    "correta": 1,
+    "explicacao": "O domínio é $D(f) = \\mathbb{R} - \\{0\\}$. Derivando, $f'(x) = 1 - \\frac{4}{x^2} = \\frac{x^2 - 4}{x^2}$. Assim, $f'(x) = 0$ em $x = -2$ e $x = 2$. Embora $f'(0)$ não exista, $x = 0$ não pertence ao domínio de $f$, portanto não é número crítico. Os únicos números críticos são $-2$ e $2$."
+  },
+  {
+    "id": "cal1-u3-q7",
+    "enunciado": "Pelo Método do Intervalo Fechado, quais são os valores máximo absoluto e mínimo absoluto de $f(x) = 2x^3 - 3x^2 - 12x + 1$ no intervalo $[-2, 4]$?",
+    "alternativas": [
+      "Máximo absoluto $8$ e mínimo absoluto $-19$.",
+      "Máximo absoluto $33$ e mínimo absoluto $-3$.",
+      "Máximo absoluto $33$ e mínimo absoluto $-19$.",
+      "Máximo absoluto $8$ e mínimo absoluto $-3$."
+    ],
+    "correta": 2,
+    "explicacao": "Derivando, $f'(x) = 6x^2 - 6x - 12 = 6(x - 2)(x + 1)$, dando números críticos $x = -1$ e $x = 2$ (ambos em $(-2, 4)$). Avaliando nos críticos e nos extremos: $f(-2) = -3$, $f(-1) = 8$, $f(2) = -19$ e $f(4) = 33$. O maior valor é $33$ (no extremo $x = 4$) e o menor é $-19$ (no crítico $x = 2$). O primeiro distrator esquece de avaliar nos extremos do intervalo."
+  },
+  {
+    "id": "cal1-u3-q8",
+    "enunciado": "A função $f(x) = \\frac{1}{x}$ é contínua no intervalo $(0, 1]$, mas não possui valor máximo absoluto nesse intervalo. Por que isso NÃO contradiz o Teorema do Valor Extremo (Weierstrass)?",
+    "alternativas": [
+      "Porque $f$ não é derivável em $x = 1$.",
+      "Porque $f'(x) = -\\frac{1}{x^2}$ nunca se anula em $(0, 1]$.",
+      "Porque funções racionais não satisfazem o Teorema do Valor Extremo.",
+      "Porque o intervalo $(0, 1]$ não é fechado no extremo $x = 0$."
+    ],
+    "correta": 3,
+    "explicacao": "O Teorema do Valor Extremo exige que $f$ seja contínua em um intervalo fechado e limitado $[a, b]$. Como $(0, 1]$ é aberto em $0$ (e $\\lim_{x \\to 0^+} \\frac{1}{x} = +\\infty$), a hipótese de intervalo fechado falha."
+  },
+  {
+    "id": "cal1-u3-q9",
+    "enunciado": "Sobre a relação entre números críticos e extremos locais, qual afirmação é verdadeira?",
+    "alternativas": [
+      "Todo extremo local ocorre em um número crítico, mas $f'(c) = 0$ não garante extremo local.",
+      "Sempre que $f'(c) = 0$, a função $f$ possui obrigatoriamente máximo ou mínimo local em $c$.",
+      "Sempre que $f$ tem extremo local em $c$, a derivada $f'(c)$ existe e vale $0$.",
+      "Todo extremo absoluto em $[a, b]$ ocorre necessariamente em um ponto onde $f'(c) = 0$."
+    ],
+    "correta": 0,
+    "explicacao": "Pelo Teorema de Fermat, extremos locais só ocorrem em números críticos ($f'(c) = 0$ ou $f'(c)$ não existe, como em $|x|$ em $0$). Porém, a recíproca é falsa: $f(x) = x^3$ tem $f'(0) = 0$ sem extremo local. Além disso, em $[a, b]$, extremos absolutos podem ocorrer nos extremos $a$ ou $b$."
+  },
+  {
+    "id": "cal1-u3-q10",
+    "enunciado": "Para a função $f(x) = x^3 - 3x + 2$ no intervalo $[0, 3]$, qual valor de $c \\in (0, 3)$ satisfaz a conclusão do Teorema do Valor Médio?",
+    "alternativas": [
+      "$c = \\frac{3}{2}$",
+      "$c = \\sqrt{3}$",
+      "$c = 3$",
+      "$c = \\sqrt{2}$"
+    ],
+    "correta": 1,
+    "explicacao": "Como $f$ é polinomial, satisfaz o TVM em $[0, 3]$. A taxa média de variação é $\\frac{f(3) - f(0)}{3 - 0} = \\frac{20 - 2}{3} = 6$. Igualando à derivada $f'(c) = 3c^2 - 3 = 6$, temos $3c^2 = 9 \\implies c^2 = 3 \\implies c = \\pm\\sqrt{3}$. No intervalo $(0, 3)$, o valor é $c = \\sqrt{3}$."
+  },
+  {
+    "id": "cal1-u3-q11",
+    "enunciado": "A função $f(x) = 1 - x^{2/3}$ é contínua em $[-1, 1]$ e satisfaz $f(-1) = f(1) = 0$, mas não existe nenhum $c \\in (-1, 1)$ com $f'(c) = 0$. Qual hipótese do Teorema de Rolle falha?",
+    "alternativas": [
+      "A igualdade $f(-1) = f(1)$ nos extremos do intervalo.",
+      "A continuidade de $f$ em $[-1, 1]$, que falha em $x = 0$.",
+      "A diferenciabilidade de $f$ em $(-1, 1)$, que falha em $x = 0$.",
+      "A existência de raízes de $f$ no interior de $(-1, 1)$."
+    ],
+    "correta": 2,
+    "explicacao": "Derivando, $f'(x) = -\\frac{2}{3x^{1/3}}$, que não existe em $x = 0 \\in (-1, 1)$ (há uma cúspide em $(0, 1)$). Como $f$ não é derivável em todo o intervalo aberto $(-1, 1)$, a segunda hipótese do Teorema de Rolle não é satisfeita."
+  },
+  {
+    "id": "cal1-u3-q12",
+    "enunciado": "Suponha que $f$ seja derivável em $[1, 5]$, com $f(1) = 10$ e $f'(x) \\ge 3$ para todo $x \\in [1, 5]$. Pelo Teorema do Valor Médio, qual é o menor valor possível para $f(5)$?",
+    "alternativas": [
+      "$13$",
+      "$15$",
+      "$25$",
+      "$22$"
+    ],
+    "correta": 3,
+    "explicacao": "Pelo TVM em $[1, 5]$, existe $c \\in (1, 5)$ tal que $f(5) - f(1) = f'(c)(5 - 1) = 4f'(c)$. Como $f'(c) \\ge 3$, segue $f(5) - 10 \\ge 4 \\cdot 3 = 12 \\implies f(5) \\ge 22$. O distrator $25$ usa $5 \\cdot 3$ em vez de $(5 - 1) \\cdot 3$."
+  },
+  {
+    "id": "cal1-u3-q13",
+    "enunciado": "Para provar que $f(x) = x^3 + 3x + 1$ possui exatamente uma raiz real, qual combinação de argumentos é suficiente?",
+    "alternativas": [
+      "Bolzano em $[-1, 0]$ para existência e Rolle com $f'(x) = 3x^2 + 3 > 0$ para unicidade.",
+      "Bolzano em $[-1, 0]$ para existência e unicidade, pois $f$ é contínua em $\\mathbb{R}$.",
+      "Rolle em $[-1, 0]$ para existência e $f'(x) = 3x^2 + 3 > 0$ para unicidade.",
+      "Teorema do Valor Extremo em $[-1, 0]$ para existência e Fermat para unicidade."
+    ],
+    "correta": 0,
+    "explicacao": "Como $f$ é polinomial, $f(-1) = -3 < 0$ e $f(0) = 1 > 0$ garantem ao menos uma raiz em $(-1, 0)$ pelo Teorema de Bolzano. Se houvesse duas raízes $r_1 < r_2$, o Teorema de Rolle garantiria $c \\in (r_1, r_2)$ com $f'(c) = 0$, contradizendo $f'(x) = 3x^2 + 3 \\ge 3 > 0$. Logo, a raiz é única."
+  },
+  {
+    "id": "cal1-u3-q14",
+    "enunciado": "Sejam $f$ e $g$ funções deriváveis em $\\mathbb{R}$ tais que $f'(x) = g'(x)$ para todo $x \\in \\mathbb{R}$. Se $f(0) = 5$ e $g(0) = 2$, qual é o valor de $f(10) - g(10)$?",
+    "alternativas": [
+      "$30$",
+      "$3$",
+      "$0$",
+      "Não é possível determinar"
+    ],
+    "correta": 1,
+    "explicacao": "Pelo corolário do TVM, se $f'(x) = g'(x)$ em todo $\\mathbb{R}$, então $(f - g)'(x) = 0$ em $\\mathbb{R}$, logo $f(x) - g(x) = C$ (constante) para todo $x$. Usando $x = 0$, temos $C = f(0) - g(0) = 5 - 2 = 3$. Portanto, $f(10) - g(10) = 3$."
+  },
+  {
+    "id": "cal1-u3-q15",
+    "enunciado": "Em qual intervalo a função $f(x) = 2x^3 - 9x^2 + 12x - 1$ é decrescente?",
+    "alternativas": [
+      "$(-\\infty, 1)$",
+      "$(2, +\\infty)$",
+      "$(1, 2)$",
+      "$(-\\infty, 1) \\cup (2, +\\infty)$"
+    ],
+    "correta": 2,
+    "explicacao": "Derivando, $f'(x) = 6x^2 - 18x + 12 = 6(x - 1)(x - 2)$. A parábola de $f'$ tem concavidade para cima e raízes $1$ e $2$, logo $f'(x) < 0$ em $(1, 2)$ e $f'(x) > 0$ fora dele. Portanto, $f$ é decrescente em $(1, 2)$."
+  },
+  {
+    "id": "cal1-u3-q16",
+    "enunciado": "Sobre os extremos locais da função $f(x) = x e^{-x}$ em $\\mathbb{R}$, é correto afirmar que:",
+    "alternativas": [
+      "Possui mínimo local em $x = 1$, com valor $\\frac{1}{e}$.",
+      "Possui máximo local em $x = 0$, com valor $0$.",
+      "Não possui extremos locais em $\\mathbb{R}$.",
+      "Possui máximo local em $x = 1$, com valor $\\frac{1}{e}$."
+    ],
+    "correta": 3,
+    "explicacao": "Pela Regra do Produto, $f'(x) = e^{-x} - xe^{-x} = (1 - x)e^{-x}$. Como $e^{-x} > 0$, o único número crítico é $x = 1$. Para $x < 1$, $f'(x) > 0$ (crescente); para $x > 1$, $f'(x) < 0$ (decrescente). Pelo Teste da Primeira Derivada, $x = 1$ é ponto de máximo local, com valor $f(1) = \\frac{1}{e}$."
+  },
+  {
+    "id": "cal1-u3-q17",
+    "enunciado": "Uma função derivável $f$ tem derivada $f'(x) = (x - 1)^2(x - 4)$ para todo $x \\in \\mathbb{R}$. Qual é a classificação dos números críticos $x = 1$ e $x = 4$?",
+    "alternativas": [
+      "$x = 1$ não é extremo local e $x = 4$ é ponto de mínimo local.",
+      "$x = 1$ é ponto de máximo local e $x = 4$ é ponto de mínimo local.",
+      "$x = 1$ é ponto de mínimo local e $x = 4$ é ponto de máximo local.",
+      "$x = 1$ não é extremo local e $x = 4$ é ponto de máximo local."
+    ],
+    "correta": 0,
+    "explicacao": "Como $(x - 1)^2 \\ge 0$ sempre, o sinal de $f'(x)$ depende de $(x - 4)$: para $x < 1$, $f'(x) < 0$; para $1 < x < 4$, $f'(x) < 0$; para $x > 4$, $f'(x) > 0$. Em $x = 1$ não há troca de sinal (nenhum extremo); em $x = 4$, $f'$ troca de $-$ para $+$ (mínimo local)."
+  },
+  {
+    "id": "cal1-u3-q18",
+    "enunciado": "Para a função $f(x) = x^4 - 6x^2 + 5$, em qual intervalo o gráfico é côncavo para baixo?",
+    "alternativas": [
+      "$(-\\infty, -1) \\cup (1, +\\infty)$",
+      "$(-1, 1)$",
+      "$(-\\sqrt{3}, \\sqrt{3})$",
+      "$(0, +\\infty)$"
+    ],
+    "correta": 1,
+    "explicacao": "Calculando as derivadas, $f'(x) = 4x^3 - 12x$ e $f''(x) = 12x^2 - 12 = 12(x - 1)(x + 1)$. Temos $f''(x) < 0$ exatamente quando $-1 < x < 1$. Logo, $f$ é côncava para baixo em $(-1, 1)$ (e os pontos de inflexão ocorrem em $x = -1$ e $x = 1$). O distrator $(-\\sqrt{3}, \\sqrt{3})$ confunde raízes de $f'$ com raízes de $f''$."
+  },
+  {
+    "id": "cal1-u3-q19",
+    "enunciado": "Para a função $f(x) = x^5 - 5x^4$, quais valores de $x$ correspondem efetivamente a pontos de inflexão?",
+    "alternativas": [
+      "$x = 0$ e $x = 3$",
+      "$x = 0$ e $x = 4$",
+      "$x = 3$ apenas",
+      "$x = 0$ apenas"
+    ],
+    "correta": 2,
+    "explicacao": "Temos $f'(x) = 5x^4 - 20x^3$ e $f''(x) = 20x^3 - 60x^2 = 20x^2(x - 3)$. As raízes de $f''$ são $x = 0$ e $x = 3$. Porém, como $x^2 \\ge 0$, $f''(x) < 0$ para $x < 0$ e também para $0 < x < 3$ (sem troca de sinal em $x = 0$). Já em $x = 3$, $f''$ muda de $-$ para $+$. Logo, apenas $x = 3$ é abscissa de ponto de inflexão."
+  },
+  {
+    "id": "cal1-u3-q20",
+    "enunciado": "Aplicando o Teste da Segunda Derivada à função $f(x) = x^3 - 6x^2 + 9x + 2$, conclui-se que:",
+    "alternativas": [
+      "$f''(1) = -6 < 0$ indica mínimo local em $x = 1$, e $f''(3) = 6 > 0$ indica máximo local em $x = 3$.",
+      "$f''(1) = 6 > 0$ indica mínimo local em $x = 1$, e $f''(3) = -6 < 0$ indica máximo local em $x = 3$.",
+      "$f''(2) = 0$ indica máximo local em $x = 2$, e $f''(3) = 6 > 0$ indica mínimo local em $x = 3$.",
+      "$f''(1) = -6 < 0$ indica máximo local em $x = 1$, e $f''(3) = 6 > 0$ indica mínimo local em $x = 3$."
+    ],
+    "correta": 3,
+    "explicacao": "De $f'(x) = 3x^2 - 12x + 9 = 3(x - 1)(x - 3) = 0$, os números críticos são $x = 1$ e $x = 3$. Como $f''(x) = 6x - 12$, temos $f''(1) = -6 < 0$ (côncava para baixo $\\implies$ máximo local) e $f''(3) = 6 > 0$ (côncava para cima $\\implies$ mínimo local). O primeiro distrator inverte a regra de sinais do teste."
+  },
+  {
+    "id": "cal1-u3-q21",
+    "enunciado": "As funções $f(x) = x^4$, $g(x) = -x^4$ e $h(x) = x^3$ têm todas primeira e segunda derivadas nulas em $x = 0$. O que esse conjunto de exemplos demonstra sobre o Teste da Segunda Derivada?",
+    "alternativas": [
+      "Quando $f'(c) = 0$ e $f''(c) = 0$, o teste é inconclusivo e deve-se usar o Teste da Primeira Derivada.",
+      "Quando $f'(c) = 0$ e $f''(c) = 0$, o ponto $c$ é sempre um ponto de inflexão sem extremo local.",
+      "Quando $f'(c) = 0$ e $f''(c) = 0$, o ponto $c$ nunca pode ser mínimo local nem máximo local.",
+      "Quando $f'(c) = 0$ e $f''(c) = 0$, o ponto $c$ deixa de ser número crítico da função."
+    ],
+    "correta": 0,
+    "explicacao": "Em $x = 0$, $f(x) = x^4$ tem mínimo local, $g(x) = -x^4$ tem máximo local e $h(x) = x^3$ não tem extremo local, embora todas satisfaçam derivada primeira e segunda nulas em $0$. Isso prova que $f''(c) = 0$ torna o Teste da Segunda Derivada inconclusivo."
+  },
+  {
+    "id": "cal1-u3-q22",
+    "enunciado": "Se uma função $f$ satisfaz $f'(x) < 0$ e $f''(x) > 0$ em todo o intervalo $(a, b)$, qual é o comportamento do gráfico de $f$ em $(a, b)$?",
+    "alternativas": [
+      "Crescente e côncavo para cima.",
+      "Decrescente e côncavo para cima.",
+      "Decrescente e côncavo para baixo.",
+      "Crescente e côncavo para baixo."
+    ],
+    "correta": 1,
+    "explicacao": "Pelo Teste de Crescimento/Decrescimento, $f'(x) < 0$ indica que $f$ é decrescente em $(a, b)$. Pelo Teste da Concavidade, $f''(x) > 0$ indica que o gráfico é côncavo para cima em $(a, b)$."
+  },
+  {
+    "id": "cal1-u3-q23",
+    "enunciado": "Qual é a equação da assíntota oblíqua do gráfico de $f(x) = \\frac{x^2 + 3x + 5}{x + 1}$?",
+    "alternativas": [
+      "$y = x + 3$",
+      "$y = x + 5$",
+      "$y = x + 2$",
+      "$y = x - 2$"
+    ],
+    "correta": 2,
+    "explicacao": "Como o grau do numerador ($2$) excede em $1$ o grau do denominador ($1$), dividimos $x^2 + 3x + 5$ por $x + 1$, obtendo $f(x) = (x + 2) + \\frac{3}{x + 1}$. Como $\\lim_{x \\to \\pm\\infty} \\frac{3}{x + 1} = 0$, a assíntota oblíqua é $y = x + 2$."
+  },
+  {
+    "id": "cal1-u3-q24",
+    "enunciado": "Qual é a equação da assíntota oblíqua do gráfico de $f(x) = \\frac{2x^3 - x^2 + 1}{x^2 + 1}$?",
+    "alternativas": [
+      "$y = 2x + 1$",
+      "$y = 2x$",
+      "$y = x - 1$",
+      "$y = 2x - 1$"
+    ],
+    "correta": 3,
+    "explicacao": "Efetuando a divisão polinomial de $2x^3 - x^2 + 1$ por $x^2 + 1$, obtemos quociente $2x - 1$ e resto $-2x + 2$, logo $f(x) = (2x - 1) + \\frac{-2x + 2}{x^2 + 1}$. Como $\\lim_{x \\to \\pm\\infty} \\frac{-2x + 2}{x^2 + 1} = 0$, a assíntota oblíqua é $y = 2x - 1$."
+  },
+  {
+    "id": "cal1-u3-q25",
+    "enunciado": "Analisando $f(x) = \\frac{x}{x^2 + 1}$ em $\\mathbb{R}$, qual descrição resume corretamente sua assíntota e seus extremos?",
+    "alternativas": [
+      "Assíntota horizontal $y = 0$, mínimo local em $\\left(-1, -\\frac{1}{2}\\right)$ e máximo local em $\\left(1, \\frac{1}{2}\\right)$.",
+      "Assíntota horizontal $y = 1$, mínimo local em $\\left(-1, -\\frac{1}{2}\\right)$ e máximo local em $\\left(1, \\frac{1}{2}\\right)$.",
+      "Assíntota horizontal $y = 0$, máximo local em $\\left(-1, -\\frac{1}{2}\\right)$ e mínimo local em $\\left(1, \\frac{1}{2}\\right)$.",
+      "Assíntotas verticais $x = \\pm 1$ e nenhum extremo local."
+    ],
+    "correta": 0,
+    "explicacao": "Como $x^2 + 1 > 0$, o domínio é $\\mathbb{R}$ (sem assíntotas verticais). Para $x \\to \\pm\\infty$, $\\lim \\frac{x}{x^2 + 1} = 0$, logo $y = 0$ é assíntota horizontal. Derivando, $f'(x) = \\frac{1 - x^2}{(x^2 + 1)^2}$: $f' < 0$ em $(-\\infty, -1)$, $f' > 0$ em $(-1, 1)$ e $f' < 0$ em $(1, +\\infty)$. Assim, há mínimo em $\\left(-1, -\\frac{1}{2}\\right)$ e máximo em $\\left(1, \\frac{1}{2}\\right)$."
+  },
+  {
+    "id": "cal1-u3-q26",
+    "enunciado": "Qual das funções racionais abaixo possui assíntota oblíqua?",
+    "alternativas": [
+      "$f(x) = \\frac{x^2 + 1}{x^2 - 1}$",
+      "$g(x) = \\frac{2x^2 + 3}{x - 1}$",
+      "$h(x) = \\frac{x^3 + 1}{x - 2}$",
+      "$p(x) = \\frac{x + 1}{x^2 + 1}$"
+    ],
+    "correta": 1,
+    "explicacao": "Uma função racional irredutível tem assíntota oblíqua quando o grau do numerador excede em exatamente $1$ o grau do denominador. Em $g(x)$, temos grau $2$ sobre grau $1$ ($g(x) = 2x + 2 + \\frac{5}{x - 1}$, assíntota $y = 2x + 2$). Já $f$ e $p$ têm assíntotas horizontais ($y = 1$ e $y = 0$), e em $h$ a diferença de graus é $2$."
+  },
+  {
+    "id": "cal1-u3-q27",
+    "enunciado": "Dispõe-se de $240\\text{ m}$ de cerca para cercar um terreno retangular à margem de um rio reto, sem cercar o lado ao longo do rio. Qual é a maior área possível desse terreno?",
+    "alternativas": [
+      "$3600\\text{ m}^2$",
+      "$6400\\text{ m}^2$",
+      "$7200\\text{ m}^2$",
+      "$14400\\text{ m}^2$"
+    ],
+    "correta": 2,
+    "explicacao": "Sendo $x$ os dois lados perpendiculares ao rio e $y$ o lado paralelo, a restrição é $2x + y = 240 \\implies y = 240 - 2x$, com $x \\in (0, 120)$. A área é $A(x) = x(240 - 2x) = 240x - 2x^2$. Derivando, $A'(x) = 240 - 4x = 0 \\implies x = 60\\text{ m}$ (e $A''(x) = -4 < 0$, confirmando máximo absoluto). Logo, $y = 120\\text{ m}$ e $A_{\\max} = 60 \\cdot 120 = 7200\\text{ m}^2$. O distrator $3600\\text{ m}^2$ vem de assumir um quadrado $60 \\times 60$."
+  },
+  {
+    "id": "cal1-u3-q28",
+    "enunciado": "Uma caixa sem tampa de base quadrada deve ter volume $V = 32\\text{ m}^3$. Quais dimensões (lado da base $x$ e altura $h$) minimizam a área superficial total de material?",
+    "alternativas": [
+      "$x = 2\\text{ m}$ e $h = 8\\text{ m}$",
+      "$x = 4\\text{ m}$ e $h = 4\\text{ m}$",
+      "$x = 8\\text{ m}$ e $h = 0{,}5\\text{ m}$",
+      "$x = 4\\text{ m}$ e $h = 2\\text{ m}$"
+    ],
+    "correta": 3,
+    "explicacao": "Com $x^2 h = 32 \\implies h = \\frac{32}{x^2}$, a área superficial é $A(x) = x^2 + 4xh = x^2 + \\frac{128}{x}$ ($x > 0$). Derivando, $A'(x) = 2x - \\frac{128}{x^2} = 0 \\implies 2x^3 = 128 \\implies x^3 = 64 \\implies x = 4\\text{ m}$. Como $A''(x) = 2 + \\frac{256}{x^3} > 0$ para todo $x > 0$, $x = 4$ é mínimo absoluto, com $h = \\frac{32}{16} = 2\\text{ m}$."
+  },
+  {
+    "id": "cal1-u3-q29",
+    "enunciado": "Dois números positivos $x$ e $y$ satisfazem $xy = 36$. Qual é o valor mínimo possível da expressão $S = x + 4y$?",
+    "alternativas": [
+      "$24$",
+      "$12$",
+      "$30$",
+      "$40$"
+    ],
+    "correta": 0,
+    "explicacao": "Isolando $x = \\frac{36}{y}$ ($y > 0$), temos $S(y) = \\frac{36}{y} + 4y$. Derivando, $S'(y) = -\\frac{36}{y^2} + 4 = 0 \\implies y^2 = 9 \\implies y = 3$ (pois $y > 0$). Como $S''(y) = \\frac{72}{y^3} > 0$ em $(0, +\\infty)$, $y = 3$ gera mínimo absoluto, com $x = 12$ e $S_{\\min} = 12 + 4(3) = 24$. O distrator $30$ surge ao supor $x = y = 6$."
+  },
+  {
+    "id": "cal1-u3-q30",
+    "enunciado": "Quais são os pontos sobre a parábola $y = x^2$ que estão mais próximos do ponto $\\left(0, \\frac{3}{2}\\right)$?",
+    "alternativas": [
+      "Apenas $(0, 0)$",
+      "$(-1, 1)$ e $(1, 1)$",
+      "$(-\\sqrt{2}, 2)$ e $(\\sqrt{2}, 2)$",
+      "$(-\\frac{1}{2}, \\frac{1}{4})$ e $(\\frac{1}{2}, \\frac{1}{4})$"
+    ],
+    "correta": 1,
+    "explicacao": "Minimizamos o quadrado da distância: $g(x) = (x - 0)^2 + \\left(x^2 - \\frac{3}{2}\\right)^2 = x^4 - 2x^2 + \\frac{9}{4}$. Derivando, $g'(x) = 4x^3 - 4x = 4x(x - 1)(x + 1) = 0$, com números críticos $x = -1, 0, 1$. Avaliando: $g(0) = \\frac{9}{4} = 2{,}25$ (máximo local) e $g(\\pm 1) = \\frac{5}{4} = 1{,}25$ (mínimos absolutos). Logo, os pontos mais próximos são $(-1, 1)$ e $(1, 1)$."
+  },
+  {
+    "id": "cal1-u3-q31",
+    "enunciado": "Uma lata cilíndrica fechada (com base e tampa) deve ter volume $V = 16\\pi\\text{ cm}^3$. Qual raio $r$ e altura $h$ minimizam a área total de metal empregada?",
+    "alternativas": [
+      "$r = 4\\text{ cm}$ e $h = 1\\text{ cm}$",
+      "$r = 2\\text{ cm}$ e $h = 2\\text{ cm}$",
+      "$r = 2\\text{ cm}$ e $h = 4\\text{ cm}$",
+      "$r = 1\\text{ cm}$ e $h = 16\\text{ cm}$"
+    ],
+    "correta": 2,
+    "explicacao": "De $\\pi r^2 h = 16\\pi$, obtemos $h = \\frac{16}{r^2}$ ($r > 0$). A área total é $A(r) = 2\\pi r^2 + 2\\pi r h = 2\\pi r^2 + \\frac{32\\pi}{r}$. Derivando, $A'(r) = 4\\pi r - \\frac{32\\pi}{r^2} = 0 \\implies r^3 = 8 \\implies r = 2\\text{ cm}$. Como $A''(r) = 4\\pi + \\frac{64\\pi}{r^3} > 0$ para todo $r > 0$, $r = 2\\text{ cm}$ é mínimo absoluto e $h = \\frac{16}{4} = 4\\text{ cm}$ (ou seja, altura igual ao diâmetro)."
+  },
+  {
+    "id": "cal1-u3-q32",
+    "enunciado": "Em um problema de otimização sobre o intervalo aberto $(0, +\\infty)$, encontrou-se um único número crítico $c$ com $f'(c) = 0$. Qual condição garante que $f(c)$ é o mínimo absoluto de $f$ em $(0, +\\infty)$?",
+    "alternativas": [
+      "Verificar que $f'(x) > 0$ para $0 < x < c$ e $f'(x) < 0$ para $x > c$.",
+      "Verificar que $f''(x) < 0$ para todo $x \\in (0, +\\infty)$.",
+      "Verificar que $f(c) > 0$ e menor que $f(1)$ e $f(10)$.",
+      "Verificar que $f'(x) < 0$ para $0 < x < c$ e $f'(x) > 0$ para $x > c$."
+    ],
+    "correta": 3,
+    "explicacao": "Em intervalos abertos ou infinitos, $f'(c) = 0$ não garante extremo absoluto por si só. Pelo Teste da Primeira Derivada para Extremos Absolutos, se $f$ decresce em todo $(0, c)$ ($f' < 0$) e cresce em todo $(c, +\\infty)$ ($f' > 0$), então $f(c)$ é o mínimo absoluto em $(0, +\\infty)$ (condição equivalente também garantida se $f''(x) > 0$ em todo o intervalo)."
+  }
+]

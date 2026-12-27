@@ -1,1 +1,682 @@
-[]
+[
+  {
+    "id": "cal1-u2-c1",
+    "frente": "Qual é a fórmula da inclinação (coeficiente angular) $m$ da reta que passa por $(x_1, y_1)$ e $(x_2, y_2)$ ($x_2 \\neq x_1$)?",
+    "verso": "$$m = \\frac{y_2 - y_1}{x_2 - x_1}$$",
+    "anki": {
+      "frente": "Qual é a inclinação \\(m\\) da reta por \\((x_1, y_1)\\) e \\((x_2, y_2)\\) (\\(x_2 \\neq x_1\\))?",
+      "verso": "\\[m = \\frac{y_2 - y_1}{x_2 - x_1}\\]",
+      "tags": ["base-derivadas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c2",
+    "frente": "Qual é a equação ponto-inclinação da reta com inclinação $m$ que passa por $(x_0, y_0)$?",
+    "verso": "$$y - y_0 = m(x - x_0)$$",
+    "anki": {
+      "frente": "Qual é a equação ponto-inclinação da reta por \\((x_0, y_0)\\) com inclinação \\(m\\)?",
+      "verso": "\\[y - y_0 = m(x - x_0)\\]",
+      "tags": ["base-derivadas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c3",
+    "frente": "Qual é a relação entre as inclinações $m_1$ e $m_2$ de retas paralelas e de retas perpendiculares (não verticais)?",
+    "verso": "Paralelas: $m_1 = m_2$.\n\nPerpendiculares: $m_1 \\cdot m_2 = -1$ ($m_2 = -\\frac{1}{m_1}$).",
+    "anki": {
+      "frente": "Qual a relação entre \\(m_1\\) e \\(m_2\\) para retas paralelas e perpendiculares?",
+      "verso": "Paralelas: \\(m_1 = m_2\\).<br><br>Perpendiculares: \\(m_1 \\cdot m_2 = -1\\) (\\(m_2 = -\\frac{1}{m_1}\\)).",
+      "tags": ["base-derivadas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c4",
+    "frente": "Como reescrever $\\frac{c}{x^n}$ ($x \\neq 0$) em forma de potência antes de derivar?",
+    "verso": "$$\\frac{c}{x^n} = c x^{-n}$$\n\nEx.: $\\frac{4}{x^2} = 4x^{-2}$",
+    "anki": {
+      "frente": "Como reescrever \\(\\frac{c}{x^n}\\) (\\(x \\neq 0\\)) antes de derivar?",
+      "verso": "\\[\\frac{c}{x^n} = c x^{-n}\\]<br>Ex.: \\(\\frac{4}{x^2} = 4x^{-2}\\)",
+      "tags": ["base-derivadas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c5",
+    "frente": "Como reescrever $\\sqrt[n]{x^m}$ e $\\frac{1}{\\sqrt[n]{x^m}}$ ($x > 0$) em forma de potência antes de derivar?",
+    "verso": "$\\sqrt[n]{x^m} = x^{m/n}$\n\n$\\frac{1}{\\sqrt[n]{x^m}} = x^{-m/n}$\n\nEx.: $\\frac{1}{\\sqrt{x}} = x^{-1/2}$",
+    "anki": {
+      "frente": "Como reescrever \\(\\sqrt[n]{x^m}\\) e \\(\\frac{1}{\\sqrt[n]{x^m}}\\) em potências?",
+      "verso": "\\(\\sqrt[n]{x^m} = x^{m/n}\\)<br><br>\\(\\frac{1}{\\sqrt[n]{x^m}} = x^{-m/n}\\) (ex.: \\(\\frac{1}{\\sqrt{x}} = x^{-1/2}\\))",
+      "tags": ["base-derivadas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c6",
+    "frente": "Como simplificar $\\frac{a + b}{x^n}$ ($x \\neq 0$) antes de derivar para evitar a Regra do Quociente?",
+    "verso": "$$\\frac{a + b}{x^n} = \\frac{a}{x^n} + \\frac{b}{x^n} = a x^{-n} + b x^{-n}$$",
+    "anki": {
+      "frente": "Como reescrever \\(\\frac{a + b}{x^n}\\) para evitar a Regra do Quociente?",
+      "verso": "\\[\\frac{a + b}{x^n} = a x^{-n} + b x^{-n}\\]",
+      "tags": ["base-derivadas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c7",
+    "frente": "Como expandir $\\ln(ab)$ e $\\ln\\left(\\frac{a}{b}\\right)$ ($a, b > 0$)?",
+    "verso": "$\\ln(ab) = \\ln a + \\ln b$\n\n$\\ln\\left(\\frac{a}{b}\\right) = \\ln a - \\ln b$",
+    "anki": {
+      "frente": "Como expandir \\(\\ln(ab)\\) e \\(\\ln\\left(\\frac{a}{b}\\right)\\) (\\(a, b > 0\\))?",
+      "verso": "\\(\\ln(ab) = \\ln a + \\ln b\\)<br><br>\\(\\ln\\left(\\frac{a}{b}\\right) = \\ln a - \\ln b\\)",
+      "tags": ["base-derivadas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c8",
+    "frente": "Como reescrever $\\ln(a^r)$ ($a > 0, r \\in \\mathbb{R}$) e converter $\\log_a x$ ($a > 0, a \\neq 1, x > 0$) para logaritmo natural?",
+    "verso": "$\\ln(a^r) = r \\ln a$\n\n$\\log_a x = \\frac{\\ln x}{\\ln a}$",
+    "anki": {
+      "frente": "Como reescrever \\(\\ln(a^r)\\) e converter \\(\\log_a x\\) para \\(\\ln\\)?",
+      "verso": "\\(\\ln(a^r) = r \\ln a\\)<br><br>\\(\\log_a x = \\frac{\\ln x}{\\ln a}\\)",
+      "tags": ["base-derivadas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c9",
+    "frente": "Qual é a diferença de estrutura composta entre $\\operatorname{sen}(x^2)$ e $\\operatorname{sen}^2 x$?",
+    "verso": "$\\operatorname{sen}(x^2)$: externa $\\operatorname{sen} u$, interna $u = x^2$.\n\n$\\operatorname{sen}^2 x = (\\operatorname{sen} x)^2$: externa $u^2$, interna $u = \\operatorname{sen} x$.",
+    "anki": {
+      "frente": "Qual a diferença entre \\(\\operatorname{sen}(x^2)\\) e \\(\\operatorname{sen}^2 x\\)?",
+      "verso": "\\(\\operatorname{sen}(x^2)\\): externa \\(\\operatorname{sen} u\\), interna \\(x^2\\).<br><br>\\(\\operatorname{sen}^2 x = (\\operatorname{sen} x)^2\\): externa \\(u^2\\), interna \\(\\operatorname{sen} x\\).",
+      "tags": ["base-derivadas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c10",
+    "frente": "Como definir $\\sec x$, $\\operatorname{cossec} x$ e $\\operatorname{cotg} x$ em termos de seno e cosseno?",
+    "verso": "$\\sec x = \\frac{1}{\\cos x}$\n\n$\\operatorname{cossec} x = \\frac{1}{\\operatorname{sen} x}$\n\n$\\operatorname{cotg} x = \\frac{\\cos x}{\\operatorname{sen} x}$",
+    "anki": {
+      "frente": "Quais as definições de \\(\\sec x\\), \\(\\operatorname{cossec} x\\) e \\(\\operatorname{cotg} x\\)?",
+      "verso": "\\(\\sec x = \\frac{1}{\\cos x}\\)<br><br>\\(\\operatorname{cossec} x = \\frac{1}{\\operatorname{sen} x}\\)<br><br>\\(\\operatorname{cotg} x = \\frac{\\cos x}{\\operatorname{sen} x}\\)",
+      "tags": ["base-derivadas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c11",
+    "frente": "Qual identidade liga $\\operatorname{tg} x$ e $\\sec x$?",
+    "verso": "$$1 + \\operatorname{tg}^2 x = \\sec^2 x$$",
+    "anki": {
+      "frente": "Qual identidade liga \\(\\operatorname{tg} x\\) e \\(\\sec x\\)?",
+      "verso": "\\[1 + \\operatorname{tg}^2 x = \\sec^2 x\\]",
+      "tags": ["base-derivadas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c12",
+    "frente": "Quais fórmulas 2D aparecem com frequência em Taxas Relacionadas (triângulo retângulo e círculo)?",
+    "verso": "Pitágoras: $a^2 + b^2 = c^2$\n\nCírculo: $A = \\pi r^2$ e $C = 2\\pi r$",
+    "anki": {
+      "frente": "Quais fórmulas de triângulo retângulo e círculo são base em Taxas Relacionadas?",
+      "verso": "Pitágoras: \\(a^2 + b^2 = c^2\\)<br><br>Círculo: \\(A = \\pi r^2\\), \\(C = 2\\pi r\\)",
+      "tags": ["base-derivadas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c13",
+    "frente": "Quais são as fórmulas de volume da esfera, do cilindro e do cone (usadas em Taxas Relacionadas)?",
+    "verso": "Esfera: $V = \\frac{4}{3}\\pi r^3$\n\nCilindro: $V = \\pi r^2 h$\n\nCone: $V = \\frac{1}{3}\\pi r^2 h$",
+    "anki": {
+      "frente": "Quais os volumes da esfera, do cilindro e do cone?",
+      "verso": "Esfera: \\(V = \\frac{4}{3}\\pi r^3\\)<br><br>Cilindro: \\(V = \\pi r^2 h\\)<br><br>Cone: \\(V = \\frac{1}{3}\\pi r^2 h\\)",
+      "tags": ["base-derivadas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c14",
+    "frente": "Como reescrever qualquer potência $u^v$ ($u > 0$) na base $e$?",
+    "verso": "$$u^v = e^{v \\ln u}$$\n\nEx.: $x^x = e^{x \\ln x}$ ($x > 0$)",
+    "anki": {
+      "frente": "Como reescrever \\(u^v\\) (\\(u > 0\\)) na base \\(e\\)?",
+      "verso": "\\[u^v = e^{v \\ln u}\\]<br>Ex.: \\(x^x = e^{x \\ln x}\\)",
+      "tags": ["base-derivadas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c15",
+    "frente": "O que representa o quociente $\\frac{f(a + h) - f(a)}{h}$ ($h \\neq 0$)?",
+    "verso": "A taxa média de variação de $f$ em $[a, a + h]$ (inclinação da reta secante por $(a, f(a))$ e $(a + h, f(a + h))$).",
+    "anki": {
+      "frente": "O que representa \\(\\frac{f(a + h) - f(a)}{h}\\) (\\(h \\neq 0\\))?",
+      "verso": "Taxa média de variação em \\([a, a + h]\\) (inclinação da reta secante).",
+      "tags": ["definicao-derivada"]
+    }
+  },
+  {
+    "id": "cal1-u2-c16",
+    "frente": "Qual é a definição de derivada de $f$ em um ponto $a$ usando $h \\to 0$?",
+    "verso": "$$f'(a) = \\lim_{h \\to 0} \\frac{f(a + h) - f(a)}{h}$$\n\n(se o limite existir).",
+    "anki": {
+      "frente": "Qual é a definição de \\(f'(a)\\) usando \\(h \\to 0\\)?",
+      "verso": "\\[f'(a) = \\lim_{h \\to 0} \\frac{f(a + h) - f(a)}{h}\\]<br>(se o limite existir).",
+      "tags": ["definicao-derivada"]
+    }
+  },
+  {
+    "id": "cal1-u2-c17",
+    "frente": "Qual é a forma alternativa da definição de $f'(a)$ usando $x \\to a$?",
+    "verso": "$$f'(a) = \\lim_{x \\to a} \\frac{f(x) - f(a)}{x - a}$$",
+    "anki": {
+      "frente": "Qual a definição alternativa de \\(f'(a)\\) com \\(x \\to a\\)?",
+      "verso": "\\[f'(a) = \\lim_{x \\to a} \\frac{f(x) - f(a)}{x - a}\\]",
+      "tags": ["definicao-derivada"]
+    }
+  },
+  {
+    "id": "cal1-u2-c18",
+    "frente": "Qual é a interpretação geométrica de $f'(a)$?",
+    "verso": "Inclinação (coeficiente angular) da reta tangente ao gráfico de $y = f(x)$ no ponto $(a, f(a))$.",
+    "anki": {
+      "frente": "Qual é a interpretação geométrica de \\(f'(a)\\)?",
+      "verso": "Inclinação da reta tangente ao gráfico de \\(f\\) em \\((a, f(a))\\).",
+      "tags": ["definicao-derivada"]
+    }
+  },
+  {
+    "id": "cal1-u2-c19",
+    "frente": "Qual é a equação da reta tangente ao gráfico de $y = f(x)$ em $(a, f(a))$?",
+    "verso": "$$y - f(a) = f'(a)(x - a)$$",
+    "anki": {
+      "frente": "Qual é a equação da reta tangente a \\(y = f(x)\\) em \\((a, f(a))\\)?",
+      "verso": "\\[y - f(a) = f'(a)(x - a)\\]",
+      "tags": ["definicao-derivada"]
+    }
+  },
+  {
+    "id": "cal1-u2-c20",
+    "frente": "Qual é a interpretação física de $s'(t)$ quando $s(t)$ é a função posição no instante $t$?",
+    "verso": "Velocidade instantânea $v(t) = s'(t)$ (taxa instantânea de variação da posição em relação ao tempo).",
+    "anki": {
+      "frente": "Qual a interpretação física de \\(s'(t)\\) para a posição \\(s(t)\\)?",
+      "verso": "Velocidade instantânea \\(v(t) = s'(t)\\).",
+      "tags": ["definicao-derivada"]
+    }
+  },
+  {
+    "id": "cal1-u2-c21",
+    "frente": "Qual é a definição da função derivada $f'(x)$?",
+    "verso": "$$f'(x) = \\lim_{h \\to 0} \\frac{f(x + h) - f(x)}{h}$$",
+    "anki": {
+      "frente": "Qual é a definição da função derivada \\(f'(x)\\)?",
+      "verso": "\\[f'(x) = \\lim_{h \\to 0} \\frac{f(x + h) - f(x)}{h}\\]",
+      "tags": ["definicao-derivada"]
+    }
+  },
+  {
+    "id": "cal1-u2-c22",
+    "frente": "Quais são as principais notações equivalentes para a derivada de $y = f(x)$?",
+    "verso": "Lagrange: $f'(x)$, $y'$\n\nLeibniz: $\\frac{dy}{dx}$, $\\frac{df}{dx}$, $\\frac{d}{dx} f(x)$\n\nOperador: $Df(x)$, $D_x f(x)$",
+    "anki": {
+      "frente": "Quais são as notações equivalentes para a derivada de \\(y = f(x)\\)?",
+      "verso": "Lagrange: \\(f'(x)\\), \\(y'\\)<br><br>Leibniz: \\(\\frac{dy}{dx}\\), \\(\\frac{d}{dx} f(x)\\)<br><br>Operador: \\(Df(x)\\)",
+      "tags": ["definicao-derivada"]
+    }
+  },
+  {
+    "id": "cal1-u2-c23",
+    "frente": "Qual é a relação lógica entre diferenciabilidade e continuidade em um ponto $a$?",
+    "verso": "Derivável em $a \\implies$ contínua em $a$.\n\nA recíproca é falsa (ex.: $|x|$ é contínua em $0$, mas não derivável em $0$).",
+    "anki": {
+      "frente": "Qual a relação entre diferenciabilidade e continuidade em \\(a\\)?",
+      "verso": "Derivável em \\(a \\implies\\) contínua em \\(a\\).<br><br>Recíproca falsa (ex.: \\(|x|\\) em \\(x = 0\\)).",
+      "tags": ["definicao-derivada"]
+    }
+  },
+  {
+    "id": "cal1-u2-c24",
+    "frente": "Quais são os três modos geométricos pelos quais uma função deixa de ser derivável em $a$?",
+    "verso": "1. Bico ou quina (ex.: $|x|$ em $0$)\n\n2. Descontinuidade em $a$\n\n3. Reta tangente vertical (ex.: $\\sqrt[3]{x}$ em $0$)",
+    "anki": {
+      "frente": "Quais os 3 modos geométricos em que \\(f\\) falha em ser derivável em \\(a\\)?",
+      "verso": "1. Bico/quina (\\(|x|\\) em \\(0\\))<br><br>2. Descontinuidade<br><br>3. Tangente vertical (\\(\\sqrt[3]{x}\\) em \\(0\\))",
+      "tags": ["definicao-derivada"]
+    }
+  },
+  {
+    "id": "cal1-u2-c25",
+    "frente": "Como se define a derivada segunda $f''(x)$ (notação de Leibniz $\\frac{d^2 y}{dx^2}$) e qual é seu significado físico para $s(t)$?",
+    "verso": "$$f''(x) = (f'(x))' = \\frac{d}{dx}\\left(\\frac{dy}{dx}\\right) = \\frac{d^2 y}{dx^2}$$\n\nFisicamente: aceleração $a(t) = v'(t) = s''(t)$.",
+    "anki": {
+      "frente": "O que é a derivada segunda \\(f''(x)\\) e seu sentido físico para \\(s(t)\\)?",
+      "verso": "\\[f''(x) = (f'(x))' = \\frac{d^2 y}{dx^2}\\]<br>Aceleração: \\(a(t) = v'(t) = s''(t)\\).",
+      "tags": ["definicao-derivada"]
+    }
+  },
+  {
+    "id": "cal1-u2-c26",
+    "frente": "Qual é a derivada de uma função constante $f(x) = c$ ($c \\in \\mathbb{R}$)?",
+    "verso": "$$\\frac{d}{dx}(c) = 0$$",
+    "anki": {
+      "frente": "Quanto vale \\(\\frac{d}{dx}(c)\\) (\\(c \\in \\mathbb{R}\\))?",
+      "verso": "\\[\\frac{d}{dx}(c) = 0\\]",
+      "tags": ["regras-derivacao"]
+    }
+  },
+  {
+    "id": "cal1-u2-c27",
+    "frente": "Qual é a Regra da Potência para $\\frac{d}{dx}(x^n)$ ($n \\in \\mathbb{R}$)?",
+    "verso": "$$\\frac{d}{dx}(x^n) = n x^{n - 1}$$",
+    "anki": {
+      "frente": "Qual é a Regra da Potência para \\(\\frac{d}{dx}(x^n)\\) (\\(n \\in \\mathbb{R}\\))?",
+      "verso": "\\[\\frac{d}{dx}(x^n) = n x^{n - 1}\\]",
+      "tags": ["regras-derivacao"]
+    }
+  },
+  {
+    "id": "cal1-u2-c28",
+    "frente": "Qual é a regra da multiplicação por constante $\\frac{d}{dx}[c \\cdot f(x)]$ ($c \\in \\mathbb{R}$)?",
+    "verso": "$$\\frac{d}{dx}[c \\cdot f(x)] = c \\cdot f'(x)$$",
+    "anki": {
+      "frente": "Quanto vale \\(\\frac{d}{dx}[c \\cdot f(x)]\\) (\\(c \\in \\mathbb{R}\\))?",
+      "verso": "\\[\\frac{d}{dx}[c \\cdot f(x)] = c \\cdot f'(x)\\]",
+      "tags": ["regras-derivacao"]
+    }
+  },
+  {
+    "id": "cal1-u2-c29",
+    "frente": "Qual é a regra da soma e diferença $(f \\pm g)'(x)$?",
+    "verso": "$$(f \\pm g)'(x) = f'(x) \\pm g'(x)$$",
+    "anki": {
+      "frente": "Quanto vale \\((f \\pm g)'(x)\\)?",
+      "verso": "\\[(f \\pm g)'(x) = f'(x) \\pm g'(x)\\]",
+      "tags": ["regras-derivacao"]
+    }
+  },
+  {
+    "id": "cal1-u2-c30",
+    "frente": "Qual é a Regra do Produto para $(f \\cdot g)'(x)$?",
+    "verso": "$$(f \\cdot g)' = f'g + fg'$$\n\nAtenção: $(fg)' \\neq f'g'$.",
+    "anki": {
+      "frente": "Qual é a Regra do Produto para \\((f \\cdot g)'\\)?",
+      "verso": "\\[(f \\cdot g)' = f'g + fg'\\]<br>Atenção: \\((fg)' \\neq f'g'\\).",
+      "tags": ["regras-derivacao"]
+    }
+  },
+  {
+    "id": "cal1-u2-c31",
+    "frente": "Qual é a Regra do Quociente para $\\left(\\frac{f}{g}\\right)'(x)$ ($g(x) \\neq 0$)?",
+    "verso": "$$\\left(\\frac{f}{g}\\right)' = \\frac{f'g - fg'}{g^2}$$",
+    "anki": {
+      "frente": "Qual é a Regra do Quociente para \\(\\left(\\frac{f}{g}\\right)'\\) (\\(g \\neq 0\\))?",
+      "verso": "\\[\\left(\\frac{f}{g}\\right)' = \\frac{f'g - fg'}{g^2}\\]",
+      "tags": ["regras-derivacao"]
+    }
+  },
+  {
+    "id": "cal1-u2-c32",
+    "frente": "Qual é a derivada da função exponencial natural $e^x$?",
+    "verso": "$$\\frac{d}{dx}(e^x) = e^x$$",
+    "anki": {
+      "frente": "Quanto vale \\(\\frac{d}{dx}(e^x)\\)?",
+      "verso": "\\[\\frac{d}{dx}(e^x) = e^x\\]",
+      "tags": ["regras-derivacao"]
+    }
+  },
+  {
+    "id": "cal1-u2-c33",
+    "frente": "Qual é a derivada da função exponencial $a^x$ ($a > 0$)?",
+    "verso": "$$\\frac{d}{dx}(a^x) = a^x \\ln a$$",
+    "anki": {
+      "frente": "Quanto vale \\(\\frac{d}{dx}(a^x)\\) (\\(a > 0\\))?",
+      "verso": "\\[\\frac{d}{dx}(a^x) = a^x \\ln a\\]",
+      "tags": ["regras-derivacao"]
+    }
+  },
+  {
+    "id": "cal1-u2-c34",
+    "frente": "Qual é a derivada de $\\operatorname{sen} x$ ($x$ em radianos)?",
+    "verso": "$$\\frac{d}{dx}(\\operatorname{sen} x) = \\cos x$$",
+    "anki": {
+      "frente": "Quanto vale \\(\\frac{d}{dx}(\\operatorname{sen} x)\\)?",
+      "verso": "\\[\\frac{d}{dx}(\\operatorname{sen} x) = \\cos x\\]",
+      "tags": ["regras-derivacao"]
+    }
+  },
+  {
+    "id": "cal1-u2-c35",
+    "frente": "Qual é a derivada de $\\cos x$ ($x$ em radianos)?",
+    "verso": "$$\\frac{d}{dx}(\\cos x) = -\\operatorname{sen} x$$",
+    "anki": {
+      "frente": "Quanto vale \\(\\frac{d}{dx}(\\cos x)\\)?",
+      "verso": "\\[\\frac{d}{dx}(\\cos x) = -\\operatorname{sen} x\\]",
+      "tags": ["regras-derivacao"]
+    }
+  },
+  {
+    "id": "cal1-u2-c36",
+    "frente": "Qual é a derivada de $\\operatorname{tg} x$?",
+    "verso": "$$\\frac{d}{dx}(\\operatorname{tg} x) = \\sec^2 x$$",
+    "anki": {
+      "frente": "Quanto vale \\(\\frac{d}{dx}(\\operatorname{tg} x)\\)?",
+      "verso": "\\[\\frac{d}{dx}(\\operatorname{tg} x) = \\sec^2 x\\]",
+      "tags": ["regras-derivacao"]
+    }
+  },
+  {
+    "id": "cal1-u2-c37",
+    "frente": "Qual é a derivada de $\\operatorname{cotg} x$?",
+    "verso": "$$\\frac{d}{dx}(\\operatorname{cotg} x) = -\\operatorname{cossec}^2 x$$",
+    "anki": {
+      "frente": "Quanto vale \\(\\frac{d}{dx}(\\operatorname{cotg} x)\\)?",
+      "verso": "\\[\\frac{d}{dx}(\\operatorname{cotg} x) = -\\operatorname{cossec}^2 x\\]",
+      "tags": ["regras-derivacao"]
+    }
+  },
+  {
+    "id": "cal1-u2-c38",
+    "frente": "Qual é a derivada de $\\sec x$?",
+    "verso": "$$\\frac{d}{dx}(\\sec x) = \\sec x \\operatorname{tg} x$$",
+    "anki": {
+      "frente": "Quanto vale \\(\\frac{d}{dx}(\\sec x)\\)?",
+      "verso": "\\[\\frac{d}{dx}(\\sec x) = \\sec x \\operatorname{tg} x\\]",
+      "tags": ["regras-derivacao"]
+    }
+  },
+  {
+    "id": "cal1-u2-c39",
+    "frente": "Qual é a derivada de $\\operatorname{cossec} x$?",
+    "verso": "$$\\frac{d}{dx}(\\operatorname{cossec} x) = -\\operatorname{cossec} x \\operatorname{cotg} x$$",
+    "anki": {
+      "frente": "Quanto vale \\(\\frac{d}{dx}(\\operatorname{cossec} x)\\)?",
+      "verso": "\\[\\frac{d}{dx}(\\operatorname{cossec} x) = -\\operatorname{cossec} x \\operatorname{cotg} x\\]",
+      "tags": ["regras-derivacao"]
+    }
+  },
+  {
+    "id": "cal1-u2-c40",
+    "frente": "Qual é a Regra da Cadeia na notação de Lagrange para $(f \\circ g)(x) = f(g(x))$?",
+    "verso": "$$\\frac{d}{dx}[f(g(x))] = f'(g(x)) \\cdot g'(x)$$",
+    "anki": {
+      "frente": "Qual é a Regra da Cadeia para \\(f(g(x))\\) (notação de Lagrange)?",
+      "verso": "\\[\\frac{d}{dx}[f(g(x))] = f'(g(x)) \\cdot g'(x)\\]",
+      "tags": ["cadeia-inversas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c41",
+    "frente": "Qual é a Regra da Cadeia na notação de Leibniz com $y = f(u)$ e $u = g(x)$?",
+    "verso": "$$\\frac{dy}{dx} = \\frac{dy}{du} \\cdot \\frac{du}{dx}$$",
+    "anki": {
+      "frente": "Qual é a Regra da Cadeia na notação de Leibniz (\\(y = f(u)\\), \\(u = g(x)\\))?",
+      "verso": "\\[\\frac{dy}{dx} = \\frac{dy}{du} \\cdot \\frac{du}{dx}\\]",
+      "tags": ["cadeia-inversas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c42",
+    "frente": "Qual é a Regra da Potência combinada com a Regra da Cadeia para $[g(x)]^n$?",
+    "verso": "$$\\frac{d}{dx}[g(x)]^n = n [g(x)]^{n - 1} \\cdot g'(x)$$",
+    "anki": {
+      "frente": "Quanto vale \\(\\frac{d}{dx}[g(x)]^n\\)?",
+      "verso": "\\[\\frac{d}{dx}[g(x)]^n = n [g(x)]^{n - 1} \\cdot g'(x)\\]",
+      "tags": ["cadeia-inversas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c43",
+    "frente": "Qual é a derivada de $e^{g(x)}$ pela Regra da Cadeia?",
+    "verso": "$$\\frac{d}{dx}\\left(e^{g(x)}\\right) = e^{g(x)} \\cdot g'(x)$$",
+    "anki": {
+      "frente": "Quanto vale \\(\\frac{d}{dx}\\left(e^{g(x)}\\right)\\)?",
+      "verso": "\\[\\frac{d}{dx}\\left(e^{g(x)}\\right) = e^{g(x)} \\cdot g'(x)\\]",
+      "tags": ["cadeia-inversas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c44",
+    "frente": "Qual é a derivada de $\\ln x$ ($x > 0$) e de $\\ln |x|$ ($x \\neq 0$)?",
+    "verso": "$$\\frac{d}{dx}(\\ln x) = \\frac{1}{x} \\quad (x > 0)$$\n\n$$\\frac{d}{dx}(\\ln |x|) = \\frac{1}{x} \\quad (x \\neq 0)$$",
+    "anki": {
+      "frente": "Quanto valem \\(\\frac{d}{dx}(\\ln x)\\) e \\(\\frac{d}{dx}(\\ln |x|)\\)?",
+      "verso": "\\[\\frac{d}{dx}(\\ln x) = \\frac{1}{x} \\ (x > 0), \\quad \\frac{d}{dx}(\\ln |x|) = \\frac{1}{x} \\ (x \\neq 0)\\]",
+      "tags": ["cadeia-inversas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c45",
+    "frente": "Qual é a derivada de $\\ln(g(x))$ ($g(x) > 0$) pela Regra da Cadeia?",
+    "verso": "$$\\frac{d}{dx}[\\ln(g(x))] = \\frac{g'(x)}{g(x)}$$",
+    "anki": {
+      "frente": "Quanto vale \\(\\frac{d}{dx}[\\ln(g(x))]\\) (\\(g(x) > 0\\))?",
+      "verso": "\\[\\frac{d}{dx}[\\ln(g(x))] = \\frac{g'(x)}{g(x)}\\]",
+      "tags": ["cadeia-inversas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c46",
+    "frente": "Qual é a derivada de $\\log_a x$ ($a > 0, a \\neq 1, x > 0$)?",
+    "verso": "$$\\frac{d}{dx}(\\log_a x) = \\frac{1}{x \\ln a}$$",
+    "anki": {
+      "frente": "Quanto vale \\(\\frac{d}{dx}(\\log_a x)\\) (\\(a > 0, a \\neq 1, x > 0\\))?",
+      "verso": "\\[\\frac{d}{dx}(\\log_a x) = \\frac{1}{x \\ln a}\\]",
+      "tags": ["cadeia-inversas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c47",
+    "frente": "Quando e como aplicar a derivação logarítmica?",
+    "verso": "Em $[f(x)]^{g(x)}$ ou produtos/quocientes com muitas potências.\n\n1. Aplicar $\\ln$ nos dois lados\n\n2. Expandir com propriedades de $\\ln$\n\n3. Derivar implicitamente e isolar $y'$",
+    "anki": {
+      "frente": "Quando e como usar derivação logarítmica?",
+      "verso": "Em \\([f(x)]^{g(x)}\\) ou produtos/quocientes complexos.<br><br>1. Aplicar \\(\\ln\\) nos dois lados<br><br>2. Expandir o \\(\\ln\\)<br><br>3. Derivar implicitamente e isolar \\(y'\\)",
+      "tags": ["cadeia-inversas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c48",
+    "frente": "Por que $\\frac{d}{dx}(x^x)$ não pode ser calculada nem pela Regra da Potência nem pela regra de $a^x$?",
+    "verso": "Base e expoente variam simultaneamente.\n\nReescrever como $e^{x \\ln x}$ ou usar derivação logarítmica: $(x^x)' = x^x(\\ln x + 1)$.",
+    "anki": {
+      "frente": "Por que \\((x^x)'\\) não usa a regra de \\(x^n\\) nem de \\(a^x\\)?",
+      "verso": "Base e expoente variam juntos.<br><br>Usar \\(e^{x \\ln x}\\) ou derivação logarítmica: \\((x^x)' = x^x(\\ln x + 1)\\).",
+      "tags": ["cadeia-inversas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c49",
+    "frente": "Qual é a fórmula da derivada da função inversa $(f^{-1})'(b)$ (se $f(a) = b$ e $f'(a) \\neq 0$)?",
+    "verso": "$$(f^{-1})'(b) = \\frac{1}{f'(a)} = \\frac{1}{f'(f^{-1}(b))}$$",
+    "anki": {
+      "frente": "Quanto vale \\((f^{-1})'(b)\\) sabendo que \\(f(a) = b\\) e \\(f'(a) \\neq 0\\)?",
+      "verso": "\\[(f^{-1})'(b) = \\frac{1}{f'(a)} = \\frac{1}{f'(f^{-1}(b))}\\]",
+      "tags": ["cadeia-inversas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c50",
+    "frente": "Qual é a derivada de $\\operatorname{arcsen} x$ ($|x| < 1$)?",
+    "verso": "$$\\frac{d}{dx}(\\operatorname{arcsen} x) = \\frac{1}{\\sqrt{1 - x^2}}$$",
+    "anki": {
+      "frente": "Quanto vale \\(\\frac{d}{dx}(\\operatorname{arcsen} x)\\) (\\(|x| < 1\\))?",
+      "verso": "\\[\\frac{d}{dx}(\\operatorname{arcsen} x) = \\frac{1}{\\sqrt{1 - x^2}}\\]",
+      "tags": ["cadeia-inversas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c51",
+    "frente": "Qual é a derivada de $\\operatorname{arccos} x$ ($|x| < 1$)?",
+    "verso": "$$\\frac{d}{dx}(\\operatorname{arccos} x) = -\\frac{1}{\\sqrt{1 - x^2}}$$",
+    "anki": {
+      "frente": "Quanto vale \\(\\frac{d}{dx}(\\operatorname{arccos} x)\\) (\\(|x| < 1\\))?",
+      "verso": "\\[\\frac{d}{dx}(\\operatorname{arccos} x) = -\\frac{1}{\\sqrt{1 - x^2}}\\]",
+      "tags": ["cadeia-inversas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c52",
+    "frente": "Qual é a derivada de $\\operatorname{arctg} x$ ($x \\in \\mathbb{R}$)?",
+    "verso": "$$\\frac{d}{dx}(\\operatorname{arctg} x) = \\frac{1}{1 + x^2}$$",
+    "anki": {
+      "frente": "Quanto vale \\(\\frac{d}{dx}(\\operatorname{arctg} x)\\)?",
+      "verso": "\\[\\frac{d}{dx}(\\operatorname{arctg} x) = \\frac{1}{1 + x^2}\\]",
+      "tags": ["cadeia-inversas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c53",
+    "frente": "Quando se utiliza a derivação implícita?",
+    "verso": "Quando $y$ é definido implicitamente por uma equação em $x$ e $y$ (ex.: $x^3 + y^3 = 6xy$) sem isolar $y$.",
+    "anki": {
+      "frente": "Quando usar derivação implícita?",
+      "verso": "Quando \\(y\\) é definido implicitamente em uma equação com \\(x\\) e \\(y\\), sem isolar \\(y\\).",
+      "tags": ["implicita-taxas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c54",
+    "frente": "Na derivação implícita em relação a $x$, como derivar uma expressão $g(y)$ que depende de $y = y(x)$?",
+    "verso": "$$\\frac{d}{dx}[g(y)] = g'(y) \\cdot \\frac{dy}{dx}$$\n\nEx.: $\\frac{d}{dx}(y^3) = 3y^2 \\frac{dy}{dx}$",
+    "anki": {
+      "frente": "Na derivação implícita em \\(x\\), quanto vale \\(\\frac{d}{dx}[g(y)]\\)?",
+      "verso": "\\[\\frac{d}{dx}[g(y)] = g'(y) \\cdot \\frac{dy}{dx}\\]<br>Ex.: \\(\\frac{d}{dx}(y^3) = 3y^2 \\frac{dy}{dx}\\)",
+      "tags": ["implicita-taxas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c55",
+    "frente": "Qual é o roteiro para encontrar $\\frac{dy}{dx}$ por derivação implícita?",
+    "verso": "1. Derivar ambos os lados em relação a $x$\n\n2. Agrupar os termos com $\\frac{dy}{dx}$ de um lado\n\n3. Colocar $\\frac{dy}{dx}$ em evidência e isolar",
+    "anki": {
+      "frente": "Qual o roteiro da derivação implícita para isolar \\(\\frac{dy}{dx}\\)?",
+      "verso": "1. Derivar ambos os lados em \\(x\\)<br><br>2. Agrupar termos com \\(\\frac{dy}{dx}\\)<br><br>3. Pôr \\(\\frac{dy}{dx}\\) em evidência e isolar",
+      "tags": ["implicita-taxas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c56",
+    "frente": "Em problemas de Taxas Relacionadas, em que momento se devem substituir os valores numéricos instantâneos das variáveis?",
+    "verso": "Somente DEPOIS de derivar a equação em relação ao tempo $t$.\n\n(Apenas constantes fixas podem ser substituídas antes.)",
+    "anki": {
+      "frente": "Em Taxas Relacionadas, quando substituir valores instantâneos das variáveis?",
+      "verso": "Somente DEPOIS de derivar em relação a \\(t\\).<br><br>(Apenas constantes fixas entram antes.)",
+      "tags": ["implicita-taxas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c57",
+    "frente": "Como derivar o produto $x(t) \\cdot y(t)$ em relação ao tempo $t$ em Taxas Relacionadas?",
+    "verso": "$$\\frac{d}{dt}(xy) = \\frac{dx}{dt} y + x \\frac{dy}{dt}$$",
+    "anki": {
+      "frente": "Quanto vale \\(\\frac{d}{dt}(xy)\\) quando \\(x\\) e \\(y\\) dependem de \\(t\\)?",
+      "verso": "\\[\\frac{d}{dt}(xy) = \\frac{dx}{dt} y + x \\frac{dy}{dt}\\]",
+      "tags": ["implicita-taxas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c58",
+    "frente": "O que indica o sinal de uma taxa de variação $\\frac{dx}{dt}$?",
+    "verso": "$\\frac{dx}{dt} > 0$: grandeza crescendo.\n\n$\\frac{dx}{dt} < 0$: grandeza decrescendo.",
+    "anki": {
+      "frente": "O que indica o sinal de \\(\\frac{dx}{dt}\\)?",
+      "verso": "\\(\\frac{dx}{dt} > 0\\): crescendo.<br><br>\\(\\frac{dx}{dt} < 0\\): decrescendo.",
+      "tags": ["implicita-taxas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c59",
+    "frente": "Qual é o roteiro geral para resolver um problema de Taxas Relacionadas?",
+    "verso": "1. Definir variáveis e taxas conhecidas/pedidas\n\n2. Escrever a equação que relaciona as variáveis\n\n3. Derivar em $t$ (Regra da Cadeia) e substituir os dados do instante",
+    "anki": {
+      "frente": "Qual o roteiro geral de Taxas Relacionadas?",
+      "verso": "1. Nomear variáveis e taxas<br><br>2. Relacionar as variáveis por equação<br><br>3. Derivar em \\(t\\) e substituir o instante",
+      "tags": ["implicita-taxas"]
+    }
+  },
+  {
+    "id": "cal1-u2-c60",
+    "frente": "Quais formas indeterminadas permitem aplicar diretamente a Regra de L'Hôpital?",
+    "verso": "Apenas quocientes do tipo $\\frac{0}{0}$ ou $\\frac{\\infty}{\\infty}$.",
+    "anki": {
+      "frente": "Quais indeterminações permitem aplicar L'Hôpital diretamente?",
+      "verso": "Apenas \\(\\frac{0}{0}\\) ou \\(\\frac{\\infty}{\\infty}\\).",
+      "tags": ["lhospital"]
+    }
+  },
+  {
+    "id": "cal1-u2-c61",
+    "frente": "O que afirma a Regra de L'Hôpital (sob as hipóteses de indeterminação $\\frac{0}{0}$ ou $\\frac{\\infty}{\\infty}$ e $f, g$ deriváveis com $g'(x) \\neq 0$ perto de $a$)?",
+    "verso": "$$\\lim_{x \\to a} \\frac{f(x)}{g(x)} = \\lim_{x \\to a} \\frac{f'(x)}{g'(x)}$$\n\n(desde que o limite da direita exista ou seja $\\pm\\infty$; vale também para $x \\to a^\\pm$ e $x \\to \\pm\\infty$).",
+    "anki": {
+      "frente": "O que afirma a Regra de L'Hôpital?",
+      "verso": "\\[\\lim_{x \\to a} \\frac{f(x)}{g(x)} = \\lim_{x \\to a} \\frac{f'(x)}{g'(x)}\\]<br>(se o limite da direita existir ou for \\(\\pm\\infty\\); vale para \\(a^\\pm\\) e \\(\\pm\\infty\\)).",
+      "tags": ["lhospital"]
+    }
+  },
+  {
+    "id": "cal1-u2-c62",
+    "frente": "Na Regra de L'Hôpital, usa-se a Regra do Quociente em $\\frac{f(x)}{g(x)}$?",
+    "verso": "Não. Derivam-se numerador e denominador separadamente: $\\frac{f'(x)}{g'(x)}$.",
+    "anki": {
+      "frente": "Em L'Hôpital, aplica-se a Regra do Quociente em \\(\\frac{f(x)}{g(x)}\\)?",
+      "verso": "Não. Derivam-se numerador e denominador separadamente: \\(\\frac{f'(x)}{g'(x)}\\).",
+      "tags": ["lhospital"]
+    }
+  },
+  {
+    "id": "cal1-u2-c63",
+    "frente": "O que é obrigatório verificar antes de aplicar (ou repetir) a Regra de L'Hôpital?",
+    "verso": "Confirmar que o limite ainda está na forma $\\frac{0}{0}$ ou $\\frac{\\infty}{\\infty}$.\n\nAplicar L'Hôpital sem indeterminação gera resultados errados.",
+    "anki": {
+      "frente": "O que verificar antes de aplicar ou repetir L'Hôpital?",
+      "verso": "Confirmar que ainda há \\(\\frac{0}{0}\\) ou \\(\\frac{\\infty}{\\infty}\\).<br><br>Sem indeterminação, o resultado fica errado.",
+      "tags": ["lhospital"]
+    }
+  },
+  {
+    "id": "cal1-u2-c64",
+    "frente": "Como preparar a forma indeterminada de produto $0 \\cdot \\infty$ para a Regra de L'Hôpital?",
+    "verso": "Reescrever $f(x) \\cdot g(x)$ como quociente:\n\n$$f \\cdot g = \\frac{f}{1/g} \\quad \\text{ou} \\quad \\frac{g}{1/f}$$\n\ngerando $\\frac{0}{0}$ ou $\\frac{\\infty}{\\infty}$.",
+    "anki": {
+      "frente": "Como converter \\(0 \\cdot \\infty\\) para aplicar L'Hôpital?",
+      "verso": "\\[f \\cdot g = \\frac{f}{1/g} \\quad \\text{ou} \\quad \\frac{g}{1/f}\\]<br>Converte em \\(\\frac{0}{0}\\) ou \\(\\frac{\\infty}{\\infty}\\).",
+      "tags": ["lhospital"]
+    }
+  },
+  {
+    "id": "cal1-u2-c65",
+    "frente": "Como preparar a forma indeterminada $\\infty - \\infty$ para a Regra de L'Hôpital?",
+    "verso": "Converter a diferença em quociente único (denominador comum, fatoração ou conjugado) para obter $\\frac{0}{0}$ ou $\\frac{\\infty}{\\infty}$.",
+    "anki": {
+      "frente": "Como converter \\(\\infty - \\infty\\) para usar L'Hôpital?",
+      "verso": "Reescrever como fração única (denominador comum, fatoração ou conjugado).",
+      "tags": ["lhospital"]
+    }
+  },
+  {
+    "id": "cal1-u2-c66",
+    "frente": "Quais são as três formas indeterminadas exponenciais?",
+    "verso": "$$0^0, \\quad \\infty^0, \\quad 1^\\infty$$",
+    "anki": {
+      "frente": "Quais são as 3 formas indeterminadas exponenciais?",
+      "verso": "\\[0^0, \\quad \\infty^0, \\quad 1^\\infty\\]",
+      "tags": ["lhospital"]
+    }
+  },
+  {
+    "id": "cal1-u2-c67",
+    "frente": "Qual é o procedimento para calcular limites com formas indeterminadas exponenciais ($0^0$, $\\infty^0$, $1^\\infty$)?",
+    "verso": "1. Fazer $y = [f(x)]^{g(x)}$ e tomar $\\ln y = g(x) \\ln f(x)$\n\n2. Calcular $L = \\lim \\ln y$ (forma $0 \\cdot \\infty$)\n\n3. Concluir $\\lim y = e^L$",
+    "anki": {
+      "frente": "Como resolver limites das formas \\(0^0\\), \\(\\infty^0\\) e \\(1^\\infty\\)?",
+      "verso": "1. \\(\\ln y = g(x) \\ln f(x)\\)<br><br>2. Calcular \\(L = \\lim \\ln y\\)<br><br>3. Concluir \\(\\lim y = e^L\\)",
+      "tags": ["lhospital"]
+    }
+  },
+  {
+    "id": "cal1-u2-c68",
+    "frente": "As formas $0^\\infty$ e $\\infty^\\infty$ são formas indeterminadas?",
+    "verso": "Não.\n\n$0^{+\\infty} \\to 0$ e $(+\\infty)^{+\\infty} \\to +\\infty$.",
+    "anki": {
+      "frente": "\\(0^\\infty\\) e \\(\\infty^\\infty\\) são formas indeterminadas?",
+      "verso": "Não.<br><br>\\(0^{+\\infty} \\to 0\\) e \\((+\\infty)^{+\\infty} \\to +\\infty\\).",
+      "tags": ["lhospital"]
+    }
+  }
+]

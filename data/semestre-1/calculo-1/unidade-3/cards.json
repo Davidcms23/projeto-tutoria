@@ -1,1 +1,542 @@
-[]
+[
+  {
+    "id": "cal1-u3-c1",
+    "frente": "Quando uma fração algébrica $\\frac{N(x)}{D(x)}$ é igual a zero?",
+    "verso": "$$\\frac{N(x)}{D(x)} = 0 \\iff N(x) = 0 \\text{ e } D(x) \\neq 0$$",
+    "anki": {
+      "frente": "Quando \\(\\frac{N(x)}{D(x)} = 0\\)?",
+      "verso": "\\[N(x) = 0 \\text{ e } D(x) \\neq 0\\]",
+      "tags": ["base-variacao"]
+    }
+  },
+  {
+    "id": "cal1-u3-c2",
+    "frente": "Qual é a fórmula resolutiva (Bhaskara) para $ax^2 + bx + c = 0$ ($a \\neq 0$)?",
+    "verso": "$$x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}, \\quad \\Delta = b^2 - 4ac$$\n\nRaízes reais existem se e somente se $\\Delta \\ge 0$.",
+    "anki": {
+      "frente": "Qual é a fórmula de Bhaskara para \\(ax^2 + bx + c = 0\\) (\\(a \\neq 0\\))?",
+      "verso": "\\[x = \\frac{-b \\pm \\sqrt{\\Delta}}{2a}, \\quad \\Delta = b^2 - 4ac\\]<br>Raízes reais \\(\\iff \\Delta \\ge 0\\).",
+      "tags": ["base-variacao"]
+    }
+  },
+  {
+    "id": "cal1-u3-c3",
+    "frente": "Ao resolver $x^2 - 3x = 0$, por que não se deve dividir ambos os lados por $x$?",
+    "verso": "Dividir por $x$ descarta a solução $x = 0$.\n\nO correto é fatorar: $x(x - 3) = 0 \\implies x = 0$ ou $x = 3$.",
+    "anki": {
+      "frente": "Por que não dividir \\(x^2 - 3x = 0\\) por \\(x\\)?",
+      "verso": "Perde-se a raiz \\(x = 0\\).<br><br>Correto: \\(x(x - 3) = 0 \\implies x = 0\\) ou \\(x = 3\\).",
+      "tags": ["base-variacao"]
+    }
+  },
+  {
+    "id": "cal1-u3-c4",
+    "frente": "Em quais pontos uma função $f'(x)$ (ou $f''(x)$) pode mudar de sinal?",
+    "verso": "Apenas em suas raízes ($f'(x) = 0$) ou nos pontos onde $f'(x)$ não existe (descontinuidades).",
+    "anki": {
+      "frente": "Onde \\(f'(x)\\) ou \\(f''(x)\\) pode mudar de sinal?",
+      "verso": "Apenas onde se anula ou onde não existe (descontinuidades).",
+      "tags": ["base-variacao"]
+    }
+  },
+  {
+    "id": "cal1-u3-c5",
+    "frente": "Como a paridade do expoente $k \\in \\mathbb{Z}_+$ afeta a troca de sinal do fator $(x - r)^k$ ao cruzar $x = r$?",
+    "verso": "$k$ ímpar: o fator muda de sinal em $r$.\n\n$k$ par: o fator mantém sinal $\\ge 0$ (não muda de sinal em $r$).",
+    "anki": {
+      "frente": "Quando o fator \\((x - r)^k\\) (\\(k \\in \\mathbb{Z}_+\\)) muda de sinal em \\(x = r\\)?",
+      "verso": "\\(k\\) ímpar: muda de sinal.<br><br>\\(k\\) par: não muda de sinal (sempre \\(\\ge 0\\)).",
+      "tags": ["base-variacao"]
+    }
+  },
+  {
+    "id": "cal1-u3-c6",
+    "frente": "Como encontrar os interceptos (intersecções com os eixos) do gráfico de $y = f(x)$?",
+    "verso": "Eixo $y$: calcular $f(0)$ (se $0 \\in D(f)$).\n\nEixo $x$: resolver $f(x) = 0$.",
+    "anki": {
+      "frente": "Como obter os interceptos com os eixos de \\(y = f(x)\\)?",
+      "verso": "Eixo \\(y\\): \\(f(0)\\).<br><br>Eixo \\(x\\): resolver \\(f(x) = 0\\).",
+      "tags": ["base-variacao"]
+    }
+  },
+  {
+    "id": "cal1-u3-c7",
+    "frente": "Qual é a definição e a simetria gráfica de uma função par?",
+    "verso": "$$f(-x) = f(x) \\quad \\forall x \\in D(f)$$\n\nSimétrica em relação ao eixo $y$.",
+    "anki": {
+      "frente": "Qual a definição e a simetria de uma função par?",
+      "verso": "\\[f(-x) = f(x)\\]<br>Simétrica em relação ao eixo \\(y\\).",
+      "tags": ["base-variacao"]
+    }
+  },
+  {
+    "id": "cal1-u3-c8",
+    "frente": "Qual é a definição e a simetria gráfica de uma função ímpar?",
+    "verso": "$$f(-x) = -f(x) \\quad \\forall x \\in D(f)$$\n\nSimétrica em relação à origem $(0, 0)$.",
+    "anki": {
+      "frente": "Qual a definição e a simetria de uma função ímpar?",
+      "verso": "\\[f(-x) = -f(x)\\]<br>Simétrica em relação à origem.",
+      "tags": ["base-variacao"]
+    }
+  },
+  {
+    "id": "cal1-u3-c9",
+    "frente": "Como expressar uma função racional $\\frac{P(x)}{D(x)}$ após efetuar a divisão polinomial com quociente $Q(x)$ e resto $R(x)$?",
+    "verso": "$$\\frac{P(x)}{D(x)} = Q(x) + \\frac{R(x)}{D(x)}$$\n\ncom $\\operatorname{grau}(R) < \\operatorname{grau}(D)$ ou $R(x) = 0$.",
+    "anki": {
+      "frente": "Como escrever \\(\\frac{P(x)}{D(x)}\\) em função do quociente \\(Q(x)\\) e resto \\(R(x)\\)?",
+      "verso": "\\[\\frac{P(x)}{D(x)} = Q(x) + \\frac{R(x)}{D(x)}\\]<br>com \\(\\operatorname{grau}(R) < \\operatorname{grau}(D)\\) ou \\(R = 0\\).",
+      "tags": ["base-variacao"]
+    }
+  },
+  {
+    "id": "cal1-u3-c10",
+    "frente": "Quais são as fórmulas de perímetro $P$ e área $A$ de um retângulo de lados $x$ e $y$?",
+    "verso": "$P = 2x + 2y$\n\n$A = x \\cdot y$",
+    "anki": {
+      "frente": "Quais são o perímetro \\(P\\) e a área \\(A\\) de um retângulo de lados \\(x\\) e \\(y\\)?",
+      "verso": "\\(P = 2x + 2y\\)<br><br>\\(A = x \\cdot y\\)",
+      "tags": ["base-variacao"]
+    }
+  },
+  {
+    "id": "cal1-u3-c11",
+    "frente": "Qual é a fórmula da distância $d$ entre dois pontos $(x_1, y_1)$ e $(x_2, y_2)$ no plano?",
+    "verso": "$$d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$$",
+    "anki": {
+      "frente": "Qual é a distância \\(d\\) entre \\((x_1, y_1)\\) e \\((x_2, y_2)\\)?",
+      "verso": "\\[d = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}\\]",
+      "tags": ["base-variacao"]
+    }
+  },
+  {
+    "id": "cal1-u3-c12",
+    "frente": "Quais são as fórmulas de área superficial de uma caixa aberta de base quadrada ($x \\times x \\times h$) e de um cilindro fechado (raio $r$, altura $h$)?",
+    "verso": "Caixa aberta: $A = x^2 + 4xh$\n\nCilindro fechado: $A = 2\\pi r^2 + 2\\pi r h$",
+    "anki": {
+      "frente": "Qual a área superficial de uma caixa aberta (\\(x \\times x \\times h\\)) e de um cilindro fechado (\\(r, h\\))?",
+      "verso": "Caixa aberta: \\(A = x^2 + 4xh\\)<br><br>Cilindro fechado: \\(A = 2\\pi r^2 + 2\\pi r h\\)",
+      "tags": ["base-variacao"]
+    }
+  },
+  {
+    "id": "cal1-u3-c13",
+    "frente": "Quando $f(c)$ é um máximo absoluto ou mínimo absoluto de $f$ em um domínio $D$?",
+    "verso": "Máximo absoluto: $f(c) \\ge f(x)$ para todo $x \\in D$.\n\nMínimo absoluto: $f(c) \\le f(x)$ para todo $x \\in D$.",
+    "anki": {
+      "frente": "O que define máximo absoluto e mínimo absoluto de \\(f\\) em \\(D\\)?",
+      "verso": "Máximo absoluto: \\(f(c) \\ge f(x)\\) \\(\\forall x \\in D\\).<br><br>Mínimo absoluto: \\(f(c) \\le f(x)\\) \\(\\forall x \\in D\\).",
+      "tags": ["extremos"]
+    }
+  },
+  {
+    "id": "cal1-u3-c14",
+    "frente": "Quando $f(c)$ é um máximo local ou mínimo local de $f$?",
+    "verso": "Máximo local: $f(c) \\ge f(x)$ para todo $x$ em algum intervalo aberto contendo $c$.\n\nMínimo local: $f(c) \\le f(x)$ para todo $x$ em algum intervalo aberto contendo $c$.",
+    "anki": {
+      "frente": "O que define máximo local e mínimo local em \\(c\\)?",
+      "verso": "Máximo local: \\(f(c) \\ge f(x)\\) perto de \\(c\\).<br><br>Mínimo local: \\(f(c) \\le f(x)\\) perto de \\(c\\).",
+      "tags": ["extremos"]
+    }
+  },
+  {
+    "id": "cal1-u3-c15",
+    "frente": "Quais são as hipóteses do Teorema do Valor Extremo (Weierstrass)?",
+    "verso": "$f$ deve ser contínua em um intervalo fechado e limitado $[a, b]$.",
+    "anki": {
+      "frente": "Quais são as hipóteses do Teorema do Valor Extremo?",
+      "verso": "\\(f\\) contínua em um intervalo fechado \\([a, b]\\).",
+      "tags": ["extremos"]
+    }
+  },
+  {
+    "id": "cal1-u3-c16",
+    "frente": "Qual é a conclusão do Teorema do Valor Extremo?",
+    "verso": "$f$ assume um valor máximo absoluto $f(c)$ e um valor mínimo absoluto $f(d)$ em pontos $c, d \\in [a, b]$.",
+    "anki": {
+      "frente": "Qual é a conclusão do Teorema do Valor Extremo?",
+      "verso": "\\(f\\) atinge máximo absoluto e mínimo absoluto em pontos de \\([a, b]\\).",
+      "tags": ["extremos"]
+    }
+  },
+  {
+    "id": "cal1-u3-c17",
+    "frente": "O que afirma o Teorema de Fermat sobre extremos locais?",
+    "verso": "Se $f$ tem um máximo ou mínimo local em $c$ e $f'(c)$ existe, então $f'(c) = 0$.",
+    "anki": {
+      "frente": "O que afirma o Teorema de Fermat?",
+      "verso": "Se \\(f\\) tem extremo local em \\(c\\) e \\(f'(c)\\) existe, então \\(f'(c) = 0\\).",
+      "tags": ["extremos"]
+    }
+  },
+  {
+    "id": "cal1-u3-c18",
+    "frente": "A recíproca do Teorema de Fermat ($f'(c) = 0 \\implies$ extremo local em $c$) é verdadeira?",
+    "verso": "Não.\n\nContraexemplo: $f(x) = x^3$ tem $f'(0) = 0$, mas não tem máximo nem mínimo em $x = 0$.",
+    "anki": {
+      "frente": "Ter \\(f'(c) = 0\\) garante extremo local em \\(c\\)?",
+      "verso": "Não.<br><br>Contraexemplo: \\(f(x) = x^3\\) tem \\(f'(0) = 0\\) sem extremo em \\(0\\).",
+      "tags": ["extremos"]
+    }
+  },
+  {
+    "id": "cal1-u3-c19",
+    "frente": "Qual é a definição de número crítico de uma função $f$?",
+    "verso": "Um número $c$ no domínio de $f$ tal que $f'(c) = 0$ ou $f'(c)$ não existe.",
+    "anki": {
+      "frente": "O que é um número crítico de \\(f\\)?",
+      "verso": "\\(c \\in D(f)\\) tal que \\(f'(c) = 0\\) ou \\(f'(c)\\) não existe.",
+      "tags": ["extremos"]
+    }
+  },
+  {
+    "id": "cal1-u3-c20",
+    "frente": "Um valor $c$ onde $f'(c)$ não existe, mas $c \\notin D(f)$, é um número crítico de $f$?",
+    "verso": "Não. Por definição, todo número crítico deve pertencer ao domínio $D(f)$.",
+    "anki": {
+      "frente": "Um ponto \\(c \\notin D(f)\\) onde \\(f'(c)\\) não existe é número crítico?",
+      "verso": "Não. Número crítico exige \\(c \\in D(f)\\).",
+      "tags": ["extremos"]
+    }
+  },
+  {
+    "id": "cal1-u3-c21",
+    "frente": "Onde podem ocorrer todos os extremos locais de uma função $f$?",
+    "verso": "Apenas em números críticos de $f$ (consequência do Teorema de Fermat).",
+    "anki": {
+      "frente": "Onde podem ocorrer extremos locais de \\(f\\)?",
+      "verso": "Apenas em números críticos de \\(f\\).",
+      "tags": ["extremos"]
+    }
+  },
+  {
+    "id": "cal1-u3-c22",
+    "frente": "Quais são os passos do Método do Intervalo Fechado para achar extremos absolutos de $f$ contínua em $[a, b]$?",
+    "verso": "1. Calcular $f(c)$ nos números críticos $c \\in (a, b)$\n\n2. Calcular $f(a)$ e $f(b)$ nos extremos\n\n3. O maior valor obtido é o máximo absoluto e o menor é o mínimo absoluto",
+    "anki": {
+      "frente": "Quais os passos do Método do Intervalo Fechado em \\([a, b]\\)?",
+      "verso": "1. Avaliar \\(f\\) nos críticos em \\((a, b)\\)<br><br>2. Avaliar \\(f(a)\\) e \\(f(b)\\)<br><br>3. Comparar: maior = máx. absoluto; menor = mín. absoluto",
+      "tags": ["extremos"]
+    }
+  },
+  {
+    "id": "cal1-u3-c23",
+    "frente": "Quais são as três hipóteses do Teorema de Rolle?",
+    "verso": "1. $f$ contínua em $[a, b]$\n\n2. $f$ derivável em $(a, b)$\n\n3. $f(a) = f(b)$",
+    "anki": {
+      "frente": "Quais são as 3 hipóteses do Teorema de Rolle?",
+      "verso": "1. \\(f\\) contínua em \\([a, b]\\)<br><br>2. \\(f\\) derivável em \\((a, b)\\)<br><br>3. \\(f(a) = f(b)\\)",
+      "tags": ["tvm"]
+    }
+  },
+  {
+    "id": "cal1-u3-c24",
+    "frente": "Qual é a conclusão do Teorema de Rolle?",
+    "verso": "Existe ao menos um $c \\in (a, b)$ tal que $f'(c) = 0$.",
+    "anki": {
+      "frente": "Qual é a conclusão do Teorema de Rolle?",
+      "verso": "\\(\\exists c \\in (a, b)\\) tal que \\(f'(c) = 0\\).",
+      "tags": ["tvm"]
+    }
+  },
+  {
+    "id": "cal1-u3-c25",
+    "frente": "Quais são as duas hipóteses do Teorema do Valor Médio (TVM)?",
+    "verso": "1. $f$ contínua no intervalo fechado $[a, b]$\n\n2. $f$ derivável no intervalo aberto $(a, b)$",
+    "anki": {
+      "frente": "Quais são as 2 hipóteses do Teorema do Valor Médio (TVM)?",
+      "verso": "1. \\(f\\) contínua em \\([a, b]\\)<br><br>2. \\(f\\) derivável em \\((a, b)\\)",
+      "tags": ["tvm"]
+    }
+  },
+  {
+    "id": "cal1-u3-c26",
+    "frente": "Qual é a conclusão do Teorema do Valor Médio (TVM)?",
+    "verso": "Existe ao menos um $c \\in (a, b)$ tal que:\n\n$$f'(c) = \\frac{f(b) - f(a)}{b - a} \\iff f(b) - f(a) = f'(c)(b - a)$$",
+    "anki": {
+      "frente": "Qual é a conclusão do Teorema do Valor Médio (TVM)?",
+      "verso": "\\[\\exists c \\in (a, b) : f'(c) = \\frac{f(b) - f(a)}{b - a}\\]",
+      "tags": ["tvm"]
+    }
+  },
+  {
+    "id": "cal1-u3-c27",
+    "frente": "Qual é a interpretação geométrica do Teorema do Valor Médio?",
+    "verso": "Existe ao menos um ponto $(c, f(c))$ em $(a, b)$ cuja reta tangente é paralela à reta secante que liga $(a, f(a))$ a $(b, f(b))$.",
+    "anki": {
+      "frente": "Qual é a interpretação geométrica do TVM?",
+      "verso": "Há um ponto em \\((a, b)\\) com reta tangente paralela à secante por \\((a, f(a))\\) e \\((b, f(b))\\).",
+      "tags": ["tvm"]
+    }
+  },
+  {
+    "id": "cal1-u3-c28",
+    "frente": "Qual é a interpretação física do Teorema do Valor Médio para a posição $s(t)$ em $[a, b]$?",
+    "verso": "Em algum instante $c \\in (a, b)$, a velocidade instantânea $s'(c)$ é igual à velocidade média $\\frac{s(b) - s(a)}{b - a}$.",
+    "anki": {
+      "frente": "Qual a interpretação física do TVM para a posição \\(s(t)\\)?",
+      "verso": "Em algum \\(c \\in (a, b)\\), a velocidade instantânea \\(s'(c)\\) iguala a velocidade média.",
+      "tags": ["tvm"]
+    }
+  },
+  {
+    "id": "cal1-u3-c29",
+    "frente": "Se $f'(x) = 0$ para todo $x$ em um intervalo $(a, b)$, o que garante o TVM sobre $f$?",
+    "verso": "$f$ é constante em $(a, b)$.",
+    "anki": {
+      "frente": "Se \\(f'(x) = 0\\) em todo \\((a, b)\\), o que se conclui pelo TVM?",
+      "verso": "\\(f\\) é constante em \\((a, b)\\).",
+      "tags": ["tvm"]
+    }
+  },
+  {
+    "id": "cal1-u3-c30",
+    "frente": "Se $f'(x) = g'(x)$ para todo $x$ em um intervalo $(a, b)$, qual é a relação entre $f$ e $g$?",
+    "verso": "$f(x) = g(x) + C$ para alguma constante real $C$ (diferem por uma constante).",
+    "anki": {
+      "frente": "Se \\(f'(x) = g'(x)\\) em todo \\((a, b)\\), o que vale para \\(f\\) e \\(g\\)?",
+      "verso": "\\(f(x) = g(x) + C\\) (diferem por uma constante).",
+      "tags": ["tvm"]
+    }
+  },
+  {
+    "id": "cal1-u3-c31",
+    "frente": "Como combinar Bolzano (TVI) e Rolle para provar que $f(x) = 0$ tem exatamente uma raiz real?",
+    "verso": "1. Existência (Bolzano): achar $a, b$ com $f(a) \\cdot f(b) < 0$.\n\n2. Unicidade (Rolle): supor duas raízes e chegar à contradição com $f'(x) \\neq 0$.",
+    "anki": {
+      "frente": "Como provar que \\(f(x) = 0\\) tem exatamente uma raiz real?",
+      "verso": "1. Existência (Bolzano): \\(f(a) \\cdot f(b) < 0\\).<br><br>2. Unicidade (Rolle): duas raízes exigiriam \\(f'(c) = 0\\) (contradição se \\(f' \\neq 0\\)).",
+      "tags": ["tvm"]
+    }
+  },
+  {
+    "id": "cal1-u3-c32",
+    "frente": "O que estabelece o Teste de Crescimento e Decrescimento em um intervalo $I$?",
+    "verso": "$f'(x) > 0$ em $I \\implies f$ é crescente em $I$.\n\n$f'(x) < 0$ em $I \\implies f$ é decrescente em $I$.",
+    "anki": {
+      "frente": "O que diz o Teste de Crescimento/Decrescimento em um intervalo \\(I\\)?",
+      "verso": "\\(f'(x) > 0 \\implies f\\) crescente.<br><br>\\(f'(x) < 0 \\implies f\\) decrescente.",
+      "tags": ["variacao-concavidade"]
+    }
+  },
+  {
+    "id": "cal1-u3-c33",
+    "frente": "No Teste da Primeira Derivada, o que ocorre se $f'$ muda de positiva para negativa em um número crítico $c$ (com $f$ contínua em $c$)?",
+    "verso": "$f$ tem um máximo local em $c$.",
+    "anki": {
+      "frente": "No Teste da 1ª Derivada, se \\(f'\\) muda de \\(+\\) para \\(-\\) em \\(c\\) (\\(f\\) contínua), o que ocorre?",
+      "verso": "Máximo local em \\(c\\).",
+      "tags": ["variacao-concavidade"]
+    }
+  },
+  {
+    "id": "cal1-u3-c34",
+    "frente": "No Teste da Primeira Derivada, o que ocorre se $f'$ muda de negativa para positiva em um número crítico $c$ (com $f$ contínua em $c$)?",
+    "verso": "$f$ tem um mínimo local em $c$.",
+    "anki": {
+      "frente": "No Teste da 1ª Derivada, se \\(f'\\) muda de \\(-\\) para \\(+\\) em \\(c\\) (\\(f\\) contínua), o que ocorre?",
+      "verso": "Mínimo local em \\(c\\).",
+      "tags": ["variacao-concavidade"]
+    }
+  },
+  {
+    "id": "cal1-u3-c35",
+    "frente": "No Teste da Primeira Derivada, o que ocorre se $f'$ NÃO muda de sinal ao passar pelo número crítico $c$?",
+    "verso": "$f$ não tem máximo nem mínimo local em $c$.",
+    "anki": {
+      "frente": "Se \\(f'\\) não muda de sinal no número crítico \\(c\\), o que ocorre?",
+      "verso": "Não há máximo nem mínimo local em \\(c\\).",
+      "tags": ["variacao-concavidade"]
+    }
+  },
+  {
+    "id": "cal1-u3-c36",
+    "frente": "Qual é a definição geométrica de concavidade para cima e para baixo em um intervalo $I$?",
+    "verso": "Para cima: gráfico acima de todas as suas retas tangentes em $I$.\n\nPara baixo: gráfico abaixo de todas as suas retas tangentes em $I$.",
+    "anki": {
+      "frente": "Qual a definição geométrica de concavidade para cima e para baixo?",
+      "verso": "Para cima: gráfico acima das tangentes.<br><br>Para baixo: gráfico abaixo das tangentes.",
+      "tags": ["variacao-concavidade"]
+    }
+  },
+  {
+    "id": "cal1-u3-c37",
+    "frente": "O que estabelece o Teste da Concavidade em um intervalo $I$?",
+    "verso": "$f''(x) > 0$ em $I \\implies$ côncava para cima em $I$.\n\n$f''(x) < 0$ em $I \\implies$ côncava para baixo em $I$.",
+    "anki": {
+      "frente": "O que diz o Teste da Concavidade em \\(I\\)?",
+      "verso": "\\(f''(x) > 0 \\implies\\) côncava para cima.<br><br>\\(f''(x) < 0 \\implies\\) côncava para baixo.",
+      "tags": ["variacao-concavidade"]
+    }
+  },
+  {
+    "id": "cal1-u3-c38",
+    "frente": "O que é um ponto de inflexão $(c, f(c))$ do gráfico de $f$?",
+    "verso": "Um ponto onde $f$ é contínua e a concavidade muda de sentido (para cima $\\leftrightarrow$ para baixo).",
+    "anki": {
+      "frente": "O que define um ponto de inflexão \\((c, f(c))\\)?",
+      "verso": "\\(f\\) é contínua em \\(c\\) e a concavidade muda de sentido em \\(c\\).",
+      "tags": ["variacao-concavidade"]
+    }
+  },
+  {
+    "id": "cal1-u3-c39",
+    "frente": "Quais pontos $c \\in D(f)$ (com $f$ contínua em $c$) são candidatos a abscissa de ponto de inflexão?",
+    "verso": "Os pontos onde $f''(c) = 0$ ou onde $f''(c)$ não existe.",
+    "anki": {
+      "frente": "Quais são os candidatos a ponto de inflexão (com \\(f\\) contínua em \\(c\\))?",
+      "verso": "Pontos onde \\(f''(c) = 0\\) ou \\(f''(c)\\) não existe.",
+      "tags": ["variacao-concavidade"]
+    }
+  },
+  {
+    "id": "cal1-u3-c40",
+    "frente": "Ter $f''(c) = 0$ garante que $(c, f(c))$ é ponto de inflexão?",
+    "verso": "Não. É obrigatório verificar se $f''$ muda de sinal em $c$.\n\nContraexemplo: $f(x) = x^4$ tem $f''(0) = 0$, mas $f''(x) = 12x^2 \\ge 0$ não muda de sinal.",
+    "anki": {
+      "frente": "Ter \\(f''(c) = 0\\) garante ponto de inflexão em \\(c\\)?",
+      "verso": "Não: precisa haver troca de sinal de \\(f''\\).<br><br>Contraexemplo: \\(f(x) = x^4\\) em \\(x = 0\\).",
+      "tags": ["variacao-concavidade"]
+    }
+  },
+  {
+    "id": "cal1-u3-c41",
+    "frente": "No Teste da Segunda Derivada ($f''$ contínua perto de $c$), o que se conclui se $f'(c) = 0$ e $f''(c) > 0$?",
+    "verso": "$f$ tem um mínimo local em $c$.",
+    "anki": {
+      "frente": "No Teste da 2ª Derivada, se \\(f'(c) = 0\\) e \\(f''(c) > 0\\), o que há em \\(c\\)?",
+      "verso": "Mínimo local em \\(c\\).",
+      "tags": ["variacao-concavidade"]
+    }
+  },
+  {
+    "id": "cal1-u3-c42",
+    "frente": "No Teste da Segunda Derivada ($f''$ contínua perto de $c$), o que se conclui se $f'(c) = 0$ e $f''(c) < 0$?",
+    "verso": "$f$ tem um máximo local em $c$.",
+    "anki": {
+      "frente": "No Teste da 2ª Derivada, se \\(f'(c) = 0\\) e \\(f''(c) < 0\\), o que há em \\(c\\)?",
+      "verso": "Máximo local em \\(c\\).",
+      "tags": ["variacao-concavidade"]
+    }
+  },
+  {
+    "id": "cal1-u3-c43",
+    "frente": "O que ocorre no Teste da Segunda Derivada quando $f'(c) = 0$ e $f''(c) = 0$?",
+    "verso": "O teste é inconclusivo (pode ser máximo, mínimo ou nenhum).\n\nDeve-se aplicar o Teste da Primeira Derivada.",
+    "anki": {
+      "frente": "O que ocorre no Teste da 2ª Derivada se \\(f'(c) = 0\\) e \\(f''(c) = 0\\)?",
+      "verso": "Inconclusivo.<br><br>Usar o Teste da Primeira Derivada.",
+      "tags": ["variacao-concavidade"]
+    }
+  },
+  {
+    "id": "cal1-u3-c44",
+    "frente": "Quais etapas compõem o roteiro completo de esboço de gráfico de $y = f(x)$?",
+    "verso": "1. Domínio, interceptos e simetria\n\n2. Assíntotas (verticais, horizontais e oblíquas)\n\n3. Sinal de $f'$ (crescimento e extremos) e de $f''$ (concavidade e inflexão)",
+    "anki": {
+      "frente": "Qual o roteiro completo para esboçar o gráfico de \\(y = f(x)\\)?",
+      "verso": "1. Domínio, interceptos e simetria<br><br>2. Assíntotas (V, H, oblíquas)<br><br>3. Sinais de \\(f'\\) (extremos) e \\(f''\\) (concavidade/inflexão)",
+      "tags": ["graficos"]
+    }
+  },
+  {
+    "id": "cal1-u3-c45",
+    "frente": "Quando a reta $y = mx + b$ ($m \\neq 0$) é uma assíntota oblíqua (inclinada) de $y = f(x)$?",
+    "verso": "$$\\lim_{x \\to +\\infty} [f(x) - (mx + b)] = 0 \\quad \\text{ou} \\quad \\lim_{x \\to -\\infty} [f(x) - (mx + b)] = 0$$",
+    "anki": {
+      "frente": "Quando \\(y = mx + b\\) (\\(m \\neq 0\\)) é assíntota oblíqua de \\(y = f(x)\\)?",
+      "verso": "\\[\\lim_{x \\to +\\infty} [f(x) - (mx + b)] = 0 \\text{ ou } \\lim_{x \\to -\\infty} [f(x) - (mx + b)] = 0\\]",
+      "tags": ["graficos"]
+    }
+  },
+  {
+    "id": "cal1-u3-c46",
+    "frente": "Quando uma função racional irredutível $f(x) = \\frac{P(x)}{Q(x)}$ possui assíntota oblíqua?",
+    "verso": "Quando $\\operatorname{grau}(P) = \\operatorname{grau}(Q) + 1$ (grau do numerador exatamente $1$ unidade maior que o do denominador).",
+    "anki": {
+      "frente": "Quando a racional irredutível \\(\\frac{P(x)}{Q(x)}\\) tem assíntota oblíqua?",
+      "verso": "Quando \\(\\operatorname{grau}(P) = \\operatorname{grau}(Q) + 1\\).",
+      "tags": ["graficos"]
+    }
+  },
+  {
+    "id": "cal1-u3-c47",
+    "frente": "Como encontrar a assíntota oblíqua de uma função racional $\\frac{P(x)}{Q(x)}$ com $\\operatorname{grau}(P) = \\operatorname{grau}(Q) + 1$?",
+    "verso": "Efetuar a divisão polinomial $\\frac{P(x)}{Q(x)} = (mx + b) + \\frac{R(x)}{Q(x)}$.\n\nA assíntota oblíqua é o quociente linear $y = mx + b$.",
+    "anki": {
+      "frente": "Como obter a assíntota oblíqua de \\(\\frac{P(x)}{Q(x)}\\) quando \\(\\operatorname{grau}(P) = \\operatorname{grau}(Q) + 1\\)?",
+      "verso": "Dividir \\(P(x)\\) por \\(Q(x)\\): o quociente \\(y = mx + b\\) é a assíntota oblíqua.",
+      "tags": ["graficos"]
+    }
+  },
+  {
+    "id": "cal1-u3-c48",
+    "frente": "Quais são as fórmulas de limite gerais para $m$ e $b$ de uma assíntota oblíqua $y = mx + b$ (quando $x \\to +\\infty$)?",
+    "verso": "$$m = \\lim_{x \\to +\\infty} \\frac{f(x)}{x} \\quad (m \\neq 0)$$\n\n$$b = \\lim_{x \\to +\\infty} [f(x) - mx]$$\n\n(Análogo para $x \\to -\\infty$.)",
+    "anki": {
+      "frente": "Como calcular \\(m\\) e \\(b\\) de uma assíntota oblíqua \\(y = mx + b\\) em \\(x \\to +\\infty\\)?",
+      "verso": "\\[m = \\lim_{x \\to +\\infty} \\frac{f(x)}{x}, \\quad b = \\lim_{x \\to +\\infty} [f(x) - mx]\\]<br>(Análogo em \\(x \\to -\\infty\\).)",
+      "tags": ["graficos"]
+    }
+  },
+  {
+    "id": "cal1-u3-c49",
+    "frente": "Como os sinais combinados de $f'$ e $f''$ definem a forma local do gráfico de $f$?",
+    "verso": "$f' > 0, f'' > 0$: crescente, côncava p/ cima.\n\n$f' > 0, f'' < 0$: crescente, côncava p/ baixo.\n\n$f' < 0, f'' > 0$: decrescente, côncava p/ cima.\n\n$f' < 0, f'' < 0$: decrescente, côncava p/ baixo.",
+    "anki": {
+      "frente": "Qual a forma do gráfico para cada combinação de sinais de \\(f'\\) e \\(f''\\)?",
+      "verso": "\\(f' > 0, f'' > 0\\): cresce, cônc. cima.<br><br>\\(f' > 0, f'' < 0\\): cresce, cônc. baixo.<br><br>\\(f' < 0, f'' > 0\\): decresce, cônc. cima.<br><br>\\(f' < 0, f'' < 0\\): decresce, cônc. baixo.",
+      "tags": ["graficos"]
+    }
+  },
+  {
+    "id": "cal1-u3-c50",
+    "frente": "Qual é o roteiro geral para resolver um problema de otimização?",
+    "verso": "1. Escrever a função objetivo e a equação de restrição\n\n2. Reduzir a função objetivo a 1 variável e fixar o domínio viável\n\n3. Achar e justificar o máximo ou mínimo absoluto no domínio",
+    "anki": {
+      "frente": "Qual o roteiro geral de um problema de otimização?",
+      "verso": "1. Função objetivo + restrição<br><br>2. Reduzir a 1 variável + domínio viável<br><br>3. Achar e justificar extremo absoluto",
+      "tags": ["otimizacao"]
+    }
+  },
+  {
+    "id": "cal1-u3-c51",
+    "frente": "Por que definir o domínio viável é obrigatório em problemas de otimização?",
+    "verso": "Exclui raízes sem sentido físico (ex.: medidas $\\le 0$) e define se o intervalo é fechado (testar extremos) ou aberto (justificar extremo global).",
+    "anki": {
+      "frente": "Por que fixar o domínio viável em problemas de otimização?",
+      "verso": "Descarta soluções inválidas (ex.: medidas \\(\\le 0\\)) e define o método de verificação global.",
+      "tags": ["otimizacao"]
+    }
+  },
+  {
+    "id": "cal1-u3-c52",
+    "frente": "O que afirma o Teste da Primeira Derivada para Extremos Absolutos em um intervalo $I$ com único número crítico $c$?",
+    "verso": "Se $f'(x) > 0$ para $x < c$ e $f'(x) < 0$ para $x > c$ em $I$, então $f(c)$ é máximo absoluto.\n\nSe $f'(x) < 0$ para $x < c$ e $f'(x) > 0$ para $x > c$ em $I$, então $f(c)$ é mínimo absoluto.",
+    "anki": {
+      "frente": "Quando o Teste da 1ª Derivada garante extremo absoluto em \\(c \\in I\\)?",
+      "verso": "\\(f' > 0\\) em \\(x < c\\) e \\(f' < 0\\) em \\(x > c\\) \\(\\implies\\) máx. absoluto.<br><br>\\(f' < 0\\) em \\(x < c\\) e \\(f' > 0\\) em \\(x > c\\) \\(\\implies\\) mín. absoluto.",
+      "tags": ["otimizacao"]
+    }
+  },
+  {
+    "id": "cal1-u3-c53",
+    "frente": "Como o sinal global de $f''(x)$ em um intervalo aberto $I$ garante extremo absoluto em $c \\in I$ com $f'(c) = 0$?",
+    "verso": "$f''(x) > 0$ para todo $x \\in I \\implies f(c)$ é mínimo absoluto.\n\n$f''(x) < 0$ para todo $x \\in I \\implies f(c)$ é máximo absoluto.",
+    "anki": {
+      "frente": "Como o sinal global de \\(f''\\) em \\(I\\) garante extremo absoluto em \\(f'(c) = 0\\)?",
+      "verso": "\\(f''(x) > 0\\) em todo \\(I \\implies\\) mín. absoluto.<br><br>\\(f''(x) < 0\\) em todo \\(I \\implies\\) máx. absoluto.",
+      "tags": ["otimizacao"]
+    }
+  },
+  {
+    "id": "cal1-u3-c54",
+    "frente": "Por que minimizar uma distância $d(x) = \\sqrt{g(x)}$ ($g(x) \\ge 0$) equivale a minimizar $g(x) = [d(x)]^2$?",
+    "verso": "Porque a função $\\sqrt{u}$ ($u \\ge 0$) é estritamente crescente: $d(x)$ e $[d(x)]^2$ atingem o mínimo no mesmo valor de $x$.",
+    "anki": {
+      "frente": "Por que minimizar \\(d(x) = \\sqrt{g(x)}\\) equivale a minimizar \\(g(x) = [d(x)]^2\\)?",
+      "verso": "\\(\\sqrt{u}\\) é estritamente crescente em \\([0, +\\infty)\\), logo o ponto de mínimo é o mesmo.",
+      "tags": ["otimizacao"]
+    }
+  }
+]

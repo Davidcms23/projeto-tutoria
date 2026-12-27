@@ -1,1 +1,386 @@
-[]
+[
+  {
+    "id": "cal1-u2-q1",
+    "enunciado": "Para $x > 0$, qual reescrita em potências prepara corretamente $f(x) = \\frac{x^2 - 3\\sqrt{x}}{x}$ para aplicar a Regra da Potência diretamente?",
+    "alternativas": [
+      "$f(x) = x - 3x^{-1/2}$",
+      "$f(x) = x - 3x^{1/2}$",
+      "$f(x) = x^2 - 3x^{-1/2}$",
+      "$f(x) = x - 3x^{-3/2}$"
+    ],
+    "correta": 0,
+    "explicacao": "Separando as parcelas da fração, $\\frac{x^2}{x} - \\frac{3x^{1/2}}{x} = x^{2-1} - 3x^{1/2 - 1} = x - 3x^{-1/2}$. O distrator $x - 3x^{1/2}$ esquece de dividir o segundo termo por $x$, e $x^2 - 3x^{-1/2}$ esquece de dividir o primeiro."
+  },
+  {
+    "id": "cal1-u2-q2",
+    "enunciado": "Qual é a equação da reta perpendicular à reta $y = 2x - 3$ que passa pelo ponto $(4, 1)$?",
+    "alternativas": [
+      "$y = 2x - 7$",
+      "$y = -\\frac{1}{2}x + 3$",
+      "$y = \\frac{1}{2}x - 1$",
+      "$y = -2x + 9$"
+    ],
+    "correta": 1,
+    "explicacao": "A reta dada tem inclinação $m_1 = 2$. Para retas perpendiculares, $m_1 \\cdot m_2 = -1$, logo $m_2 = -\\frac{1}{2}$. Pela forma ponto-inclinação em $(4, 1)$, $y - 1 = -\\frac{1}{2}(x - 4) \\implies y = -\\frac{1}{2}x + 3$. Usar $m_2 = \\frac{1}{2}$ omite o sinal negativo e usar $m_2 = -2$ esquece de inverter a fração."
+  },
+  {
+    "id": "cal1-u2-q3",
+    "enunciado": "Para aplicar a Regra da Cadeia em $h(x) = \\operatorname{sen}^3(2x + 1)$, qual é a decomposição correta de fora para dentro ($f(g(p(x)))$)?",
+    "alternativas": [
+      "$f(u) = \\operatorname{sen} u$, $g(v) = v^3$, $p(x) = 2x + 1$",
+      "$f(u) = (2u + 1)^3$, $g(v) = \\operatorname{sen} v$, $p(x) = x$",
+      "$f(u) = u^3$, $g(v) = \\operatorname{sen} v$, $p(x) = 2x + 1$",
+      "$f(u) = u^3$, $g(v) = 2v + 1$, $p(x) = \\operatorname{sen} x$"
+    ],
+    "correta": 2,
+    "explicacao": "A notação $\\operatorname{sen}^3(2x + 1)$ significa $[\\operatorname{sen}(2x + 1)]^3$. Portanto, aplica-se primeiro $p(x) = 2x + 1$, depois $g(v) = \\operatorname{sen} v$ e por último a potência externa $f(u) = u^3$. Confundir $\\operatorname{sen}^3(2x + 1)$ com $\\operatorname{sen}((2x + 1)^3)$ leva ao primeiro distrator."
+  },
+  {
+    "id": "cal1-u2-q4",
+    "enunciado": "Para $x > \\frac{1}{2}$, qual é a forma expandida de $\\ln\\left(\\frac{x^3 \\sqrt{x + 1}}{(2x - 1)^4}\\right)$ usando propriedades de logaritmos?",
+    "alternativas": [
+      "$3\\ln x + \\frac{1}{2}\\ln(x + 1) + 4\\ln(2x - 1)$",
+      "$\\frac{3\\ln x \\cdot \\frac{1}{2}\\ln(x + 1)}{4\\ln(2x - 1)}$",
+      "$3\\ln x - \\frac{1}{2}\\ln(x + 1) - 4\\ln(2x - 1)$",
+      "$3\\ln x + \\frac{1}{2}\\ln(x + 1) - 4\\ln(2x - 1)$"
+    ],
+    "correta": 3,
+    "explicacao": "Pelas propriedades $\\ln(ab) = \\ln a + \\ln b$, $\\ln(a/b) = \\ln a - \\ln b$ e $\\ln(a^r) = r\\ln a$, temos $\\ln(x^3) + \\ln((x + 1)^{1/2}) - \\ln((2x - 1)^4) = 3\\ln x + \\frac{1}{2}\\ln(x + 1) - 4\\ln(2x - 1)$. O denominador entra com sinal negativo."
+  },
+  {
+    "id": "cal1-u2-q5",
+    "enunciado": "Reconhecendo o limite $\\lim_{h \\to 0} \\frac{(2 + h)^4 - 16}{h}$ como a derivada $f'(a)$ de uma função $f$ em um ponto $a$, qual é o seu valor?",
+    "alternativas": [
+      "$32$",
+      "$16$",
+      "$8$",
+      "$64$"
+    ],
+    "correta": 0,
+    "explicacao": "Comparando com $\\lim_{h \\to 0} \\frac{f(a + h) - f(a)}{h}$, identificamos $f(x) = x^4$ e $a = 2$ (pois $2^4 = 16$). Como $f'(x) = 4x^3$, obtemos $f'(2) = 4 \\cdot 2^3 = 4 \\cdot 8 = 32$."
+  },
+  {
+    "id": "cal1-u2-q6",
+    "enunciado": "Qual é a equação da reta tangente ao gráfico de $f(x) = x^3 - 2x + 1$ no ponto de abscissa $x = 2$?",
+    "alternativas": [
+      "$y = 10x - 5$",
+      "$y = 10x - 15$",
+      "$y = 12x - 19$",
+      "$y = 10x - 20$"
+    ],
+    "correta": 1,
+    "explicacao": "O ponto de tangência tem $f(2) = 2^3 - 2(2) + 1 = 5$, logo é $(2, 5)$. A derivada é $f'(x) = 3x^2 - 2$, dando inclinação $f'(2) = 3(4) - 2 = 10$. Pela equação da reta tangente, $y - 5 = 10(x - 2) \\implies y = 10x - 15$."
+  },
+  {
+    "id": "cal1-u2-q7",
+    "enunciado": "Sobre a função $f(x) = |x - 3|$ no ponto $x = 3$, é correto afirmar que:",
+    "alternativas": [
+      "É descontínua e não derivável em $x = 3$.",
+      "É contínua e derivável em $x = 3$, com $f'(3) = 0$.",
+      "É contínua em $x = 3$, mas não derivável em $x = 3$ porque os limites laterais da derivada diferem.",
+      "É derivável em $x = 3$, mas descontínua devido ao bico no gráfico."
+    ],
+    "correta": 2,
+    "explicacao": "Como $\\lim_{x \\to 3} |x - 3| = 0 = f(3)$, a função é contínua em $x = 3$. Porém, $\\lim_{x \\to 3^+} \\frac{|x - 3|}{x - 3} = 1$ e $\\lim_{x \\to 3^-} \\frac{|x - 3|}{x - 3} = -1$. Como os limites laterais do quociente diferem, $f'(3)$ não existe. Isso ilustra que continuidade não implica diferenciabilidade."
+  },
+  {
+    "id": "cal1-u2-q8",
+    "enunciado": "A posição de uma partícula (em metros) no instante $t$ (em segundos) é $s(t) = t^3 - 6t^2 + 9t$. Quais são a velocidade $v(3)$ e a aceleração $a(3)$ em $t = 3\\text{ s}$?",
+    "alternativas": [
+      "$v(3) = 6\\text{ m/s}$ e $a(3) = 0\\text{ m/s}^2$",
+      "$v(3) = 0\\text{ m/s}$ e $a(3) = 0\\text{ m/s}^2$",
+      "$v(3) = 9\\text{ m/s}$ e $a(3) = 6\\text{ m/s}^2$",
+      "$v(3) = 0\\text{ m/s}$ e $a(3) = 6\\text{ m/s}^2$"
+    ],
+    "correta": 3,
+    "explicacao": "Derivando uma vez, $v(t) = s'(t) = 3t^2 - 12t + 9$, logo $v(3) = 27 - 36 + 9 = 0\\text{ m/s}$. Derivando novamente, $a(t) = s''(t) = 6t - 12$, logo $a(3) = 18 - 12 = 6\\text{ m/s}^2$."
+  },
+  {
+    "id": "cal1-u2-q9",
+    "enunciado": "Qual é o valor de $f'(1)$ para a função $f(x) = \\frac{4}{x^2} + 6\\sqrt{x} - 5$?",
+    "alternativas": [
+      "$-5$",
+      "$11$",
+      "$-11$",
+      "$5$"
+    ],
+    "correta": 0,
+    "explicacao": "Reescrevendo em potências, $f(x) = 4x^{-2} + 6x^{1/2} - 5$. Aplicando a Regra da Potência termo a termo, $f'(x) = -8x^{-3} + 3x^{-1/2} = -\\frac{8}{x^3} + \\frac{3}{\\sqrt{x}}$. Em $x = 1$, temos $f'(1) = -8 + 3 = -5$. Errar o sinal da derivada de $x^{-2}$ leva ao distrator $11$."
+  },
+  {
+    "id": "cal1-u2-q10",
+    "enunciado": "Para $f(x) = x^2 e^x$, qual é o valor de $f'(1)$?",
+    "alternativas": [
+      "$2e$",
+      "$3e$",
+      "$e$",
+      "$4e$"
+    ],
+    "correta": 1,
+    "explicacao": "Pela Regra do Produto, $f'(x) = (x^2)'e^x + x^2(e^x)' = 2xe^x + x^2 e^x = (2x + x^2)e^x$. Avaliando em $x = 1$, obtemos $f'(1) = (2 + 1)e^1 = 3e$. O erro clássico $(fg)' = f'g'$ produziria $2xe^x \\to 2e$."
+  },
+  {
+    "id": "cal1-u2-q11",
+    "enunciado": "Qual é o valor de $f'(2)$ para $f(x) = \\frac{2x + 1}{x - 3}$?",
+    "alternativas": [
+      "$2$",
+      "$7$",
+      "$-7$",
+      "$-5$"
+    ],
+    "correta": 2,
+    "explicacao": "Pela Regra do Quociente, $f'(x) = \\frac{2(x - 3) - (2x + 1)(1)}{(x - 3)^2} = \\frac{2x - 6 - 2x - 1}{(x - 3)^2} = \\frac{-7}{(x - 3)^2}$. Em $x = 2$, obtemos $f'(2) = \\frac{-7}{(-1)^2} = -7$. Dividir as derivadas separadamente ($f'/g'$) levaria ao distrator $2$, e inverter a subtração no numerador daria $7$."
+  },
+  {
+    "id": "cal1-u2-q12",
+    "enunciado": "Seja $f(x) = x \\cos x$. Qual é o valor de $f'\\left(\\frac{\\pi}{2}\\right)$?",
+    "alternativas": [
+      "$\\frac{\\pi}{2}$",
+      "$-1$",
+      "$0$",
+      "$-\\frac{\\pi}{2}$"
+    ],
+    "correta": 3,
+    "explicacao": "Pela Regra do Produto e usando $(\\cos x)' = -\\operatorname{sen} x$, temos $f'(x) = 1 \\cdot \\cos x + x(-\\operatorname{sen} x) = \\cos x - x\\operatorname{sen} x$. Em $x = \\frac{\\pi}{2}$, $\\cos\\left(\\frac{\\pi}{2}\\right) = 0$ e $\\operatorname{sen}\\left(\\frac{\\pi}{2}\\right) = 1$, logo $f'\\left(\\frac{\\pi}{2}\\right) = 0 - \\frac{\\pi}{2}(1) = -\\frac{\\pi}{2}$."
+  },
+  {
+    "id": "cal1-u2-q13",
+    "enunciado": "Para $f(x) = \\operatorname{tg} x - 2\\sec x$, qual é o valor de $f'\\left(\\frac{\\pi}{4}\\right)$?",
+    "alternativas": [
+      "$2 - 2\\sqrt{2}$",
+      "$2 + 2\\sqrt{2}$",
+      "$\\sqrt{2} - 2$",
+      "$1 - 2\\sqrt{2}$"
+    ],
+    "correta": 0,
+    "explicacao": "Usando $(\\operatorname{tg} x)' = \\sec^2 x$ e $(\\sec x)' = \\sec x \\operatorname{tg} x$, obtemos $f'(x) = \\sec^2 x - 2\\sec x \\operatorname{tg} x$. Como $\\sec\\left(\\frac{\\pi}{4}\\right) = \\sqrt{2}$ e $\\operatorname{tg}\\left(\\frac{\\pi}{4}\\right) = 1$, temos $f'\\left(\\frac{\\pi}{4}\\right) = (\\sqrt{2})^2 - 2(\\sqrt{2})(1) = 2 - 2\\sqrt{2}$."
+  },
+  {
+    "id": "cal1-u2-q14",
+    "enunciado": "Qual é a derivada de $f(x) = 3^x + x^3$?",
+    "alternativas": [
+      "$x \\cdot 3^{x - 1} + 3x^2$",
+      "$3^x \\ln 3 + 3x^2$",
+      "$3^x + 3x^2$",
+      "$3^x \\ln 3 + x^3 \\ln x$"
+    ],
+    "correta": 1,
+    "explicacao": "Na primeira parcela, $x$ é o expoente (função exponencial $a^x$), logo $(3^x)' = 3^x \\ln 3$. Na segunda parcela, $x$ é a base (função potência $x^n$), logo $(x^3)' = 3x^2$. Somando, $f'(x) = 3^x \\ln 3 + 3x^2$. O primeiro distrator aplica erroneamente a Regra da Potência em $3^x$."
+  },
+  {
+    "id": "cal1-u2-q15",
+    "enunciado": "Para $f(x) = \\sqrt{3x^2 + 4}$, qual é o valor de $f'(2)$?",
+    "alternativas": [
+      "$\\frac{1}{8}$",
+      "$3$",
+      "$\\frac{3}{2}$",
+      "$\\frac{3}{4}$"
+    ],
+    "correta": 2,
+    "explicacao": "Escrevendo $f(x) = (3x^2 + 4)^{1/2}$ e aplicando a Regra da Cadeia, $f'(x) = \\frac{1}{2}(3x^2 + 4)^{-1/2} \\cdot 6x = \\frac{3x}{\\sqrt{3x^2 + 4}}$. Em $x = 2$, $f'(2) = \\frac{6}{\\sqrt{12 + 4}} = \\frac{6}{4} = \\frac{3}{2}$. Esquecer de multiplicar pela derivada interna $6x$ leva ao distrator $\\frac{1}{8}$."
+  },
+  {
+    "id": "cal1-u2-q16",
+    "enunciado": "Qual é o valor de $f'(0)$ para a função $f(x) = e^{\\operatorname{sen}(2x)}$?",
+    "alternativas": [
+      "$0$",
+      "$1$",
+      "$2e$",
+      "$2$"
+    ],
+    "correta": 3,
+    "explicacao": "Aplicando a Regra da Cadeia duas vezes, $f'(x) = e^{\\operatorname{sen}(2x)} \\cdot \\cos(2x) \\cdot 2$. Em $x = 0$, temos $\\operatorname{sen}(0) = 0$ e $\\cos(0) = 1$, logo $f'(0) = e^0 \\cdot 1 \\cdot 2 = 2$. Esquecer o fator interno $2$ leva ao distrator $1$."
+  },
+  {
+    "id": "cal1-u2-q17",
+    "enunciado": "Para $f(x) = \\ln(x^2 + 3x + 1)$, qual é o valor de $f'(1)$?",
+    "alternativas": [
+      "$1$",
+      "$\\frac{1}{5}$",
+      "$5$",
+      "$\\frac{2}{5}$"
+    ],
+    "correta": 0,
+    "explicacao": "Pela derivada do logaritmo composto, $f'(x) = \\frac{(x^2 + 3x + 1)'}{x^2 + 3x + 1} = \\frac{2x + 3}{x^2 + 3x + 1}$. Em $x = 1$, obtemos $f'(1) = \\frac{2(1) + 3}{1 + 3 + 1} = \\frac{5}{5} = 1$. Esquecer a derivada interna $2x + 3$ gera o distrator $\\frac{1}{5}$."
+  },
+  {
+    "id": "cal1-u2-q18",
+    "enunciado": "Usando derivação logarítmica, qual é a derivada de $y = x^x$ para $x > 0$?",
+    "alternativas": [
+      "$y' = x \\cdot x^{x - 1}$",
+      "$y' = x^x (\\ln x + 1)$",
+      "$y' = x^x \\ln x$",
+      "$y' = x^x (\\ln x - 1)$"
+    ],
+    "correta": 1,
+    "explicacao": "Tomando $\\ln$ nos dois lados, $\\ln y = x \\ln x$. Derivando implicitamente em $x$ (usando Regra do Produto à direita), $\\frac{y'}{y} = 1 \\cdot \\ln x + x \\cdot \\frac{1}{x} = \\ln x + 1$. Multiplicando por $y = x^x$, obtemos $y' = x^x(\\ln x + 1)$."
+  },
+  {
+    "id": "cal1-u2-q19",
+    "enunciado": "A função $f(x) = x^3 + 2x + 1$ é injetora em $\\mathbb{R}$ e satisfaz $f(1) = 4$. Qual é o valor de $(f^{-1})'(4)$?",
+    "alternativas": [
+      "$\\frac{1}{50}$",
+      "$5$",
+      "$\\frac{1}{5}$",
+      "$\\frac{1}{4}$"
+    ],
+    "correta": 2,
+    "explicacao": "Pelo Teorema da Derivada da Função Inversa, $(f^{-1})'(b) = \\frac{1}{f'(a)}$ onde $f(a) = b$. Como $f(1) = 4$, temos $a = 1$. Derivando, $f'(x) = 3x^2 + 2$, logo $f'(1) = 5$ e $(f^{-1})'(4) = \\frac{1}{5}$. O distrator $\\frac{1}{50}$ vem do erro comum de calcular $\\frac{1}{f'(4)}$ em vez de $\\frac{1}{f'(1)}$."
+  },
+  {
+    "id": "cal1-u2-q20",
+    "enunciado": "Qual é o valor de $f'\\left(\\frac{1}{3}\\right)$ para a função $f(x) = \\operatorname{arctg}(3x)$?",
+    "alternativas": [
+      "$\\frac{1}{2}$",
+      "$\\frac{3}{4}$",
+      "$\\frac{9}{2}$",
+      "$\\frac{3}{2}$"
+    ],
+    "correta": 3,
+    "explicacao": "Pela derivada de $\\operatorname{arctg} u$ e Regra da Cadeia, $f'(x) = \\frac{1}{1 + (3x)^2} \\cdot 3 = \\frac{3}{1 + 9x^2}$. Em $x = \\frac{1}{3}$, temos $9\\left(\\frac{1}{3}\\right)^2 = 1$, logo $f'\\left(\\frac{1}{3}\\right) = \\frac{3}{1 + 1} = \\frac{3}{2}$. Esquecer a derivada interna $3$ gera $\\frac{1}{2}$."
+  },
+  {
+    "id": "cal1-u2-q21",
+    "enunciado": "Qual é a derivada de $f(x) = \\operatorname{arcsen}(2x)$ para $|x| < \\frac{1}{2}$?",
+    "alternativas": [
+      "$\\frac{2}{\\sqrt{1 - 4x^2}}$",
+      "$\\frac{1}{\\sqrt{1 - 4x^2}}$",
+      "$\\frac{2}{\\sqrt{1 - 2x^2}}$",
+      "$-\\frac{2}{\\sqrt{1 - 4x^2}}$"
+    ],
+    "correta": 0,
+    "explicacao": "Usando $(\\operatorname{arcsen} u)' = \\frac{u'}{\\sqrt{1 - u^2}}$ com $u = 2x$, temos $u' = 2$ e $u^2 = (2x)^2 = 4x^2$. Portanto, $f'(x) = \\frac{2}{\\sqrt{1 - 4x^2}}$. Erros típicos são esquecer o fator $2$ no numerador ou escrever $(2x)^2 = 2x^2$."
+  },
+  {
+    "id": "cal1-u2-q22",
+    "enunciado": "Para a curva definida implicitamente por $x^2 + xy + y^2 = 7$, qual é o valor de $\\frac{dy}{dx}$ no ponto $(1, 2)$?",
+    "alternativas": [
+      "$-\\frac{2}{5}$",
+      "$-\\frac{4}{5}$",
+      "$\\frac{4}{5}$",
+      "$-\\frac{3}{4}$"
+    ],
+    "correta": 1,
+    "explicacao": "Derivando ambos os lados em relação a $x$ (aplicando Regra do Produto em $xy$ e Cadeia em $y^2$), obtemos $2x + y + x y' + 2y y' = 0 \\implies (x + 2y)y' = -(2x + y) \\implies y' = -\\frac{2x + y}{x + 2y}$. Substituindo $(1, 2)$, temos $y' = -\\frac{2 + 2}{1 + 4} = -\\frac{4}{5}$."
+  },
+  {
+    "id": "cal1-u2-q23",
+    "enunciado": "A curva $x^3 + y^3 = 6xy$ (Fólio de Descartes) passa pelo ponto $(3, 3)$. Qual é a equação da reta tangente à curva nesse ponto?",
+    "alternativas": [
+      "$y = x$",
+      "$y = -x + 3$",
+      "$y = -x + 6$",
+      "$y = -2x + 9$"
+    ],
+    "correta": 2,
+    "explicacao": "Derivando implicitamente em $x$, $3x^2 + 3y^2 y' = 6y + 6x y' \\implies (3y^2 - 6x)y' = 6y - 3x^2$. No ponto $(3, 3)$, temos $(27 - 18)y' = 18 - 27 \\implies 9y' = -9 \\implies y' = -1$. A reta tangente em $(3, 3)$ é $y - 3 = -1(x - 3) \\implies y = -x + 6$."
+  },
+  {
+    "id": "cal1-u2-q24",
+    "enunciado": "O raio de uma mancha circular de óleo cresce à taxa constante de $2\\text{ cm/s}$. A que taxa a área da mancha está crescendo no instante em que o raio mede $5\\text{ cm}$?",
+    "alternativas": [
+      "$10\\pi\\text{ cm}^2/\\text{s}$",
+      "$25\\pi\\text{ cm}^2/\\text{s}$",
+      "$50\\pi\\text{ cm}^2/\\text{s}$",
+      "$20\\pi\\text{ cm}^2/\\text{s}$"
+    ],
+    "correta": 3,
+    "explicacao": "A área do círculo é $A = \\pi r^2$. Derivando ambos os lados em relação ao tempo $t$, $\\frac{dA}{dt} = 2\\pi r \\frac{dr}{dt}$. Substituindo $r = 5\\text{ cm}$ e $\\frac{dr}{dt} = 2\\text{ cm/s}$ após derivar, obtemos $\\frac{dA}{dt} = 2\\pi(5)(2) = 20\\pi\\text{ cm}^2/\\text{s}$."
+  },
+  {
+    "id": "cal1-u2-q25",
+    "enunciado": "Uma escada de $5\\text{ m}$ está apoiada em uma parede vertical. Sua base desliza para longe da parede a $1{,}2\\text{ m/s}$. Qual é a taxa de variação da altura do topo da escada $\\frac{dy}{dt}$ quando a base está a $3\\text{ m}$ da parede?",
+    "alternativas": [
+      "$-0{,}9\\text{ m/s}$",
+      "$0{,}9\\text{ m/s}$",
+      "$-1{,}6\\text{ m/s}$",
+      "$-1{,}2\\text{ m/s}$"
+    ],
+    "correta": 0,
+    "explicacao": "Pelo Teorema de Pitágoras, $x^2 + y^2 = 5^2 = 25$. Quando $x = 3$, temos $y = \\sqrt{25 - 9} = 4\\text{ m}$. Derivando em $t$, $2x\\frac{dx}{dt} + 2y\\frac{dy}{dt} = 0 \\implies \\frac{dy}{dt} = -\\frac{x}{y}\\frac{dx}{dt} = -\\frac{3}{4}(1{,}2) = -0{,}9\\text{ m/s}$. O sinal negativo indica que a altura $y$ está diminuindo."
+  },
+  {
+    "id": "cal1-u2-q26",
+    "enunciado": "Ao resolver um problema de Taxas Relacionadas com o volume de uma esfera $V = \\frac{4}{3}\\pi r^3$, um estudante substituiu $r = 3\\text{ cm}$ antes de derivar e concluiu que $\\frac{dV}{dt} = 0$. Qual foi o erro cometido?",
+    "alternativas": [
+      "Usou a fórmula errada para o volume da esfera.",
+      "Substituiu o valor instantâneo de uma grandeza variável antes de derivar em $t$, tratando-a como constante.",
+      "Esqueceu de aplicar a Regra do Quociente na fração $\\frac{4}{3}$.",
+      "Deveria ter derivado em relação a $r$ em vez de derivar em relação a $t$."
+    ],
+    "correta": 1,
+    "explicacao": "Como o raio $r(t)$ varia no tempo, substituir $r = 3$ antes da derivação transforma $V(t)$ em uma constante ($36\\pi$), cuja derivada é $0$. A regra correta é derivar primeiro ($\\frac{dV}{dt} = 4\\pi r^2 \\frac{dr}{dt}$) e só então substituir os valores do instante considerado."
+  },
+  {
+    "id": "cal1-u2-q27",
+    "enunciado": "Qual é o valor de $\\lim_{x \\to 0} \\frac{e^x - 1 - x}{x^2}$?",
+    "alternativas": [
+      "$0$",
+      "$1$",
+      "$\\frac{1}{2}$",
+      "$+\\infty$"
+    ],
+    "correta": 2,
+    "explicacao": "A substituição direta gera $\\frac{0}{0}$. Aplicando L'Hôpital uma vez, $\\lim_{x \\to 0} \\frac{e^x - 1}{2x}$, que ainda é $\\frac{0}{0}$. Aplicando L'Hôpital uma segunda vez, obtemos $\\lim_{x \\to 0} \\frac{e^x}{2} = \\frac{1}{2}$."
+  },
+  {
+    "id": "cal1-u2-q28",
+    "enunciado": "Qual é o valor de $\\lim_{x \\to +\\infty} \\frac{\\ln x}{\\sqrt{x}}$?",
+    "alternativas": [
+      "$+\\infty$",
+      "$1$",
+      "$2$",
+      "$0$"
+    ],
+    "correta": 3,
+    "explicacao": "Quando $x \\to +\\infty$, o quociente assume a forma indeterminada $\\frac{\\infty}{\\infty}$. Por L'Hôpital, $\\lim_{x \\to +\\infty} \\frac{1/x}{1/(2\\sqrt{x})} = \\lim_{x \\to +\\infty} \\frac{2\\sqrt{x}}{x} = \\lim_{x \\to +\\infty} \\frac{2}{\\sqrt{x}} = 0$."
+  },
+  {
+    "id": "cal1-u2-q29",
+    "enunciado": "Qual é o valor correto de $\\lim_{x \\to 0} \\frac{x^2 + 3x + 2}{x + 1}$?",
+    "alternativas": [
+      "$2$",
+      "$3$",
+      "$0$",
+      "$1$"
+    ],
+    "correta": 0,
+    "explicacao": "A substituição direta dá $\\frac{0 + 0 + 2}{0 + 1} = 2$. Não há forma indeterminada $\\frac{0}{0}$ nem $\\frac{\\infty}{\\infty}$, portanto a Regra de L'Hôpital não se aplica. Aplicar L'Hôpital indevidamente produziria $\\lim_{x \\to 0} \\frac{2x + 3}{1} = 3$, que é incorreto."
+  },
+  {
+    "id": "cal1-u2-q30",
+    "enunciado": "Qual é o valor de $\\lim_{x \\to 0^+} (x \\ln x)$?",
+    "alternativas": [
+      "$-\\infty$",
+      "$0$",
+      "$-1$",
+      "$1$"
+    ],
+    "correta": 1,
+    "explicacao": "Temos a indeterminação de produto $0 \\cdot (-\\infty)$. Reescrevendo como quociente $\\frac{\\ln x}{1/x}$ (forma $\\frac{-\\infty}{+\\infty}$) e aplicando L'Hôpital, obtemos $\\lim_{x \\to 0^+} \\frac{1/x}{-1/x^2} = \\lim_{x \\to 0^+} (-x) = 0$."
+  },
+  {
+    "id": "cal1-u2-q31",
+    "enunciado": "Qual é o valor de $\\lim_{x \\to +\\infty} \\left(1 + \\frac{3}{x}\\right)^x$?",
+    "alternativas": [
+      "$1$",
+      "$3e$",
+      "$e^3$",
+      "$+\\infty$"
+    ],
+    "correta": 2,
+    "explicacao": "Trata-se da forma indeterminada exponencial $1^\\infty$. Fazendo $y = \\left(1 + \\frac{3}{x}\\right)^x$, temos $\\ln y = x \\ln\\left(1 + \\frac{3}{x}\\right) = \\frac{\\ln(1 + 3/x)}{1/x}$ (forma $\\frac{0}{0}$). Por L'Hôpital, $\\lim_{x \\to +\\infty} \\frac{\\frac{-3/x^2}{1 + 3/x}}{-1/x^2} = \\lim_{x \\to +\\infty} \\frac{3}{1 + 3/x} = 3$. Logo, $\\lim y = e^3$."
+  },
+  {
+    "id": "cal1-u2-q32",
+    "enunciado": "Qual é o valor de $\\lim_{x \\to 0^+} x^x$?",
+    "alternativas": [
+      "$0$",
+      "$e$",
+      "$\\frac{1}{e}$",
+      "$1$"
+    ],
+    "correta": 3,
+    "explicacao": "Temos a forma indeterminada exponencial $0^0$. Fazendo $y = x^x$, obtemos $\\ln y = x \\ln x$. Como $\\lim_{x \\to 0^+} (x \\ln x) = 0$ (via L'Hôpital em $\\frac{\\ln x}{1/x}$), concluímos que $\\lim_{x \\to 0^+} x^x = e^0 = 1$."
+  }
+]

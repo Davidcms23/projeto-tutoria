@@ -1,62 +1,386 @@
 [
   {
     "id": "cal1-u1-q1",
-    "enunciado": "Qual é o valor de $\\lim_{x \\to 9} \\frac{\\sqrt{x} - 3}{x - 9}$?",
+    "enunciado": "Qual é o valor exato da expressão $(-2)^4 - 2^4 + 16^{-3/4}$?",
     "alternativas": [
-      "$0$",
-      "$\\frac{1}{6}$",
-      "$\\frac{1}{3}$",
-      "O limite não existe"
+      "$-\\frac{1}{8}$",
+      "$\\frac{1}{8}$",
+      "$32 + \\frac{1}{8}$",
+      "$-32 + \\frac{1}{8}$"
     ],
     "correta": 1,
-    "explicacao": "A substituição direta resulta na indeterminação $\\frac{0}{0}$. Multiplicando numerador e denominador pelo conjugado $\\sqrt{x} + 3$, obtemos $\\frac{x - 9}{(x - 9)(\\sqrt{x} + 3)} = \\frac{1}{\\sqrt{x} + 3}$ para $x \\neq 9$. Aplicando o limite, $\\frac{1}{\\sqrt{9} + 3} = \\frac{1}{6}$."
+    "explicacao": "Como $(-2)^4 = 16$ e $-2^4 = -(2^4) = -16$, temos $(-2)^4 - 2^4 = 16 - 16 = 0$. Para a potência de expoente negativo e fracionário, $16^{-3/4} = \\frac{1}{(\\sqrt[4]{16})^3} = \\frac{1}{2^3} = \\frac{1}{8}$. Somando os termos, obtemos $\\frac{1}{8}$. Erros comuns incluem confundir $(-2)^4$ com $-16$ ou atribuir sinal negativo à base por causa do expoente $-3/4$."
   },
   {
     "id": "cal1-u1-q2",
-    "enunciado": "Qual é o valor de $\\lim_{x \\to -\\infty} \\frac{2x + 5}{\\sqrt{2x^2 - 5}}$?",
+    "enunciado": "Para $x \\neq 0$ e $x \\neq 3$, qual expressão é equivalente a $\\frac{\\frac{1}{x} - \\frac{1}{3}}{x - 3}$?",
     "alternativas": [
-      "$\\sqrt{2}$",
-      "$-\\sqrt{2}$",
-      "$1$",
-      "$-1$"
+      "$\\frac{1}{3x}$",
+      "$\\frac{1}{(x - 3)^2}$",
+      "$-\\frac{1}{3x}$",
+      "$-\\frac{1}{x - 3}$"
     ],
-    "correta": 1,
-    "explicacao": "Para $x \\to -\\infty$, temos $x < 0$, logo $\\sqrt{x^2} = |x| = -x$. Colocando $x$ em evidência no numerador e $x^2$ dentro da raiz no denominador, obtemos $\\frac{x(2 + 5/x)}{(-x)\\sqrt{2 - 5/x^2}} = \\frac{-(2 + 5/x)}{\\sqrt{2 - 5/x^2}}$. Quando $x \\to -\\infty$, o limite é $-\\frac{2}{\\sqrt{2}} = -\\sqrt{2}$. Um erro comum é assumir $\\sqrt{x^2} = x$ e obter $+\\sqrt{2}$."
+    "correta": 2,
+    "explicacao": "Igualando os denominadores no numerador, temos $\\frac{1}{x} - \\frac{1}{3} = \\frac{3 - x}{3x} = \\frac{-(x - 3)}{3x}$. Dividindo por $(x - 3)$, obtemos $\\frac{-(x - 3)}{3x(x - 3)} = -\\frac{1}{3x}$, pois $x \\neq 3$. O erro típico é cancelar $3 - x$ com $x - 3$ sem manter o sinal negativo."
   },
   {
     "id": "cal1-u1-q3",
-    "enunciado": "Qual é o valor de $\\lim_{x \\to 0} \\frac{\\operatorname{sen}(5x)}{7x}$?",
+    "enunciado": "Para $h \\neq 0$, a simplificação correta de $\\frac{(2 + h)^3 - 8}{h}$ é:",
     "alternativas": [
-      "$1$",
-      "$\\frac{7}{5}$",
-      "$\\frac{5}{7}$",
-      "$0$"
+      "$h^2$",
+      "$h^2 + 6h + 12$",
+      "$h^2 + 4h + 12$",
+      "$h^2 + 6h + 4$"
     ],
-    "correta": 2,
-    "explicacao": "Reescrevendo a expressão como $\\frac{5}{7} \\cdot \\frac{\\operatorname{sen}(5x)}{5x}$ e fazendo $u = 5x$ (com $u \\to 0$ quando $x \\to 0$), pelo limite fundamental trigonométrico $\\lim_{u \\to 0} \\frac{\\operatorname{sen} u}{u} = 1$, obtemos $\\frac{5}{7} \\cdot 1 = \\frac{5}{7}$."
+    "correta": 1,
+    "explicacao": "Expandindo o cubo da soma, $(2 + h)^3 = 2^3 + 3 \\cdot 2^2 h + 3 \\cdot 2 h^2 + h^3 = 8 + 12h + 6h^2 + h^3$. Subtraindo $8$ e colocando $h$ em evidência, obtemos $\\frac{h(12 + 6h + h^2)}{h} = h^2 + 6h + 12$. O distrator $h^2$ vem do erro clássico de distribuir o cubo na soma como $(2 + h)^3 = 8 + h^3$."
   },
   {
     "id": "cal1-u1-q4",
-    "enunciado": "Considere a função $f(x) = \\begin{cases} 5x - 3, & x \\le 1 \\\\ kx^3, & x > 1 \\end{cases}$. Qual valor de $k$ torna $f$ contínua em $x = 1$?",
+    "enunciado": "Para $x \\neq \\pm \\frac{1}{2}$, a forma simplificada da fração $\\frac{2x^2 + 5x - 3}{4x^2 - 1}$ é:",
     "alternativas": [
-      "$k = -3$",
-      "$k = 1$",
-      "$k = 2$",
-      "$k = 5$"
+      "$\\frac{x + 3}{2x + 1}$",
+      "$\\frac{x - 3}{2x - 1}$",
+      "$\\frac{x + 3}{2x - 1}$",
+      "$\\frac{2x + 3}{2x + 1}$"
     ],
-    "correta": 2,
-    "explicacao": "Para que $f$ seja contínua em $x = 1$, devemos ter $\\lim_{x \\to 1^-} f(x) = \\lim_{x \\to 1^+} f(x) = f(1)$. Pela esquerda, $\\lim_{x \\to 1^-} (5x - 3) = 2 = f(1)$. Pela direita, $\\lim_{x \\to 1^+} (kx^3) = k$. Igualando, temos $k = 2$."
+    "correta": 0,
+    "explicacao": "As raízes de $2x^2 + 5x - 3 = 0$ são $x_1 = \\frac{1}{2}$ e $x_2 = -3$; mantendo o coeficiente líder $2$, fatoramos como $2\\left(x - \\frac{1}{2}\\right)(x + 3) = (2x - 1)(x + 3)$. No denominador, a diferença de quadrados dá $4x^2 - 1 = (2x - 1)(2x + 1)$. Cancelando o fator comum $(2x - 1)$, resta $\\frac{x + 3}{2x + 1}$."
   },
   {
     "id": "cal1-u1-q5",
-    "enunciado": "Sobre a função $g(x) = \\begin{cases} \\frac{x^2 - 4}{x - 2}, & x \\neq 2 \\\\ 6, & x = 2 \\end{cases}$ no ponto $x = 2$, é correto afirmar que:",
+    "enunciado": "Sabendo que $x < -2$, qual expressão é equivalente a $\\frac{\\sqrt{(x + 2)^2}}{x + 2} + |x|$?",
     "alternativas": [
-      "$g$ é contínua em $x = 2$, pois $\\lim_{x \\to 2} g(x)$ e $g(2)$ existem.",
-      "$g$ tem uma descontinuidade infinita em $x = 2$.",
-      "$g$ é descontínua em $x = 2$, pois $\\lim_{x \\to 2} g(x)$ não existe.",
-      "$g$ tem uma descontinuidade removível em $x = 2$, pois $\\lim_{x \\to 2} g(x) = 4 \\neq g(2) = 6$."
+      "$x + 1$",
+      "$x - 1$",
+      "$-x + 1$",
+      "$-x - 1$"
     ],
     "correta": 3,
-    "explicacao": "Fatorando para $x \\neq 2$, $\\lim_{x \\to 2} g(x) = \\lim_{x \\to 2} (x + 2) = 4$. Como o limite existe e $g(2) = 6$, mas $\\lim_{x \\to 2} g(x) \\neq g(2)$, a função é descontínua em $x = 2$. A descontinuidade é removível porque basta redefinir $g(2) = 4$ para tornar $g$ contínua."
+    "explicacao": "Usando $\\sqrt{u^2} = |u|$, temos $\\sqrt{(x + 2)^2} = |x + 2|$. Como $x < -2$, vale $x + 2 < 0$, logo $|x + 2| = -(x + 2)$ e a fração vale $\\frac{-(x + 2)}{x + 2} = -1$. Além disso, $x < -2 < 0$ implica $|x| = -x$. Somando as partes, obtemos $-1 + (-x) = -x - 1$."
+  },
+  {
+    "id": "cal1-u1-q6",
+    "enunciado": "Qual é o domínio natural da função real $f(x) = \\frac{\\sqrt{2x - 6}}{x^2 - 16}$?",
+    "alternativas": [
+      "$[3, +\\infty)$",
+      "$(3, 4) \\cup (4, +\\infty)$",
+      "$[3, 4) \\cup (4, +\\infty)$",
+      "$\\mathbb{R} - \\{-4, 4\\}$"
+    ],
+    "correta": 2,
+    "explicacao": "A raiz quadrada exige radicando não negativo: $2x - 6 \\ge 0 \\implies x \\ge 3$, ou seja, $[3, +\\infty)$. O denominador exige $x^2 - 16 \\neq 0 \\implies x \\neq -4$ e $x \\neq 4$. Como $-4$ já está fora de $[3, +\\infty)$, retiramos apenas $x = 4$, obtendo $[3, 4) \\cup (4, +\\infty)$. O distrator $(3, 4) \\cup (4, +\\infty)$ exclui erroneamente $x = 3$, onde $f(3) = 0$ é definida."
+  },
+  {
+    "id": "cal1-u1-q7",
+    "enunciado": "Para a função $f(x) = x^2 - 3x + 1$, qual é o quociente das diferenças $\\frac{f(2 + h) - f(2)}{h}$ (com $h \\neq 0$)?",
+    "alternativas": [
+      "$h + 1$",
+      "$h - 1$",
+      "$1$",
+      "$h + 4$"
+    ],
+    "correta": 0,
+    "explicacao": "Temos $f(2) = 2^2 - 3(2) + 1 = -1$ e $f(2 + h) = (2 + h)^2 - 3(2 + h) + 1 = (4 + 4h + h^2) - 6 - 3h + 1 = h^2 + h - 1$. Logo, $\\frac{f(2 + h) - f(2)}{h} = \\frac{(h^2 + h - 1) - (-1)}{h} = \\frac{h^2 + h}{h} = h + 1$. Confundir $f(2 + h)$ com $f(2) + h$ levaria erroneamente ao distrator $1$."
+  },
+  {
+    "id": "cal1-u1-q8",
+    "enunciado": "Dadas $f(x) = \\ln x$ e $g(x) = e^{2x - 1}$, quais são o valor de $(f \\circ g)(3)$ e o domínio de $(g \\circ f)(x)$?",
+    "alternativas": [
+      "$(f \\circ g)(3) = e^5$ e $D(g \\circ f) = \\mathbb{R}$",
+      "$(f \\circ g)(3) = 5$ e $D(g \\circ f) = (0, +\\infty)$",
+      "$(f \\circ g)(3) = 5$ e $D(g \\circ f) = \\mathbb{R}$",
+      "$(f \\circ g)(3) = 2\\ln 3 - 1$ e $D(g \\circ f) = (0, +\\infty)$"
+    ],
+    "correta": 1,
+    "explicacao": "Em $(f \\circ g)(3) = f(g(3))$, aplicamos primeiro $g(3) = e^{2(3) - 1} = e^5$ e depois $f(e^5) = \\ln(e^5) = 5$. Para $(g \\circ f)(x) = g(f(x)) = e^{2\\ln x - 1}$, a função interna $f(x) = \\ln x$ exige $x > 0$, logo $D(g \\circ f) = (0, +\\infty)$. Trocar a ordem da composição produziria $2\\ln 3 - 1$."
+  },
+  {
+    "id": "cal1-u1-q9",
+    "enunciado": "Considere a função injetora $f(x) = \\frac{3x - 1}{x + 2}$ para $x \\neq -2$. Qual é o valor de $f^{-1}(2)$?",
+    "alternativas": [
+      "$\\frac{4}{5}$",
+      "$\\frac{5}{4}$",
+      "$3$",
+      "$5$"
+    ],
+    "correta": 3,
+    "explicacao": "Pela definição de função inversa, $f^{-1}(2) = x \\iff f(x) = 2$. Resolvendo $\\frac{3x - 1}{x + 2} = 2$, obtemos $3x - 1 = 2x + 4 \\implies x = 5$. O distrator $\\frac{4}{5}$ decorre de confundir $f^{-1}(2)$ com o recíproco $\\frac{1}{f(2)}$, enquanto $\\frac{5}{4}$ é apenas $f(2)$."
+  },
+  {
+    "id": "cal1-u1-q10",
+    "enunciado": "Considere a função $g(x) = \\begin{cases} \\frac{x^2 - 9}{x - 3}, & x \\neq 3 \\\\ 10, & x = 3 \\end{cases}$. Qual é o valor de $\\lim_{x \\to 3} g(x)$?",
+    "alternativas": [
+      "$6$",
+      "$10$",
+      "$0$",
+      "O limite não existe"
+    ],
+    "correta": 0,
+    "explicacao": "O limite quando $x \\to 3$ considera apenas $x \\neq 3$, ignorando o valor $g(3) = 10$. Para $x \\neq 3$, fatoramos $\\frac{x^2 - 9}{x - 3} = \\frac{(x - 3)(x + 3)}{x - 3} = x + 3$. Logo, $\\lim_{x \\to 3} g(x) = \\lim_{x \\to 3} (x + 3) = 6$."
+  },
+  {
+    "id": "cal1-u1-q11",
+    "enunciado": "Seja $f(x) = \\begin{cases} 2x + 1, & x < 2 \\\\ 5, & x = 2 \\\\ x^2 - 1, & x > 2 \\end{cases}$. Quais são os valores de $\\lim_{x \\to 2^-} f(x)$, $\\lim_{x \\to 2^+} f(x)$ e $\\lim_{x \\to 2} f(x)$, respectivamente?",
+    "alternativas": [
+      "$5$, $5$ e $5$",
+      "$3$, $3$ e $3$",
+      "$5$, $3$ e não existe",
+      "$3$, $5$ e não existe"
+    ],
+    "correta": 2,
+    "explicacao": "Pela esquerda ($x < 2$), $\\lim_{x \\to 2^-} f(x) = \\lim_{x \\to 2^-} (2x + 1) = 5$. Pela direita ($x > 2$), $\\lim_{x \\to 2^+} f(x) = \\lim_{x \\to 2^+} (x^2 - 1) = 3$. Como os limites laterais são diferentes ($5 \\neq 3$), o limite bilateral $\\lim_{x \\to 2} f(x)$ não existe, independentemente de $f(2) = 5$."
+  },
+  {
+    "id": "cal1-u1-q12",
+    "enunciado": "Qual é o valor do limite lateral $\\lim_{x \\to 2^-} \\frac{x^2 - 4}{|x - 2|}$?",
+    "alternativas": [
+      "$4$",
+      "$-4$",
+      "$0$",
+      "O limite não existe"
+    ],
+    "correta": 1,
+    "explicacao": "Quando $x \\to 2^-$, temos $x < 2$, logo $x - 2 < 0$ e $|x - 2| = -(x - 2)$. Fatorando o numerador, $\\frac{(x - 2)(x + 2)}{-(x - 2)} = -(x + 2)$ para $x < 2$. Portanto, $\\lim_{x \\to 2^-} -(x + 2) = -4$. Ignorar o sinal do módulo para $x < 2$ leva ao distrator $4$."
+  },
+  {
+    "id": "cal1-u1-q13",
+    "enunciado": "Suponha que $\\lim_{x \\to 2} f(x) = 4$, $\\lim_{x \\to 2} g(x) = -2$ e $\\lim_{x \\to 2} h(x) = 0$. Qual dos limites abaixo NÃO pode ser determinado apenas com essas informações?",
+    "alternativas": [
+      "$\\lim_{x \\to 2} [f(x) + 3g(x)]$",
+      "$\\lim_{x \\to 2} \\frac{h(x)}{f(x)}$",
+      "$\\lim_{x \\to 2} \\frac{g(x)}{h(x)}$",
+      "$\\lim_{x \\to 2} \\frac{f(x) - 4}{h(x)}$"
+    ],
+    "correta": 3,
+    "explicacao": "Os dois primeiros valem $-2$ e $\\frac{0}{4} = 0$ pelas propriedades operatórias. No terceiro, temos a forma $\\frac{-2}{0}$, logo sabemos com certeza que não existe limite finito. Já no quarto, tanto $f(x) - 4 \\to 0$ quanto $h(x) \\to 0$, gerando a indeterminação $\\frac{0}{0}$, cujo resultado depende das expressões específicas de $f$ e $h$."
+  },
+  {
+    "id": "cal1-u1-q14",
+    "enunciado": "Qual é o valor de $\\lim_{x \\to 2} \\frac{x^2 - 4}{x^3 - 8}$?",
+    "alternativas": [
+      "$\\frac{1}{3}$",
+      "$\\frac{1}{2}$",
+      "$\\frac{1}{4}$",
+      "$0$"
+    ],
+    "correta": 0,
+    "explicacao": "A substituição direta gera $\\frac{0}{0}$. Fatorando a diferença de quadrados no numerador e a diferença de cubos no denominador, temos $\\frac{(x - 2)(x + 2)}{(x - 2)(x^2 + 2x + 4)} = \\frac{x + 2}{x^2 + 2x + 4}$ para $x \\neq 2$. Avaliando em $x = 2$, obtemos $\\frac{4}{4 + 4 + 4} = \\frac{4}{12} = \\frac{1}{3}$."
+  },
+  {
+    "id": "cal1-u1-q15",
+    "enunciado": "Qual é o valor de $\\lim_{x \\to \\frac{1}{2}} \\frac{2x^2 + 5x - 3}{6x^2 - 7x + 2}$?",
+    "alternativas": [
+      "$7$",
+      "$-7$",
+      "$\\frac{7}{2}$",
+      "$-\\frac{7}{2}$"
+    ],
+    "correta": 1,
+    "explicacao": "Em $x = \\frac{1}{2}$, ocorre a indeterminação $\\frac{0}{0}$. Fatorando, $2x^2 + 5x - 3 = (2x - 1)(x + 3)$ e $6x^2 - 7x + 2 = (2x - 1)(3x - 2)$. Cancelando $(2x - 1)$ para $x \\neq \\frac{1}{2}$, obtemos $\\lim_{x \\to 1/2} \\frac{x + 3}{3x - 2} = \\frac{7/2}{-1/2} = -7$."
+  },
+  {
+    "id": "cal1-u1-q16",
+    "enunciado": "Qual é o valor de $\\lim_{h \\to 0} \\frac{\\sqrt{16 + h} - 4}{h}$?",
+    "alternativas": [
+      "$0$",
+      "$\\frac{1}{4}$",
+      "$\\frac{1}{8}$",
+      "$\\frac{1}{16}$"
+    ],
+    "correta": 2,
+    "explicacao": "A substituição direta resulta em $\\frac{0}{0}$. Multiplicando numerador e denominador pelo conjugado $\\sqrt{16 + h} + 4$, obtemos $\\frac{(16 + h) - 16}{h(\\sqrt{16 + h} + 4)} = \\frac{h}{h(\\sqrt{16 + h} + 4)} = \\frac{1}{\\sqrt{16 + h} + 4}$ para $h \\neq 0$. Quando $h \\to 0$, o limite é $\\frac{1}{4 + 4} = \\frac{1}{8}$."
+  },
+  {
+    "id": "cal1-u1-q17",
+    "enunciado": "Usando mudança de variável, qual é o valor de $\\lim_{x \\to 8} \\frac{\\sqrt[3]{x} - 2}{x - 8}$?",
+    "alternativas": [
+      "$\\frac{1}{4}$",
+      "$\\frac{1}{6}$",
+      "$\\frac{1}{8}$",
+      "$\\frac{1}{12}$"
+    ],
+    "correta": 3,
+    "explicacao": "Fazendo $y = \\sqrt[3]{x}$, temos $x = y^3$ e, quando $x \\to 8$, segue $y \\to 2$. O limite torna-se $\\lim_{y \\to 2} \\frac{y - 2}{y^3 - 8} = \\lim_{y \\to 2} \\frac{y - 2}{(y - 2)(y^2 + 2y + 4)} = \\lim_{y \\to 2} \\frac{1}{y^2 + 2y + 4} = \\frac{1}{12}$."
+  },
+  {
+    "id": "cal1-u1-q18",
+    "enunciado": "Sabendo que $4x - 9 \\le f(x) \\le x^2 - 4x + 7$ para todo $x \\ge 0$, qual é o valor de $\\lim_{x \\to 4} f(x)$?",
+    "alternativas": [
+      "$7$",
+      "$4$",
+      "$0$",
+      "Não é possível determinar"
+    ],
+    "correta": 0,
+    "explicacao": "Calculando os limites das funções limitantes quando $x \\to 4$, temos $\\lim_{x \\to 4} (4x - 9) = 16 - 9 = 7$ e $\\lim_{x \\to 4} (x^2 - 4x + 7) = 16 - 16 + 7 = 7$. Como $f(x)$ está entre duas funções que tendem ao mesmo limite $7$, pelo Teorema do Confronto, $\\lim_{x \\to 4} f(x) = 7$."
+  },
+  {
+    "id": "cal1-u1-q19",
+    "enunciado": "Qual é o valor de $\\lim_{x \\to 0} \\frac{x + \\operatorname{tg} x}{\\operatorname{sen} x}$?",
+    "alternativas": [
+      "$1$",
+      "$2$",
+      "$0$",
+      "O limite não existe"
+    ],
+    "correta": 1,
+    "explicacao": "Separando a fração e usando $\\operatorname{tg} x = \\frac{\\operatorname{sen} x}{\\cos x}$, obtemos $\\frac{x}{\\operatorname{sen} x} + \\frac{\\operatorname{tg} x}{\\operatorname{sen} x} = \\frac{1}{(\\operatorname{sen} x)/x} + \\frac{1}{\\cos x}$ para $x \\neq 0$ perto de $0$. Como $\\lim_{x \\to 0} \\frac{\\operatorname{sen} x}{x} = 1$ e $\\lim_{x \\to 0} \\cos x = 1$, o limite é $1 + 1 = 2$."
+  },
+  {
+    "id": "cal1-u1-q20",
+    "enunciado": "Qual é o valor de $\\lim_{x \\to 0} \\frac{1 - \\cos x}{x \\operatorname{sen} x}$?",
+    "alternativas": [
+      "$0$",
+      "$1$",
+      "$\\frac{1}{2}$",
+      "$2$"
+    ],
+    "correta": 2,
+    "explicacao": "Multiplicando numerador e denominador por $1 + \\cos x$, temos $\\frac{1 - \\cos^2 x}{x \\operatorname{sen} x (1 + \\cos x)} = \\frac{\\operatorname{sen}^2 x}{x \\operatorname{sen} x (1 + \\cos x)} = \\frac{\\operatorname{sen} x}{x} \\cdot \\frac{1}{1 + \\cos x}$. Aplicando $\\lim_{x \\to 0} \\frac{\\operatorname{sen} x}{x} = 1$ e $\\cos 0 = 1$, obtemos $1 \\cdot \\frac{1}{1 + 1} = \\frac{1}{2}$."
+  },
+  {
+    "id": "cal1-u1-q21",
+    "enunciado": "Qual é o comportamento de $\\lim_{x \\to 3^-} \\frac{x + 1}{x^2 - 9}$?",
+    "alternativas": [
+      "$+\\infty$",
+      "$\\frac{2}{3}$",
+      "$0$",
+      "$-\\infty$"
+    ],
+    "correta": 3,
+    "explicacao": "Fatorando o denominador, $\\frac{x + 1}{(x - 3)(x + 3)}$. Quando $x \\to 3^-$ (por exemplo, $x = 2{,}99$), o numerador tende a $4 > 0$, o fator $x + 3$ tende a $6 > 0$ e $x - 3$ tende a $0^-$. Assim, o quociente assume a forma $\\frac{4}{0^-}$, divergindo para $-\\infty$."
+  },
+  {
+    "id": "cal1-u1-q22",
+    "enunciado": "Quais são todas as assíntotas verticais e horizontais do gráfico de $f(x) = \\frac{2x^2 - 2}{x^2 - 4x + 3}$?",
+    "alternativas": [
+      "Vertical $x = 3$ e horizontal $y = 2$.",
+      "Verticais $x = 1$, $x = 3$ e horizontal $y = 2$.",
+      "Vertical $x = 3$ e horizontal $y = 0$.",
+      "Verticais $x = 1$, $x = 3$ e nenhuma horizontal."
+    ],
+    "correta": 0,
+    "explicacao": "Fatorando, $f(x) = \\frac{2(x - 1)(x + 1)}{(x - 1)(x - 3)} = \\frac{2(x + 1)}{x - 3}$ para $x \\neq 1$. Em $x = 1$, $\\lim_{x \\to 1} f(x) = -2$ (finito), logo há apenas um buraco e não assíntota vertical. Em $x = 3$, $\\lim_{x \\to 3^+} f(x) = +\\infty$, confirmando assíntota vertical $x = 3$. Para $x \\to \\pm\\infty$, dividindo por $x^2$, o limite é $2$, gerando assíntota horizontal $y = 2$."
+  },
+  {
+    "id": "cal1-u1-q23",
+    "enunciado": "Qual é o resultado de $\\lim_{x \\to -\\infty} \\frac{3x^3 - 2x + 1}{x^2 - 5}$?",
+    "alternativas": [
+      "$+\\infty$",
+      "$-\\infty$",
+      "$3$",
+      "$0$"
+    ],
+    "correta": 1,
+    "explicacao": "Dividindo numerador e denominador por $x^2$ (maior potência do denominador), obtemos $\\lim_{x \\to -\\infty} \\frac{3x - \\frac{2}{x} + \\frac{1}{x^2}}{1 - \\frac{5}{x^2}}$. Quando $x \\to -\\infty$, os termos $\\frac{2}{x}$, $\\frac{1}{x^2}$ e $\\frac{5}{x^2}$ tendem a $0$, o denominador tende a $1 > 0$ e $3x \\to -\\infty$; logo, o limite é $-\\infty$."
+  },
+  {
+    "id": "cal1-u1-q24",
+    "enunciado": "Qual é o valor de $\\lim_{x \\to -\\infty} \\frac{4x + 3}{\\sqrt{4x^2 - 7}}$?",
+    "alternativas": [
+      "$2$",
+      "$1$",
+      "$-2$",
+      "$-1$"
+    ],
+    "correta": 2,
+    "explicacao": "Colocando $x$ em evidência no numerador e $x^2$ dentro da raiz, temos $\\frac{x(4 + 3/x)}{\\sqrt{x^2}\\sqrt{4 - 7/x^2}}$. Como $x \\to -\\infty$, temos $x < 0$ e $\\sqrt{x^2} = |x| = -x$. Cancelando $x$, obtemos $\\lim_{x \\to -\\infty} \\frac{4 + 3/x}{-\\sqrt{4 - 7/x^2}} = \\frac{4}{-2} = -2$. O distrator $2$ resulta do erro clássico de assumir $\\sqrt{x^2} = x$."
+  },
+  {
+    "id": "cal1-u1-q25",
+    "enunciado": "Qual é o valor de $\\lim_{x \\to +\\infty} \\left(\\sqrt{x^2 + 6x} - x\\right)$?",
+    "alternativas": [
+      "$0$",
+      "$6$",
+      "$+\\infty$",
+      "$3$"
+    ],
+    "correta": 3,
+    "explicacao": "Trata-se da indeterminação $\\infty - \\infty$ (que não vale automaticamente $0$). Multiplicando pelo conjugado $\\frac{\\sqrt{x^2 + 6x} + x}{\\sqrt{x^2 + 6x} + x}$, obtemos $\\frac{6x}{\\sqrt{x^2 + 6x} + x}$. Para $x > 0$, dividindo numerador e denominador por $x = \\sqrt{x^2}$, resulta $\\lim_{x \\to +\\infty} \\frac{6}{\\sqrt{1 + 6/x} + 1} = \\frac{6}{1 + 1} = 3$."
+  },
+  {
+    "id": "cal1-u1-q26",
+    "enunciado": "Para qual valor da constante real $k$ a função $f(x) = \\begin{cases} kx^2, & x \\le 2 \\\\ 2x + k, & x > 2 \\end{cases}$ é contínua em todo $\\mathbb{R}$?",
+    "alternativas": [
+      "$k = \\frac{4}{3}$",
+      "$k = \\frac{3}{4}$",
+      "$k = 2$",
+      "$k = 4$"
+    ],
+    "correta": 0,
+    "explicacao": "Os ramos são polinômios (contínuos para $x < 2$ e $x > 2$), restando impor continuidade em $x = 2$. Temos $f(2) = \\lim_{x \\to 2^-} kx^2 = 4k$ e $\\lim_{x \\to 2^+} (2x + k) = 4 + k$. Igualando os limites laterais, $4k = 4 + k \\implies 3k = 4 \\implies k = \\frac{4}{3}$."
+  },
+  {
+    "id": "cal1-u1-q27",
+    "enunciado": "Sobre a função $f(x) = \\frac{x^3 - 8}{x^2 - 4}$ nos pontos $x = 2$ e $x = -2$, é correto afirmar que:",
+    "alternativas": [
+      "Possui descontinuidade infinita em $x = 2$ e descontinuidade infinita em $x = -2$.",
+      "Possui descontinuidade removível em $x = 2$ e descontinuidade infinita em $x = -2$.",
+      "Possui descontinuidade removível em $x = 2$ e descontinuidade em salto em $x = -2$.",
+      "Possui descontinuidade em salto em $x = 2$ e descontinuidade removível em $x = -2$."
+    ],
+    "correta": 1,
+    "explicacao": "Fatorando para $x \\neq \\pm 2$, $f(x) = \\frac{(x - 2)(x^2 + 2x + 4)}{(x - 2)(x + 2)} = \\frac{x^2 + 2x + 4}{x + 2}$. Em $x = 2$, $\\lim_{x \\to 2} f(x) = \\frac{12}{4} = 3$, logo a descontinuidade é removível definindo $f(2) = 3$. Em $x = -2$, o numerador tende a $12 \\neq 0$ e o denominador tende a $0$, gerando limites laterais $\\pm\\infty$ (descontinuidade infinita)."
+  },
+  {
+    "id": "cal1-u1-q28",
+    "enunciado": "Usando a continuidade da função $\\operatorname{arcsen} u$, qual é o valor de $\\lim_{x \\to 1} \\operatorname{arcsen}\\left(\\frac{1 - \\sqrt{x}}{1 - x}\\right)$?",
+    "alternativas": [
+      "$0$",
+      "$\\frac{\\pi}{3}$",
+      "$\\frac{\\pi}{6}$",
+      "$\\frac{\\pi}{2}$"
+    ],
+    "correta": 2,
+    "explicacao": "Primeiro calculamos o limite interno: fatorando $1 - x = (1 - \\sqrt{x})(1 + \\sqrt{x})$ para $x \\neq 1$, temos $\\lim_{x \\to 1} \\frac{1 - \\sqrt{x}}{1 - x} = \\lim_{x \\to 1} \\frac{1}{1 + \\sqrt{x}} = \\frac{1}{2}$. Como $\\operatorname{arcsen}$ é contínua em $\\frac{1}{2}$, o limite entra na função: $\\operatorname{arcsen}\\left(\\frac{1}{2}\\right) = \\frac{\\pi}{6}$."
+  },
+  {
+    "id": "cal1-u1-q29",
+    "enunciado": "Em qual dos intervalos abaixo o Teorema de Bolzano garante diretamente a existência de pelo menos uma raiz da função $f(x) = x^3 + 2x - 5$?",
+    "alternativas": [
+      "$(-1, 0)$",
+      "$(0, 1)$",
+      "$(2, 3)$",
+      "$(1, 2)$"
+    ],
+    "correta": 3,
+    "explicacao": "Como $f$ é polinomial, é contínua em todo $\\mathbb{R}$. Avaliando nos extremos: $f(-1) = -8$, $f(0) = -5$, $f(1) = -2$, $f(2) = 7$ e $f(3) = 28$. Apenas no intervalo $[1, 2]$ ocorre mudança de sinal ($f(1) \\cdot f(2) = -14 < 0$), garantindo ao menos uma raiz em $(1, 2)$."
+  },
+  {
+    "id": "cal1-u1-q30",
+    "enunciado": "A função $f(x) = \\frac{1}{x - 1}$ satisfaz $f(0) = -1 < 0$ e $f(2) = 1 > 0$, mas não tem raiz em $(0, 2)$. Qual hipótese do Teorema de Bolzano falha nesse caso?",
+    "alternativas": [
+      "A continuidade de $f$ em todo o intervalo fechado $[0, 2]$.",
+      "A condição de sinais opostos nos extremos do intervalo.",
+      "A existência de $f(0)$ e $f(2)$ como números reais finitos.",
+      "A exigência de que $f$ seja crescente no intervalo $[0, 2]$."
+    ],
+    "correta": 0,
+    "explicacao": "O Teorema de Bolzano exige continuidade em todos os pontos do intervalo fechado $[a, b]$. Como $f(x) = \\frac{1}{x - 1}$ possui uma descontinuidade infinita em $x = 1 \\in [0, 2]$, a hipótese falha e o teorema não se aplica."
+  },
+  {
+    "id": "cal1-u1-q31",
+    "enunciado": "Para verificar a definição formal de $\\lim_{x \\to 3} (4x - 5) = 7$ com tolerância $\\varepsilon = 0{,}08$, qual é o maior valor de $\\delta > 0$ que garante $0 < |x - 3| < \\delta \\implies |(4x - 5) - 7| < 0{,}08$?",
+    "alternativas": [
+      "$\\delta = 0{,}32$",
+      "$\\delta = 0{,}04$",
+      "$\\delta = 0{,}08$",
+      "$\\delta = 0{,}02$"
+    ],
+    "correta": 3,
+    "explicacao": "Simplificando a desigualdade final, $|(4x - 5) - 7| = |4x - 12| = 4|x - 3|$. Para garantir $4|x - 3| < 0{,}08$, precisamos de $|x - 3| < \\frac{0{,}08}{4} = 0{,}02$. Portanto, o maior $\\delta$ válido é $\\delta = 0{,}02$ (qualquer positivo menor também funciona, mas valores maiores violam a condição)."
+  },
+  {
+    "id": "cal1-u1-q32",
+    "enunciado": "Na definição formal $\\lim_{x \\to a} f(x) = L$ ($\\forall \\varepsilon > 0, \\exists \\delta > 0 : 0 < |x - a| < \\delta \\implies |f(x) - L| < \\varepsilon$), qual propriedade é exigida?",
+    "alternativas": [
+      "Escolher um único $\\delta > 0$ que funcione simultaneamente para todo $\\varepsilon > 0$.",
+      "Definir $\\delta > 0$ em função da variável $x$ para cada ponto do intervalo.",
+      "Encontrar, para cada $\\varepsilon > 0$ dado, um $\\delta > 0$ dependente de $\\varepsilon$ (e não de $x$).",
+      "Garantir que $|f(a) - L| < \\varepsilon$ para todo $\\varepsilon > 0$, impondo $f(a) = L$."
+    ],
+    "correta": 2,
+    "explicacao": "A ordem dos quantificadores ($\\forall \\varepsilon > 0, \\exists \\delta > 0$) estabelece que $\\delta$ é escolhido após $\\varepsilon$ e depende dele (e de $a$), mas nunca de $x$. Além disso, a desigualdade estrita $0 < |x - a|$ garante $x \\neq a$, não exigindo que $f(a)$ exista ou seja igual a $L$."
   }
 ]
