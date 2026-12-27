@@ -3039,6 +3039,7 @@ body.cards-tela-cheia-ativa {
 
 .streak-ki-num {
   position: relative;
+  transform: translateY(2.5px);
   font-family: var(--fonte-mono);
   font-size: 1rem;
   font-weight: 800;
@@ -3048,6 +3049,7 @@ body.cards-tela-cheia-ativa {
 }
 
 .btn-streak-ki[data-ki-nivel="azul"] .streak-ki-num {
+  transform: none;
   font-size: 1.02rem;
   letter-spacing: -0.02em;
   color: var(--ki-azul);
