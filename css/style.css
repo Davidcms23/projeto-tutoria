@@ -3844,13 +3844,10 @@ body.cards-tela-cheia-ativa {
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
 }
 
-/* ===== 24. Número discreto na sessão e Explorador de Cards ===== */
-.sessao-card-ref {
-  margin: 0 0 0.6rem;
-  font-family: var(--fonte-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.04em;
+/* ===== 24. Número discreto no topo da sessão e Explorador de Cards ===== */
+.tela-cheia-card-num {
   color: var(--tinta-suave);
+  font-weight: 400;
 }
 
 .explorar-corpo {

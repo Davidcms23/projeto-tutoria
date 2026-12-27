@@ -232,9 +232,19 @@
 
     const centro = document.createElement("span");
     centro.className = "tela-cheia-unidade";
-    centro.textContent = cardAtual
-      ? `UNIDADE ${cardAtual.unidade}`
-      : (estado.tipo === "diaria" ? "META CONCLUÍDA" : "SESSÃO CONCLUÍDA");
+    if (cardAtual) {
+      centro.textContent = `UNIDADE ${cardAtual.unidade}`;
+      const numCard = obterNumeroCardNaUnidade(cardAtual, estado.cardsPorUnidade);
+      if (numCard !== null) {
+        const numEl = document.createElement("span");
+        numEl.className = "tela-cheia-card-num";
+        numEl.dataset.cardNumero = String(numCard);
+        numEl.textContent = ` · #${numCard}`;
+        centro.appendChild(numEl);
+      }
+    } else {
+      centro.textContent = estado.tipo === "diaria" ? "META CONCLUÍDA" : "SESSÃO CONCLUÍDA";
+    }
 
     const btnFechar = document.createElement("button");
     btnFechar.type = "button";
@@ -323,15 +333,6 @@
       corpo.appendChild(conteudo);
       ov.replaceChildren(topo, barraSessao, corpo);
       return;
-    }
-
-    const numCard = obterNumeroCardNaUnidade(cardAtual, estado.cardsPorUnidade);
-    if (numCard !== null) {
-      const refEl = document.createElement("p");
-      refEl.className = "sessao-card-ref";
-      refEl.dataset.cardNumero = String(numCard);
-      refEl.textContent = `Card ${numCard}`;
-      conteudo.appendChild(refEl);
     }
 
     const frente = document.createElement("p");
