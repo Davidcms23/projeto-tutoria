@@ -8,7 +8,6 @@
     "estatistica-descritiva": "Estatística descritiva",
     "algoritmos": "Algoritmo",
     "geometria-analitica": "Geometria analítica",
-    "orientacao-profissional": "Estatística",
     "algebra-linear": "Álgebra linear",
     "probabilidade": "Teoria das probabilidades",
     "estruturas-de-dados": "Estrutura de dados"

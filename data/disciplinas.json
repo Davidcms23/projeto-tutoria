@@ -17,20 +17,14 @@
         "cargaHoraria": 60
       },
       {
-        "id": "orientacao-profissional",
-        "ordem": "03",
-        "nome": "Orientação Profissional e Social",
-        "cargaHoraria": 30
-      },
-      {
         "id": "calculo-1",
-        "ordem": "04",
+        "ordem": "03",
         "nome": "Cálculo\u00A0Diferencial e Integral\u00A0I",
         "cargaHoraria": 90
       },
       {
         "id": "geometria-analitica",
-        "ordem": "05",
+        "ordem": "04",
         "nome": "Geometria Analítica e Vetorial",
         "cargaHoraria": 90
       }

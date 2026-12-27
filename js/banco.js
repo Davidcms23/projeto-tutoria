@@ -8,7 +8,6 @@
   const PREFIXO_DISCIPLINA = {
     alg: "algoritmos",
     est: "estatistica-descritiva",
-    ops: "orientacao-profissional",
     cal1: "calculo-1",
     gav: "geometria-analitica",
     lp: "linguagens-programacao",

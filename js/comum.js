@@ -28,11 +28,6 @@
       sigla: "EST",
       aliases: ["est", "estat", "estatistica", "descritiva", "ed"]
     },
-    "orientacao-profissional": {
-      nomeCurto: "OPS",
-      sigla: "OPS",
-      aliases: ["ops", "orientacao", "profissional", "social"]
-    },
     "calculo-1": {
       nomeCurto: "Cálculo I",
       sigla: "C1",
