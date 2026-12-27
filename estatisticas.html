@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0a0b">
+  <title>Estatísticas &amp; FSRS — Tutoria</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css?v=8">
+
+  <!-- MathJax v3 (Apache 2.0) -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        processEscapes: true
+      }
+    };
+  </script>
+  <script id="MathJax-script" async
+    src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js">
+  </script>
+</head>
+<body>
+  <header class="barra-topo">
+    <div class="largura-padrao barra-conteudo">
+      <a href="index.html" class="marca">
+        <svg class="marca-icone" viewBox="0 0 48 26" fill="none" aria-hidden="true">
+          <path d="M3 20.5C13 20.5 16.5 3.5 24 3.5C31.5 3.5 35 20.5 45 20.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <line x1="2" y1="23" x2="46" y2="23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>TUTORIA</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="principal principal-lista largura-padrao">
+    <a href="index.html" id="link-voltar" class="link-voltar">
+      <svg class="icone-voltar" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M16 10H4M9 5L4 10L9 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span id="texto-voltar">Início</span>
+    </a>
+
+    <section class="intro intro-compacta">
+      <div class="est-cabecalho-linha">
+        <div>
+          <h1 id="titulo-estatisticas">Estatísticas &amp; FSRS</h1>
+          <p class="subtitulo-estudo" id="subtitulo-estatisticas">Carregando dados...</p>
+        </div>
+        <button type="button" id="btn-alternar-escopo" class="btn-escopo-est" hidden>
+          Todas as disciplinas
+        </button>
+      </div>
+    </section>
+
+    <div class="pilha-estatisticas" id="conteudo-estatisticas">
+      <!-- 1. Resumo -->
+      <section class="bloco-conteudo" aria-label="Resumo de domínio e retenção">
+        <p class="painel-anki-titulo">DOMÍNIO E RETENÇÃO</p>
+        <div id="est-barra-geral"></div>
+        <div class="grade-kpis" id="est-kpis"></div>
+        <p class="est-nota-rodape" id="est-persistencia"></p>
+      </section>
+
+      <!-- 2. Previsão 14 dias -->
+      <section class="bloco-conteudo" aria-label="Previsão de revisões para os próximos 14 dias">
+        <p class="painel-anki-titulo">PREVISÃO DE REVISÕES (14 DIAS)</p>
+        <p class="est-descricao" id="est-previsao-resumo"></p>
+        <div id="grafico-previsao" class="est-grafico-wrap"></div>
+      </section>
+
+      <!-- 3. Cálculo e Curva FSRS -->
+      <section class="bloco-conteudo" aria-label="Cálculo FSRS-5 e curva de esquecimento">
+        <p class="painel-anki-titulo">MODELO FSRS-5 · CURVA DE ESQUECIMENTO</p>
+        <p class="est-formula" id="est-formula">$$R(t) = \left(1 + \frac{19}{81}\cdot\frac{t}{S}\right)^{-0.5}$$</p>
+        <div class="grade-kpis grade-kpis-3" id="est-metricas-fsrs"></div>
+
+        <label class="campo-rotulo est-seletor-rotulo" for="seletor-card-curva">Inspecionar curva de retenção</label>
+        <select id="seletor-card-curva" class="campo-baralho est-select"></select>
+
+        <div id="grafico-curva" class="est-grafico-wrap"></div>
+        <div id="tabela-cards-fsrs" class="est-lista-cards"></div>
+      </section>
+
+      <!-- 4. Fixação 28 dias -->
+      <section class="bloco-conteudo" aria-label="Histórico de fixação nos últimos 28 dias">
+        <p class="painel-anki-titulo">FIXAÇÃO E CONSTÂNCIA (28 DIAS)</p>
+        <p class="est-descricao" id="est-fixacao-resumo"></p>
+        <div id="grafico-fixacao" class="est-grafico-wrap"></div>
+      </section>
+
+      <!-- 5. Backup JSON -->
+      <section class="bloco-conteudo" aria-label="Backup local dos dados">
+        <p class="painel-anki-titulo">BACKUP LOCAL (.JSON)</p>
+        <p class="est-descricao">
+          Exporte um arquivo .json com seu histórico FSRS, progresso de quizzes e configurações para restaurar em outro aparelho ou após limpar o navegador.
+        </p>
+        <p class="est-nota-rodape" id="est-ultimo-backup"></p>
+        <div class="acoes-backup">
+          <button type="button" id="btn-exportar-backup" class="btn-acao-primaria">
+            Exportar backup (.json)
+          </button>
+          <button type="button" id="btn-importar-backup" class="btn-acao-secundaria">
+            Importar backup (.json)
+          </button>
+          <input type="file" id="input-importar-backup" accept="application/json,.json" hidden>
+        </div>
+        <p id="status-backup" class="status-anki" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/comum.js?v=8"></script>
+  <script src="js/fsrs.js?v=8"></script>
+  <script src="js/banco.js?v=8"></script>
+  <script src="js/estatisticas.js?v=8"></script>
+</body>
+</html>
