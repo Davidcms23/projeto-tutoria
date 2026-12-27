@@ -76,20 +76,20 @@
     // 1. Meta de cards novos por dia
     const secMeta = document.createElement("section");
     secMeta.className = "est-secao est-secao-primeira";
-    const rotMeta = document.createElement("p");
-    rotMeta.className = "rotulo-secao";
-    rotMeta.textContent = "META DE CARDS NOVOS / DIA";
+    const titMeta = document.createElement("h2");
+    titMeta.className = "titulo-secao";
+    titMeta.textContent = "Meta diária";
 
     const elHojeTexto = document.createElement("p");
     elHojeTexto.id = "plano-hoje-texto";
-    elHojeTexto.className = "meta-resumo-principal";
+    elHojeTexto.className = "est-descricao";
 
     const elBarraHoje = document.createElement("div");
     elBarraHoje.className = "meta-barra-wrap";
 
     const elDivisaoTexto = document.createElement("p");
     elDivisaoTexto.id = "plano-divisao-texto";
-    elDivisaoTexto.className = "meta-detalhe";
+    elDivisaoTexto.className = "est-nota-rodape";
 
     const editor = document.createElement("div");
     editor.className = "plano-editor";
@@ -136,17 +136,17 @@
 
     linhaInput.append(elInputMeta, btnSalvar);
     editor.append(presetsWrap, linhaInput);
-    secMeta.append(rotMeta, elHojeTexto, elBarraHoje, elDivisaoTexto, editor);
+    secMeta.append(titMeta, elHojeTexto, elBarraHoje, elDivisaoTexto, editor);
 
-    // 2. Gráfico de projeção probabilística FSRS-5 (sem lista duplicada abaixo)
+    // 2. Gráfico de projeção probabilística FSRS-5
     const secGraf = document.createElement("section");
     secGraf.className = "est-secao";
 
     const topoGraf = document.createElement("div");
     topoGraf.className = "est-secao-topo";
-    const rotGraf = document.createElement("p");
-    rotGraf.className = "rotulo-secao";
-    rotGraf.textContent = "PROJEÇÃO PROBABILÍSTICA (FSRS-5)";
+    const titGraf = document.createElement("h2");
+    titGraf.className = "titulo-secao";
+    titGraf.textContent = "Projeção probabilística";
 
     const btnFs = document.createElement("button");
     btnFs.type = "button";
@@ -155,7 +155,7 @@
     btnFs.setAttribute("aria-label", "Ampliar gráfico de projeção");
     btnFs.title = "Tela cheia";
     btnFs.appendChild(Icones.criar("maximize", "icone-tela-cheia"));
-    topoGraf.append(rotGraf, btnFs);
+    topoGraf.append(titGraf, btnFs);
 
     const abas = document.createElement("div");
     abas.className = "plano-abas";
@@ -182,17 +182,17 @@
       abas.appendChild(b);
     });
 
-    const elResumoEscopo = document.createElement("p");
-    elResumoEscopo.id = "plano-resumo-escopo";
-    elResumoEscopo.className = "meta-previsao plano-resumo-escopo";
-
-    const elCargaTexto = document.createElement("p");
-    elCargaTexto.id = "plano-carga-texto";
-    elCargaTexto.className = "meta-previsao plano-carga-texto";
-
     const elGrafico = document.createElement("div");
     elGrafico.id = "grafico-plano";
     elGrafico.className = "est-grafico-wrap";
+
+    const elResumoEscopo = document.createElement("p");
+    elResumoEscopo.id = "plano-resumo-escopo";
+    elResumoEscopo.className = "est-nota-rodape";
+
+    const elCargaTexto = document.createElement("p");
+    elCargaTexto.id = "plano-carga-texto";
+    elCargaTexto.className = "est-nota-rodape";
 
     const legenda = document.createElement("div");
     legenda.className = "progresso-legenda plano-legenda";
@@ -211,18 +211,14 @@
       legenda.appendChild(sp);
     });
 
-    secGraf.append(topoGraf, abas, elResumoEscopo, elCargaTexto, elGrafico, legenda);
+    secGraf.append(topoGraf, abas, elGrafico, legenda, elResumoEscopo, elCargaTexto);
 
     // 3. Probabilidade de dificuldade por tema / assunto
     const secTemas = document.createElement("section");
     secTemas.className = "est-secao";
-    const rotTemas = document.createElement("p");
-    rotTemas.className = "rotulo-secao";
-    rotTemas.textContent = "PROBABILIDADE DE DIFICULDADE POR TEMA";
-
-    const elResumoProbs = document.createElement("p");
-    elResumoProbs.id = "plano-probs-geral";
-    elResumoProbs.className = "meta-previsao plano-resumo-escopo";
+    const titTemas = document.createElement("h2");
+    titTemas.className = "titulo-secao";
+    titTemas.textContent = "Dificuldade por tema";
 
     const elListaTemas = document.createElement("div");
     elListaTemas.id = "lista-dificuldade-temas";
@@ -247,7 +243,11 @@
       legendaProbs.appendChild(sp);
     });
 
-    secTemas.append(rotTemas, elResumoProbs, elListaTemas, legendaProbs);
+    const elResumoProbs = document.createElement("p");
+    elResumoProbs.id = "plano-probs-geral";
+    elResumoProbs.className = "est-nota-rodape";
+
+    secTemas.append(titTemas, elListaTemas, legendaProbs, elResumoProbs);
 
     doc.append(secMeta, secGraf, secTemas);
     wrap.append(intro, doc);
@@ -276,7 +276,8 @@
           revisados: Math.min(s.novosFeitosHoje, s.metaNovos),
           total: s.metaNovos,
           porcentagem: pctNovosHoje,
-          compacta: true
+          compacta: true,
+          ocultarCabecalho: true
         })
       );
 
@@ -327,7 +328,7 @@
 
       const est = s.estimativaNotas;
       const origemProb = est.usaPrior ? "base inicial" : `${est.totalReal} avaliações`;
-      elCargaTexto.textContent = `Carga estimada: média ~${s.cargaMediaDia}/dia · pico ~${s.picoRevisoesDia}/dia (${origemProb})`;
+      elCargaTexto.textContent = `FSRS-5 · carga média ~${s.cargaMediaDia}/dia · pico ~${s.picoRevisoesDia}/dia (${origemProb})`;
 
       const serie = d.serie;
       const agora = Date.now();

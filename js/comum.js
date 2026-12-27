@@ -700,8 +700,8 @@
     wrap.className = destaqueGeral ? "hud-barra hud-barra-geral" : "hud-barra hud-barra-disciplina";
 
     if (destaqueGeral && titulo) {
-      const elTitulo = document.createElement("span");
-      elTitulo.className = "hud-titulo";
+      const elTitulo = document.createElement("h2");
+      elTitulo.className = "titulo-secao";
       elTitulo.textContent = titulo;
       wrap.appendChild(elTitulo);
     }
@@ -923,22 +923,25 @@
     return calcularProgressoLista(todos, mapaRevisados);
   }
 
-  function criarBarraProgresso({ rotulo, revisados, total, porcentagem, compacta = false }) {
+  function criarBarraProgresso({ rotulo, revisados, total, porcentagem, compacta = false, ocultarCabecalho = false }) {
     const bloco = document.createElement("div");
     bloco.className = compacta ? "progresso-bloco progresso-bloco-compacto" : "progresso-bloco";
 
-    const cabecalho = document.createElement("div");
-    cabecalho.className = "progresso-cabecalho";
+    if (!ocultarCabecalho) {
+      const cabecalho = document.createElement("div");
+      cabecalho.className = "progresso-cabecalho";
 
-    const elRotulo = document.createElement("span");
-    elRotulo.className = "progresso-rotulo";
-    elRotulo.textContent = rotulo;
+      const elRotulo = document.createElement("span");
+      elRotulo.className = "progresso-rotulo";
+      elRotulo.textContent = rotulo;
 
-    const elValor = document.createElement("span");
-    elValor.className = "progresso-valor";
-    elValor.textContent = `${porcentagem}% · ${revisados}/${total}`;
+      const elValor = document.createElement("span");
+      elValor.className = "progresso-valor";
+      elValor.textContent = `${porcentagem}% · ${revisados}/${total}`;
 
-    cabecalho.append(elRotulo, elValor);
+      cabecalho.append(elRotulo, elValor);
+      bloco.appendChild(cabecalho);
+    }
 
     const trilha = document.createElement("div");
     trilha.className = "progresso-trilha";
@@ -953,7 +956,7 @@
     preenchimento.style.width = `${porcentagem}%`;
 
     trilha.appendChild(preenchimento);
-    bloco.append(cabecalho, trilha);
+    bloco.appendChild(trilha);
     return bloco;
   }
 

@@ -152,15 +152,26 @@
   }
 
   /* ===== Streak no Topo + Popover de Metas Diárias ===== */
+  function aplicarVisualStreak(dias, ativoHoje = false) {
+    const num = Math.max(0, Math.floor(Number(dias) || 0));
+    let nivel = "1";
+    if (num >= 100) nivel = "azul";
+    else if (num >= 10) nivel = "2";
+
+    if (elValorStreakTopo) {
+      elValorStreakTopo.textContent = String(num);
+    }
+    if (elBtnStreak) {
+      elBtnStreak.dataset.kiNivel = nivel;
+      elBtnStreak.classList.toggle("ativo", Boolean(ativoHoje));
+    }
+    return nivel;
+  }
+
   async function atualizarStreakTopo() {
     const revlogTodos = Banco ? await Banco.listarRevlog() : [];
     const seq = Tutoria.calcularSequenciaDias(revlogTodos);
-    if (elValorStreakTopo) {
-      elValorStreakTopo.textContent = String(seq.diasSeguidos);
-    }
-    if (elBtnStreak) {
-      elBtnStreak.classList.toggle("ativo", seq.ativoHoje);
-    }
+    aplicarVisualStreak(seq.diasSeguidos, seq.ativoHoje);
     return { seq, revlogTodos };
   }
 
@@ -430,9 +441,9 @@
       });
 
       if (sugestoesCard.length > 0) {
-        const rot = document.createElement("p");
-        rot.className = "rotulo-secao busca-secao-rotulo";
-        rot.textContent = "SUGESTÕES DE CARD";
+        const rot = document.createElement("h3");
+        rot.className = "titulo-popover busca-secao-rotulo";
+        rot.textContent = "Cards";
         frag.appendChild(rot);
 
         sugestoesCard.forEach((item) => {
@@ -504,9 +515,9 @@
 
     // 2. Sugestões de disciplina (usando nome curto corrigido + trava para outro semestre)
     if (parsed.disciplinas.length > 0 && !parsed.cardNum) {
-      const rot = document.createElement("p");
-      rot.className = "rotulo-secao busca-secao-rotulo";
-      rot.textContent = "DISCIPLINAS";
+      const rot = document.createElement("h3");
+      rot.className = "titulo-popover busca-secao-rotulo";
+      rot.textContent = "Disciplinas";
       frag.appendChild(rot);
 
       parsed.disciplinas.forEach((m) => {
@@ -588,9 +599,9 @@
       }
 
       if (cardsEncontrados.length > 0) {
-        const rot = document.createElement("p");
-        rot.className = "rotulo-secao busca-secao-rotulo";
-        rot.textContent = "CARDS";
+        const rot = document.createElement("h3");
+        rot.className = "titulo-popover busca-secao-rotulo";
+        rot.textContent = "Cards";
         frag.appendChild(rot);
 
         cardsEncontrados.forEach(({ card, disc, nomeCurto, num }) => {
@@ -634,9 +645,9 @@
     // 4. Busca direta na Wikipédia (pt) dentro do app
     const temApenasBloqueada = parsed.disciplinas.length > 0 && parsed.disciplinas.every((m) => m.bloqueada);
     if (Wiki && !parsed.cardNum && !temApenasBloqueada && queryLimpa.length >= 2) {
-      const rotW = document.createElement("p");
-      rotW.className = "rotulo-secao busca-secao-rotulo";
-      rotW.textContent = "WIKIPÉDIA";
+      const rotW = document.createElement("h3");
+      rotW.className = "titulo-popover busca-secao-rotulo";
+      rotW.textContent = "Wikipédia";
       frag.appendChild(rotW);
 
       const btnWiki = document.createElement("button");
@@ -745,6 +756,10 @@
       await renderizarRotaAtual();
     }
   }
+
+  window.TutoriaApp = {
+    aplicarVisualStreak
+  };
 
   iniciar();
 })();

@@ -25,9 +25,9 @@
     secSessoes.className = "secao-inicio-rapido";
     secSessoes.setAttribute("aria-label", "Sessões rápidas de hoje");
 
-    const rot = document.createElement("p");
-    rot.className = "rotulo-secao";
-    rot.textContent = "SESSÕES DE HOJE";
+    const rot = document.createElement("h2");
+    rot.className = "titulo-secao";
+    rot.textContent = "Sessões de hoje";
 
     const grade = document.createElement("div");
     grade.id = "grade-inicio-rapido";

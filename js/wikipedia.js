@@ -228,9 +228,9 @@
           const relWrap = document.createElement("div");
           relWrap.className = "wiki-relacionados";
 
-          const rotRel = document.createElement("p");
-          rotRel.className = "rotulo-secao";
-          rotRel.textContent = "VER TAMBÉM";
+          const rotRel = document.createElement("h3");
+          rotRel.className = "titulo-popover";
+          rotRel.textContent = "Ver também";
           relWrap.appendChild(rotRel);
 
           const chips = document.createElement("div");
@@ -246,6 +246,11 @@
           relWrap.appendChild(chips);
           bloco.appendChild(relWrap);
         }
+
+        const notaFonte = document.createElement("p");
+        notaFonte.className = "est-nota-rodape";
+        notaFonte.textContent = "Fonte: Wikipédia em português.";
+        bloco.appendChild(notaFonte);
 
         containerWiki.replaceChildren(bloco);
       } catch {
@@ -308,10 +313,6 @@
     const secCard = document.createElement("section");
     secCard.className = "est-secao est-secao-primeira";
 
-    const rotCard = document.createElement("p");
-    rotCard.className = "rotulo-secao";
-    rotCard.textContent = "CONCEITO DO CARD";
-
     const frente = document.createElement("p");
     frente.className = "texto-principal";
     frente.textContent = card.frente;
@@ -326,7 +327,7 @@
     txtResp.textContent = card.verso;
     verso.append(rotResp, txtResp);
 
-    secCard.append(rotCard, frente, verso);
+    secCard.append(frente, verso);
 
     if (disciplinaId) {
       const btnIrDisc = document.createElement("button");
@@ -343,12 +344,9 @@
     // Seção Wikipédia integrada
     const secWiki = document.createElement("section");
     secWiki.className = "est-secao";
-    const rotWiki = document.createElement("p");
-    rotWiki.className = "rotulo-secao";
-    rotWiki.textContent = "WIKIPÉDIA (PT)";
     const slotWiki = document.createElement("div");
     slotWiki.id = "wiki-conteudo-slot";
-    secWiki.append(rotWiki, slotWiki);
+    secWiki.append(slotWiki);
 
     palco.append(secCard, secWiki);
     corpo.appendChild(palco);

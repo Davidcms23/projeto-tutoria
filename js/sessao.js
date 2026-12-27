@@ -481,8 +481,8 @@
     const secUnid = document.createElement("div");
     secUnid.className = "sheet-grupo";
     const rotUnid = document.createElement("p");
-    rotUnid.className = "rotulo-secao";
-    rotUnid.textContent = "UNIDADES";
+    rotUnid.className = "rotulo-grupo";
+    rotUnid.textContent = "Unidades";
     const gradeUnid = document.createElement("div");
     gradeUnid.className = "sheet-chips sheet-chips-3";
 
@@ -510,8 +510,8 @@
     const secFiltro = document.createElement("div");
     secFiltro.className = "sheet-grupo";
     const rotFiltro = document.createElement("p");
-    rotFiltro.className = "rotulo-secao";
-    rotFiltro.textContent = "FILTRO";
+    rotFiltro.className = "rotulo-grupo";
+    rotFiltro.textContent = "Filtro";
     const gradeFiltro = document.createElement("div");
     gradeFiltro.className = "sheet-chips sheet-chips-2";
 
@@ -539,8 +539,8 @@
     const secQtd = document.createElement("div");
     secQtd.className = "sheet-grupo";
     const rotQtd = document.createElement("p");
-    rotQtd.className = "rotulo-secao";
-    rotQtd.textContent = "QUANTIDADE DE CARDS";
+    rotQtd.className = "rotulo-grupo";
+    rotQtd.textContent = "Quantidade";
     const gradeQtd = document.createElement("div");
     gradeQtd.className = "sheet-chips sheet-chips-4";
 
@@ -568,8 +568,8 @@
     const secOrdem = document.createElement("div");
     secOrdem.className = "sheet-grupo";
     const rotOrdem = document.createElement("p");
-    rotOrdem.className = "rotulo-secao";
-    rotOrdem.textContent = "ORDEM";
+    rotOrdem.className = "rotulo-grupo";
+    rotOrdem.textContent = "Ordem";
     const gradeOrdem = document.createElement("div");
     gradeOrdem.className = "sheet-chips sheet-chips-2";
 

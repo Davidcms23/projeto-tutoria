@@ -149,54 +149,54 @@
     // 1. Domínio e Retenção
     const secDom = document.createElement("section");
     secDom.className = "est-secao est-secao-primeira";
-    const rotDom = document.createElement("p");
-    rotDom.className = "rotulo-secao";
-    rotDom.textContent = "DOMÍNIO E RETENÇÃO";
+    const titDom = document.createElement("h2");
+    titDom.className = "titulo-secao";
+    titDom.textContent = "Domínio e retenção";
     const elBarraGeral = document.createElement("div");
     const elKpis = document.createElement("div");
     elKpis.id = "est-kpis";
     elKpis.className = "grade-kpis-aberta";
     const elPersistencia = document.createElement("p");
     elPersistencia.className = "est-nota-rodape";
-    secDom.append(rotDom, elBarraGeral, elKpis, elPersistencia);
+    secDom.append(titDom, elBarraGeral, elKpis, elPersistencia);
 
     // 2. Previsão 14 dias
     const secPrev = document.createElement("section");
     secPrev.className = "est-secao";
     const topoPrev = document.createElement("div");
     topoPrev.className = "est-secao-topo";
-    const rotPrev = document.createElement("p");
-    rotPrev.className = "rotulo-secao";
-    rotPrev.textContent = "PREVISÃO DE REVISÕES (14 DIAS)";
+    const titPrev = document.createElement("h2");
+    titPrev.className = "titulo-secao";
+    titPrev.textContent = "Previsão de revisões";
     const btnFsPrev = document.createElement("button");
     btnFsPrev.type = "button";
     btnFsPrev.className = "btn-tela-cheia";
     btnFsPrev.dataset.graficoFs = "previsao";
     btnFsPrev.setAttribute("aria-label", "Ampliar gráfico de previsão");
     btnFsPrev.appendChild(Icones.criar("maximize", "icone-tela-cheia"));
-    topoPrev.append(rotPrev, btnFsPrev);
-    const elPrevisaoResumo = document.createElement("p");
-    elPrevisaoResumo.className = "est-descricao";
+    topoPrev.append(titPrev, btnFsPrev);
     const elGraficoPrevisao = document.createElement("div");
     elGraficoPrevisao.id = "grafico-previsao";
     elGraficoPrevisao.className = "est-grafico-wrap";
-    secPrev.append(topoPrev, elPrevisaoResumo, elGraficoPrevisao);
+    const elPrevisaoResumo = document.createElement("p");
+    elPrevisaoResumo.className = "est-nota-rodape";
+    secPrev.append(topoPrev, elGraficoPrevisao, elPrevisaoResumo);
 
     // 3. Curva FSRS-5 (seletor único suave + botão de olho para ver frente e verso do card)
     const secCurva = document.createElement("section");
     secCurva.className = "est-secao";
     const topoCurva = document.createElement("div");
     topoCurva.className = "est-secao-topo";
-    const rotCurva = document.createElement("p");
-    rotCurva.className = "rotulo-secao";
-    rotCurva.textContent = "MODELO FSRS-5 · CURVA DE ESQUECIMENTO";
+    const titCurva = document.createElement("h2");
+    titCurva.className = "titulo-secao";
+    titCurva.textContent = "Curva de esquecimento";
     const btnFsCurva = document.createElement("button");
     btnFsCurva.type = "button";
     btnFsCurva.className = "btn-tela-cheia";
     btnFsCurva.dataset.graficoFs = "curva";
     btnFsCurva.setAttribute("aria-label", "Ampliar curva de esquecimento");
     btnFsCurva.appendChild(Icones.criar("maximize", "icone-tela-cheia"));
-    topoCurva.append(rotCurva, btnFsCurva);
+    topoCurva.append(titCurva, btnFsCurva);
 
     const elFormula = document.createElement("p");
     elFormula.className = "est-formula";
@@ -234,36 +234,40 @@
     elGraficoCurva.id = "grafico-curva";
     elGraficoCurva.className = "est-grafico-wrap";
 
-    secCurva.append(topoCurva, elFormula, elMetricasFsrs, linhaSeletorCurva, elGraficoCurva);
+    const notaCurva = document.createElement("p");
+    notaCurva.className = "est-nota-rodape";
+    notaCurva.textContent = "Modelo FSRS-5 · meta de 90% de retenção.";
+
+    secCurva.append(topoCurva, elFormula, elMetricasFsrs, linhaSeletorCurva, elGraficoCurva, notaCurva);
 
     // 4. Fixação 28 dias
     const secFix = document.createElement("section");
     secFix.className = "est-secao";
     const topoFix = document.createElement("div");
     topoFix.className = "est-secao-topo";
-    const rotFix = document.createElement("p");
-    rotFix.className = "rotulo-secao";
-    rotFix.textContent = "FIXAÇÃO E CONSTÂNCIA (28 DIAS)";
+    const titFix = document.createElement("h2");
+    titFix.className = "titulo-secao";
+    titFix.textContent = "Fixação e constância";
     const btnFsFix = document.createElement("button");
     btnFsFix.type = "button";
     btnFsFix.className = "btn-tela-cheia";
     btnFsFix.dataset.graficoFs = "fixacao";
     btnFsFix.setAttribute("aria-label", "Ampliar gráfico de fixação");
     btnFsFix.appendChild(Icones.criar("maximize", "icone-tela-cheia"));
-    topoFix.append(rotFix, btnFsFix);
-    const elFixacaoResumo = document.createElement("p");
-    elFixacaoResumo.className = "est-descricao";
+    topoFix.append(titFix, btnFsFix);
     const elGraficoFixacao = document.createElement("div");
     elGraficoFixacao.id = "grafico-fixacao";
     elGraficoFixacao.className = "est-grafico-wrap";
-    secFix.append(topoFix, elFixacaoResumo, elGraficoFixacao);
+    const elFixacaoResumo = document.createElement("p");
+    elFixacaoResumo.className = "est-nota-rodape";
+    secFix.append(topoFix, elGraficoFixacao, elFixacaoResumo);
 
     // 5. Backup local
     const secBackup = document.createElement("section");
     secBackup.className = "est-secao";
-    const rotBk = document.createElement("p");
-    rotBk.className = "rotulo-secao";
-    rotBk.textContent = "BACKUP LOCAL (.JSON)";
+    const titBk = document.createElement("h2");
+    titBk.className = "titulo-secao";
+    titBk.textContent = "Backup local";
     const descBk = document.createElement("p");
     descBk.className = "est-descricao";
     descBk.textContent = "Exporte ou restaure seu histórico FSRS, metas e quizzes em .json.";
@@ -300,17 +304,17 @@
     elStatusBackup.setAttribute("aria-live", "polite");
 
     acoesBk.append(btnExp, btnImp, inputImp);
-    secBackup.append(rotBk, descBk, elUltimoBackup, acoesBk, elStatusBackup);
+    secBackup.append(titBk, descBk, acoesBk, elUltimoBackup, elStatusBackup);
 
     // 6. Reset FSRS
     const secReset = document.createElement("section");
     secReset.className = "est-secao";
-    const rotReset = document.createElement("p");
-    rotReset.className = "rotulo-secao";
-    rotReset.textContent = "RESETAR CÁLCULOS FSRS";
+    const titReset = document.createElement("h2");
+    titReset.className = "titulo-secao";
+    titReset.textContent = "Resetar FSRS";
     const descReset = document.createElement("p");
     descReset.className = "est-descricao";
-    descReset.textContent = "Zera estabilidade, dificuldade e histórico FSRS do escopo atual. Quizzes e metas são mantidos.";
+    descReset.textContent = "Zera estabilidade, dificuldade e histórico do escopo atual. Quizzes e metas são mantidos.";
 
     const acoesResetIni = document.createElement("div");
     acoesResetIni.id = "acoes-reset-inicial";
@@ -320,7 +324,7 @@
     btnPedirReset.className = "btn-acao-secundaria btn-com-icone";
     btnPedirReset.append(Icones.criar("rotate-ccw", "icone-ui-sm"));
     const spReset = document.createElement("span");
-    spReset.textContent = "Resetar cálculos FSRS";
+    spReset.textContent = "Resetar cálculos";
     btnPedirReset.appendChild(spReset);
     acoesResetIni.appendChild(btnPedirReset);
 
@@ -350,7 +354,7 @@
     elStatusReset.className = "status-anki";
     elStatusReset.setAttribute("aria-live", "polite");
 
-    secReset.append(rotReset, descReset, acoesResetIni, acoesResetConf, elStatusReset);
+    secReset.append(titReset, descReset, acoesResetIni, acoesResetConf, elStatusReset);
 
     doc.append(secDom, secPrev, secCurva, secFix, secBackup, secReset);
     wrap.append(intro, doc);

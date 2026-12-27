@@ -48,7 +48,7 @@
           </svg>
         </button>
 
-        <button type="button" id="btn-menu-streak" class="btn-topo-streak btn-streak-ki" aria-label="Sequência e metas diárias" aria-haspopup="true" aria-expanded="false" title="Sequência e metas">
+        <button type="button" id="btn-menu-streak" class="btn-topo-streak btn-streak-ki" data-ki-nivel="1" aria-label="Sequência e metas diárias" aria-haspopup="true" aria-expanded="false" title="Sequência e metas">
           <svg class="icone-ki-chama" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
           </svg>
@@ -120,7 +120,6 @@
     <div id="menu-streak-backdrop" class="menu-popover-backdrop"></div>
     <div class="menu-popover menu-popover-streak" role="dialog" aria-modal="true" aria-label="Sequência e metas diárias">
       <div class="menu-secao">
-        <p class="rotulo-secao">CONSTÂNCIA</p>
         <div class="streak-popover-resumo">
           <strong id="streak-popover-dias">0 dias seguidos</strong>
           <span id="streak-popover-hoje" class="est-linha-metricas">0 revisões hoje</span>
@@ -128,7 +127,7 @@
       </div>
 
       <div class="menu-secao menu-secao-dividida">
-        <p class="rotulo-secao">METAS DE HOJE</p>
+        <h3 class="titulo-popover">Metas de hoje</h3>
         <div id="streak-popover-metas" class="streak-popover-lista"></div>
       </div>
 
@@ -143,7 +142,7 @@
     <div id="menu-semestre-backdrop" class="menu-popover-backdrop"></div>
     <div class="menu-popover" role="dialog" aria-modal="true" aria-label="Semestre e aparência">
       <div class="menu-secao">
-        <p class="rotulo-secao">SEMESTRE ATIVO</p>
+        <h3 class="titulo-popover">Semestre</h3>
         <div class="menu-semestres" role="radiogroup" aria-label="Escolher semestre">
           <button type="button" class="btn-menu-semestre" data-semestre-opcao="1" role="radio" aria-checked="true">
             <span class="menu-sem-avatar">S1</span>
@@ -163,7 +162,7 @@
       </div>
 
       <div class="menu-secao menu-secao-dividida">
-        <p class="rotulo-secao">TEMA</p>
+        <h3 class="titulo-popover">Tema</h3>
         <div class="lista-temas" role="group" aria-label="Paletas de cor">
           <button type="button" class="btn-tema" data-tema-opcao="grafite" aria-label="Tema Grafite" title="Grafite" aria-pressed="true">
             <span class="amostra-tema amostra-grafite" aria-hidden="true"></span>
