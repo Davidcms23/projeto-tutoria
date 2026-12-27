@@ -3939,12 +3939,145 @@ body.cards-tela-cheia-ativa {
 }
 
 .explorar-item-acoes {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
   margin-top: 0.75rem;
 }
 
 .explorar-item-acoes .btn-ia-discreto {
+  flex: 1;
+  min-width: 0;
   margin-top: 0;
+}
+
+/* Botões circulares discretos (IA estrelinha + Anotações) e modal de nota */
+.sessao-acoes-extras {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.wiki-acoes-secundarias {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.wiki-acoes-secundarias .btn-ia-discreto {
+  flex: 1;
+  min-width: 0;
+}
+
+.btn-icone-card {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--borda-ativa);
+  background: transparent;
+  color: var(--tinta-media);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.btn-icone-card:hover,
+.btn-icone-card:active {
+  border-color: var(--acento);
+  color: var(--tinta);
+  background-color: var(--superficie-hover);
+}
+
+.btn-icone-card.tem-nota {
+  border-color: var(--acento);
+  color: var(--acento);
+  background-color: var(--superficie-hover);
+}
+
+.campo-nota-card {
+  width: 100%;
+  min-height: 128px;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid var(--borda-ativa);
+  border-radius: 14px;
+  background-color: var(--superficie-hover);
+  color: var(--tinta);
+  font-family: var(--fonte-ui);
+  font-size: 0.94rem;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.campo-nota-card::placeholder {
+  color: var(--tinta-suave);
+}
+
+.campo-nota-card:focus {
+  outline: none;
+  border-color: var(--acento);
+}
+
+.modal-nota-acoes {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.modal-nota-acoes .btn-acao-primaria {
+  flex: 1;
+  margin-top: 0;
+}
+
+.modal-nota-acoes .btn-acao-secundaria {
+  width: auto;
+  margin-top: 0;
+  padding-inline: 1rem;
+}
+
+.toggle-anexar-nota {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.72rem 0.85rem;
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  background-color: var(--superficie-hover);
+  cursor: pointer;
+}
+
+.toggle-anexar-nota input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  accent-color: var(--acento);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.toggle-anexar-nota-txt {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.toggle-anexar-nota-txt strong {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--tinta);
+}
+
+.toggle-anexar-nota-previa {
+  font-size: 0.78rem;
+  color: var(--tinta-media);
+  overflow-wrap: break-word;
 }

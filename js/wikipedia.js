@@ -397,15 +397,20 @@
     }
 
     if (window.TutoriaIA) {
-      acoesCard.appendChild(
+      const linhaSec = document.createElement("div");
+      linhaSec.className = "wiki-acoes-secundarias";
+      linhaSec.append(
         window.TutoriaIA.criarBotaoDuvida({
           tipo: "card",
+          cardId: card.id,
           disciplina: nomeDisciplina,
           unidade: unidade || card.unidade,
           frente: card.frente,
           verso: card.verso
-        })
+        }),
+        window.TutoriaIA.criarBotaoIconeNota(card)
       );
+      acoesCard.appendChild(linhaSec);
     }
 
     if (acoesCard.children.length > 0) {

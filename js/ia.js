@@ -93,7 +93,7 @@
     return "Explique este conceito passo a passo de forma didática e intuitiva.";
   }
 
-  function montarPrompt(contexto = {}, acao = "passo-a-passo", duvidaLivre = "") {
+  function montarPrompt(contexto = {}, acao = "passo-a-passo", duvidaLivre = "", incluirNota = false) {
     const linhas = [];
     const disc = String(contexto.disciplina || "").replace(/\u00A0/g, " ").trim();
     const unid = contexto.unidade ? ` · Unidade ${contexto.unidade}` : "";
@@ -126,6 +126,14 @@
       linhas.push(`Estou estudando o tema "${String(contexto.termo || disc || "").trim()}"${disc && contexto.termo ? ` em ${disc}` : ""} (graduação).`);
     }
 
+    const notaTexto = incluirNota
+      ? String(contexto.nota || (contexto.cardId && Tutoria.obterNotaCard ? Tutoria.obterNotaCard(contexto.cardId) : "") || "").trim()
+      : "";
+    if (notaTexto) {
+      linhas.push("");
+      linhas.push(`Minha anotação sobre este card: ${notaTexto}`);
+    }
+
     linhas.push("");
     linhas.push(instrucaoPorAcao(acao, duvidaLivre));
     return linhas.join("\n").trim();
@@ -139,9 +147,9 @@
     return "https://gemini.google.com/app";
   }
 
-  async function enviarParaIA({ iaId, contexto, acao = "passo-a-passo", duvidaLivre = "" }) {
+  async function enviarParaIA({ iaId, contexto, acao = "passo-a-passo", duvidaLivre = "", incluirNota = false }) {
     const prov = obterProvedor(iaId || lerIaPadrao());
-    const prompt = montarPrompt(contexto, acao, duvidaLivre);
+    const prompt = montarPrompt(contexto, acao, duvidaLivre, incluirNota);
     const url = gerarUrlProvedor(prov.id, prompt);
     const copiado = await copiarTexto(prompt);
 
@@ -160,8 +168,8 @@
     return { iaId: prov.id, url, prompt, copiado };
   }
 
-  async function compartilharOuCopiar({ contexto, acao = "passo-a-passo", duvidaLivre = "" }) {
-    const prompt = montarPrompt(contexto, acao, duvidaLivre);
+  async function compartilharOuCopiar({ contexto, acao = "passo-a-passo", duvidaLivre = "", incluirNota = false }) {
+    const prompt = montarPrompt(contexto, acao, duvidaLivre, incluirNota);
     if (typeof navigator.share === "function") {
       try {
         await navigator.share({
@@ -183,6 +191,10 @@
     if (!ov) return;
 
     let iaEscolhida = lerIaPadrao();
+    const notaCard = contexto.cardId && Tutoria.obterNotaCard
+      ? Tutoria.obterNotaCard(contexto.cardId)
+      : String(contexto.nota || "").trim();
+    let anexarNota = Boolean(notaCard);
 
     const backdrop = document.createElement("div");
     backdrop.className = "sheet-backdrop";
@@ -250,6 +262,32 @@
     });
     atualizarSelecaoIa();
 
+    // Opção de anexar a anotação do card (quando houver nota salva)
+    let blocoNota = null;
+    if (notaCard) {
+      blocoNota = document.createElement("label");
+      blocoNota.className = "toggle-anexar-nota";
+
+      const check = document.createElement("input");
+      check.type = "checkbox";
+      check.id = "check-ia-anexar-nota";
+      check.checked = true;
+      check.addEventListener("change", () => {
+        anexarNota = check.checked;
+      });
+
+      const txtWrap = document.createElement("span");
+      txtWrap.className = "toggle-anexar-nota-txt";
+      const titNota = document.createElement("strong");
+      titNota.textContent = "Anexar minha anotação";
+      const prevNota = document.createElement("span");
+      prevNota.className = "toggle-anexar-nota-previa";
+      prevNota.textContent = notaCard.length > 72 ? `${notaCard.slice(0, 72)}…` : notaCard;
+      txtWrap.append(titNota, prevNota);
+
+      blocoNota.append(check, txtWrap);
+    }
+
     // Ações rápidas (1 toque já dispara para a IA selecionada!)
     const listaAcoes = document.createElement("div");
     listaAcoes.className = "modal-ia-acoes";
@@ -262,7 +300,7 @@
       b.textContent = ac.rotulo;
       b.addEventListener("click", async () => {
         Tutoria.fecharModalSimples("overlay-modal-ui");
-        await enviarParaIA({ iaId: iaEscolhida, contexto, acao: ac.id });
+        await enviarParaIA({ iaId: iaEscolhida, contexto, acao: ac.id, incluirNota: anexarNota });
       });
       listaAcoes.appendChild(b);
     });
@@ -291,7 +329,8 @@
         iaId: iaEscolhida,
         contexto,
         acao: texto ? "duvida" : "passo-a-passo",
-        duvidaLivre: texto
+        duvidaLivre: texto,
+        incluirNota: anexarNota
       });
     }
 
@@ -324,16 +363,133 @@
       await compartilharOuCopiar({
         contexto,
         acao: texto ? "duvida" : "passo-a-passo",
-        duvidaLivre: texto
+        duvidaLivre: texto,
+        incluirNota: anexarNota
       });
     });
 
     rodape.append(btnCompartilhar, notaIa);
-    painel.append(topo, chipsWrap, listaAcoes, formLivre, rodape);
+    painel.append(topo, chipsWrap);
+    if (blocoNota) painel.appendChild(blocoNota);
+    painel.append(listaAcoes, formLivre, rodape);
 
     ov.replaceChildren(backdrop, painel);
     ov.hidden = false;
     document.body.classList.add("cards-tela-cheia-ativa");
+  }
+
+  function abrirPainelNota(card, { aoSalvar = null } = {}) {
+    const ov = document.getElementById("overlay-modal-ui");
+    if (!ov || !card || !card.id) return;
+
+    const notaAtual = Tutoria.obterNotaCard ? Tutoria.obterNotaCard(card.id) : "";
+
+    const backdrop = document.createElement("div");
+    backdrop.className = "sheet-backdrop";
+    backdrop.addEventListener("click", () => Tutoria.fecharModalSimples("overlay-modal-ui"));
+
+    const painel = document.createElement("div");
+    painel.className = "sheet-painel modal-nota";
+    painel.setAttribute("role", "dialog");
+    painel.setAttribute("aria-modal", "true");
+    painel.setAttribute("aria-label", "Anotação do card");
+
+    const topo = document.createElement("div");
+    topo.className = "sheet-topo";
+
+    const titWrap = document.createElement("div");
+    titWrap.className = "modal-ia-titulo-wrap";
+    if (Icones) titWrap.appendChild(Icones.criar("notebook-pen", "icone-ui"));
+    const h2 = document.createElement("h2");
+    h2.textContent = "Anotação";
+    titWrap.appendChild(h2);
+
+    const btnX = document.createElement("button");
+    btnX.type = "button";
+    btnX.className = "btn-icone-compacto";
+    btnX.setAttribute("aria-label", "Fechar anotação");
+    if (Icones) btnX.appendChild(Icones.criar("x", "icone-ui"));
+    btnX.addEventListener("click", () => Tutoria.fecharModalSimples("overlay-modal-ui"));
+    topo.append(titWrap, btnX);
+
+    const textarea = document.createElement("textarea");
+    textarea.id = "input-nota-card";
+    textarea.className = "campo-nota-card";
+    textarea.rows = 5;
+    textarea.value = notaAtual;
+    textarea.placeholder = "Escreva sua dificuldade neste card, uma forma intuitiva que você usou para entender, um macete ou exemplo próprio...";
+    textarea.setAttribute("aria-label", "Texto da anotação do card");
+
+    const acoes = document.createElement("div");
+    acoes.className = "modal-nota-acoes";
+
+    const btnSalvar = document.createElement("button");
+    btnSalvar.type = "button";
+    btnSalvar.id = "btn-salvar-nota-card";
+    btnSalvar.className = "btn-acao-primaria";
+    btnSalvar.textContent = "Salvar anotação";
+    btnSalvar.addEventListener("click", () => {
+      const salva = Tutoria.salvarNotaCard ? Tutoria.salvarNotaCard(card.id, textarea.value) : "";
+      Tutoria.fecharModalSimples("overlay-modal-ui");
+      mostrarToast(salva ? "Anotação salva" : "Anotação removida");
+      if (typeof aoSalvar === "function") aoSalvar(salva);
+    });
+    acoes.appendChild(btnSalvar);
+
+    if (notaAtual) {
+      const btnApagar = document.createElement("button");
+      btnApagar.type = "button";
+      btnApagar.id = "btn-apagar-nota-card";
+      btnApagar.className = "btn-acao-secundaria";
+      btnApagar.textContent = "Apagar";
+      btnApagar.addEventListener("click", () => {
+        if (Tutoria.salvarNotaCard) Tutoria.salvarNotaCard(card.id, "");
+        Tutoria.fecharModalSimples("overlay-modal-ui");
+        mostrarToast("Anotação removida");
+        if (typeof aoSalvar === "function") aoSalvar("");
+      });
+      acoes.appendChild(btnApagar);
+    }
+
+    painel.append(topo, textarea, acoes);
+    ov.replaceChildren(backdrop, painel);
+    ov.hidden = false;
+    document.body.classList.add("cards-tela-cheia-ativa");
+    textarea.focus();
+  }
+
+  function criarBotaoIconeIA(contexto) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn-icone-card";
+    btn.dataset.abrirIa = contexto?.tipo || "card";
+    btn.setAttribute("aria-label", "Tirar dúvida na IA");
+    btn.title = "Tirar dúvida na IA";
+    if (Icones) btn.appendChild(Icones.criar("sparkles", "icone-ui"));
+    btn.addEventListener("click", () => abrirPainelDuvida(contexto));
+    return btn;
+  }
+
+  function criarBotaoIconeNota(card, { aoSalvar = null } = {}) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    const temNota = Boolean(card && card.id && Tutoria.obterNotaCard && Tutoria.obterNotaCard(card.id));
+    btn.className = temNota ? "btn-icone-card tem-nota" : "btn-icone-card";
+    btn.dataset.abrirNota = card?.id || "";
+    btn.setAttribute("aria-label", temNota ? "Editar anotação do card" : "Adicionar anotação ao card");
+    btn.title = temNota ? "Editar anotação" : "Adicionar anotação";
+    if (Icones) btn.appendChild(Icones.criar("notebook-pen", "icone-ui"));
+    btn.addEventListener("click", () => {
+      abrirPainelNota(card, {
+        aoSalvar: (salva) => {
+          btn.classList.toggle("tem-nota", Boolean(salva));
+          btn.setAttribute("aria-label", salva ? "Editar anotação do card" : "Adicionar anotação ao card");
+          btn.title = salva ? "Editar anotação" : "Adicionar anotação";
+          if (typeof aoSalvar === "function") aoSalvar(salva);
+        }
+      });
+    });
+    return btn;
   }
 
   function criarBotaoDuvida(contexto, rotulo = "Tirar dúvida na IA") {
@@ -360,6 +516,9 @@
     enviarParaIA,
     compartilharOuCopiar,
     abrirPainelDuvida,
+    abrirPainelNota,
+    criarBotaoIconeIA,
+    criarBotaoIconeNota,
     criarBotaoDuvida,
     mostrarToast
   };

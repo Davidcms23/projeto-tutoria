@@ -279,11 +279,11 @@
     try {
       const bruto = localStorage.getItem(CHAVE_STORAGE);
       if (!bruto) {
-        return { quiz: {}, cards: {}, ankiExportados: {}, ankiDecks: {}, metasDiarias: {}, metasNovos: {} };
+        return { quiz: {}, cards: {}, ankiExportados: {}, ankiDecks: {}, metasDiarias: {}, metasNovos: {}, notas: {} };
       }
       const parsed = JSON.parse(bruto);
       if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-        return { quiz: {}, cards: {}, ankiExportados: {}, ankiDecks: {}, metasDiarias: {}, metasNovos: {} };
+        return { quiz: {}, cards: {}, ankiExportados: {}, ankiDecks: {}, metasDiarias: {}, metasNovos: {}, notas: {} };
       }
       return {
         ...parsed,
@@ -292,11 +292,35 @@
         ankiExportados: objetoSeguro(parsed.ankiExportados),
         ankiDecks: objetoSeguro(parsed.ankiDecks),
         metasDiarias: objetoSeguro(parsed.metasDiarias),
-        metasNovos: objetoSeguro(parsed.metasNovos)
+        metasNovos: objetoSeguro(parsed.metasNovos),
+        notas: objetoSeguro(parsed.notas)
       };
     } catch {
-      return { quiz: {}, cards: {}, ankiExportados: {}, ankiDecks: {}, metasDiarias: {}, metasNovos: {} };
+      return { quiz: {}, cards: {}, ankiExportados: {}, ankiDecks: {}, metasDiarias: {}, metasNovos: {}, notas: {} };
     }
+  }
+
+  function obterNotaCard(cardId) {
+    if (!cardId) return "";
+    const notas = lerProgresso().notas;
+    return typeof notas[cardId] === "string" ? notas[cardId] : "";
+  }
+
+  function salvarNotaCard(cardId, texto) {
+    if (!cardId) return "";
+    const limpo = String(texto || "").trim();
+    const dados = lerProgresso();
+    if (limpo) {
+      dados.notas[cardId] = limpo;
+    } else {
+      delete dados.notas[cardId];
+    }
+    try {
+      localStorage.setItem(CHAVE_STORAGE, JSON.stringify(dados));
+    } catch {
+      // Ignora bloqueio de localStorage
+    }
+    return limpo;
   }
 
   function obterMetaNovos(disciplinaId) {
@@ -1671,6 +1695,8 @@
     aplicarTema,
     lerProgresso,
     salvarProgresso,
+    obterNotaCard,
+    salvarNotaCard,
     obterMetaNovos,
     salvarMetaNovos,
     obterMetaDiaria,

@@ -354,15 +354,20 @@
 
       verso.append(rotulo, textoVerso);
       if (window.TutoriaIA) {
-        verso.appendChild(
-          window.TutoriaIA.criarBotaoDuvida({
+        const barraExtras = document.createElement("div");
+        barraExtras.className = "sessao-acoes-extras";
+        barraExtras.append(
+          window.TutoriaIA.criarBotaoIconeNota(cardAtual),
+          window.TutoriaIA.criarBotaoIconeIA({
             tipo: "card",
+            cardId: cardAtual.id,
             disciplina: estado.nomeDisciplina,
             unidade: cardAtual.unidade,
             frente: cardAtual.frente,
             verso: cardAtual.verso
           })
         );
+        verso.appendChild(barraExtras);
       }
       conteudo.appendChild(verso);
     }
@@ -841,6 +846,7 @@
               acoes.appendChild(
                 window.TutoriaIA.criarBotaoDuvida({
                   tipo: "card",
+                  cardId: card.id,
                   disciplina: nomeDisciplina,
                   unidade: unidadeAtual,
                   frente: card.frente,
@@ -867,6 +873,10 @@
                 });
               });
               acoes.appendChild(btnWiki);
+            }
+
+            if (window.TutoriaIA) {
+              acoes.appendChild(window.TutoriaIA.criarBotaoIconeNota(card));
             }
 
             detalhes.append(verso, acoes);
