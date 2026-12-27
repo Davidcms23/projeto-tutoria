@@ -4054,6 +4054,19 @@ body.cards-tela-cheia-ativa {
   cursor: pointer;
 }
 
+.toggle-anexar-nota.desabilitada {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.toggle-anexar-nota.desabilitada input[type="checkbox"] {
+  cursor: default;
+}
+
+.modal-ia-acoes .btn-acao-primaria {
+  margin-top: 0;
+}
+
 .toggle-anexar-nota input[type="checkbox"] {
   width: 18px;
   height: 18px;

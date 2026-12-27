@@ -81,6 +81,9 @@
   }
 
   function instrucaoPorAcao(acao, duvidaLivre) {
+    if (acao === "apenas-nota") {
+      return "Responda considerando a minha anotação acima sobre este card.";
+    }
     if (acao === "duvida" && String(duvidaLivre || "").trim()) {
       return `Minha dúvida: ${String(duvidaLivre).trim()}`;
     }
@@ -190,11 +193,13 @@
     const ov = document.getElementById("overlay-modal-ui");
     if (!ov) return;
 
-    let iaEscolhida = lerIaPadrao();
+    const iaEscolhida = lerIaPadrao();
+    const prov = obterProvedor(iaEscolhida);
     const notaCard = contexto.cardId && Tutoria.obterNotaCard
       ? Tutoria.obterNotaCard(contexto.cardId)
       : String(contexto.nota || "").trim();
-    let anexarNota = Boolean(notaCard);
+    const temNota = Boolean(notaCard);
+    let anexarNota = temNota;
 
     const backdrop = document.createElement("div");
     backdrop.className = "sheet-backdrop";
@@ -204,7 +209,7 @@
     painel.className = "sheet-painel modal-ia";
     painel.setAttribute("role", "dialog");
     painel.setAttribute("aria-modal", "true");
-    painel.setAttribute("aria-label", "Tirar dúvida na IA");
+    painel.setAttribute("aria-label", `Tirar dúvida no ${prov.nome}`);
 
     const topo = document.createElement("div");
     topo.className = "sheet-topo";
@@ -213,7 +218,7 @@
     titWrap.className = "modal-ia-titulo-wrap";
     if (Icones) titWrap.appendChild(Icones.criar("sparkles", "icone-ui"));
     const h2 = document.createElement("h2");
-    h2.textContent = "Tirar dúvida na IA";
+    h2.textContent = `Tirar dúvida · ${prov.nome}`;
     titWrap.appendChild(h2);
 
     const btnX = document.createElement("button");
@@ -224,73 +229,52 @@
     btnX.addEventListener("click", () => Tutoria.fecharModalSimples("overlay-modal-ui"));
     topo.append(titWrap, btnX);
 
-    // Seletor rápido da IA (já pré-selecionado na IA padrão das configurações)
-    const chipsWrap = document.createElement("div");
-    chipsWrap.className = "sheet-chips sheet-chips-2";
-    chipsWrap.setAttribute("role", "radiogroup");
-    chipsWrap.setAttribute("aria-label", "Escolher IA");
+    // Caixa de anexar anotação sempre visível (marcável somente se houver anotação salva)
+    const blocoNota = document.createElement("label");
+    blocoNota.className = temNota ? "toggle-anexar-nota" : "toggle-anexar-nota desabilitada";
 
-    const notaIa = document.createElement("p");
-    notaIa.className = "est-nota-rodape modal-ia-nota";
+    const check = document.createElement("input");
+    check.type = "checkbox";
+    check.id = "check-ia-anexar-nota";
+    check.checked = temNota;
+    check.disabled = !temNota;
 
-    const btnsIa = [];
-    function atualizarSelecaoIa() {
-      btnsIa.forEach(({ id, el }) => {
-        const ativo = id === iaEscolhida;
-        el.classList.toggle("ativo", ativo);
-        el.setAttribute("aria-checked", String(ativo));
-      });
-      const prov = obterProvedor(iaEscolhida);
-      notaIa.textContent = prov.suportaQuery
-        ? `Abre ${prov.nome} com o prompt preenchido e também copia o texto.`
-        : `Copia o prompt automaticamente e abre o ${prov.nome} para você colar.`;
-    }
+    const txtWrap = document.createElement("span");
+    txtWrap.className = "toggle-anexar-nota-txt";
+    const titNota = document.createElement("strong");
+    titNota.textContent = "Anexar minha anotação";
+    const prevNota = document.createElement("span");
+    prevNota.className = "toggle-anexar-nota-previa";
+    prevNota.textContent = temNota
+      ? (notaCard.length > 72 ? `${notaCard.slice(0, 72)}…` : notaCard)
+      : "Nenhuma anotação salva neste card";
+    txtWrap.append(titNota, prevNota);
 
-    PROVEDORES.forEach((p) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "btn-chip";
-      b.dataset.iaOpcaoModal = p.id;
-      b.setAttribute("role", "radio");
-      b.textContent = p.nome;
-      b.addEventListener("click", () => {
-        iaEscolhida = p.id;
-        atualizarSelecaoIa();
-      });
-      btnsIa.push({ id: p.id, el: b });
-      chipsWrap.appendChild(b);
-    });
-    atualizarSelecaoIa();
+    blocoNota.append(check, txtWrap);
 
-    // Opção de anexar a anotação do card (quando houver nota salva)
-    let blocoNota = null;
-    if (notaCard) {
-      blocoNota = document.createElement("label");
-      blocoNota.className = "toggle-anexar-nota";
-
-      const check = document.createElement("input");
-      check.type = "checkbox";
-      check.id = "check-ia-anexar-nota";
-      check.checked = true;
-      check.addEventListener("change", () => {
-        anexarNota = check.checked;
-      });
-
-      const txtWrap = document.createElement("span");
-      txtWrap.className = "toggle-anexar-nota-txt";
-      const titNota = document.createElement("strong");
-      titNota.textContent = "Anexar minha anotação";
-      const prevNota = document.createElement("span");
-      prevNota.className = "toggle-anexar-nota-previa";
-      prevNota.textContent = notaCard.length > 72 ? `${notaCard.slice(0, 72)}…` : notaCard;
-      txtWrap.append(titNota, prevNota);
-
-      blocoNota.append(check, txtWrap);
-    }
-
-    // Ações rápidas (1 toque já dispara para a IA selecionada!)
+    // Ações (quando houver anotação, oferece envio direto só com a anotação)
     const listaAcoes = document.createElement("div");
     listaAcoes.className = "modal-ia-acoes";
+
+    let btnSoNota = null;
+    if (temNota) {
+      btnSoNota = document.createElement("button");
+      btnSoNota.type = "button";
+      btnSoNota.id = "btn-ia-enviar-nota";
+      btnSoNota.className = "btn-acao-primaria";
+      btnSoNota.dataset.iaAcao = "apenas-nota";
+      btnSoNota.textContent = "Enviar com minha anotação";
+      btnSoNota.addEventListener("click", async () => {
+        Tutoria.fecharModalSimples("overlay-modal-ui");
+        await enviarParaIA({ iaId: iaEscolhida, contexto, acao: "apenas-nota", incluirNota: true });
+      });
+      listaAcoes.appendChild(btnSoNota);
+    }
+
+    check.addEventListener("change", () => {
+      anexarNota = check.checked;
+      if (btnSoNota) btnSoNota.disabled = !anexarNota;
+    });
 
     ACOES_RAPIDAS.forEach((ac) => {
       const b = document.createElement("button");
@@ -305,46 +289,7 @@
       listaAcoes.appendChild(b);
     });
 
-    // Dúvida livre opcional
-    const formLivre = document.createElement("div");
-    formLivre.className = "meta-input-linha";
-
-    const inputDuvida = document.createElement("input");
-    inputDuvida.id = "input-ia-duvida";
-    inputDuvida.className = "campo-baralho";
-    inputDuvida.type = "text";
-    inputDuvida.placeholder = "Ou escreva sua dúvida...";
-    inputDuvida.setAttribute("aria-label", "Escrever dúvida específica");
-
-    const btnEnviarLivre = document.createElement("button");
-    btnEnviarLivre.type = "button";
-    btnEnviarLivre.id = "btn-ia-enviar-livre";
-    btnEnviarLivre.className = "btn-acao-primaria btn-salvar-meta";
-    btnEnviarLivre.textContent = "Enviar";
-
-    async function dispararLivre() {
-      const texto = inputDuvida.value.trim();
-      Tutoria.fecharModalSimples("overlay-modal-ui");
-      await enviarParaIA({
-        iaId: iaEscolhida,
-        contexto,
-        acao: texto ? "duvida" : "passo-a-passo",
-        duvidaLivre: texto,
-        incluirNota: anexarNota
-      });
-    }
-
-    btnEnviarLivre.addEventListener("click", dispararLivre);
-    inputDuvida.addEventListener("keydown", (ev) => {
-      if (ev.key === "Enter") {
-        ev.preventDefault();
-        dispararLivre();
-      }
-    });
-
-    formLivre.append(inputDuvida, btnEnviarLivre);
-
-    // Rodapé: compartilhar / copiar prompt
+    // Rodapé: compartilhar / copiar prompt + nota da IA configurada
     const rodape = document.createElement("div");
     rodape.className = "modal-ia-rodape";
 
@@ -358,20 +303,22 @@
     spShare.textContent = temShare ? "Compartilhar" : "Copiar prompt";
     btnCompartilhar.appendChild(spShare);
     btnCompartilhar.addEventListener("click", async () => {
-      const texto = inputDuvida.value.trim();
       Tutoria.fecharModalSimples("overlay-modal-ui");
       await compartilharOuCopiar({
         contexto,
-        acao: texto ? "duvida" : "passo-a-passo",
-        duvidaLivre: texto,
+        acao: anexarNota ? "apenas-nota" : "passo-a-passo",
         incluirNota: anexarNota
       });
     });
 
+    const notaIa = document.createElement("p");
+    notaIa.className = "est-nota-rodape modal-ia-nota";
+    notaIa.textContent = prov.suportaQuery
+      ? `Abre ${prov.nome} com o prompt pronto (altere a IA no menu S1/S2).`
+      : `Copia o prompt e abre o ${prov.nome} para colar (altere a IA no menu S1/S2).`;
+
     rodape.append(btnCompartilhar, notaIa);
-    painel.append(topo, chipsWrap);
-    if (blocoNota) painel.appendChild(blocoNota);
-    painel.append(listaAcoes, formLivre, rodape);
+    painel.append(topo, blocoNota, listaAcoes, rodape);
 
     ov.replaceChildren(backdrop, painel);
     ov.hidden = false;
