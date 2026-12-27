@@ -5,7 +5,15 @@
   const UNIDADES_PADRAO = [1, 2, 3];
   const META_NOVOS_PADRAO = 10;
   const META_DIARIA_PADRAO = META_NOVOS_PADRAO;
-  const TEMAS_DISPONIVEIS = ["grafite", "azul", "musgo", "ambar", "claro"];
+  const TEMAS_DISPONIVEIS = ["grafite", "azul", "musgo", "claro", "celeste", "rosa"];
+  const COR_BARRA_TEMA = {
+    grafite: "#0a0a0b",
+    azul: "#090e18",
+    musgo: "#08100d",
+    claro: "#e7e5dd",
+    celeste: "#2563eb",
+    rosa: "#db2777"
+  };
   const SEMESTRES_DISPONIVEIS = ["1", "2"];
   const PRIOR_NOTAS = [0.8, 1.2, 4.8, 1.2]; // Dirichlet prior (10% Errei, 15% Difícil, 60% Bom, 15% Fácil)
 
@@ -238,6 +246,10 @@
     const valido = TEMAS_DISPONIVEIS.includes(temaId) ? temaId : "grafite";
     if (document.documentElement) {
       document.documentElement.dataset.tema = valido;
+    }
+    const metaCor = document.querySelector('meta[name="theme-color"]');
+    if (metaCor && COR_BARRA_TEMA[valido]) {
+      metaCor.setAttribute("content", COR_BARRA_TEMA[valido]);
     }
     try {
       localStorage.setItem(CHAVE_TEMA, valido);
@@ -596,9 +608,87 @@
     return bloco;
   }
 
-  /* ===== Barra estilo HUD de jogo (Dark Souls / Zelda — minimalista, sem bloco) ===== */
+  /* ===== Popover de detalhes das porcentagens da barra HUD ===== */
+  function fecharModalSimples(idOverlay) {
+    const ov = document.getElementById(idOverlay);
+    if (!ov || ov.hidden) return;
+    ov.hidden = true;
+    ov.replaceChildren();
+    document.body.classList.remove("cards-tela-cheia-ativa");
+  }
+
+  function abrirDetalheHud({ titulo, consolidados, aprendendo, total, pctConsolidado, pctIniciado }) {
+    const ov = document.getElementById("overlay-modal-ui");
+    if (!ov) return;
+    const Icones = window.TutoriaIcones;
+
+    const novos = Math.max(0, total - consolidados - aprendendo);
+    const pctApr = total > 0 ? Math.max(0, pctIniciado - pctConsolidado) : 0;
+    const pctNovos = total > 0 ? Math.max(0, 100 - pctIniciado) : 100;
+
+    const backdrop = document.createElement("div");
+    backdrop.className = "sheet-backdrop";
+    backdrop.addEventListener("click", () => fecharModalSimples("overlay-modal-ui"));
+
+    const painel = document.createElement("div");
+    painel.className = "sheet-painel modal-detalhe-hud";
+    painel.setAttribute("role", "dialog");
+    painel.setAttribute("aria-modal", "true");
+    painel.setAttribute("aria-label", `Detalhes de ${titulo || "Domínio"}`);
+
+    const topo = document.createElement("div");
+    topo.className = "sheet-topo";
+    const h2 = document.createElement("h2");
+    h2.textContent = titulo || "Domínio";
+    const btnX = document.createElement("button");
+    btnX.type = "button";
+    btnX.className = "btn-icone-compacto";
+    btnX.setAttribute("aria-label", "Fechar detalhes");
+    if (Icones) btnX.appendChild(Icones.criar("x", "icone-ui"));
+    btnX.addEventListener("click", () => fecharModalSimples("overlay-modal-ui"));
+    topo.append(h2, btnX);
+
+    const lista = document.createElement("div");
+    lista.className = "hud-detalhe-lista";
+
+    [
+      { rotulo: "Consolidados (S ≥ 21d)", valor: `${consolidados} (${pctConsolidado}%)`, classe: "amostra-hud-cons" },
+      { rotulo: "Aprendendo", valor: `${aprendendo} (${pctApr}%)`, classe: "amostra-hud-apr" },
+      { rotulo: "Novos", valor: `${novos} (${pctNovos}%)`, classe: "amostra-hud-novos" },
+      { rotulo: "Total de cards", valor: String(total), classe: "" }
+    ].forEach((item) => {
+      const row = document.createElement("div");
+      row.className = "hud-detalhe-linha";
+
+      const esq = document.createElement("span");
+      esq.className = "hud-detalhe-rotulo";
+      if (item.classe) {
+        const dot = document.createElement("span");
+        dot.className = `hud-detalhe-amostra ${item.classe}`;
+        esq.appendChild(dot);
+      }
+      const txt = document.createElement("span");
+      txt.textContent = item.rotulo;
+      esq.appendChild(txt);
+
+      const dir = document.createElement("strong");
+      dir.className = "hud-detalhe-valor";
+      dir.textContent = item.valor;
+
+      row.append(esq, dir);
+      lista.appendChild(row);
+    });
+
+    painel.append(topo, lista);
+    ov.replaceChildren(backdrop, painel);
+    ov.hidden = false;
+    document.body.classList.add("cards-tela-cheia-ativa");
+  }
+
+  /* ===== Barra estilo HUD de jogo (números internos + clique para porcentagens) ===== */
   function criarBarraHud({
     titulo = "",
+    nomeDetalhe = "",
     consolidados = 0,
     aprendendo = 0,
     total = 0,
@@ -609,75 +699,189 @@
     const wrap = document.createElement("div");
     wrap.className = destaqueGeral ? "hud-barra hud-barra-geral" : "hud-barra hud-barra-disciplina";
 
-    const trilha = document.createElement("div");
-    trilha.className = destaqueGeral ? "hud-trilha hud-trilha-geral" : "hud-trilha hud-trilha-disciplina";
-    trilha.setAttribute("role", "progressbar");
+    if (destaqueGeral && titulo) {
+      const elTitulo = document.createElement("span");
+      elTitulo.className = "hud-titulo";
+      elTitulo.textContent = titulo;
+      wrap.appendChild(elTitulo);
+    }
+
+    const trilha = document.createElement("button");
+    trilha.type = "button";
+    trilha.className = destaqueGeral
+      ? "hud-trilha hud-trilha-geral hud-trilha-interativa"
+      : "hud-trilha hud-trilha-disciplina hud-trilha-interativa";
     trilha.setAttribute(
       "aria-label",
-      `${titulo || "Progresso"}: ${consolidados} consolidados (${pctConsolidado}%), ${aprendendo} aprendendo, de ${total} cards`
+      `${nomeDetalhe || titulo || "Domínio"}: ${consolidados} consolidados (${pctConsolidado}%), ${aprendendo} aprendendo, de ${total} cards. Toque para detalhes.`
     );
-    trilha.setAttribute("aria-valuemin", "0");
-    trilha.setAttribute("aria-valuemax", "100");
-    trilha.setAttribute("aria-valuenow", String(pctConsolidado));
 
     const camApr = document.createElement("span");
     camApr.className = "hud-camada-aprendendo";
     camApr.style.width = `${pctIniciado}%`;
+    if (aprendendo > 0 && (pctIniciado - pctConsolidado) >= 9 && pctIniciado <= 85) {
+      const numApr = document.createElement("span");
+      numApr.className = "hud-num-interno hud-num-aprendendo";
+      numApr.textContent = String(aprendendo);
+      camApr.appendChild(numApr);
+    }
 
     const camCons = document.createElement("span");
     camCons.className = "hud-camada-consolidado";
     camCons.style.width = `${pctConsolidado}%`;
+    if (consolidados > 0 && pctConsolidado >= 9 && pctConsolidado <= 85) {
+      const numCons = document.createElement("span");
+      numCons.className = "hud-num-interno hud-num-consolidado";
+      numCons.textContent = String(consolidados);
+      camCons.appendChild(numCons);
+    }
 
     const marcas = document.createElement("span");
     marcas.className = "hud-marcas";
     marcas.setAttribute("aria-hidden", "true");
 
-    trilha.append(camApr, camCons, marcas);
+    const numTotal = document.createElement("span");
+    numTotal.className = pctConsolidado >= 88
+      ? "hud-num-total hud-num-total-sobre-acento"
+      : "hud-num-total";
+    numTotal.textContent = String(total);
 
-    if (destaqueGeral) {
-      const topo = document.createElement("div");
-      topo.className = "hud-topo";
+    trilha.append(camApr, camCons, marcas, numTotal);
 
-      const elTitulo = document.createElement("span");
-      elTitulo.className = "hud-titulo";
-      elTitulo.textContent = titulo || "Domínio geral";
+    trilha.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      abrirDetalheHud({
+        titulo: nomeDetalhe || titulo || "Domínio",
+        consolidados,
+        aprendendo,
+        total,
+        pctConsolidado,
+        pctIniciado
+      });
+    });
 
-      const nums = document.createElement("div");
-      nums.className = "hud-numeros";
+    wrap.appendChild(trilha);
+    return wrap;
+  }
 
-      const elPct = document.createElement("span");
-      elPct.className = "hud-pct";
-      elPct.textContent = `${pctConsolidado}%`;
+  /* ===== Seletor suave customizado (substitui <select> quadrado do navegador) ===== */
+  function criarSeletorSuave({ id = "", ariaLabel = "Selecionar opção", tituloModal = "Selecionar", aoMudar = null }) {
+    const Icones = window.TutoriaIcones;
+    let opcoesAtuais = [];
+    let valorAtual = "";
 
-      const elRatio = document.createElement("span");
-      elRatio.className = "hud-contagem";
-      elRatio.textContent = `${consolidados} / ${total}`;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    if (id) btn.id = id;
+    btn.className = "seletor-suave-btn";
+    btn.setAttribute("aria-label", ariaLabel);
+    btn.setAttribute("aria-haspopup", "listbox");
 
-      nums.append(elPct, elRatio);
-      topo.append(elTitulo, nums);
-      wrap.append(topo, trilha);
-      return wrap;
+    const spanTxt = document.createElement("span");
+    spanTxt.className = "seletor-suave-texto";
+    spanTxt.textContent = "...";
+
+    btn.append(spanTxt);
+    if (Icones) btn.appendChild(Icones.criar("chevron-down", "icone-ui-sm seletor-suave-seta"));
+
+    function atualizarTexto() {
+      const enc = opcoesAtuais.find((o) => String(o.value) === String(valorAtual));
+      spanTxt.textContent = enc ? enc.label : (opcoesAtuais[0]?.label || "—");
+      btn.dataset.valor = String(valorAtual);
     }
 
-    // Dentro dos cards de disciplina: sem texto "Domínio" acima, barra mais grossa + números HUD limpos
-    const linha = document.createElement("div");
-    linha.className = "hud-disciplina-linha";
+    function abrirLista() {
+      const ov = document.getElementById("overlay-modal-ui");
+      if (!ov || opcoesAtuais.length === 0) return;
 
-    const nums = document.createElement("div");
-    nums.className = "hud-disc-nums";
+      const backdrop = document.createElement("div");
+      backdrop.className = "sheet-backdrop";
+      backdrop.addEventListener("click", () => fecharModalSimples("overlay-modal-ui"));
 
-    const elPct = document.createElement("span");
-    elPct.className = "hud-disc-pct";
-    elPct.textContent = `${pctConsolidado}%`;
+      const painel = document.createElement("div");
+      painel.className = "sheet-painel modal-seletor-suave";
+      painel.setAttribute("role", "dialog");
+      painel.setAttribute("aria-modal", "true");
+      painel.setAttribute("aria-label", tituloModal);
 
-    const elRatio = document.createElement("span");
-    elRatio.className = "hud-disc-ratio";
-    elRatio.textContent = `${consolidados}/${total}`;
+      const topo = document.createElement("div");
+      topo.className = "sheet-topo";
+      const h2 = document.createElement("h2");
+      h2.textContent = tituloModal;
+      const btnX = document.createElement("button");
+      btnX.type = "button";
+      btnX.className = "btn-icone-compacto";
+      btnX.setAttribute("aria-label", "Fechar seletor");
+      if (Icones) btnX.appendChild(Icones.criar("x", "icone-ui"));
+      btnX.addEventListener("click", () => fecharModalSimples("overlay-modal-ui"));
+      topo.append(h2, btnX);
 
-    nums.append(elPct, elRatio);
-    linha.append(trilha, nums);
-    wrap.appendChild(linha);
-    return wrap;
+      const lista = document.createElement("div");
+      lista.className = "seletor-suave-lista";
+      lista.setAttribute("role", "listbox");
+
+      opcoesAtuais.forEach((op) => {
+        const ativo = String(op.value) === String(valorAtual);
+        const item = document.createElement("button");
+        item.type = "button";
+        item.className = ativo ? "seletor-suave-opcao ativo" : "seletor-suave-opcao";
+        item.dataset.opcaoValor = String(op.value);
+        item.setAttribute("role", "option");
+        item.setAttribute("aria-selected", String(ativo));
+
+        const lbl = document.createElement("span");
+        lbl.textContent = op.label;
+        item.appendChild(lbl);
+
+        if (ativo && Icones) {
+          item.appendChild(Icones.criar("check", "icone-ui-sm"));
+        }
+
+        item.addEventListener("click", () => {
+          const mudou = String(valorAtual) !== String(op.value);
+          valorAtual = String(op.value);
+          atualizarTexto();
+          fecharModalSimples("overlay-modal-ui");
+          if (mudou && typeof aoMudar === "function") {
+            aoMudar(valorAtual, op);
+          }
+        });
+
+        lista.appendChild(item);
+      });
+
+      painel.append(topo, lista);
+      ov.replaceChildren(backdrop, painel);
+      ov.hidden = false;
+      document.body.classList.add("cards-tela-cheia-ativa");
+    }
+
+    btn.addEventListener("click", abrirLista);
+
+    return {
+      el: btn,
+      definirOpcoes(novasOpcoes, novoValor) {
+        opcoesAtuais = Array.isArray(novasOpcoes) ? novasOpcoes : [];
+        if (novoValor !== undefined) {
+          valorAtual = String(novoValor);
+        } else if (!opcoesAtuais.some((o) => String(o.value) === String(valorAtual))) {
+          valorAtual = opcoesAtuais[0] ? String(opcoesAtuais[0].value) : "";
+        }
+        atualizarTexto();
+      },
+      obterValor() {
+        return valorAtual;
+      },
+      obterRotuloAtual() {
+        const enc = opcoesAtuais.find((o) => String(o.value) === String(valorAtual));
+        return enc ? enc.label : "";
+      },
+      definirValor(val) {
+        valorAtual = String(val);
+        atualizarTexto();
+      }
+    };
   }
 
   /* ===== Progresso hierárquico (somente cards revisados) ===== */
@@ -1478,6 +1682,9 @@
     criarBarraProgresso,
     criarBarraProgressoDupla,
     criarBarraHud,
+    abrirDetalheHud,
+    criarSeletorSuave,
+    fecharModalSimples,
     embaralhar,
     formatarUnidades,
     mostrarAviso,

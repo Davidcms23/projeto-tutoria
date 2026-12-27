@@ -16,11 +16,7 @@
     const wrap = document.createElement("div");
     wrap.className = "view-fade";
 
-    // Barra de Domínio geral aberta (sem bloco ao redor)
-    const slotGeral = document.createElement("section");
-    slotGeral.className = "secao-hud-geral";
-    slotGeral.setAttribute("aria-label", "Domínio geral do semestre");
-
+    // Domínio geral fica apenas em Início; aqui exibimos direto a lista limpa de disciplinas
     const lista = document.createElement("nav");
     lista.className = "lista-disciplinas lista-disciplinas-amigavel";
     lista.setAttribute("aria-label", "Disciplinas do semestre");
@@ -30,9 +26,13 @@
     const mapaPend = new Map();
 
     semestre.disciplinas.forEach((disc) => {
-      const link = document.createElement("a");
-      link.className = "card-disciplina card-disciplina-amigavel";
-      link.href = `#disciplina/${encodeURIComponent(disc.id)}`;
+      const card = document.createElement("article");
+      card.className = "card-disciplina card-disciplina-amigavel card-disciplina-clicavel";
+      card.dataset.disciplinaCard = disc.id;
+
+      const topoLink = document.createElement("a");
+      topoLink.className = "card-disciplina-link";
+      topoLink.href = `#disciplina/${encodeURIComponent(disc.id)}`;
 
       const topoLinha = document.createElement("div");
       topoLinha.className = "card-disciplina-topo";
@@ -53,6 +53,7 @@
 
       pillsWrap.append(pillPend, pillCards);
       topoLinha.append(titulo, pillsWrap);
+      topoLink.appendChild(topoLinha);
 
       const slot = document.createElement("div");
       slot.className = "progresso-slot";
@@ -62,11 +63,17 @@
       mapaQtd.set(disc.id, pillCards);
       mapaPend.set(disc.id, pillPend);
 
-      link.append(topoLinha, slot);
-      lista.appendChild(link);
+      // Clicar no card (fora da barra interativa) abre a disciplina
+      card.addEventListener("click", (ev) => {
+        if (ev.target.closest("button") || ev.target.closest("a")) return;
+        window.location.hash = `#disciplina/${encodeURIComponent(disc.id)}`;
+      });
+
+      card.append(topoLink, slot);
+      lista.appendChild(card);
     });
 
-    wrap.append(slotGeral, lista);
+    wrap.appendChild(lista);
     container.replaceChildren(wrap);
 
     const [mapaCardsSemestre, mapaFsrs] = await Promise.all([
@@ -76,16 +83,16 @@
 
     if (!container.contains(wrap)) return;
 
-    const listaParaSemestre = [];
     semestre.disciplinas.forEach((disc) => {
       const cardsPorUnid = mapaCardsSemestre.get(disc.id) || { 1: [], 2: [], 3: [] };
-      listaParaSemestre.push(cardsPorUnid);
       const { geral } = Tutoria.calcularProgressoFSRSDisciplina(cardsPorUnid, mapaFsrs);
+      const meta = Tutoria.obterMetaDisciplina(disc.id, disc.nome);
 
       const slot = mapaSlots.get(disc.id);
       if (slot) {
         slot.replaceChildren(
           Tutoria.criarBarraHud({
+            nomeDetalhe: meta.nomeCurto,
             ...geral,
             destaqueGeral: false
           })
@@ -107,15 +114,6 @@
         }
       }
     });
-
-    const progSem = Tutoria.calcularProgressoFSRSSemestre(listaParaSemestre, mapaFsrs);
-    slotGeral.replaceChildren(
-      Tutoria.criarBarraHud({
-        titulo: "Domínio geral",
-        ...progSem,
-        destaqueGeral: true
-      })
-    );
   }
 
   window.TutoriaViews = window.TutoriaViews || {};

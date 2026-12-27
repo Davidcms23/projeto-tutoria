@@ -2,6 +2,7 @@
   const Tutoria = window.Tutoria;
   const Banco = window.TutoriaBanco;
   const Sessao = window.TutoriaSessao;
+  const Wiki = window.TutoriaWiki;
   const Icones = window.TutoriaIcones;
   const Views = window.TutoriaViews || {};
 
@@ -480,11 +481,21 @@
           btn.append(titulo, frente);
           btn.addEventListener("click", () => {
             fecharBusca();
-            Sessao.abrirPreviewCard({
-              card: item.card,
-              disciplinaId: item.match.disc.id,
-              nomeDisciplina: item.match.nomeCurto
-            });
+            if (Wiki) {
+              Wiki.abrirPaginaCard({
+                card: item.card,
+                disciplinaId: item.match.disc.id,
+                nomeDisciplina: item.match.nomeCurto,
+                unidade: item.unidade,
+                numeroCard: item.cardNum
+              });
+            } else {
+              Sessao.abrirPreviewCard({
+                card: item.card,
+                disciplinaId: item.match.disc.id,
+                nomeDisciplina: item.match.nomeCurto
+              });
+            }
           });
           frag.appendChild(btn);
         });
@@ -599,15 +610,59 @@
           btn.append(metaTxt, frente);
           btn.addEventListener("click", () => {
             fecharBusca();
-            Sessao.abrirPreviewCard({
-              card,
-              disciplinaId: disc.id,
-              nomeDisciplina: nomeCurto
-            });
+            if (Wiki) {
+              Wiki.abrirPaginaCard({
+                card,
+                disciplinaId: disc.id,
+                nomeDisciplina: nomeCurto,
+                unidade: card.unidade,
+                numeroCard: num
+              });
+            } else {
+              Sessao.abrirPreviewCard({
+                card,
+                disciplinaId: disc.id,
+                nomeDisciplina: nomeCurto
+              });
+            }
           });
           frag.appendChild(btn);
         });
       }
+    }
+
+    // 4. Busca direta na Wikipédia (pt) dentro do app
+    const temApenasBloqueada = parsed.disciplinas.length > 0 && parsed.disciplinas.every((m) => m.bloqueada);
+    if (Wiki && !parsed.cardNum && !temApenasBloqueada && queryLimpa.length >= 2) {
+      const rotW = document.createElement("p");
+      rotW.className = "rotulo-secao busca-secao-rotulo";
+      rotW.textContent = "WIKIPÉDIA";
+      frag.appendChild(rotW);
+
+      const btnWiki = document.createElement("button");
+      btnWiki.type = "button";
+      btnWiki.className = "est-linha-aberta busca-item busca-item-wiki";
+      btnWiki.dataset.buscaWiki = termoBruto.trim();
+
+      const linhaW = document.createElement("div");
+      linhaW.className = "busca-linha-topo";
+
+      const esqW = document.createElement("span");
+      esqW.className = "busca-wiki-esq";
+      esqW.append(Icones.criar("book-open", "icone-ui-sm"));
+      const txtW = document.createElement("span");
+      txtW.className = "busca-item-titulo";
+      txtW.textContent = `Pesquisar "${termoBruto.trim()}" na Wikipédia`;
+      esqW.appendChild(txtW);
+
+      linhaW.appendChild(esqW);
+      btnWiki.appendChild(linhaW);
+      btnWiki.addEventListener("click", () => {
+        fecharBusca();
+        Wiki.abrirArtigoDireto(termoBruto.trim());
+      });
+      frag.appendChild(btnWiki);
+      totalSugestoes += 1;
     }
 
     if (totalSugestoes === 0) {
@@ -649,7 +704,11 @@
 
     window.addEventListener("keydown", (evento) => {
       if (evento.key !== "Escape") return;
-      if (estado.graficoFsAberto) {
+      const ovModal = document.getElementById("overlay-modal-ui");
+      if (ovModal && !ovModal.hidden) {
+        evento.preventDefault();
+        Tutoria.fecharModalSimples("overlay-modal-ui");
+      } else if (estado.graficoFsAberto) {
         evento.preventDefault();
         fecharGraficoFullscreen();
       } else if (estado.buscaAberta) {

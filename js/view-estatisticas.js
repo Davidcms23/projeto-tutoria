@@ -25,18 +25,67 @@
     return item;
   }
 
-  function formatarDataCurta(ms) {
-    if (!ms) return "—";
-    const d = new Date(ms);
-    const dia = String(d.getDate()).padStart(2, "0");
-    const mes = String(d.getMonth() + 1).padStart(2, "0");
-    return `${dia}/${mes}`;
-  }
-
   function inicioDoDiaMs(ms) {
     const d = new Date(ms);
     d.setHours(0, 0, 0, 0);
     return d.getTime();
+  }
+
+  function abrirJanelaCardSelecionado(card, st, rotuloCurto) {
+    const ov = document.getElementById("overlay-modal-ui");
+    if (!ov || !card) return;
+
+    const backdrop = document.createElement("div");
+    backdrop.className = "sheet-backdrop";
+    backdrop.addEventListener("click", () => Tutoria.fecharModalSimples("overlay-modal-ui"));
+
+    const painel = document.createElement("div");
+    painel.className = "sheet-painel modal-card-preview";
+    painel.setAttribute("role", "dialog");
+    painel.setAttribute("aria-modal", "true");
+    painel.setAttribute("aria-label", rotuloCurto || "Visualizar card");
+
+    const topo = document.createElement("div");
+    topo.className = "sheet-topo";
+
+    const h2 = document.createElement("h2");
+    h2.textContent = rotuloCurto || card.id;
+
+    const btnX = document.createElement("button");
+    btnX.type = "button";
+    btnX.className = "btn-icone-compacto";
+    btnX.setAttribute("aria-label", "Fechar visualização do card");
+    btnX.appendChild(Icones.criar("x", "icone-ui"));
+    btnX.addEventListener("click", () => Tutoria.fecharModalSimples("overlay-modal-ui"));
+    topo.append(h2, btnX);
+
+    const frente = document.createElement("p");
+    frente.className = "texto-principal";
+    frente.textContent = card.frente;
+
+    const verso = document.createElement("div");
+    verso.className = "bloco-explicacao";
+    const rotResp = document.createElement("p");
+    rotResp.className = "explicacao-titulo";
+    rotResp.textContent = "RESPOSTA";
+    const txtResp = document.createElement("p");
+    txtResp.className = "explicacao-texto";
+    txtResp.textContent = card.verso;
+    verso.append(rotResp, txtResp);
+
+    const metricas = document.createElement("p");
+    metricas.className = "est-nota-rodape";
+    if (st) {
+      const r = FSRS.calcularRetentividade(st, Date.now());
+      const rPct = r === null ? "—" : `${Math.round(r * 100)}%`;
+      metricas.textContent = `S = ${st.stability.toFixed(1)}d · D = ${st.difficulty.toFixed(1)} · R = ${rPct}`;
+    }
+
+    painel.append(topo, frente, verso, metricas);
+    ov.replaceChildren(backdrop, painel);
+    ov.hidden = false;
+    document.body.classList.add("cards-tela-cheia-ativa");
+    Tutoria.renderizarMath(painel);
   }
 
   async function renderizar(container, ctx, disciplinaInicialId) {
@@ -54,8 +103,9 @@
     document.title = "Estatísticas & FSRS — Tutoria";
 
     const estado = {
-      escopoId: escopoInicial, // "__semestre__" | disciplinaId
+      escopoId: escopoInicial,
       cardsEscopo: [],
+      estudadosAtual: [],
       mapaFsrs: {},
       revlog: [],
       cardSelecionadoId: "__media__"
@@ -70,25 +120,28 @@
     const h1 = document.createElement("h1");
     h1.textContent = "Estatísticas & FSRS";
 
-    const selectEscopo = document.createElement("select");
-    selectEscopo.id = "seletor-escopo-est";
-    selectEscopo.className = "campo-baralho seletor-escopo-topo";
-    selectEscopo.setAttribute("aria-label", "Selecionar escopo das estatísticas");
-
-    const optSem = document.createElement("option");
-    optSem.value = "__semestre__";
-    optSem.textContent = `${semestre ? semestre.titulo : "Semestre"} (todas as disciplinas)`;
-    selectEscopo.appendChild(optSem);
-
-    disciplinas.forEach((d) => {
-      const opt = document.createElement("option");
-      opt.value = d.id;
-      opt.textContent = d.nome;
-      selectEscopo.appendChild(opt);
+    // Seletor suave customizado de escopo (sem <select> pontudo)
+    const seletorEscopo = Tutoria.criarSeletorSuave({
+      id: "seletor-escopo-est",
+      ariaLabel: "Selecionar escopo das estatísticas",
+      tituloModal: "Escolher escopo",
+      aoMudar: (novoEscopo) => {
+        estado.escopoId = novoEscopo;
+        estado.cardSelecionadoId = "__media__";
+        if (estado.escopoId !== "__semestre__") registrarUltimaDisciplina(estado.escopoId);
+        fecharConfirmacao();
+        recarregarTudo();
+      }
     });
-    selectEscopo.value = estado.escopoId;
 
-    intro.append(h1, selectEscopo);
+    const opcoesEscopo = [
+      { value: "__semestre__", label: `${semestre ? semestre.titulo : "Semestre"} (todas)` },
+      ...disciplinas.map((d) => ({ value: d.id, label: d.nome }))
+    ];
+    seletorEscopo.definirOpcoes(opcoesEscopo, estado.escopoId);
+    seletorEscopo.el.classList.add("seletor-escopo-topo");
+
+    intro.append(h1, seletorEscopo.el);
 
     const doc = document.createElement("div");
     doc.className = "est-documento";
@@ -129,7 +182,7 @@
     elGraficoPrevisao.className = "est-grafico-wrap";
     secPrev.append(topoPrev, elPrevisaoResumo, elGraficoPrevisao);
 
-    // 3. Curva FSRS-5
+    // 3. Curva FSRS-5 (seletor único suave + botão de olho para ver frente e verso do card)
     const secCurva = document.createElement("section");
     secCurva.className = "est-secao";
     const topoCurva = document.createElement("div");
@@ -152,24 +205,36 @@
     const elMetricasFsrs = document.createElement("div");
     elMetricasFsrs.className = "grade-kpis-aberta grade-kpis-3";
 
-    const lblCurva = document.createElement("label");
-    lblCurva.className = "campo-rotulo est-seletor-rotulo";
-    lblCurva.htmlFor = "seletor-card-curva";
-    lblCurva.textContent = "Inspecionar curva de retenção";
+    const linhaSeletorCurva = document.createElement("div");
+    linhaSeletorCurva.className = "curva-seletor-linha";
 
-    const elSeletorCurva = document.createElement("select");
-    elSeletorCurva.id = "seletor-card-curva";
-    elSeletorCurva.className = "campo-baralho est-select";
+    const seletorCurva = Tutoria.criarSeletorSuave({
+      id: "seletor-card-curva",
+      ariaLabel: "Inspecionar curva de retenção",
+      tituloModal: "Curva de retenção",
+      aoMudar: (novoId) => {
+        estado.cardSelecionadoId = novoId;
+        atualizarBotaoVerCard();
+        renderizarModeloECurva(false);
+      }
+    });
+
+    const btnVerCard = document.createElement("button");
+    btnVerCard.type = "button";
+    btnVerCard.id = "btn-ver-card-curva";
+    btnVerCard.className = "btn-tela-cheia btn-ver-card";
+    btnVerCard.setAttribute("aria-label", "Ver frente e verso do card selecionado");
+    btnVerCard.title = "Ver card";
+    btnVerCard.disabled = true;
+    btnVerCard.appendChild(Icones.criar("eye", "icone-ui"));
+
+    linhaSeletorCurva.append(seletorCurva.el, btnVerCard);
 
     const elGraficoCurva = document.createElement("div");
     elGraficoCurva.id = "grafico-curva";
     elGraficoCurva.className = "est-grafico-wrap";
 
-    const elTabelaCards = document.createElement("div");
-    elTabelaCards.id = "tabela-cards-fsrs";
-    elTabelaCards.className = "est-lista-cards";
-
-    secCurva.append(topoCurva, elFormula, elMetricasFsrs, lblCurva, elSeletorCurva, elGraficoCurva, elTabelaCards);
+    secCurva.append(topoCurva, elFormula, elMetricasFsrs, linhaSeletorCurva, elGraficoCurva);
 
     // 4. Fixação 28 dias
     const secFix = document.createElement("section");
@@ -296,6 +361,12 @@
       acoesResetIni.hidden = false;
     }
 
+    function atualizarBotaoVerCard() {
+      const temCard = estado.cardSelecionadoId !== "__media__" &&
+        estado.estudadosAtual.some((x) => x.card.id === estado.cardSelecionadoId);
+      btnVerCard.disabled = !temCard;
+    }
+
     async function recarregarTudo() {
       const [mapaCardsSem, mapaFsrs, revlogTodos, persistInfo, ultimoBackup] = await Promise.all([
         obterCardsSemestre(semestreId),
@@ -312,9 +383,17 @@
         : disciplinas.filter((d) => d.id === estado.escopoId);
 
       listaDisc.forEach((d) => {
+        const metaDisc = Tutoria.obterMetaDisciplina(d.id, d.nome);
         const porUnid = mapaCardsSem.get(d.id) || { 1: [], 2: [], 3: [] };
         Tutoria.UNIDADES_PADRAO.forEach((u) => {
-          (porUnid[u] || []).forEach((c) => cardsEscopo.push({ ...c, disciplinaId: d.id }));
+          (porUnid[u] || []).forEach((c, idx) => {
+            cardsEscopo.push({
+              ...c,
+              disciplinaId: d.id,
+              nomeCurtoDisc: metaDisc.nomeCurto,
+              numNaUnidade: idx + 1
+            });
+          });
         });
       });
 
@@ -325,7 +404,7 @@
 
       renderizarResumo(persistInfo);
       renderizarPrevisao14Dias();
-      renderizarModeloECurva();
+      renderizarModeloECurva(true);
       renderizarFixacao28Dias();
       renderizarInfoBackup(ultimoBackup);
       Tutoria.renderizarMath(elFormula);
@@ -334,11 +413,10 @@
     function renderizarResumo(persistInfo) {
       const prog = Tutoria.calcularProgressoFSRSLista(estado.cardsEscopo, estado.mapaFsrs);
       elBarraGeral.replaceChildren(
-        Tutoria.criarBarraProgressoDupla({
-          rotulo: "Domínio de memória",
+        Tutoria.criarBarraHud({
+          nomeDetalhe: seletorEscopo.obterRotuloAtual() || "Domínio",
           ...prog,
-          compacta: false,
-          mostrarLegenda: true
+          destaqueGeral: false
         })
       );
       const totalRev = estado.revlog.length;
@@ -383,7 +461,7 @@
         const x = padL + i * passo + (passo - barW) / 2;
         const h = qtd > 0 ? Math.max(4, (qtd / maxVal) * areaH) : 2;
         const y = padT + areaH - h;
-        svg.appendChild(criarSvg("rect", { x: x.toFixed(1), y: y.toFixed(1), width: barW.toFixed(1), height: h.toFixed(1), rx: 2, class: qtd > 0 ? "svg-barra" : "svg-barra-vazia" }));
+        svg.appendChild(criarSvg("rect", { x: x.toFixed(1), y: y.toFixed(1), width: barW.toFixed(1), height: h.toFixed(1), rx: 3, class: qtd > 0 ? "svg-barra" : "svg-barra-vazia" }));
         if (qtd > 0) svg.appendChild(criarSvg("text", { x: (x + barW / 2).toFixed(1), y: (y - 6).toFixed(1), "text-anchor": "middle", class: "svg-valor" }, String(qtd)));
         if (i === 0 || i === 3 || i === 6 || i === 9 || i === 13) {
           svg.appendChild(criarSvg("text", { x: (x + barW / 2).toFixed(1), y: altura - 8, "text-anchor": "middle", class: "svg-rotulo" }, i === 0 ? "Hoje" : `+${i}d`));
@@ -392,11 +470,13 @@
       elGraficoPrevisao.replaceChildren(svg);
     }
 
-    function renderizarModeloECurva() {
+    function renderizarModeloECurva(atualizarOpcoes = true) {
       const agora = Date.now();
       const estudados = estado.cardsEscopo
         .map((card) => ({ card, st: estado.mapaFsrs[card.id] }))
         .filter(({ st }) => st && st.state !== "new" && st.stability > 0);
+
+      estado.estudadosAtual = estudados;
 
       let mediaS = 0, mediaD = 0, mediaR = 0;
       if (estudados.length > 0) {
@@ -411,22 +491,33 @@
         criarKpi("Retenção (R)", estudados.length > 0 ? `${Math.round(mediaR * 100)}%` : "—")
       );
 
-      const optMedia = document.createElement("option");
-      optMedia.value = "__media__";
-      optMedia.textContent = estudados.length > 0 ? `Média do escopo (S = ${mediaS.toFixed(1)}d)` : "Exemplo FSRS inicial (S = 3.2d)";
-      const opcoes = [optMedia];
-      estudados.slice(0, 40).forEach(({ card, st }) => {
-        const opt = document.createElement("option");
-        opt.value = card.id;
-        opt.textContent = `${card.id} · S=${st.stability.toFixed(1)}d · ${(card.frente || card.id).slice(0, 40)}`;
-        opcoes.push(opt);
-      });
-      if (!opcoes.some((o) => o.value === estado.cardSelecionadoId)) estado.cardSelecionadoId = "__media__";
-      elSeletorCurva.replaceChildren(...opcoes);
-      elSeletorCurva.value = estado.cardSelecionadoId;
+      if (atualizarOpcoes) {
+        const opcoes = [
+          {
+            value: "__media__",
+            label: estudados.length > 0
+              ? `Média do escopo (S = ${mediaS.toFixed(1)}d)`
+              : "Exemplo FSRS inicial (S = 3.2d)"
+          }
+        ];
 
+        const mostrarDisc = estado.escopoId === "__semestre__";
+        estudados.slice(0, 60).forEach(({ card, st }) => {
+          const pref = mostrarDisc ? `${card.nomeCurtoDisc} · ` : "";
+          opcoes.push({
+            value: card.id,
+            label: `${pref}Unid. ${card.unidade} · Card ${card.numNaUnidade} (S=${st.stability.toFixed(1)}d)`
+          });
+        });
+
+        if (!opcoes.some((o) => o.value === estado.cardSelecionadoId)) {
+          estado.cardSelecionadoId = "__media__";
+        }
+        seletorCurva.definirOpcoes(opcoes, estado.cardSelecionadoId);
+      }
+
+      atualizarBotaoVerCard();
       desenharCurva(estudados, mediaS, agora);
-      renderizarTabela(estudados, agora);
     }
 
     function desenharCurva(estudados, mediaS, agora) {
@@ -470,49 +561,6 @@
       elGraficoCurva.replaceChildren(svg);
     }
 
-    function renderizarTabela(estudados, agora) {
-      if (estudados.length === 0) {
-        const p = document.createElement("p");
-        p.className = "est-nota-rodape";
-        p.textContent = "Nenhum card avaliado ainda.";
-        elTabelaCards.replaceChildren(p);
-        return;
-      }
-      const lista = document.createElement("div");
-      lista.className = "est-tabela-aberta";
-      estudados.slice().sort((a, b) => (a.st.due || 0) - (b.st.due || 0)).slice(0, 20).forEach(({ card, st }) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = estado.cardSelecionadoId === card.id ? "est-linha-aberta ativo" : "est-linha-aberta";
-        const nivel = FSRS.classificarDominio(st);
-        const rHoje = FSRS.calcularRetentividade(st, agora);
-        const rPct = rHoje === null ? "—" : `${Math.round(rHoje * 100)}%`;
-
-        const topo = document.createElement("div");
-        topo.className = "est-linha-topo";
-        const idEl = document.createElement("span");
-        idEl.className = "est-linha-id";
-        idEl.textContent = `${card.id} · Unid. ${card.unidade}`;
-        const selo = document.createElement("span");
-        selo.className = nivel === "consolidado" ? "selo-status selo-consolidado" : "selo-status";
-        selo.textContent = nivel === "consolidado" ? "CONSOLIDADO" : "APRENDENDO";
-        topo.append(idEl, selo);
-
-        const dados = document.createElement("p");
-        dados.className = "est-linha-metricas";
-        dados.textContent = `S ${st.stability.toFixed(1)}d · D ${st.difficulty.toFixed(1)} · R ${rPct} · Próx. ${formatarDataCurta(st.due)}`;
-
-        btn.append(topo, dados);
-        btn.addEventListener("click", () => {
-          estado.cardSelecionadoId = card.id;
-          elSeletorCurva.value = card.id;
-          renderizarModeloECurva();
-        });
-        lista.appendChild(btn);
-      });
-      elTabelaCards.replaceChildren(lista);
-    }
-
     function renderizarFixacao28Dias() {
       const hojeInicio = inicioDoDiaMs(Date.now());
       const dias = Array.from({ length: 28 }, () => ({ acertos: 0, lapsos: 0 }));
@@ -550,8 +598,8 @@
           const hAcertos = (d.acertos / soma) * hTotal;
           const hLapsos = hTotal - hAcertos;
           const yTopo = padT + areaH - hTotal;
-          if (hLapsos > 0.5) svg.appendChild(criarSvg("rect", { x: x.toFixed(1), y: yTopo.toFixed(1), width: barW.toFixed(1), height: hLapsos.toFixed(1), rx: 1.5, class: "svg-barra-lapso" }));
-          if (hAcertos > 0.5) svg.appendChild(criarSvg("rect", { x: x.toFixed(1), y: (yTopo + hLapsos).toFixed(1), width: barW.toFixed(1), height: hAcertos.toFixed(1), rx: 1.5, class: "svg-barra" }));
+          if (hLapsos > 0.5) svg.appendChild(criarSvg("rect", { x: x.toFixed(1), y: yTopo.toFixed(1), width: barW.toFixed(1), height: hLapsos.toFixed(1), rx: 2, class: "svg-barra-lapso" }));
+          if (hAcertos > 0.5) svg.appendChild(criarSvg("rect", { x: x.toFixed(1), y: (yTopo + hLapsos).toFixed(1), width: barW.toFixed(1), height: hAcertos.toFixed(1), rx: 2, class: "svg-barra" }));
         }
         if (i === 0 || i === 13 || i === 27) {
           svg.appendChild(criarSvg("text", { x: (x + barW / 2).toFixed(1), y: altura - 8, "text-anchor": "middle", class: "svg-rotulo" }, i === 27 ? "Hoje" : `-${27 - i}d`));
@@ -569,22 +617,15 @@
       elUltimoBackup.textContent = `Último backup: ${isNaN(d.getTime()) ? String(ultimoBackup) : d.toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })}`;
     }
 
-    selectEscopo.addEventListener("change", () => {
-      estado.escopoId = selectEscopo.value;
-      estado.cardSelecionadoId = "__media__";
-      if (estado.escopoId !== "__semestre__") registrarUltimaDisciplina(estado.escopoId);
-      fecharConfirmacao();
-      recarregarTudo();
-    });
-
-    elSeletorCurva.addEventListener("change", () => {
-      estado.cardSelecionadoId = elSeletorCurva.value;
-      renderizarModeloECurva();
+    btnVerCard.addEventListener("click", () => {
+      const enc = estado.estudadosAtual.find((x) => x.card.id === estado.cardSelecionadoId);
+      if (!enc) return;
+      abrirJanelaCardSelecionado(enc.card, enc.st, seletorCurva.obterRotuloAtual());
     });
 
     [
       { btn: btnFsPrev, titulo: "PREVISÃO (14 DIAS)", getDesc: () => elPrevisaoResumo.textContent, el: elGraficoPrevisao },
-      { btn: btnFsCurva, titulo: "CURVA FSRS-5", getDesc: () => elSeletorCurva.selectedOptions[0]?.textContent || "Curva R(t)", el: elGraficoCurva },
+      { btn: btnFsCurva, titulo: "CURVA FSRS-5", getDesc: () => seletorCurva.obterRotuloAtual() || "Curva R(t)", el: elGraficoCurva },
       { btn: btnFsFix, titulo: "FIXAÇÃO (28 DIAS)", getDesc: () => elFixacaoResumo.textContent, el: elGraficoFixacao }
     ].forEach((cfg) => {
       cfg.btn.addEventListener("click", () => {

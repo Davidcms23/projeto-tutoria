@@ -55,20 +55,20 @@
     const h1 = document.createElement("h1");
     h1.textContent = "Plano";
 
-    const selectDisc = document.createElement("select");
-    selectDisc.id = "seletor-disciplina-plano";
-    selectDisc.className = "campo-baralho seletor-escopo-topo";
-    selectDisc.setAttribute("aria-label", "Selecionar disciplina do plano");
-
-    disciplinas.forEach((d) => {
-      const opt = document.createElement("option");
-      opt.value = d.id;
-      opt.textContent = d.nome;
-      selectDisc.appendChild(opt);
+    // Seletor suave arredondado (sem <select> pontudo nativo)
+    const seletorDisc = Tutoria.criarSeletorSuave({
+      id: "seletor-disciplina-plano",
+      ariaLabel: "Selecionar disciplina do plano",
+      tituloModal: "Escolher disciplina",
+      aoMudar: (novoId) => carregarDisciplina(novoId)
     });
-    selectDisc.value = disciplinaId;
+    seletorDisc.definirOpcoes(
+      disciplinas.map((d) => ({ value: d.id, label: d.nome })),
+      disciplinaId
+    );
+    seletorDisc.el.classList.add("seletor-escopo-topo");
 
-    intro.append(h1, selectDisc);
+    intro.append(h1, seletorDisc.el);
 
     const doc = document.createElement("div");
     doc.className = "est-documento";
@@ -138,7 +138,7 @@
     editor.append(presetsWrap, linhaInput);
     secMeta.append(rotMeta, elHojeTexto, elBarraHoje, elDivisaoTexto, editor);
 
-    // 2. Gráfico de projeção probabilística FSRS-5
+    // 2. Gráfico de projeção probabilística FSRS-5 (sem lista duplicada abaixo)
     const secGraf = document.createElement("section");
     secGraf.className = "est-secao";
 
@@ -177,7 +177,6 @@
       b.addEventListener("click", () => {
         estado.escopo = a.id;
         renderizarGrafico();
-        renderizarListaUnidades();
       });
       btnsAba.push(b);
       abas.appendChild(b);
@@ -214,18 +213,7 @@
 
     secGraf.append(topoGraf, abas, elResumoEscopo, elCargaTexto, elGrafico, legenda);
 
-    // 3. Lista Geral e por Unidade
-    const secLista = document.createElement("section");
-    secLista.className = "est-secao";
-    const rotLista = document.createElement("p");
-    rotLista.className = "rotulo-secao";
-    rotLista.textContent = "GERAL E POR UNIDADE";
-    const elLista = document.createElement("div");
-    elLista.id = "lista-previsao-unidades";
-    elLista.className = "est-tabela-aberta plano-lista-unidades";
-    secLista.append(rotLista, elLista);
-
-    // 4. Probabilidade de dificuldade por tema / assunto
+    // 3. Probabilidade de dificuldade por tema / assunto
     const secTemas = document.createElement("section");
     secTemas.className = "est-secao";
     const rotTemas = document.createElement("p");
@@ -261,7 +249,7 @@
 
     secTemas.append(rotTemas, elResumoProbs, elListaTemas, legendaProbs);
 
-    doc.append(secMeta, secGraf, secLista, secTemas);
+    doc.append(secMeta, secGraf, secTemas);
     wrap.append(intro, doc);
     container.replaceChildren(wrap);
 
@@ -425,62 +413,6 @@
       elGrafico.replaceChildren(svg);
     }
 
-    function criarLinhaEscopo(idEscopo, titulo, dados) {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = estado.escopo === idEscopo ? "est-linha-aberta ativo" : "est-linha-aberta";
-      btn.dataset.linhaEscopo = idEscopo;
-
-      const topo = document.createElement("div");
-      topo.className = "est-linha-topo";
-      const nomeEl = document.createElement("span");
-      nomeEl.className = "est-linha-id";
-      nomeEl.textContent = titulo;
-      const contagem = document.createElement("span");
-      contagem.className = "est-linha-metricas";
-      contagem.textContent = `${dados.consolidados}/${dados.total} consolidados`;
-      topo.append(nomeEl, contagem);
-
-      const barraWrap = document.createElement("div");
-      barraWrap.className = "plano-linha-barra";
-      const trilha = document.createElement("span");
-      trilha.className = "btn-unidade-trilha";
-      const apr = document.createElement("span");
-      apr.className = "btn-unidade-camada-aprendendo";
-      apr.style.width = `${dados.pctIniciado || 0}%`;
-      const cons = document.createElement("span");
-      cons.className = "btn-unidade-preenchimento";
-      cons.style.width = `${dados.pctConsolidado || 0}%`;
-      trilha.append(apr, cons);
-      barraWrap.appendChild(trilha);
-
-      const prev = document.createElement("p");
-      prev.className = "est-linha-metricas";
-      if (dados.total === 0) prev.textContent = "Sem cards";
-      else if (dados.concluido) prev.textContent = "Concluída";
-      else if (dados.novos > 0) prev.textContent = `Vistos até ${formatarDataCurta(dados.dataVerTodos)} · Domínio ${formatarDataCurta(dados.dataConsolidar)}`;
-      else prev.textContent = `Todos vistos · Domínio ${formatarDataCurta(dados.dataConsolidar)}`;
-
-      btn.append(topo, barraWrap, prev);
-      btn.addEventListener("click", () => {
-        estado.escopo = idEscopo;
-        renderizarGrafico();
-        renderizarListaUnidades();
-      });
-      return btn;
-    }
-
-    function renderizarListaUnidades() {
-      const s = estado.sim;
-      const itens = [
-        criarLinhaEscopo("geral", "Geral (todas as unidades)", s.geral)
-      ];
-      Tutoria.UNIDADES_PADRAO.forEach((u) => {
-        itens.push(criarLinhaEscopo(String(u), `Unidade ${u}`, s.unidades[u]));
-      });
-      elLista.replaceChildren(...itens);
-    }
-
     function renderizarDificuldadeTemas() {
       const s = estado.sim;
       const est = s.estimativaNotas;
@@ -515,7 +447,6 @@
 
         topo.append(nome, meta);
 
-        // Barra empilhada 4 cores (Errei / Difícil / Bom / Fácil)
         const barra = document.createElement("div");
         barra.className = "barra-prob-4";
         barra.setAttribute(
@@ -556,7 +487,6 @@
       });
       renderizarMeta();
       renderizarGrafico();
-      renderizarListaUnidades();
       renderizarDificuldadeTemas();
     }
 
@@ -577,10 +507,6 @@
       estado.revlog = revlog;
       recalcularERenderizar();
     }
-
-    selectDisc.addEventListener("change", () => {
-      carregarDisciplina(selectDisc.value);
-    });
 
     btnFs.addEventListener("click", () => {
       const svg = elGrafico.querySelector("svg");

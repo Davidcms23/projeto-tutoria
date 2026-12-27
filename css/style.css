@@ -1,8 +1,9 @@
-/* ===== 1. Sistema de cores e temas (barra superior sempre preta) ===== */
+/* ===== 1. Sistema de cores e 6 temas (barra superior acompanha o tema) ===== */
 :root {
   --barra-fundo: #0a0a0b;
   --barra-tinta: #ecece9;
-  --barra-borda: rgba(236, 236, 233, 0.14);
+  --barra-tinta-rgb: 236, 236, 233;
+  --barra-borda: rgba(var(--barra-tinta-rgb), 0.14);
 
   --fundo: #0a0a0b;
   --tinta: #ecece9;
@@ -16,17 +17,22 @@
   --borda-ativa: rgba(var(--tinta-rgb), 0.42);
   --superficie-hover: rgba(var(--tinta-rgb), 0.045);
 
-  /* Cores semânticas calibradas (contadores Anki + probabilidades por tema) */
+  /* Cores semânticas calibradas (contadores Anki + probabilidades + Ki de fogo) */
   --cor-novos: #60a5fa;
   --cor-errei: #f87171;
   --cor-revisados: #4ade80;
   --cor-dificil: #fbbf24;
+  --ki-fogo: #fb923c;
+  --ki-chama: #f97316;
 
   --fonte-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --fonte-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 }
 
 :root[data-tema="azul"] {
+  --barra-fundo: #090e18;
+  --barra-tinta: #e8eef8;
+  --barra-tinta-rgb: 232, 238, 248;
   --fundo: #0d131f;
   --tinta: #e8eef8;
   --tinta-rgb: 232, 238, 248;
@@ -35,6 +41,9 @@
 }
 
 :root[data-tema="musgo"] {
+  --barra-fundo: #08100d;
+  --barra-tinta: #e8efe9;
+  --barra-tinta-rgb: 232, 239, 233;
   --fundo: #0d1512;
   --tinta: #e8efe9;
   --tinta-rgb: 232, 239, 233;
@@ -42,16 +51,11 @@
   --tinta-sobre-acento: #0d1512;
 }
 
-:root[data-tema="ambar"] {
-  --fundo: #16110c;
-  --tinta: #f4ece1;
-  --tinta-rgb: 244, 236, 225;
-  --acento: #e5b869;
-  --tinta-sobre-acento: #16110c;
-}
-
 :root[data-tema="claro"] {
   color-scheme: light;
+  --barra-fundo: #e7e5dd;
+  --barra-tinta: #151517;
+  --barra-tinta-rgb: 21, 21, 23;
   --fundo: #f4f3ef;
   --tinta: #151517;
   --tinta-rgb: 21, 21, 23;
@@ -66,6 +70,54 @@
   --cor-errei: #dc2626;
   --cor-revisados: #16a34a;
   --cor-dificil: #d97706;
+  --ki-fogo: #ea580c;
+  --ki-chama: #f97316;
+}
+
+:root[data-tema="celeste"] {
+  color-scheme: light;
+  --barra-fundo: #2563eb;
+  --barra-tinta: #ffffff;
+  --barra-tinta-rgb: 255, 255, 255;
+  --fundo: #eef6ff;
+  --tinta: #0f172a;
+  --tinta-rgb: 15, 23, 42;
+  --acento: #2563eb;
+  --tinta-sobre-acento: #ffffff;
+  --tinta-media: rgba(var(--tinta-rgb), 0.66);
+  --tinta-suave: rgba(var(--tinta-rgb), 0.48);
+  --borda: rgba(var(--tinta-rgb), 0.14);
+  --borda-ativa: rgba(var(--tinta-rgb), 0.34);
+  --superficie-hover: rgba(37, 99, 235, 0.06);
+  --cor-novos: #2563eb;
+  --cor-errei: #dc2626;
+  --cor-revisados: #16a34a;
+  --cor-dificil: #d97706;
+  --ki-fogo: #fde047;
+  --ki-chama: #facc15;
+}
+
+:root[data-tema="rosa"] {
+  color-scheme: light;
+  --barra-fundo: #db2777;
+  --barra-tinta: #ffffff;
+  --barra-tinta-rgb: 255, 255, 255;
+  --fundo: #fff1f6;
+  --tinta: #2a1020;
+  --tinta-rgb: 42, 16, 32;
+  --acento: #db2777;
+  --tinta-sobre-acento: #ffffff;
+  --tinta-media: rgba(var(--tinta-rgb), 0.66);
+  --tinta-suave: rgba(var(--tinta-rgb), 0.48);
+  --borda: rgba(var(--tinta-rgb), 0.14);
+  --borda-ativa: rgba(var(--tinta-rgb), 0.34);
+  --superficie-hover: rgba(219, 39, 119, 0.06);
+  --cor-novos: #2563eb;
+  --cor-errei: #dc2626;
+  --cor-revisados: #16a34a;
+  --cor-dificil: #d97706;
+  --ki-fogo: #fde047;
+  --ki-chama: #facc15;
 }
 
 /* ===== 2. Base ===== */
@@ -1236,13 +1288,17 @@ body.cards-tela-cheia-ativa {
   background-color: #86c5a4;
 }
 
-.amostra-ambar {
-  background-color: #e5b869;
-}
-
 .amostra-claro {
   background-color: #f4f3ef;
   box-shadow: inset 0 0 0 1px rgba(21, 21, 23, 0.24);
+}
+
+.amostra-celeste {
+  background-color: #2563eb;
+}
+
+.amostra-rosa {
+  background-color: #db2777;
 }
 
 .sr-only {
@@ -2072,15 +2128,15 @@ body.cards-tela-cheia-ativa {
 .btn-topo-icone:active,
 .btn-semestre-avatar:hover,
 .btn-semestre-avatar:active {
-  background-color: rgba(236, 236, 233, 0.11);
+  background-color: rgba(var(--barra-tinta-rgb), 0.12);
 }
 
 #badge-semestre-atual {
   width: 32px;
   height: 32px;
   border-radius: 999px;
-  border: 1.5px solid rgba(236, 236, 233, 0.48);
-  background-color: rgba(236, 236, 233, 0.08);
+  border: 1.5px solid rgba(var(--barra-tinta-rgb), 0.48);
+  background-color: rgba(var(--barra-tinta-rgb), 0.1);
   color: var(--barra-tinta);
   font-family: var(--fonte-mono);
   font-size: 0.72rem;
@@ -2880,8 +2936,8 @@ body.cards-tela-cheia-ativa {
   width: 32px;
   height: 32px;
   border-radius: 10px;
-  border: 1px solid rgba(236, 236, 233, 0.22);
-  background-color: rgba(236, 236, 233, 0.08);
+  border: 1px solid rgba(var(--barra-tinta-rgb), 0.24);
+  background-color: rgba(var(--barra-tinta-rgb), 0.1);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -2894,7 +2950,9 @@ body.cards-tela-cheia-ativa {
   display: block;
 }
 
+/* Streak estilo Ki (Dragon Ball): número em fogo + chama transparente atrás */
 .btn-topo-streak {
+  position: relative;
   width: 44px;
   height: 44px;
   min-width: 44px;
@@ -2903,38 +2961,44 @@ body.cards-tela-cheia-ativa {
   border: none;
   border-radius: 999px;
   background: transparent;
-  color: rgba(236, 236, 233, 0.72);
   display: inline-flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.16s ease, color 0.16s ease;
+  transition: background-color 0.16s ease;
 }
 
 .btn-topo-streak:hover,
 .btn-topo-streak:active {
-  background-color: rgba(236, 236, 233, 0.11);
-  color: var(--barra-tinta);
+  background-color: rgba(var(--barra-tinta-rgb), 0.12);
 }
 
-.btn-topo-streak.ativo {
-  color: var(--cor-dificil);
+.icone-ki-chama {
+  position: absolute;
+  width: 31px;
+  height: 31px;
+  color: var(--ki-chama);
+  opacity: 0.28;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-.icone-streak-topo {
-  width: 17px;
-  height: 17px;
-  flex-shrink: 0;
+.btn-streak-ki.ativo .icone-ki-chama {
+  opacity: 0.44;
+  transform: scale(1.08);
 }
 
-.streak-topo-num {
+.streak-ki-num {
+  position: relative;
+  z-index: 1;
+  transform: translateY(2px);
   font-family: var(--fonte-mono);
-  font-size: 0.66rem;
-  font-weight: 700;
+  font-size: 0.95rem;
+  font-weight: 800;
   line-height: 1;
+  color: var(--ki-fogo);
+  text-shadow: 0 0 10px rgba(249, 115, 22, 0.4);
 }
 
 /* Popover de Streak e Metas */
@@ -3044,19 +3108,32 @@ body.cards-tela-cheia-ativa {
 .hud-trilha {
   position: relative;
   width: 100%;
+  padding: 0;
   border-radius: 999px;
   border: 1px solid var(--borda-ativa);
   background-color: rgba(var(--tinta-rgb), 0.08);
   overflow: hidden;
+  display: block;
+}
+
+.hud-trilha-interativa {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.16s ease, transform 0.15s ease;
+}
+
+.hud-trilha-interativa:hover,
+.hud-trilha-interativa:active {
+  border-color: var(--acento);
 }
 
 .hud-trilha-geral {
-  height: 13px;
+  height: 30px;
 }
 
 .hud-trilha-disciplina {
-  height: 10px;
-  flex: 1;
+  height: 22px;
+  margin-top: 0.45rem;
 }
 
 .hud-camada-aprendendo,
@@ -3066,19 +3143,71 @@ body.cards-tela-cheia-ativa {
   left: 0;
   bottom: 0;
   border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
   transition: width 0.24s ease;
 }
 
 .hud-camada-aprendendo {
   background-image: repeating-linear-gradient(
     -45deg,
-    rgba(var(--tinta-rgb), 0.36) 0 4px,
+    rgba(var(--tinta-rgb), 0.34) 0 4px,
     rgba(var(--tinta-rgb), 0.14) 4px 8px
   );
 }
 
 .hud-camada-consolidado {
   background-color: var(--acento);
+}
+
+.hud-num-interno {
+  padding-right: 8px;
+  font-family: var(--fonte-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.hud-num-consolidado {
+  color: var(--tinta-sobre-acento);
+  opacity: 0.68;
+}
+
+.hud-num-aprendendo {
+  color: var(--tinta);
+  opacity: 0.54;
+}
+
+.hud-num-total {
+  position: absolute;
+  right: 11px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  font-family: var(--fonte-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--tinta-suave);
+  pointer-events: none;
+}
+
+.hud-num-total-sobre-acento {
+  color: var(--tinta-sobre-acento);
+  opacity: 0.72;
+}
+
+.hud-trilha-disciplina .hud-num-total {
+  right: 9px;
+  font-size: 0.66rem;
+}
+
+.hud-trilha-disciplina .hud-num-interno {
+  padding-right: 6px;
+  font-size: 0.62rem;
 }
 
 .hud-marcas {
@@ -3259,4 +3388,228 @@ body.cards-tela-cheia-ativa {
   width: 12px;
   height: 12px;
   flex-shrink: 0;
+}
+
+/* ===== 22. Seletor suave customizado, modal HUD, olho do card e Wikipédia ===== */
+.card-disciplina-clicavel {
+  cursor: pointer;
+}
+
+.card-disciplina-link {
+  color: inherit;
+  text-decoration: none;
+  display: block;
+}
+
+.seletor-suave-btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.6rem 0.95rem;
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  background-color: var(--superficie-hover);
+  color: var(--tinta);
+  font-family: var(--fonte-ui);
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.seletor-suave-btn:hover,
+.seletor-suave-btn:active {
+  border-color: var(--borda-ativa);
+}
+
+.seletor-suave-texto {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+
+.seletor-suave-seta {
+  color: var(--tinta-media);
+}
+
+.seletor-suave-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  max-height: 58dvh;
+  overflow-y: auto;
+}
+
+.seletor-suave-opcao {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--tinta);
+  font-family: var(--fonte-ui);
+  font-size: 0.92rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.seletor-suave-opcao:hover,
+.seletor-suave-opcao:active {
+  background-color: var(--superficie-hover);
+  border-color: var(--borda);
+}
+
+.seletor-suave-opcao.ativo {
+  border-color: var(--acento);
+  background-color: var(--superficie-hover);
+  font-weight: 600;
+}
+
+.curva-seletor-linha {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 1.1rem 0 1rem;
+}
+
+.curva-seletor-linha .seletor-suave-btn {
+  flex: 1;
+  min-width: 0;
+}
+
+.btn-ver-card:disabled {
+  opacity: 0.32;
+  cursor: default;
+}
+
+/* Modal de detalhes da barra HUD */
+.hud-detalhe-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.hud-detalhe-linha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.92rem;
+}
+
+.hud-detalhe-rotulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--tinta-media);
+}
+
+.hud-detalhe-valor {
+  font-family: var(--fonte-mono);
+  font-size: 0.86rem;
+  color: var(--tinta);
+}
+
+.hud-detalhe-amostra {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.amostra-hud-cons {
+  background-color: var(--acento);
+}
+
+.amostra-hud-apr {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(var(--tinta-rgb), 0.44) 0 2px,
+    rgba(var(--tinta-rgb), 0.16) 2px 4px
+  );
+}
+
+.amostra-hud-novos {
+  border: 1px solid var(--borda-ativa);
+  background: transparent;
+}
+
+/* Wikipédia integrada */
+.wiki-corpo {
+  padding-block: 0.5rem 2.5rem;
+}
+
+.wiki-palco {
+  width: 100%;
+  padding-inline: 0;
+}
+
+.wiki-cabecalho {
+  margin-bottom: 0.85rem;
+}
+
+.wiki-titulo {
+  margin: 0 0 0.25rem;
+  font-size: 1.32rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.wiki-subtitulo {
+  margin: 0;
+  font-family: var(--fonte-mono);
+  font-size: 0.76rem;
+  color: var(--tinta-media);
+}
+
+.wiki-imagem {
+  display: block;
+  max-width: 100%;
+  max-height: 220px;
+  border-radius: 14px;
+  margin: 0 0 1rem;
+  object-fit: cover;
+  border: 1px solid var(--borda);
+}
+
+.wiki-paragrafo {
+  margin: 0 0 0.85rem;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--tinta);
+}
+
+.wiki-link-externo {
+  margin-top: 0.5rem;
+}
+
+.wiki-relacionados {
+  margin-top: 1.25rem;
+}
+
+.wiki-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.wiki-chip {
+  padding: 0.4rem 0.75rem;
+}
+
+.busca-wiki-esq {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
 }

@@ -151,11 +151,12 @@
       });
       ultimaSessaoInfo = sessaoInfo;
 
+      const metaDisc = Tutoria.obterMetaDisciplina(disciplinaId, disc.nome);
       slotProgresso.replaceChildren(
         Tutoria.criarBarraHud({
-          titulo: "Domínio",
+          nomeDetalhe: metaDisc.nomeCurto,
           ...geral,
-          destaqueGeral: true
+          destaqueGeral: false
         })
       );
 

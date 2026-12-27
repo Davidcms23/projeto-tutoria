@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0a0a0b">
   <title>Tutoria</title>
-  <script>try{var t=localStorage.getItem("tutoria_tema_v1");if(t)document.documentElement.dataset.tema=t;}catch(e){}</script>
+  <script>try{var t=localStorage.getItem("tutoria_tema_v1");var c={grafite:"#0a0a0b",azul:"#090e18",musgo:"#08100d",claro:"#e7e5dd",celeste:"#2563eb",rosa:"#db2777"};if(t&&c[t]){document.documentElement.dataset.tema=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",c[t]);}}catch(e){}</script>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="css/style.css?v=13">
+  <link rel="stylesheet" href="css/style.css?v=14">
 
   <!-- MathJax v3 (Apache 2.0) -->
   <script>
@@ -48,11 +48,11 @@
           </svg>
         </button>
 
-        <button type="button" id="btn-menu-streak" class="btn-topo-streak" aria-label="Sequência e metas diárias" aria-haspopup="true" aria-expanded="false" title="Sequência e metas">
-          <svg class="icone-streak-topo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button type="button" id="btn-menu-streak" class="btn-topo-streak btn-streak-ki" aria-label="Sequência e metas diárias" aria-haspopup="true" aria-expanded="false" title="Sequência e metas">
+          <svg class="icone-ki-chama" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
           </svg>
-          <span id="valor-streak-topo" class="streak-topo-num">0</span>
+          <span id="valor-streak-topo" class="streak-ki-num">0</span>
         </button>
 
         <button type="button" id="btn-menu-semestre" class="btn-semestre-avatar" aria-label="Trocar semestre e tema" aria-haspopup="true" aria-expanded="false" title="Semestre e tema">
@@ -174,11 +174,14 @@
           <button type="button" class="btn-tema" data-tema-opcao="musgo" aria-label="Tema Musgo" title="Musgo" aria-pressed="false">
             <span class="amostra-tema amostra-musgo" aria-hidden="true"></span>
           </button>
-          <button type="button" class="btn-tema" data-tema-opcao="ambar" aria-label="Tema Âmbar" title="Âmbar" aria-pressed="false">
-            <span class="amostra-tema amostra-ambar" aria-hidden="true"></span>
-          </button>
           <button type="button" class="btn-tema" data-tema-opcao="claro" aria-label="Tema Papel claro" title="Papel claro" aria-pressed="false">
             <span class="amostra-tema amostra-claro" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="btn-tema" data-tema-opcao="celeste" aria-label="Tema Azul claro" title="Azul claro" aria-pressed="false">
+            <span class="amostra-tema amostra-celeste" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="btn-tema" data-tema-opcao="rosa" aria-label="Tema Rosa vivo" title="Rosa vivo" aria-pressed="false">
+            <span class="amostra-tema amostra-rosa" aria-hidden="true"></span>
           </button>
         </div>
       </div>
@@ -219,6 +222,12 @@
   <!-- Sheet de Estudo Personalizado -->
   <div id="overlay-personalizado" class="sheet-overlay" hidden></div>
 
+  <!-- Modal/Sheet compartilhado (seletor suave, detalhes HUD, visualizar card) -->
+  <div id="overlay-modal-ui" class="sheet-overlay" hidden></div>
+
+  <!-- Leitor integrado de Card + Wikipédia -->
+  <div id="overlay-wiki" class="tela-cheia-overlay" role="dialog" aria-modal="true" aria-label="Artigo e conceito" hidden></div>
+
   <!-- Overlay Fullscreen de Gráficos (compartilhado entre Plano e Estatísticas) -->
   <div id="overlay-grafico-fs" class="tela-cheia-overlay" role="dialog" aria-modal="true" aria-label="Gráfico em tela cheia" hidden>
     <header class="tela-cheia-topo">
@@ -239,17 +248,18 @@
     </div>
   </div>
 
-  <script src="js/comum.js?v=13"></script>
-  <script src="js/icones.js?v=13"></script>
-  <script src="js/fsrs.js?v=13"></script>
-  <script src="js/banco.js?v=13"></script>
-  <script src="js/sessao.js?v=13"></script>
-  <script src="js/view-inicio.js?v=13"></script>
-  <script src="js/view-disciplinas.js?v=13"></script>
-  <script src="js/view-disciplina.js?v=13"></script>
-  <script src="js/view-quiz.js?v=13"></script>
-  <script src="js/view-plano.js?v=13"></script>
-  <script src="js/view-estatisticas.js?v=13"></script>
-  <script src="js/app.js?v=13"></script>
+  <script src="js/comum.js?v=14"></script>
+  <script src="js/icones.js?v=14"></script>
+  <script src="js/fsrs.js?v=14"></script>
+  <script src="js/banco.js?v=14"></script>
+  <script src="js/wikipedia.js?v=14"></script>
+  <script src="js/sessao.js?v=14"></script>
+  <script src="js/view-inicio.js?v=14"></script>
+  <script src="js/view-disciplinas.js?v=14"></script>
+  <script src="js/view-disciplina.js?v=14"></script>
+  <script src="js/view-quiz.js?v=14"></script>
+  <script src="js/view-plano.js?v=14"></script>
+  <script src="js/view-estatisticas.js?v=14"></script>
+  <script src="js/app.js?v=14"></script>
 </body>
 </html>
