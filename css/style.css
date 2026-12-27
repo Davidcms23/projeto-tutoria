@@ -3326,9 +3326,9 @@ body.cards-tela-cheia-ativa {
 }
 
 .bloco-rapido.concluido {
-  border-color: var(--borda);
+  border: 1.5px solid var(--cor-revisados);
   background-color: transparent;
-  opacity: 0.75;
+  opacity: 0.88;
   cursor: default;
 }
 

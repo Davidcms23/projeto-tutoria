@@ -2,7 +2,6 @@
   const Tutoria = window.Tutoria;
   const Banco = window.TutoriaBanco;
   const Sessao = window.TutoriaSessao;
-  const Icones = window.TutoriaIcones;
 
   async function renderizar(container, ctx) {
     const { semestreId, catalogo, obterCardsSemestre, atualizarStreakTopo } = ctx;
@@ -84,11 +83,7 @@
 
         const emblema = document.createElement("span");
         emblema.className = "bloco-rapido-emblema";
-        if (concluidaHoje) {
-          emblema.appendChild(Icones.criar("check", "icone-ui"));
-        } else {
-          emblema.textContent = meta.sigla;
-        }
+        emblema.textContent = meta.sigla;
 
         const nomeEl = document.createElement("span");
         nomeEl.className = "bloco-rapido-nome";
