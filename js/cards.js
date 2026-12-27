@@ -537,8 +537,8 @@
     desc.className = "subtitulo";
     desc.textContent =
       estado.concluidosSessao > 0
-        ? `Você concluiu ${estado.concluidosSessao} revisão(ões) nesta sessão. Volte amanhã ou avance pelas unidades.`
-        : "Todos os cards já iniciados estão em dia no FSRS. Explore as unidades para adicionar novos cards à sua fila.";
+        ? `${estado.concluidosSessao} revisão(ões) concluída(s) nesta sessão.`
+        : "Todos os cards iniciados estão em dia.";
 
     const acoes = document.createElement("div");
     acoes.className = "hub-acoes";

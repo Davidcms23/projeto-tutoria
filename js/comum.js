@@ -546,6 +546,9 @@
       consolidados: prog.consolidados,
       aprendendo: prog.aprendendo,
       total: prog.total,
+      pctConsolidado: prog.pctConsolidado,
+      pctIniciado: prog.pctIniciado,
+      pctAprendendo: prog.pctAprendendo,
       pctMetaHoje,
       ritmoNovosDia,
       diasVerTodos,
@@ -554,6 +557,96 @@
       dataConsolidar: diasConsolidar > 0 ? agoraMs + diasConsolidar * MS_DIA : null,
       concluido
     };
+  }
+
+  function calcularPlanoDisciplina({ metaDiaria, cardsPorUnidade, mapaFsrs, revlog, agoraMs = Date.now() }) {
+    const MS_DIA = 24 * 60 * 60 * 1000;
+    const todosCards = [];
+    UNIDADES_PADRAO.forEach((u) => {
+      if (Array.isArray(cardsPorUnidade?.[u])) {
+        todosCards.push(...cardsPorUnidade[u]);
+      }
+    });
+
+    const geral = calcularPlanoDiario({
+      metaDiaria,
+      cards: todosCards,
+      mapaFsrs,
+      revlog,
+      agoraMs
+    });
+
+    const ritmo = geral.ritmoNovosDia;
+    const unidades = {};
+    let diaOffset = 0;
+
+    UNIDADES_PADRAO.forEach((u) => {
+      const lista = Array.isArray(cardsPorUnidade?.[u]) ? cardsPorUnidade[u] : [];
+      const prog = calcularProgressoFSRSLista(lista, mapaFsrs, agoraMs);
+      const diasPropriosNovos = prog.novos > 0 ? Math.ceil(prog.novos / ritmo) : 0;
+      const inicioDia = diaOffset;
+      const fimNovosDia = diaOffset + diasPropriosNovos;
+      const concluida = prog.total > 0 && prog.consolidados === prog.total;
+
+      let diasConsolidar = 0;
+      if (prog.total > 0 && !concluida) {
+        diasConsolidar = prog.novos > 0 ? fimNovosDia + 18 : 14;
+      }
+
+      unidades[u] = {
+        unidade: u,
+        ...prog,
+        inicioDia,
+        diasPropriosNovos,
+        diasVerTodos: prog.novos > 0 ? fimNovosDia : 0,
+        dataVerTodos: prog.novos > 0 ? agoraMs + fimNovosDia * MS_DIA : null,
+        diasConsolidar,
+        dataConsolidar: diasConsolidar > 0 ? agoraMs + diasConsolidar * MS_DIA : null,
+        concluida
+      };
+
+      diaOffset = fimNovosDia;
+    });
+
+    return { geral, unidades };
+  }
+
+  function gerarSerieProjecaoPlano({
+    total,
+    consolidados,
+    aprendendo,
+    novos,
+    ritmoNovosDia,
+    inicioDia = 0,
+    diasConsolidar = 0
+  }) {
+    if (!total || total <= 0) return [];
+
+    const ritmo = Math.max(1, ritmoNovosDia || 1);
+    const iniciadosBase = consolidados + aprendendo;
+    const horizonte = Math.max(14, diasConsolidar || 0);
+    const pontos = [];
+
+    for (let dia = 0; dia <= horizonte; dia += 1) {
+      const diasAtivosNovos = Math.max(0, dia - inicioDia);
+      const novosVistos = Math.min(novos, diasAtivosNovos * ritmo);
+      const vistos = Math.min(total, iniciadosBase + novosVistos);
+
+      const consDeAprendendo = aprendendo > 0 ? aprendendo * Math.min(1, dia / 14) : 0;
+      const diasPosJanela = Math.max(0, dia - inicioDia - 18);
+      const consDeNovos = Math.min(novos, diasPosJanela * ritmo);
+      const cons = Math.min(total, consolidados + consDeAprendendo + consDeNovos);
+
+      pontos.push({
+        dia,
+        vistos,
+        consolidados: cons,
+        pctVistos: Math.min(100, (vistos / total) * 100),
+        pctConsolidados: Math.min(100, (cons / total) * 100)
+      });
+    }
+
+    return pontos;
   }
 
   /* ===== Registro do Service Worker (PWA) ===== */
@@ -602,6 +695,8 @@
     calcularProgressoFSRSDisciplina,
     calcularProgressoFSRSSemestre,
     calcularPlanoDiario,
+    calcularPlanoDisciplina,
+    gerarSerieProjecaoPlano,
     criarBarraProgresso,
     criarBarraProgressoDupla,
     embaralhar,

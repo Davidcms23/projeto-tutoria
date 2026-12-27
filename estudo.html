@@ -9,7 +9,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="css/style.css?v=9">
+  <link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body>
   <header class="barra-topo">
@@ -33,17 +33,15 @@
     </a>
 
     <section class="intro intro-disciplina">
-      <div class="disciplina-topo-status">
-        <span class="bloco-meta">CARDS &amp; REVISÃO FSRS</span>
+      <div class="disciplina-cabecalho-limpo">
+        <h1 id="titulo-disciplina">Carregando...</h1>
         <span id="selo-pendentes" class="selo-status">CARREGANDO</span>
       </div>
-      <h1 id="titulo-disciplina">Carregando...</h1>
-      <p class="subtitulo" id="desc-revisao">Sequência por unidade com revisão inteligente no site.</p>
     </section>
 
     <div class="hub-aberto" id="lista-modos">
-      <!-- Progresso aberto (sem caixa ao redor) -->
-      <section class="secao-aberta" aria-label="Domínio de memória da disciplina">
+      <!-- Eixo principal: Cards & FSRS -->
+      <section class="secao-aberta" aria-label="Domínio de memória e cards">
         <div id="hub-progresso-cards"></div>
 
         <div class="hub-acoes">
@@ -56,69 +54,45 @@
         </div>
       </section>
 
-      <!-- Plano e meta diária (aberto com divisória sutil) -->
-      <section class="secao-aberta secao-dividida" id="secao-meta-diaria" aria-label="Plano e meta diária">
-        <div class="linha-secao-topo">
-          <div>
-            <p class="rotulo-secao">PLANO DIÁRIO</p>
-            <p class="meta-resumo-principal" id="meta-hoje-texto">Meta: 20 cards/dia</p>
+      <!-- Eixo secundário de prática: Quiz -->
+      <section class="secao-aberta secao-dividida secao-quiz-hub" aria-label="Prática com questões">
+        <a href="quiz.html" id="link-quiz" class="acao-quiz">
+          <div class="acao-quiz-info">
+            <h2>Quiz</h2>
+            <span class="acao-quiz-meta" id="resumo-quiz"></span>
           </div>
-          <button type="button" id="btn-toggle-meta" class="btn-link-sutil" aria-expanded="false">
-            Ajustar meta
-          </button>
-        </div>
-
-        <div id="barra-meta-hoje" class="meta-barra-wrap"></div>
-        <p class="meta-detalhe" id="meta-divisao-texto"></p>
-        <p class="meta-previsao" id="meta-previsao-texto"></p>
-
-        <div id="editor-meta" class="editor-meta" hidden>
-          <div class="meta-presets" role="group" aria-label="Sugestões de meta diária">
-            <button type="button" class="btn-preset-meta" data-meta="10">10/dia</button>
-            <button type="button" class="btn-preset-meta" data-meta="20">20/dia</button>
-            <button type="button" class="btn-preset-meta" data-meta="30">30/dia</button>
-          </div>
-          <div class="meta-input-linha">
-            <label class="sr-only" for="input-meta-diaria">Cards por dia</label>
-            <input id="input-meta-diaria" class="campo-baralho" type="number" min="5" max="200" step="1" value="20">
-            <button type="button" id="btn-salvar-meta" class="btn-acao-primaria btn-salvar-meta">Salvar</button>
-          </div>
-        </div>
+          <svg class="icone-seta" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 10H16M11 5L16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
       </section>
 
-      <!-- Apoio (links leves e espaçados) -->
-      <section class="secao-aberta secao-dividida" aria-label="Ferramentas de apoio">
-        <p class="rotulo-secao">APOIO</p>
-        <nav class="lista-apoio">
-          <a href="quiz.html" id="link-quiz" class="item-apoio">
-            <div class="item-apoio-texto">
-              <h3>Quiz</h3>
-              <p class="card-detalhe" id="resumo-quiz">Problemas por unidade</p>
-            </div>
-            <svg class="icone-seta" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <path d="M4 10H16M11 5L16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
+      <!-- Utilitários discretos em tom suave: Plano diário e Estatísticas -->
+      <nav class="links-utilitarios" aria-label="Planejamento e acompanhamento">
+        <a href="plano.html" id="link-plano" class="link-utilitario">
+          <svg class="icone-utilitario" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="3.5" y="4.5" width="13" height="12" rx="2" stroke="currentColor" stroke-width="1.4"/>
+            <path d="M6.5 2.5V5.5M13.5 2.5V5.5M3.5 8.5H16.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          <span class="link-utilitario-rotulo">Plano diário</span>
+          <span class="link-utilitario-valor" id="resumo-plano-hoje"></span>
+        </a>
 
-          <a href="estatisticas.html" id="link-estatisticas" class="item-apoio">
-            <div class="item-apoio-texto">
-              <h3>Estatísticas &amp; FSRS</h3>
-              <p class="card-detalhe">Previsões, gráficos, backup e reset</p>
-            </div>
-            <svg class="icone-seta" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <path d="M4 10H16M11 5L16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
-        </nav>
-      </section>
+        <a href="estatisticas.html" id="link-estatisticas" class="link-utilitario">
+          <svg class="icone-utilitario" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3.5 15.5V9.5M8 15.5V6.5M12.5 15.5V11M17 15.5V4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span class="link-utilitario-rotulo">Estatísticas FSRS</span>
+        </a>
+      </nav>
     </div>
 
     <section id="area-aviso" aria-live="polite"></section>
   </main>
 
-  <script src="js/comum.js?v=9"></script>
-  <script src="js/fsrs.js?v=9"></script>
-  <script src="js/banco.js?v=9"></script>
-  <script src="js/estudo.js?v=9"></script>
+  <script src="js/comum.js?v=10"></script>
+  <script src="js/fsrs.js?v=10"></script>
+  <script src="js/banco.js?v=10"></script>
+  <script src="js/estudo.js?v=10"></script>
 </body>
 </html>

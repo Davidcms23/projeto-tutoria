@@ -9,7 +9,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="css/style.css?v=9">
+  <link rel="stylesheet" href="css/style.css?v=10">
 
   <!-- MathJax v3 (Apache 2.0) -->
   <script>
@@ -67,24 +67,7 @@
         <p class="est-nota-rodape" id="est-persistencia"></p>
       </section>
 
-      <!-- 2. Plano e meta diária (quando focado em disciplina) -->
-      <section class="est-secao" id="est-secao-meta" aria-label="Plano e meta diária">
-        <div class="linha-secao-topo">
-          <div>
-            <p class="rotulo-secao">META E PREVISÃO DE CONCLUSÃO</p>
-            <p class="meta-resumo-principal" id="est-meta-hoje"></p>
-          </div>
-          <div class="meta-presets-inline" role="group" aria-label="Ajustar meta diária">
-            <button type="button" class="btn-preset-meta" data-est-meta="10">10/d</button>
-            <button type="button" class="btn-preset-meta" data-est-meta="20">20/d</button>
-            <button type="button" class="btn-preset-meta" data-est-meta="30">30/d</button>
-          </div>
-        </div>
-        <p class="meta-detalhe" id="est-meta-divisao"></p>
-        <p class="meta-previsao" id="est-meta-previsao"></p>
-      </section>
-
-      <!-- 3. Previsão 14 dias -->
+      <!-- 2. Previsão 14 dias -->
       <section class="est-secao" aria-label="Previsão de revisões para os próximos 14 dias">
         <div class="est-secao-topo">
           <p class="rotulo-secao">PREVISÃO DE REVISÕES (14 DIAS)</p>
@@ -132,11 +115,11 @@
         <div id="grafico-fixacao" class="est-grafico-wrap"></div>
       </section>
 
-      <!-- 6. Backup JSON -->
+      <!-- 5. Backup JSON -->
       <section class="est-secao" aria-label="Backup local dos dados">
         <p class="rotulo-secao">BACKUP LOCAL (.JSON)</p>
         <p class="est-descricao">
-          Exporte um arquivo .json com seu histórico FSRS, metas e progresso de quizzes para restaurar em outro aparelho ou após limpar o navegador.
+          Exporte ou restaure seu histórico FSRS, metas e quizzes em .json.
         </p>
         <p class="est-nota-rodape" id="est-ultimo-backup"></p>
         <div class="acoes-backup">
@@ -151,11 +134,11 @@
         <p id="status-backup" class="status-anki" aria-live="polite"></p>
       </section>
 
-      <!-- 7. Reset FSRS -->
+      <!-- 6. Reset FSRS -->
       <section class="est-secao" aria-label="Resetar cálculos do FSRS">
         <p class="rotulo-secao">RESETAR CÁLCULOS FSRS</p>
         <p class="est-descricao" id="desc-reset-fsrs">
-          Zera os parâmetros FSRS (estabilidade, dificuldade e histórico de revisões) do escopo atual. O progresso de quizzes e baralhos Anki não são alterados.
+          Zera estabilidade, dificuldade e histórico FSRS do escopo atual. Quizzes, metas e Anki são mantidos.
         </p>
         <div id="acoes-reset-inicial">
           <button type="button" id="btn-pedir-reset-fsrs" class="btn-acao-secundaria">
@@ -197,9 +180,9 @@
     </div>
   </main>
 
-  <script src="js/comum.js?v=9"></script>
-  <script src="js/fsrs.js?v=9"></script>
-  <script src="js/banco.js?v=9"></script>
-  <script src="js/estatisticas.js?v=9"></script>
+  <script src="js/comum.js?v=10"></script>
+  <script src="js/fsrs.js?v=10"></script>
+  <script src="js/banco.js?v=10"></script>
+  <script src="js/estatisticas.js?v=10"></script>
 </body>
 </html>

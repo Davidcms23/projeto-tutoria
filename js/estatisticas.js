@@ -25,13 +25,6 @@
   const elKpis = document.getElementById("est-kpis");
   const elPersistencia = document.getElementById("est-persistencia");
 
-  // Meta
-  const elSecaoMeta = document.getElementById("est-secao-meta");
-  const elMetaHoje = document.getElementById("est-meta-hoje");
-  const elMetaDivisao = document.getElementById("est-meta-divisao");
-  const elMetaPrevisao = document.getElementById("est-meta-previsao");
-  const btnsMetaPreset = document.querySelectorAll("[data-est-meta]");
-
   // Gráficos
   const elPrevisaoResumo = document.getElementById("est-previsao-resumo");
   const elGraficoPrevisao = document.getElementById("grafico-previsao");
@@ -162,7 +155,6 @@
     }
 
     renderizarResumo(persistInfo);
-    renderizarPlanoMeta();
     renderizarPrevisao14Dias();
     renderizarModeloECurva();
     renderizarFixacao28Dias();
@@ -193,52 +185,12 @@
     );
 
     if (!persistInfo.suportado) {
-      elPersistencia.textContent = "Armazenamento: IndexedDB local.";
+      elPersistencia.textContent = "Dados locais (IndexedDB).";
     } else if (persistInfo.persistente) {
-      elPersistencia.textContent = "Armazenamento: IndexedDB com persistência protegida ativa.";
+      elPersistencia.textContent = "IndexedDB com persistência protegida ativa.";
     } else {
-      elPersistencia.textContent =
-        "Armazenamento: IndexedDB padrão. Instale como app e faça backups .json periodicamente.";
+      elPersistencia.textContent = "Dados locais (IndexedDB) · recomenda-se backup .json periódico.";
     }
-  }
-
-  function renderizarPlanoMeta() {
-    if (!elSecaoMeta) return;
-    if (estado.escopoGeral || !estado.disciplinaId) {
-      elSecaoMeta.hidden = true;
-      return;
-    }
-
-    elSecaoMeta.hidden = false;
-    const metaDiaria = Tutoria.obterMetaDiaria(estado.disciplinaId);
-    const plano = Tutoria.calcularPlanoDiario({
-      metaDiaria,
-      cards: estado.cardsEscopo,
-      mapaFsrs: estado.mapaFsrs,
-      revlog: estado.revlog
-    });
-
-    elMetaHoje.textContent = `Hoje: ${plano.feitosHoje}/${plano.metaDiaria} cards`;
-    elMetaDivisao.textContent =
-      plano.feitosHoje >= plano.metaDiaria
-        ? "Meta de hoje concluída."
-        : `Divisão sugerida restante hoje: ${plano.pendentesHoje} pendente(s) + ${plano.novosHoje} novo(s).`;
-
-    if (plano.total === 0) {
-      elMetaPrevisao.textContent = "Sem cards cadastrados nesta disciplina.";
-    } else if (plano.concluido) {
-      elMetaPrevisao.textContent = "Meta concluída: todos os cards consolidados.";
-    } else if (plano.novosTotal > 0) {
-      elMetaPrevisao.textContent =
-        `Previsão (~${plano.ritmoNovosDia} novos/dia): ver todos até ${formatarDataCurta(plano.dataVerTodos)} (~${plano.diasVerTodos}d) · domínio estimado em ${formatarDataCurta(plano.dataConsolidar)}.`;
-    } else {
-      elMetaPrevisao.textContent =
-        `Todos os ${plano.total} cards iniciados · domínio estimado até ${formatarDataCurta(plano.dataConsolidar)}.`;
-    }
-
-    btnsMetaPreset.forEach((b) => {
-      b.classList.toggle("ativo", Number(b.dataset.estMeta) === metaDiaria);
-    });
   }
 
   function renderizarPrevisao14Dias() {
@@ -260,8 +212,8 @@
     const total14 = contagens.reduce((a, b) => a + b, 0);
     elPrevisaoResumo.textContent =
       total14 > 0
-        ? `${contagens[0]} pendente(s) hoje · ${total14} revisão(ões) previstas nos próximos 14 dias.`
-        : "Nenhuma revisão agendada para os próximos 14 dias. Avalie cards para gerar previsões.";
+        ? `${contagens[0]} pendente(s) hoje · ${total14} nos próximos 14 dias.`
+        : "Sem revisões previstas nos próximos 14 dias.";
 
     const largura = 560;
     const altura = 190;
@@ -472,7 +424,7 @@
     if (estudados.length === 0) {
       const p = document.createElement("p");
       p.className = "est-nota-rodape";
-      p.textContent = "Avalie ao menos um card para ver os parâmetros individuais (S, D, R e próxima revisão).";
+      p.textContent = "Nenhum card avaliado ainda.";
       elTabelaCards.replaceChildren(p);
       return;
     }
@@ -541,8 +493,8 @@
 
     elFixacaoResumo.textContent =
       total > 0
-        ? `${total} revisão(ões) nos últimos 28 dias · ${acertos} acertos (${pct}% de fixação).`
-        : "Nenhuma revisão registrada nos últimos 28 dias.";
+        ? `${total} revisão(ões) nos últimos 28 dias · ${acertos} acertos (${pct}%).`
+        : "Sem revisões nos últimos 28 dias.";
 
     const largura = 560;
     const altura = 170;
@@ -624,7 +576,7 @@
 
   function renderizarInfoBackup(ultimoBackup) {
     if (!ultimoBackup) {
-      elUltimoBackup.textContent = "Último backup: nenhum backup realizado ainda.";
+      elUltimoBackup.textContent = "Nenhum backup realizado.";
       return;
     }
     const d = new Date(ultimoBackup);
@@ -690,14 +642,6 @@
         await recarregarTudo();
       });
     }
-
-    btnsMetaPreset.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        if (!estado.disciplinaId) return;
-        Tutoria.salvarMetaDiaria(estado.disciplinaId, Number(btn.dataset.estMeta));
-        renderizarPlanoMeta();
-      });
-    });
 
     if (elSeletorCurva) {
       elSeletorCurva.addEventListener("change", () => {
