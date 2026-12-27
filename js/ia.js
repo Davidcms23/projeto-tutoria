@@ -273,13 +273,7 @@
       listaAcoes.appendChild(b);
     });
 
-    const notaIa = document.createElement("p");
-    notaIa.className = "est-nota-rodape modal-ia-nota";
-    notaIa.textContent = prov.suportaQuery
-      ? `Abre ${prov.nome} com o prompt pronto (altere a IA no menu S1/S2).`
-      : `Copia o prompt e abre o ${prov.nome} para colar (altere a IA no menu S1/S2).`;
-
-    painel.append(topo, blocoNota, listaAcoes, notaIa);
+    painel.append(topo, blocoNota, listaAcoes);
 
     ov.replaceChildren(backdrop, painel);
     ov.hidden = false;
