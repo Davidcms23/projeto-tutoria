@@ -26,7 +26,8 @@
     acertosPrimeira: 0,
     revelado: false,
     salvando: false,
-    aoEncerrar: null
+    aoEncerrar: null,
+    explorar: null
   };
 
   let tecladoConfigurado = false;
@@ -78,7 +79,24 @@
         return;
       }
 
-      if (estado.tipo === "preview" || estado.tipo === "explorar" || estado.fila.length === 0) return;
+      if (estado.tipo === "explorar") {
+        if (evento.key === "ArrowRight") {
+          evento.preventDefault();
+          navegarExplorador(1);
+        } else if (evento.key === "ArrowLeft") {
+          evento.preventDefault();
+          navegarExplorador(-1);
+        } else if (evento.key === " " && tag !== "BUTTON") {
+          evento.preventDefault();
+          if (estado.explorar) {
+            estado.explorar.revelado = !estado.explorar.revelado;
+            renderizarExplorador();
+          }
+        }
+        return;
+      }
+
+      if (estado.tipo === "preview" || estado.fila.length === 0) return;
 
       if (evento.key === " " && tag !== "BUTTON" && !estado.revelado) {
         evento.preventDefault();
@@ -707,34 +725,47 @@
     atualizarPreview();
   }
 
-  function abrirExploradorCards({ disciplinaId, nomeDisciplina = "", cardsPorUnidade }) {
-    configurarTeclado();
+  function navegarExplorador(delta) {
+    if (!estado.ativa || estado.tipo !== "explorar" || !estado.explorar) return;
+    const lista = estado.cardsPorUnidade?.[estado.explorar.unidadeAtual] || [];
+    if (lista.length === 0) return;
+    const novoIdx = Math.max(0, Math.min(lista.length - 1, estado.explorar.indiceAtual + delta));
+    if (novoIdx === estado.explorar.indiceAtual) return;
+    estado.explorar.indiceAtual = novoIdx;
+    estado.explorar.revelado = false;
+    renderizarExplorador();
+  }
+
+  function renderizarExplorador() {
     const ov = obterOverlaySessao();
-    if (!ov) return;
+    if (!ov || !estado.explorar) return;
 
-    const metaDisc = Tutoria.obterMetaDisciplina(disciplinaId, nomeDisciplina);
-    const unidadesComCards = Tutoria.UNIDADES_PADRAO.filter((u) => (cardsPorUnidade?.[u] || []).length > 0);
-    let unidadeAtual = unidadesComCards[0] || 1;
-
-    estado.ativa = true;
-    estado.tipo = "explorar";
-    estado.gravarFsrs = false;
-    estado.disciplinaId = disciplinaId || "";
-    estado.nomeDisciplina = nomeDisciplina;
-    estado.cardsPorUnidade = cardsPorUnidade;
-    estado.fila = [];
-    estado.aoEncerrar = null;
+    const { unidadeAtual, indiceAtual, revelado, metaDisc } = estado.explorar;
+    const lista = estado.cardsPorUnidade?.[unidadeAtual] || [];
+    const total = lista.length;
+    const idxSeguro = total > 0 ? Math.max(0, Math.min(total - 1, indiceAtual)) : 0;
+    estado.explorar.indiceAtual = idxSeguro;
+    const cardAtual = total > 0 ? lista[idxSeguro] : null;
+    const numCard = total > 0 ? idxSeguro + 1 : null;
 
     const topo = document.createElement("header");
     topo.className = "tela-cheia-topo";
 
-    const tag = document.createElement("span");
-    tag.className = "bloco-meta";
-    tag.textContent = metaDisc.nomeCurto;
+    const contador = document.createElement("span");
+    contador.id = "explorar-contador";
+    contador.className = "bloco-meta";
+    contador.textContent = total > 0 ? `${numCard} / ${total}` : metaDisc.nomeCurto;
 
     const centro = document.createElement("span");
     centro.className = "tela-cheia-unidade";
-    centro.textContent = "EXPLORAR CARDS";
+    centro.textContent = `UNIDADE ${unidadeAtual}`;
+    if (numCard !== null) {
+      const numEl = document.createElement("span");
+      numEl.className = "tela-cheia-card-num";
+      numEl.dataset.cardNumero = String(numCard);
+      numEl.textContent = ` · #${numCard}`;
+      centro.appendChild(numEl);
+    }
 
     const btnFechar = document.createElement("button");
     btnFechar.type = "button";
@@ -744,22 +775,18 @@
     btnFechar.appendChild(Icones.criar("x", "icone-tela-cheia"));
     btnFechar.addEventListener("click", fecharSessao);
 
-    topo.append(tag, centro, btnFechar);
+    topo.append(contador, centro, btnFechar);
 
-    const corpo = document.createElement("div");
-    corpo.className = "tela-cheia-corpo explorar-corpo";
-
-    const palco = document.createElement("div");
-    palco.className = "largura-padrao explorar-palco";
-
+    // Barra compacta de unidades logo abaixo do topo
+    const barraUnid = document.createElement("div");
+    barraUnid.className = "explorar-barra-unidades";
     const abas = document.createElement("div");
-    abas.className = "explorar-abas";
+    abas.className = "largura-padrao explorar-abas";
     abas.setAttribute("role", "tablist");
     abas.setAttribute("aria-label", "Unidades");
 
-    const btnsUnid = [];
     Tutoria.UNIDADES_PADRAO.forEach((u) => {
-      const qtd = (cardsPorUnidade?.[u] || []).length;
+      const qtd = (estado.cardsPorUnidade?.[u] || []).length;
       const b = document.createElement("button");
       b.type = "button";
       b.className = u === unidadeAtual ? "btn-aba-plano ativo" : "btn-aba-plano";
@@ -768,160 +795,155 @@
       b.setAttribute("aria-selected", String(u === unidadeAtual));
       b.textContent = `Unid. ${u} (${qtd})`;
       b.addEventListener("click", () => {
-        unidadeAtual = u;
-        renderizarLista();
+        if (estado.explorar.unidadeAtual === u) return;
+        estado.explorar.unidadeAtual = u;
+        estado.explorar.indiceAtual = 0;
+        estado.explorar.revelado = false;
+        renderizarExplorador();
       });
-      btnsUnid.push({ u, el: b });
       abas.appendChild(b);
     });
+    barraUnid.appendChild(abas);
 
-    const listaEl = document.createElement("div");
-    listaEl.id = "lista-explorar-cards";
-    listaEl.className = "explorar-lista";
+    const corpo = document.createElement("div");
+    corpo.className = "tela-cheia-corpo";
 
-    function renderizarLista() {
-      btnsUnid.forEach(({ u, el }) => {
-        const ativo = u === unidadeAtual;
-        el.classList.toggle("ativo", ativo);
-        el.setAttribute("aria-selected", String(ativo));
-      });
+    const conteudo = document.createElement("div");
+    conteudo.className = "tela-cheia-conteudo";
 
-      const lista = cardsPorUnidade?.[unidadeAtual] || [];
-      corpo.scrollTop = 0;
-
-      if (lista.length === 0) {
-        const aviso = document.createElement("p");
-        aviso.className = "est-nota-rodape";
-        aviso.textContent = `Nenhum card cadastrado na Unidade ${unidadeAtual}.`;
-        listaEl.replaceChildren(aviso);
-        return;
-      }
-
-      const frag = document.createDocumentFragment();
-      lista.forEach((card, idx) => {
-        const num = idx + 1;
-        const artigo = document.createElement("article");
-        artigo.className = "explorar-item";
-        artigo.dataset.explorarCard = card.id;
-
-        const btnAbrir = document.createElement("button");
-        btnAbrir.type = "button";
-        btnAbrir.className = "explorar-item-btn";
-        btnAbrir.setAttribute("aria-expanded", "false");
-
-        const linhaTopo = document.createElement("div");
-        linhaTopo.className = "explorar-item-topo";
-
-        const numSpan = document.createElement("span");
-        numSpan.className = "explorar-item-num";
-        numSpan.textContent = `Card ${num}`;
-
-        const seta = Icones.criar("chevron-down", "icone-ui-sm explorar-item-seta");
-        linhaTopo.append(numSpan, seta);
-
-        const frente = document.createElement("p");
-        frente.className = "explorar-item-frente";
-        frente.textContent = card.frente;
-
-        btnAbrir.append(linhaTopo, frente);
-
-        const detalhes = document.createElement("div");
-        detalhes.className = "explorar-item-detalhes";
-        detalhes.hidden = true;
-        let populado = false;
-
-        btnAbrir.addEventListener("click", () => {
-          const vaiAbrir = detalhes.hidden;
-          detalhes.hidden = !vaiAbrir;
-          artigo.classList.toggle("aberto", vaiAbrir);
-          btnAbrir.setAttribute("aria-expanded", String(vaiAbrir));
-
-          if (vaiAbrir && !populado) {
-            populado = true;
-            if (card.graficoFrente && window.TutoriaGraficos) {
-              const figF = window.TutoriaGraficos.renderizarGrafico(card.graficoFrente);
-              if (figF) detalhes.appendChild(figF);
-            }
-
-            const verso = document.createElement("div");
-            verso.className = "bloco-explicacao explorar-item-verso";
-
-            const rot = document.createElement("p");
-            rot.className = "explicacao-titulo";
-            rot.textContent = "RESPOSTA";
-
-            const txt = document.createElement("p");
-            txt.className = "explicacao-texto";
-            txt.textContent = card.verso;
-            verso.append(rot, txt);
-
-            if (card.graficoVerso && window.TutoriaGraficos) {
-              const figV = window.TutoriaGraficos.renderizarGrafico(card.graficoVerso);
-              if (figV) verso.appendChild(figV);
-            }
-
-            const acoes = document.createElement("div");
-            acoes.className = "explorar-item-acoes";
-
-            if (window.TutoriaIA) {
-              acoes.appendChild(
-                window.TutoriaIA.criarBotaoDuvida({
-                  tipo: "card",
-                  cardId: card.id,
-                  disciplina: nomeDisciplina,
-                  unidade: unidadeAtual,
-                  frente: card.frente,
-                  verso: card.verso,
-                  graficoFrente: card.graficoFrente,
-                  graficoVerso: card.graficoVerso
-                }, "Dúvida na IA")
-              );
-            }
-
-            if (window.TutoriaWiki) {
-              const btnWiki = document.createElement("button");
-              btnWiki.type = "button";
-              btnWiki.className = "btn-acao-secundaria btn-com-icone btn-ia-discreto";
-              btnWiki.append(Icones.criar("book-open", "icone-ui-sm"));
-              const spW = document.createElement("span");
-              spW.textContent = "Wikipédia";
-              btnWiki.appendChild(spW);
-              btnWiki.addEventListener("click", () => {
-                window.TutoriaWiki.abrirPaginaCard({
-                  card,
-                  disciplinaId,
-                  nomeDisciplina: metaDisc.nomeCurto,
-                  unidade: unidadeAtual,
-                  numeroCard: num
-                });
-              });
-              acoes.appendChild(btnWiki);
-            }
-
-            if (window.TutoriaIA) {
-              acoes.appendChild(window.TutoriaIA.criarBotaoIconeNota(card));
-            }
-
-            detalhes.append(verso, acoes);
-            Tutoria.renderizarMath(detalhes);
-          }
-        });
-
-        artigo.append(btnAbrir, detalhes);
-        frag.appendChild(artigo);
-      });
-
-      listaEl.replaceChildren(frag);
-      Tutoria.renderizarMath(listaEl);
+    if (!cardAtual) {
+      const aviso = document.createElement("p");
+      aviso.className = "est-nota-rodape";
+      aviso.textContent = `Nenhum card cadastrado na Unidade ${unidadeAtual}.`;
+      conteudo.appendChild(aviso);
+      corpo.appendChild(conteudo);
+      ov.replaceChildren(topo, barraUnid, corpo);
+      return;
     }
 
-    palco.append(abas, listaEl);
-    corpo.appendChild(palco);
+    const frente = document.createElement("p");
+    frente.className = "texto-principal tela-cheia-frente";
+    frente.textContent = cardAtual.frente;
+    conteudo.appendChild(frente);
 
-    ov.replaceChildren(topo, corpo);
+    if (cardAtual.graficoFrente && window.TutoriaGraficos) {
+      const figFrente = window.TutoriaGraficos.renderizarGrafico(cardAtual.graficoFrente);
+      if (figFrente) conteudo.appendChild(figFrente);
+    }
+
+    if (revelado) {
+      const verso = document.createElement("div");
+      verso.className = "bloco-explicacao";
+
+      const rotulo = document.createElement("p");
+      rotulo.className = "explicacao-titulo";
+      rotulo.textContent = "RESPOSTA";
+
+      const textoVerso = document.createElement("p");
+      textoVerso.className = "explicacao-texto";
+      textoVerso.textContent = cardAtual.verso;
+
+      verso.append(rotulo, textoVerso);
+      if (cardAtual.graficoVerso && window.TutoriaGraficos) {
+        const figVerso = window.TutoriaGraficos.renderizarGrafico(cardAtual.graficoVerso);
+        if (figVerso) verso.appendChild(figVerso);
+      }
+
+      if (window.TutoriaIA) {
+        const barraExtras = document.createElement("div");
+        barraExtras.className = "sessao-acoes-extras";
+        barraExtras.append(
+          window.TutoriaIA.criarBotaoIconeNota(cardAtual),
+          window.TutoriaIA.criarBotaoIconeIA({
+            tipo: "card",
+            cardId: cardAtual.id,
+            disciplina: estado.nomeDisciplina,
+            unidade: unidadeAtual,
+            frente: cardAtual.frente,
+            verso: cardAtual.verso,
+            graficoFrente: cardAtual.graficoFrente,
+            graficoVerso: cardAtual.graficoVerso
+          })
+        );
+        verso.appendChild(barraExtras);
+      }
+      conteudo.appendChild(verso);
+    }
+
+    corpo.appendChild(conteudo);
+
+    // Rodapé fixo de navegação livre (Anterior · Mostrar/Ocultar resposta · Próximo — SEM botões de dificuldade!)
+    const rodape = document.createElement("footer");
+    rodape.className = "tela-cheia-rodape";
+
+    const controles = document.createElement("div");
+    controles.className = "explorar-controles";
+
+    const btnAnt = document.createElement("button");
+    btnAnt.type = "button";
+    btnAnt.id = "btn-explorar-ant";
+    btnAnt.className = "btn-acao-secundaria btn-explorar-nav";
+    btnAnt.disabled = idxSeguro <= 0;
+    btnAnt.setAttribute("aria-label", "Card anterior");
+    btnAnt.title = "Anterior";
+    btnAnt.appendChild(Icones.criar("arrow-left", "icone-ui"));
+    btnAnt.addEventListener("click", () => navegarExplorador(-1));
+
+    const btnRevelar = document.createElement("button");
+    btnRevelar.type = "button";
+    btnRevelar.id = "btn-explorar-revelar";
+    btnRevelar.className = revelado
+      ? "btn-acao-secundaria btn-tela-cheia-acao"
+      : "btn-acao-primaria btn-tela-cheia-acao";
+    btnRevelar.textContent = revelado ? "Ocultar resposta" : "Mostrar resposta";
+    btnRevelar.addEventListener("click", () => {
+      estado.explorar.revelado = !estado.explorar.revelado;
+      renderizarExplorador();
+    });
+
+    const btnProx = document.createElement("button");
+    btnProx.type = "button";
+    btnProx.id = "btn-explorar-prox";
+    btnProx.className = "btn-acao-secundaria btn-explorar-nav";
+    btnProx.disabled = idxSeguro >= total - 1;
+    btnProx.setAttribute("aria-label", "Próximo card");
+    btnProx.title = "Próximo";
+    btnProx.appendChild(Icones.criar("arrow-right", "icone-ui"));
+    btnProx.addEventListener("click", () => navegarExplorador(1));
+
+    controles.append(btnAnt, btnRevelar, btnProx);
+    rodape.appendChild(controles);
+
+    ov.replaceChildren(topo, barraUnid, corpo, rodape);
+    Tutoria.renderizarMath(ov);
+  }
+
+  function abrirExploradorCards({ disciplinaId, nomeDisciplina = "", cardsPorUnidade }) {
+    configurarTeclado();
+    const ov = obterOverlaySessao();
+    if (!ov) return;
+
+    const metaDisc = Tutoria.obterMetaDisciplina(disciplinaId, nomeDisciplina);
+    const unidadesComCards = Tutoria.UNIDADES_PADRAO.filter((u) => (cardsPorUnidade?.[u] || []).length > 0);
+
+    estado.ativa = true;
+    estado.tipo = "explorar";
+    estado.gravarFsrs = false;
+    estado.disciplinaId = disciplinaId || "";
+    estado.nomeDisciplina = nomeDisciplina;
+    estado.cardsPorUnidade = cardsPorUnidade;
+    estado.fila = [];
+    estado.aoEncerrar = null;
+    estado.explorar = {
+      unidadeAtual: unidadesComCards[0] || 1,
+      indiceAtual: 0,
+      revelado: false,
+      metaDisc
+    };
+
     ov.hidden = false;
     bloquearScrollFundo(true);
-    renderizarLista();
+    renderizarExplorador();
   }
 
   window.TutoriaSessao = {

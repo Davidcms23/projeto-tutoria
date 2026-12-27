@@ -3839,22 +3839,42 @@ body.cards-tela-cheia-ativa {
   font-weight: 400;
 }
 
-.explorar-corpo {
-  align-items: stretch;
-  justify-content: flex-start;
-  padding-block: 0.85rem 2.25rem;
-}
-
-.explorar-palco {
-  width: 100%;
-  padding-inline: 0;
+.explorar-barra-unidades {
+  flex-shrink: 0;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--borda);
 }
 
 .explorar-abas {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.45rem;
-  margin-bottom: 1rem;
+}
+
+.explorar-controles {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 52px;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.btn-explorar-nav {
+  width: 52px;
+  height: 50px;
+  min-width: 52px;
+  min-height: 50px;
+  margin-top: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.explorar-controles .btn-tela-cheia-acao {
+  margin-top: 0;
 }
 
 .explorar-lista {
