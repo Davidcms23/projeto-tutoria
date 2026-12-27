@@ -252,29 +252,13 @@
 
     blocoNota.append(check, txtWrap);
 
-    // Ações (quando houver anotação, oferece envio direto só com a anotação)
-    const listaAcoes = document.createElement("div");
-    listaAcoes.className = "modal-ia-acoes";
-
-    let btnSoNota = null;
-    if (temNota) {
-      btnSoNota = document.createElement("button");
-      btnSoNota.type = "button";
-      btnSoNota.id = "btn-ia-enviar-nota";
-      btnSoNota.className = "btn-acao-primaria";
-      btnSoNota.dataset.iaAcao = "apenas-nota";
-      btnSoNota.textContent = "Enviar com minha anotação";
-      btnSoNota.addEventListener("click", async () => {
-        Tutoria.fecharModalSimples("overlay-modal-ui");
-        await enviarParaIA({ iaId: iaEscolhida, contexto, acao: "apenas-nota", incluirNota: true });
-      });
-      listaAcoes.appendChild(btnSoNota);
-    }
-
     check.addEventListener("change", () => {
       anexarNota = check.checked;
-      if (btnSoNota) btnSoNota.disabled = !anexarNota;
     });
+
+    // Apenas as 3 ações rápidas (respeitando o checkbox de anexar anotação)
+    const listaAcoes = document.createElement("div");
+    listaAcoes.className = "modal-ia-acoes";
 
     ACOES_RAPIDAS.forEach((ac) => {
       const b = document.createElement("button");
@@ -289,36 +273,13 @@
       listaAcoes.appendChild(b);
     });
 
-    // Rodapé: compartilhar / copiar prompt + nota da IA configurada
-    const rodape = document.createElement("div");
-    rodape.className = "modal-ia-rodape";
-
-    const btnCompartilhar = document.createElement("button");
-    btnCompartilhar.type = "button";
-    btnCompartilhar.id = "btn-ia-compartilhar";
-    btnCompartilhar.className = "btn-acao-secundaria btn-com-icone modal-ia-btn-extra";
-    const temShare = typeof navigator.share === "function";
-    if (Icones) btnCompartilhar.appendChild(Icones.criar(temShare ? "share-2" : "copy", "icone-ui-sm"));
-    const spShare = document.createElement("span");
-    spShare.textContent = temShare ? "Compartilhar" : "Copiar prompt";
-    btnCompartilhar.appendChild(spShare);
-    btnCompartilhar.addEventListener("click", async () => {
-      Tutoria.fecharModalSimples("overlay-modal-ui");
-      await compartilharOuCopiar({
-        contexto,
-        acao: anexarNota ? "apenas-nota" : "passo-a-passo",
-        incluirNota: anexarNota
-      });
-    });
-
     const notaIa = document.createElement("p");
     notaIa.className = "est-nota-rodape modal-ia-nota";
     notaIa.textContent = prov.suportaQuery
       ? `Abre ${prov.nome} com o prompt pronto (altere a IA no menu S1/S2).`
       : `Copia o prompt e abre o ${prov.nome} para colar (altere a IA no menu S1/S2).`;
 
-    rodape.append(btnCompartilhar, notaIa);
-    painel.append(topo, blocoNota, listaAcoes, rodape);
+    painel.append(topo, blocoNota, listaAcoes, notaIa);
 
     ov.replaceChildren(backdrop, painel);
     ov.hidden = false;
