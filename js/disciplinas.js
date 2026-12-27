@@ -21,15 +21,15 @@
     return svg;
   }
 
-  function renderizarProgressoDisciplinas() {
-    const revisados = Tutoria.lerProgresso().cards;
+  async function renderizarProgressoDisciplinas() {
+    const mapaFsrs = window.TutoriaBanco ? await window.TutoriaBanco.obterMapaCards() : {};
 
     cacheDisciplinas.forEach((cardsPorUnidade, disciplinaId) => {
       const slot = document.querySelector(`[data-progresso-disciplina="${disciplinaId}"]`);
       if (!slot) return;
-      const { geral } = Tutoria.calcularProgressoDisciplina(cardsPorUnidade, revisados);
-      const barra = Tutoria.criarBarraProgresso({
-        rotulo: "Revisados",
+      const { geral } = Tutoria.calcularProgressoFSRSDisciplina(cardsPorUnidade, mapaFsrs);
+      const barra = Tutoria.criarBarraProgressoDupla({
+        rotulo: "Domínio",
         ...geral,
         compacta: true
       });

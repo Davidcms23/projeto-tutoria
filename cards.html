@@ -8,7 +8,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/style.css?v=8">
 
   <!-- MathJax v3 (Apache 2.0) -->
   <script>
@@ -42,44 +42,54 @@
       <svg class="icone-voltar" viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <path d="M16 10H4M9 5L4 10L9 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
-      <span>Modo de estudo</span>
+      <span>Disciplina</span>
     </a>
 
     <section class="intro intro-compacta">
       <h1 id="titulo-disciplina">Carregando...</h1>
-      <p class="subtitulo-estudo">Cards · revisão sequencial por unidade</p>
+      <p class="subtitulo-estudo">Cards · revisão espaçada FSRS</p>
     </section>
 
-    <section id="progresso-geral" class="progresso-geral" aria-label="Conclusão geral de cards revisados"></section>
+    <section id="progresso-geral" class="progresso-geral" aria-label="Domínio geral de memória"></section>
 
-    <div class="filtro-unidades" role="radiogroup" aria-label="Selecionar unidade">
-      <button type="button" class="btn-unidade btn-unidade-progresso ativo" data-unidade="1" role="radio" aria-checked="true">
-        <span class="btn-unidade-topo">
-          <span>Unid. 1</span>
-          <span class="btn-unidade-pct">0%</span>
-        </span>
-        <span class="btn-unidade-trilha" aria-hidden="true">
-          <span class="btn-unidade-preenchimento" style="width: 0%"></span>
-        </span>
+    <div class="barra-visao-cards" id="barra-visao-cards">
+      <button type="button" id="btn-modo-revisao" class="btn-revisao-hoje" aria-pressed="false">
+        <span>Revisão de hoje</span>
+        <span id="contador-pendentes" class="contador-pendentes">0</span>
       </button>
-      <button type="button" class="btn-unidade btn-unidade-progresso" data-unidade="2" role="radio" aria-checked="false">
-        <span class="btn-unidade-topo">
-          <span>Unid. 2</span>
-          <span class="btn-unidade-pct">0%</span>
-        </span>
-        <span class="btn-unidade-trilha" aria-hidden="true">
-          <span class="btn-unidade-preenchimento" style="width: 0%"></span>
-        </span>
-      </button>
-      <button type="button" class="btn-unidade btn-unidade-progresso" data-unidade="3" role="radio" aria-checked="false">
-        <span class="btn-unidade-topo">
-          <span>Unid. 3</span>
-          <span class="btn-unidade-pct">0%</span>
-        </span>
-        <span class="btn-unidade-trilha" aria-hidden="true">
-          <span class="btn-unidade-preenchimento" style="width: 0%"></span>
-        </span>
-      </button>
+
+      <div class="filtro-unidades" role="radiogroup" aria-label="Selecionar unidade">
+        <button type="button" class="btn-unidade btn-unidade-progresso ativo" data-unidade="1" role="radio" aria-checked="true">
+          <span class="btn-unidade-topo">
+            <span>Unid. 1</span>
+            <span class="btn-unidade-pct">0%</span>
+          </span>
+          <span class="btn-unidade-trilha" aria-hidden="true">
+            <span class="btn-unidade-camada-aprendendo" style="width: 0%"></span>
+            <span class="btn-unidade-preenchimento" style="width: 0%"></span>
+          </span>
+        </button>
+        <button type="button" class="btn-unidade btn-unidade-progresso" data-unidade="2" role="radio" aria-checked="false">
+          <span class="btn-unidade-topo">
+            <span>Unid. 2</span>
+            <span class="btn-unidade-pct">0%</span>
+          </span>
+          <span class="btn-unidade-trilha" aria-hidden="true">
+            <span class="btn-unidade-camada-aprendendo" style="width: 0%"></span>
+            <span class="btn-unidade-preenchimento" style="width: 0%"></span>
+          </span>
+        </button>
+        <button type="button" class="btn-unidade btn-unidade-progresso" data-unidade="3" role="radio" aria-checked="false">
+          <span class="btn-unidade-topo">
+            <span>Unid. 3</span>
+            <span class="btn-unidade-pct">0%</span>
+          </span>
+          <span class="btn-unidade-trilha" aria-hidden="true">
+            <span class="btn-unidade-camada-aprendendo" style="width: 0%"></span>
+            <span class="btn-unidade-preenchimento" style="width: 0%"></span>
+          </span>
+        </button>
+      </div>
     </div>
 
     <div class="layout-cards" id="layout-cards">
@@ -105,8 +115,10 @@
     </div>
   </main>
 
-  <script src="js/comum.js?v=7"></script>
-  <script src="js/anki.js?v=7"></script>
-  <script src="js/cards.js?v=7"></script>
+  <script src="js/comum.js?v=8"></script>
+  <script src="js/fsrs.js?v=8"></script>
+  <script src="js/banco.js?v=8"></script>
+  <script src="js/anki.js?v=8"></script>
+  <script src="js/cards.js?v=8"></script>
 </body>
 </html>

@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0a0b">
-  <title>Modo de estudo — Tutoria</title>
+  <title>Disciplina — Tutoria</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
   <header class="barra-topo">
@@ -31,45 +31,72 @@
       <span>Disciplinas</span>
     </a>
 
-    <section class="intro">
+    <section class="intro intro-compacta">
       <h1 id="titulo-disciplina">Carregando...</h1>
-      <p class="subtitulo" id="subtitulo-disciplina">Escolha como deseja estudar esta disciplina.</p>
+      <p class="subtitulo" id="subtitulo-disciplina">Revisão espaçada com FSRS e prática de problemas.</p>
     </section>
 
-    <nav class="lista-modos" id="lista-modos" aria-label="Escolha o tipo de estudo">
-      <a href="cards.html" id="link-cards" class="card-modo">
-        <span class="canto canto-se" aria-hidden="true"></span>
-        <span class="canto canto-id" aria-hidden="true"></span>
-
-        <div class="card-modo-texto">
-          <h2>Cards</h2>
-          <p class="card-detalhe">Revisão sequencial por unidade</p>
+    <section class="hub-disciplina" id="lista-modos" aria-label="Opções de estudo da disciplina">
+      <article class="hub-principal">
+        <div class="hub-principal-topo">
+          <span class="bloco-meta">ESTUDO PRINCIPAL</span>
+          <span id="selo-pendentes" class="selo-status">CARREGANDO</span>
         </div>
 
-        <svg class="icone-seta" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M4 10H16M11 5L16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
+        <h2 class="hub-principal-titulo">Cards &amp; Revisão FSRS</h2>
+        <p class="card-detalhe" id="desc-revisao">Sequência por unidade com revisão inteligente no site.</p>
 
-      <a href="quiz.html" id="link-quiz" class="card-modo">
-        <span class="canto canto-se" aria-hidden="true"></span>
-        <span class="canto canto-id" aria-hidden="true"></span>
+        <div id="hub-progresso-cards" class="hub-progresso"></div>
 
-        <div class="card-modo-texto">
-          <h2>Quiz</h2>
-          <p class="card-detalhe">Questões aleatórias por unidade</p>
+        <div class="hub-acoes">
+          <a href="cards.html" id="link-revisar-hoje" class="btn-acao-primaria link-botao" hidden>
+            Revisar agora
+          </a>
+          <a href="cards.html" id="link-cards" class="btn-acao-primaria link-botao">
+            Explorar unidades
+          </a>
         </div>
+      </article>
 
-        <svg class="icone-seta" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <path d="M4 10H16M11 5L16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
-    </nav>
+      <nav class="hub-suporte" aria-label="Ferramentas de apoio">
+        <a href="quiz.html" id="link-quiz" class="card-suporte">
+          <span class="canto canto-se" aria-hidden="true"></span>
+          <span class="canto canto-id" aria-hidden="true"></span>
+
+          <div class="card-suporte-texto">
+            <span class="bloco-meta">APLICAÇÃO</span>
+            <h3>Quiz</h3>
+            <p class="card-detalhe" id="resumo-quiz">Problemas por unidade</p>
+          </div>
+
+          <svg class="icone-seta" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 10H16M11 5L16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+
+        <a href="estatisticas.html" id="link-estatisticas" class="card-suporte">
+          <span class="canto canto-se" aria-hidden="true"></span>
+          <span class="canto canto-id" aria-hidden="true"></span>
+
+          <div class="card-suporte-texto">
+            <span class="bloco-meta">ANÁLISE</span>
+            <h3>Estatísticas &amp; FSRS</h3>
+            <p class="card-detalhe">Previsões, gráficos e backup</p>
+          </div>
+
+          <svg class="icone-seta" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M4 10H16M11 5L16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </nav>
+    </section>
 
     <section id="area-aviso" aria-live="polite"></section>
   </main>
 
-  <script src="js/comum.js?v=7"></script>
-  <script src="js/estudo.js?v=7"></script>
+  <script src="js/comum.js?v=8"></script>
+  <script src="js/fsrs.js?v=8"></script>
+  <script src="js/banco.js?v=8"></script>
+  <script src="js/estudo.js?v=8"></script>
 </body>
 </html>

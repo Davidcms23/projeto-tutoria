@@ -1,15 +1,22 @@
 (function () {
   const Tutoria = window.Tutoria;
+  const FSRS = window.TutoriaFSRS;
+  const Banco = window.TutoriaBanco;
   const TutoriaAnki = window.TutoriaAnki;
 
   const estado = {
     semestreId: "1",
     disciplinaId: "",
     nomePadraoBaralho: "",
+    visao: "unidades", // "unidades" | "revisao"
     unidade: 1,
     cardsPorUnidade: { 1: [], 2: [], 3: [] },
+    mapaFsrs: {},
+    filaRevisao: [],
+    concluidosSessao: 0,
     indiceAtual: 0,
     revelado: false,
+    salvandoAvaliacao: false,
     exportando: false,
     telaCheia: false
   };
@@ -17,7 +24,9 @@
   const elTitulo = document.getElementById("titulo-disciplina");
   const elVoltar = document.getElementById("link-voltar");
   const elProgressoGeral = document.getElementById("progresso-geral");
-  const elFiltro = document.querySelector(".filtro-unidades");
+  const elBarraVisao = document.getElementById("barra-visao-cards");
+  const elBtnRevisao = document.getElementById("btn-modo-revisao");
+  const elContadorPendentes = document.getElementById("contador-pendentes");
   const elArea = document.getElementById("area-estudo");
   const elPainelAnki = document.getElementById("painel-anki");
   const elInputBaralho = document.getElementById("input-baralho");
@@ -25,29 +34,49 @@
   const elStatusAnki = document.getElementById("status-anki");
   const botoesUnidade = document.querySelectorAll(".btn-unidade");
 
-  function obterItensUnidadeAtual() {
+  function obterItensAtuais() {
+    if (estado.visao === "revisao") {
+      return estado.filaRevisao;
+    }
     return estado.cardsPorUnidade[estado.unidade] || [];
   }
 
   function obterCardAtual() {
-    const itens = obterItensUnidadeAtual();
+    const itens = obterItensAtuais();
     if (itens.length === 0) return null;
+    if (estado.visao === "revisao") {
+      return itens[0];
+    }
     if (estado.indiceAtual >= itens.length) {
       estado.indiceAtual = 0;
     }
     return itens[estado.indiceAtual];
   }
 
+  function reconstruirFilaRevisao() {
+    const agora = Date.now();
+    const pendentes = [];
+
+    Tutoria.UNIDADES_PADRAO.forEach((u) => {
+      (estado.cardsPorUnidade[u] || []).forEach((card) => {
+        const st = estado.mapaFsrs[card.id];
+        if (FSRS && FSRS.estaPendente(st, agora)) {
+          pendentes.push({ card, due: st.due || 0 });
+        }
+      });
+    });
+
+    pendentes.sort((a, b) => a.due - b.due);
+    estado.filaRevisao = pendentes.map((p) => p.card);
+    estado.concluidosSessao = 0;
+  }
+
   function limparStatusAnki() {
-    if (elStatusAnki) {
-      elStatusAnki.textContent = "";
-    }
+    if (elStatusAnki) elStatusAnki.textContent = "";
   }
 
   function definirStatusAnki(mensagem) {
-    if (elStatusAnki) {
-      elStatusAnki.textContent = mensagem;
-    }
+    if (elStatusAnki) elStatusAnki.textContent = mensagem;
   }
 
   function criarIconeSvg(caminhos) {
@@ -99,7 +128,8 @@
   }
 
   function navegarPara(novoIndice) {
-    const itens = obterItensUnidadeAtual();
+    if (estado.visao !== "unidades") return;
+    const itens = obterItensAtuais();
     if (novoIndice < 0 || novoIndice >= itens.length) return;
     estado.indiceAtual = novoIndice;
     estado.revelado = false;
@@ -120,13 +150,13 @@
         return;
       }
 
-      if (evento.key === "ArrowRight") {
+      if (estado.visao === "unidades" && evento.key === "ArrowRight") {
         evento.preventDefault();
         navegarPara(estado.indiceAtual + 1);
         return;
       }
 
-      if (evento.key === "ArrowLeft") {
+      if (estado.visao === "unidades" && evento.key === "ArrowLeft") {
         evento.preventDefault();
         navegarPara(estado.indiceAtual - 1);
         return;
@@ -136,14 +166,22 @@
         evento.preventDefault();
         estado.revelado = true;
         renderizarTela();
+        return;
+      }
+
+      if (estado.revelado && ["1", "2", "3", "4"].includes(evento.key)) {
+        evento.preventDefault();
+        avaliarCardAtual(Number(evento.key));
       }
     });
   }
 
   async function iniciar() {
+    const params = new URLSearchParams(window.location.search);
     const { semestreId, disciplinaId } = Tutoria.obterParametrosEstudo();
     estado.semestreId = semestreId;
     estado.disciplinaId = disciplinaId;
+    estado.visao = params.get("visao") === "revisao" ? "revisao" : "unidades";
 
     if (!disciplinaId) {
       elTitulo.textContent = "Disciplina não informada";
@@ -151,7 +189,7 @@
       const textoVoltar = elVoltar.querySelector("span");
       if (textoVoltar) textoVoltar.textContent = "Disciplinas";
       if (elProgressoGeral) elProgressoGeral.hidden = true;
-      if (elFiltro) elFiltro.hidden = true;
+      if (elBarraVisao) elBarraVisao.hidden = true;
       if (elPainelAnki) elPainelAnki.hidden = true;
       Tutoria.mostrarAviso(elArea, "Selecione uma disciplina na lista anterior.");
       return;
@@ -162,9 +200,9 @@
     estado.nomePadraoBaralho = (disc ? disc.nome : disciplinaId).replace(/\u00A0/g, " ");
 
     configurarPainelAnki();
-    configurarControlesUnidade();
+    configurarControlesVisao();
     configurarAtalhosTeclado();
-    await carregarTodasUnidades();
+    await carregarDadosIniciais();
   }
 
   function configurarPainelAnki() {
@@ -193,39 +231,66 @@
     elBtnExportar.addEventListener("click", exportarCardAtual);
   }
 
-  function atualizarBotoesUnidade() {
+  function atualizarControlesVisao() {
+    const emRevisao = estado.visao === "revisao";
+    if (elBtnRevisao) {
+      elBtnRevisao.classList.toggle("ativo", emRevisao);
+      elBtnRevisao.setAttribute("aria-pressed", String(emRevisao));
+    }
+
     botoesUnidade.forEach((btn) => {
-      const ativo = Number(btn.dataset.unidade) === estado.unidade;
+      const ativo = !emRevisao && Number(btn.dataset.unidade) === estado.unidade;
       btn.classList.toggle("ativo", ativo);
       btn.setAttribute("aria-checked", String(ativo));
     });
   }
 
-  function configurarControlesUnidade() {
-    atualizarBotoesUnidade();
+  function configurarControlesVisao() {
+    atualizarControlesVisao();
+
+    if (elBtnRevisao) {
+      elBtnRevisao.addEventListener("click", () => {
+        estado.visao = "revisao";
+        estado.revelado = false;
+        limparStatusAnki();
+        reconstruirFilaRevisao();
+        atualizarControlesVisao();
+        renderizarTela();
+      });
+    }
 
     botoesUnidade.forEach((btn) => {
       btn.addEventListener("click", () => {
         const escolhida = Number(btn.dataset.unidade);
-        if (estado.unidade === escolhida) return;
+        if (estado.visao === "unidades" && estado.unidade === escolhida) return;
+        estado.visao = "unidades";
         estado.unidade = escolhida;
         estado.indiceAtual = 0;
         estado.revelado = false;
         limparStatusAnki();
-        atualizarBotoesUnidade();
+        atualizarControlesVisao();
         renderizarTela();
       });
     });
   }
 
-  async function carregarTodasUnidades() {
+  async function carregarDadosIniciais() {
     try {
-      estado.cardsPorUnidade = await Tutoria.carregarCardsDisciplina(
-        estado.semestreId,
-        estado.disciplinaId
-      );
+      const [cardsPorUnidade, mapaFsrs] = await Promise.all([
+        Tutoria.carregarCardsDisciplina(estado.semestreId, estado.disciplinaId),
+        Banco ? Banco.obterMapaCards() : Promise.resolve({})
+      ]);
+
+      estado.cardsPorUnidade = cardsPorUnidade;
+      estado.mapaFsrs = mapaFsrs;
       estado.indiceAtual = 0;
       estado.revelado = false;
+
+      if (estado.visao === "revisao") {
+        reconstruirFilaRevisao();
+      }
+
+      atualizarControlesVisao();
       atualizarProgressoVisual();
       renderizarTela();
     } catch (erro) {
@@ -235,32 +300,44 @@
   }
 
   function atualizarProgressoVisual() {
-    const revisados = Tutoria.lerProgresso().cards;
-    const { geral, unidades } = Tutoria.calcularProgressoDisciplina(
+    const { geral, unidades } = Tutoria.calcularProgressoFSRSDisciplina(
       estado.cardsPorUnidade,
-      revisados
+      estado.mapaFsrs
     );
 
     if (elProgressoGeral) {
-      const barraGeral = Tutoria.criarBarraProgresso({
-        rotulo: "REVISADOS",
+      const barraGeral = Tutoria.criarBarraProgressoDupla({
+        rotulo: "DOMÍNIO DE MEMÓRIA",
         ...geral,
-        compacta: false
+        compacta: false,
+        mostrarLegenda: true
       });
       elProgressoGeral.replaceChildren(barraGeral);
     }
 
+    if (elContadorPendentes) {
+      elContadorPendentes.textContent = String(geral.pendentes);
+    }
+
     botoesUnidade.forEach((btn) => {
       const u = Number(btn.dataset.unidade);
-      const dados = unidades[u] || { revisados: 0, total: 0, porcentagem: 0 };
+      const dados = unidades[u] || {
+        consolidados: 0,
+        aprendendo: 0,
+        total: 0,
+        pctConsolidado: 0,
+        pctIniciado: 0
+      };
       const elPct = btn.querySelector(".btn-unidade-pct");
+      const elApr = btn.querySelector(".btn-unidade-camada-aprendendo");
       const elFill = btn.querySelector(".btn-unidade-preenchimento");
 
-      if (elPct) elPct.textContent = `${dados.porcentagem}%`;
-      if (elFill) elFill.style.width = `${dados.porcentagem}%`;
+      if (elPct) elPct.textContent = `${dados.pctConsolidado}%`;
+      if (elApr) elApr.style.width = `${dados.pctIniciado}%`;
+      if (elFill) elFill.style.width = `${dados.pctConsolidado}%`;
       btn.setAttribute(
         "aria-label",
-        `Unidade ${u}: ${dados.porcentagem}% (${dados.revisados} de ${dados.total} cards revisados)`
+        `Unidade ${u}: ${dados.pctConsolidado}% consolidados, ${dados.aprendendo} aprendendo, de ${dados.total} cards`
       );
     });
   }
@@ -323,16 +400,59 @@
     }
   }
 
-  function criarSelosCard(revisado) {
-    if (!revisado) return null;
+  async function avaliarCardAtual(nota) {
+    const card = obterCardAtual();
+    if (!card || estado.salvandoAvaliacao || !Banco) return;
+
+    estado.salvandoAvaliacao = true;
+    try {
+      const { estado: novoEstado } = await Banco.registrarRevisao(
+        card,
+        estado.disciplinaId,
+        card.unidade,
+        nota
+      );
+      estado.mapaFsrs[card.id] = novoEstado;
+      atualizarProgressoVisual();
+
+      if (estado.visao === "revisao") {
+        const atual = estado.filaRevisao.shift();
+        if (nota === 1 && atual) {
+          estado.filaRevisao.push(atual);
+        } else {
+          estado.concluidosSessao += 1;
+        }
+        estado.revelado = false;
+        limparStatusAnki();
+      } else {
+        const itens = obterItensAtuais();
+        estado.revelado = false;
+        if (estado.indiceAtual < itens.length - 1) {
+          estado.indiceAtual += 1;
+          limparStatusAnki();
+        }
+      }
+
+      renderizarTela();
+    } catch (erro) {
+      console.error("Erro ao registrar avaliação FSRS:", erro);
+    } finally {
+      estado.salvandoAvaliacao = false;
+    }
+  }
+
+  function criarSelosCard(card) {
+    const st = estado.mapaFsrs[card.id];
+    const nivel = FSRS ? FSRS.classificarDominio(st) : "novo";
+    if (nivel === "novo") return null;
 
     const selos = document.createElement("div");
     selos.className = "bloco-selos";
 
-    const seloRev = document.createElement("span");
-    seloRev.className = "selo-status";
-    seloRev.textContent = "REVISADO";
-    selos.appendChild(seloRev);
+    const selo = document.createElement("span");
+    selo.className = nivel === "consolidado" ? "selo-status selo-consolidado" : "selo-status";
+    selo.textContent = nivel === "consolidado" ? "CONSOLIDADO" : "APRENDENDO";
+    selos.appendChild(selo);
 
     return selos;
   }
@@ -353,34 +473,107 @@
     return verso;
   }
 
-  function criarBotaoAcaoCard(card, revisado, classeExtra) {
-    const btn = document.createElement("button");
-    btn.type = "button";
-
+  function criarControlesResposta(card, classeExtra) {
     if (!estado.revelado) {
+      const btn = document.createElement("button");
+      btn.type = "button";
       btn.className = classeExtra ? `btn-acao-primaria ${classeExtra}` : "btn-acao-primaria";
       btn.textContent = "Mostrar resposta";
       btn.addEventListener("click", () => {
         estado.revelado = true;
         renderizarTela();
       });
-    } else {
-      const base = revisado ? "btn-acao-secundaria" : "btn-acao-primaria";
-      btn.className = classeExtra ? `${base} ${classeExtra}` : base;
-      btn.textContent = revisado ? "Desmarcar revisão" : "Marcar como revisado";
-      btn.addEventListener("click", () => {
-        Tutoria.salvarProgresso("cards", card.id, !revisado);
-        atualizarProgressoVisual();
-        renderizarTela();
-      });
+      return btn;
     }
 
-    return btn;
+    const stAtual =
+      estado.mapaFsrs[card.id] ||
+      FSRS.criarEstadoInicial(card.id, estado.disciplinaId, card.unidade);
+    const opcoes = FSRS.simularOpcoes(stAtual, Date.now());
+
+    const grade = document.createElement("div");
+    grade.className = classeExtra ? `grade-fsrs ${classeExtra}` : "grade-fsrs";
+    grade.setAttribute("role", "group");
+    grade.setAttribute("aria-label", "Avaliar lembrança do card");
+
+    [1, 2, 3, 4].forEach((nota) => {
+      const op = opcoes[nota];
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = nota === 3 ? "btn-fsrs btn-fsrs-destaque" : "btn-fsrs";
+      btn.dataset.nota = String(nota);
+
+      const titulo = document.createElement("span");
+      titulo.className = "fsrs-rotulo";
+      titulo.textContent = op.rotulo;
+
+      const intervalo = document.createElement("span");
+      intervalo.className = "fsrs-intervalo";
+      intervalo.textContent = op.rotuloIntervalo;
+
+      btn.append(titulo, intervalo);
+      btn.addEventListener("click", () => avaliarCardAtual(nota));
+      grade.appendChild(btn);
+    });
+
+    return grade;
+  }
+
+  function renderizarRevisaoConcluida() {
+    if (estado.telaCheia) {
+      estado.telaCheia = false;
+      document.body.classList.remove("cards-tela-cheia-ativa");
+    }
+
+    const caixa = document.createElement("article");
+    caixa.className = "bloco-conteudo bloco-concluido";
+
+    const titulo = document.createElement("h2");
+    titulo.className = "concluido-titulo";
+    titulo.textContent =
+      estado.concluidosSessao > 0 ? "Revisão do dia concluída" : "Nenhuma revisão pendente hoje";
+
+    const desc = document.createElement("p");
+    desc.className = "subtitulo";
+    desc.textContent =
+      estado.concluidosSessao > 0
+        ? `Você concluiu ${estado.concluidosSessao} revisão(ões) nesta sessão. Volte amanhã ou avance pelas unidades.`
+        : "Todos os cards já iniciados estão em dia no FSRS. Explore as unidades para adicionar novos cards à sua fila.";
+
+    const acoes = document.createElement("div");
+    acoes.className = "hub-acoes";
+
+    const btnUnid = document.createElement("button");
+    btnUnid.type = "button";
+    btnUnid.className = "btn-acao-primaria";
+    btnUnid.textContent = "Explorar Unidade 1";
+    btnUnid.addEventListener("click", () => {
+      estado.visao = "unidades";
+      estado.unidade = 1;
+      estado.indiceAtual = 0;
+      estado.revelado = false;
+      atualizarControlesVisao();
+      renderizarTela();
+    });
+
+    const linkEst = document.createElement("a");
+    linkEst.className = "btn-acao-secundaria link-botao";
+    linkEst.href = `estatisticas.html?${Tutoria.montarQueryEstudo(estado.semestreId, estado.disciplinaId)}`;
+    linkEst.textContent = "Ver estatísticas FSRS";
+
+    acoes.append(btnUnid, linkEst);
+    caixa.append(titulo, desc, acoes);
+    elArea.replaceChildren(caixa);
   }
 
   function renderizarTela() {
-    const itens = obterItensUnidadeAtual();
+    const itens = obterItensAtuais();
     atualizarBotaoExportar();
+
+    if (estado.visao === "revisao" && itens.length === 0) {
+      renderizarRevisaoConcluida();
+      return;
+    }
 
     if (itens.length === 0) {
       if (estado.telaCheia) {
@@ -400,10 +593,14 @@
     Tutoria.renderizarMath(elArea);
   }
 
-  function renderizarCard(card, total) {
-    const progresso = Tutoria.lerProgresso();
-    const revisado = progresso.cards[card.id] === true;
+  function textoReferenciaCard(total) {
+    if (estado.visao === "revisao") {
+      return `Restantes: ${total}`;
+    }
+    return `${estado.indiceAtual + 1}/${total}`;
+  }
 
+  function renderizarCard(card, total) {
     const caixa = document.createElement("article");
     caixa.className = estado.revelado
       ? "bloco-conteudo bloco-card-minimizado bloco-card-revelado"
@@ -422,11 +619,11 @@
 
     const meta = document.createElement("span");
     meta.className = "bloco-meta";
-    meta.textContent = `${estado.indiceAtual + 1}/${total}`;
+    meta.textContent = textoReferenciaCard(total);
 
     cabecalho.appendChild(meta);
 
-    const selos = criarSelosCard(revisado);
+    const selos = criarSelosCard(card);
     if (selos) cabecalho.appendChild(selos);
 
     const corpo = document.createElement("div");
@@ -441,16 +638,17 @@
       corpo.appendChild(criarVersoCard(card));
     }
 
-    caixa.append(btnTelaCheia, cabecalho, corpo, criarBotaoAcaoCard(card, revisado));
+    caixa.append(btnTelaCheia, cabecalho, corpo, criarControlesResposta(card));
 
-    const nav = Tutoria.criarNavegacao(estado.indiceAtual, total, navegarPara);
-    elArea.replaceChildren(caixa, nav);
+    if (estado.visao === "unidades") {
+      const nav = Tutoria.criarNavegacao(estado.indiceAtual, total, navegarPara);
+      elArea.replaceChildren(caixa, nav);
+    } else {
+      elArea.replaceChildren(caixa);
+    }
   }
 
   function renderizarCardTelaCheia(card, total) {
-    const progresso = Tutoria.lerProgresso();
-    const revisado = progresso.cards[card.id] === true;
-
     const overlay = document.createElement("div");
     overlay.className = "tela-cheia-overlay";
     overlay.setAttribute("role", "dialog");
@@ -465,10 +663,10 @@
 
     const meta = document.createElement("span");
     meta.className = "bloco-meta";
-    meta.textContent = `${estado.indiceAtual + 1}/${total}`;
+    meta.textContent = textoReferenciaCard(total);
     info.appendChild(meta);
 
-    const selos = criarSelosCard(revisado);
+    const selos = criarSelosCard(card);
     if (selos) info.appendChild(selos);
 
     const unidadeTitulo = document.createElement("span");
@@ -508,13 +706,16 @@
     const controles = document.createElement("div");
     controles.className = "tela-cheia-controles";
 
-    const btnAcao = criarBotaoAcaoCard(card, revisado, "btn-tela-cheia-acao");
-    const nav = Tutoria.criarNavegacao(estado.indiceAtual, total, navegarPara);
-    nav.classList.add("tela-cheia-nav");
+    const acao = criarControlesResposta(card, "btn-tela-cheia-acao");
+    controles.appendChild(acao);
 
-    controles.append(btnAcao, nav);
+    if (estado.visao === "unidades") {
+      const nav = Tutoria.criarNavegacao(estado.indiceAtual, total, navegarPara);
+      nav.classList.add("tela-cheia-nav");
+      controles.appendChild(nav);
+    }
+
     rodape.appendChild(controles);
-
     overlay.append(topo, corpo, rodape);
     elArea.replaceChildren(overlay);
   }

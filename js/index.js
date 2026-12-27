@@ -67,15 +67,15 @@
     });
   }
 
-  function renderizarSemestres() {
-    const revisados = Tutoria.lerProgresso().cards;
+  async function renderizarSemestres() {
+    const mapaFsrs = window.TutoriaBanco ? await window.TutoriaBanco.obterMapaCards() : {};
 
     cacheSemestres.forEach((listaCardsPorDisciplina, semestreId) => {
       const slot = document.querySelector(`[data-progresso-semestre="${semestreId}"]`);
       if (!slot) return;
-      const progresso = Tutoria.calcularProgressoSemestre(listaCardsPorDisciplina, revisados);
-      const barra = Tutoria.criarBarraProgresso({
-        rotulo: "Revisados",
+      const progresso = Tutoria.calcularProgressoFSRSSemestre(listaCardsPorDisciplina, mapaFsrs);
+      const barra = Tutoria.criarBarraProgressoDupla({
+        rotulo: "Domínio",
         ...progresso,
         compacta: true
       });
