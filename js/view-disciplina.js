@@ -91,7 +91,17 @@
     txtPers.textContent = "Estudo personalizado";
     btnPersonalizado.appendChild(txtPers);
 
-    acoes.append(btnSessao, btnRefazer, btnPersonalizado);
+    const btnExplorar = document.createElement("button");
+    btnExplorar.type = "button";
+    btnExplorar.id = "btn-explorar-cards";
+    btnExplorar.className = "btn-acao-secundaria btn-com-icone";
+    btnExplorar.disabled = true;
+    btnExplorar.append(Icones.criar("book-open", "icone-ui-sm"));
+    const txtExp = document.createElement("span");
+    txtExp.textContent = "Explorar cards";
+    btnExplorar.appendChild(txtExp);
+
+    acoes.append(btnSessao, btnRefazer, btnPersonalizado, btnExplorar);
     secCards.append(slotProgresso, resumoSessao, acoes);
 
     // Eixo secundário de prática: Quiz (card amigável arredondado)
@@ -205,6 +215,7 @@
       }
 
       btnPersonalizado.disabled = geral.total === 0;
+      btnExplorar.disabled = geral.total === 0;
 
       const progQuiz = Tutoria.calcularProgressoQuizDisciplina(
         quizzesPorUnidade,
@@ -258,6 +269,14 @@
         cardsPorUnidade,
         mapaFsrs: ultimoMapaFsrs,
         aoEncerrar: aoEncerrarSessao
+      });
+    });
+
+    btnExplorar.addEventListener("click", () => {
+      Sessao.abrirExploradorCards({
+        disciplinaId,
+        nomeDisciplina: disc.nome,
+        cardsPorUnidade
       });
     });
 

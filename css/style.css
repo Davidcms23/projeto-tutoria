@@ -3810,3 +3810,111 @@ body.cards-tela-cheia-ativa {
   text-align: center;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
 }
+
+/* ===== 24. Número discreto na sessão e Explorador de Cards ===== */
+.sessao-card-ref {
+  margin: 0 0 0.6rem;
+  font-family: var(--fonte-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--tinta-suave);
+}
+
+.explorar-corpo {
+  align-items: stretch;
+  justify-content: flex-start;
+  padding-block: 0.85rem 2.25rem;
+}
+
+.explorar-palco {
+  width: 100%;
+  padding-inline: 0;
+}
+
+.explorar-abas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.explorar-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.explorar-item {
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  background-color: var(--superficie-hover);
+  overflow: hidden;
+  transition: border-color 0.16s ease;
+}
+
+.explorar-item.aberto {
+  border-color: var(--borda-ativa);
+}
+
+.explorar-item-btn {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: none;
+  background: transparent;
+  color: var(--tinta);
+  font-family: var(--fonte-ui);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.explorar-item-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.explorar-item-num {
+  font-family: var(--fonte-mono);
+  font-size: 0.72rem;
+  color: var(--tinta-suave);
+}
+
+.explorar-item-seta {
+  color: var(--tinta-suave);
+  transition: transform 0.18s ease;
+}
+
+.explorar-item.aberto .explorar-item-seta {
+  transform: rotate(180deg);
+}
+
+.explorar-item-frente {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+.explorar-item-detalhes {
+  padding: 0 1rem 1rem;
+}
+
+.explorar-item-verso {
+  margin-top: 0.1rem;
+}
+
+.explorar-item-acoes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.explorar-item-acoes .btn-ia-discreto {
+  margin-top: 0;
+}
