@@ -9,7 +9,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="css/style.css?v=14">
+  <link rel="stylesheet" href="css/style.css?v=15">
 
   <!-- MathJax v3 (Apache 2.0) -->
   <script>
@@ -185,6 +185,16 @@
         </div>
       </div>
 
+      <div class="menu-secao menu-secao-dividida">
+        <h3 class="titulo-popover">IA padrão</h3>
+        <div class="menu-ias" role="radiogroup" aria-label="Escolher IA padrão">
+          <button type="button" class="btn-chip btn-ia-config" data-ia-padrao="gemini" role="radio" aria-checked="true">Gemini</button>
+          <button type="button" class="btn-chip btn-ia-config" data-ia-padrao="chatgpt" role="radio" aria-checked="false">ChatGPT</button>
+          <button type="button" class="btn-chip btn-ia-config" data-ia-padrao="claude" role="radio" aria-checked="false">Claude</button>
+          <button type="button" class="btn-chip btn-ia-config" data-ia-padrao="perplexity" role="radio" aria-checked="false">Perplexity</button>
+        </div>
+      </div>
+
       <div id="menu-secao-instalar" class="menu-secao menu-secao-dividida" hidden>
         <button type="button" id="btn-instalar-app" class="btn-instalar-app btn-instalar-menu" hidden>
           <svg class="icone-instalar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -247,18 +257,22 @@
     </div>
   </div>
 
-  <script src="js/comum.js?v=14"></script>
-  <script src="js/icones.js?v=14"></script>
-  <script src="js/fsrs.js?v=14"></script>
-  <script src="js/banco.js?v=14"></script>
-  <script src="js/wikipedia.js?v=14"></script>
-  <script src="js/sessao.js?v=14"></script>
-  <script src="js/view-inicio.js?v=14"></script>
-  <script src="js/view-disciplinas.js?v=14"></script>
-  <script src="js/view-disciplina.js?v=14"></script>
-  <script src="js/view-quiz.js?v=14"></script>
-  <script src="js/view-plano.js?v=14"></script>
-  <script src="js/view-estatisticas.js?v=14"></script>
-  <script src="js/app.js?v=14"></script>
+  <!-- Toast discreto de confirmação (ex.: prompt copiado para IA) -->
+  <div id="toast-aviso" class="toast-aviso" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/comum.js?v=15"></script>
+  <script src="js/icones.js?v=15"></script>
+  <script src="js/fsrs.js?v=15"></script>
+  <script src="js/banco.js?v=15"></script>
+  <script src="js/ia.js?v=15"></script>
+  <script src="js/wikipedia.js?v=15"></script>
+  <script src="js/sessao.js?v=15"></script>
+  <script src="js/view-inicio.js?v=15"></script>
+  <script src="js/view-disciplinas.js?v=15"></script>
+  <script src="js/view-disciplina.js?v=15"></script>
+  <script src="js/view-quiz.js?v=15"></script>
+  <script src="js/view-plano.js?v=15"></script>
+  <script src="js/view-estatisticas.js?v=15"></script>
+  <script src="js/app.js?v=15"></script>
 </body>
 </html>

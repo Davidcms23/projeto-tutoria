@@ -625,7 +625,15 @@
     if (!ov || ov.hidden) return;
     ov.hidden = true;
     ov.replaceChildren();
-    document.body.classList.remove("cards-tela-cheia-ativa");
+    const outroAberto = ["overlay-sessao", "overlay-busca", "overlay-wiki", "overlay-grafico-fs", "overlay-personalizado"]
+      .some((id) => {
+        if (id === idOverlay) return false;
+        const el = document.getElementById(id);
+        return Boolean(el && !el.hidden);
+      });
+    if (!outroAberto) {
+      document.body.classList.remove("cards-tela-cheia-ativa");
+    }
   }
 
   function abrirDetalheHud({ titulo, consolidados, aprendendo, total, pctConsolidado, pctIniciado }) {

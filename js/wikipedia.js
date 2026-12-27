@@ -320,9 +320,23 @@
       if (typeof aoIrDisciplina === "function") aoIrDisciplina(disciplinaId);
     });
 
+    const acoes = document.createElement("div");
+    acoes.className = "wiki-acoes-linha";
+    acoes.appendChild(btnIr);
+
+    if (window.TutoriaIA) {
+      acoes.appendChild(
+        window.TutoriaIA.criarBotaoDuvida({
+          tipo: "disciplina",
+          disciplina: nomeDisciplina || nomeCurto,
+          termo: nomeCurto || nomeDisciplina
+        })
+      );
+    }
+
     secDisc.append(h2);
     if (sub.textContent && sub.textContent !== h2.textContent) secDisc.appendChild(sub);
-    secDisc.appendChild(btnIr);
+    secDisc.appendChild(acoes);
 
     const secWiki = document.createElement("section");
     secWiki.className = "est-secao";
@@ -367,6 +381,9 @@
 
     secCard.append(meta, frente, verso);
 
+    const acoesCard = document.createElement("div");
+    acoesCard.className = "wiki-acoes-linha";
+
     if (disciplinaId) {
       const btnIrDisc = document.createElement("button");
       btnIrDisc.type = "button";
@@ -376,7 +393,23 @@
       btnIrDisc.addEventListener("click", () => {
         if (typeof aoIrDisciplina === "function") aoIrDisciplina(disciplinaId);
       });
-      secCard.appendChild(btnIrDisc);
+      acoesCard.appendChild(btnIrDisc);
+    }
+
+    if (window.TutoriaIA) {
+      acoesCard.appendChild(
+        window.TutoriaIA.criarBotaoDuvida({
+          tipo: "card",
+          disciplina: nomeDisciplina,
+          unidade: unidade || card.unidade,
+          frente: card.frente,
+          verso: card.verso
+        })
+      );
+    }
+
+    if (acoesCard.children.length > 0) {
+      secCard.appendChild(acoesCard);
     }
 
     const secWiki = document.createElement("section");
@@ -397,6 +430,16 @@
     if (!container) return;
     const palco = document.createElement("div");
     palco.className = "wiki-embutido";
+
+    if (window.TutoriaIA && termo) {
+      const acoes = document.createElement("div");
+      acoes.className = "wiki-acoes-linha wiki-acoes-topo";
+      acoes.appendChild(
+        window.TutoriaIA.criarBotaoDuvida({ tipo: "tema", termo }, `Perguntar sobre "${String(termo).slice(0, 26)}" na IA`)
+      );
+      palco.appendChild(acoes);
+    }
+
     const slotWiki = document.createElement("div");
     slotWiki.id = "wiki-conteudo-slot";
     palco.appendChild(slotWiki);

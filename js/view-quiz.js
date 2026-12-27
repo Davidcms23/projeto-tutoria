@@ -211,6 +211,18 @@
         textoFb.textContent = questao.explicacao;
 
         feedback.append(tituloFb, textoFb);
+        if (window.TutoriaIA) {
+          feedback.appendChild(
+            window.TutoriaIA.criarBotaoDuvida({
+              tipo: "quiz",
+              disciplina: disc.nome,
+              unidade: questao.unidade,
+              enunciado: questao.enunciado,
+              alternativas: questao.alternativas,
+              explicacao: questao.explicacao
+            })
+          );
+        }
         caixa.appendChild(feedback);
       }
 

@@ -44,6 +44,9 @@
     tecladoConfigurado = true;
 
     window.addEventListener("keydown", (evento) => {
+      const ovModal = document.getElementById("overlay-modal-ui");
+      if (ovModal && !ovModal.hidden) return;
+
       const ovPers = obterOverlayPersonalizado();
       if (ovPers && !ovPers.hidden && evento.key === "Escape") {
         evento.preventDefault();
@@ -326,6 +329,17 @@
       textoVerso.textContent = cardAtual.verso;
 
       verso.append(rotulo, textoVerso);
+      if (window.TutoriaIA) {
+        verso.appendChild(
+          window.TutoriaIA.criarBotaoDuvida({
+            tipo: "card",
+            disciplina: estado.nomeDisciplina,
+            unidade: cardAtual.unidade,
+            frente: cardAtual.frente,
+            verso: cardAtual.verso
+          })
+        );
+      }
       conteudo.appendChild(verso);
     }
 

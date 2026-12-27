@@ -3703,3 +3703,108 @@ body.cards-tela-cheia-ativa {
 .wiki-card-ref {
   margin-bottom: 0.75rem;
 }
+
+/* ===== 23. Integração com IAs (configuração padrão, painel de dúvida e toast) ===== */
+#overlay-modal-ui {
+  z-index: 120;
+}
+
+.menu-popover .lista-temas {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  justify-items: center;
+  gap: 0.15rem;
+  width: 100%;
+}
+
+.menu-popover .btn-tema {
+  width: 40px;
+  min-width: 40px;
+  height: 44px;
+  min-height: 44px;
+}
+
+.menu-ias {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.btn-ia-config {
+  min-height: 40px;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.82rem;
+}
+
+.wiki-acoes-linha {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+
+.wiki-acoes-linha .wiki-btn-ir,
+.wiki-acoes-linha .btn-ia-discreto {
+  margin-top: 0;
+}
+
+.wiki-acoes-topo {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.bloco-explicacao .btn-ia-discreto {
+  margin-top: 0.95rem;
+}
+
+.modal-ia-titulo-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.modal-ia-acoes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.modal-ia-acao-btn {
+  margin-top: 0;
+  justify-content: flex-start;
+  text-align: left;
+  padding-inline: 1rem;
+}
+
+.modal-ia-rodape {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.modal-ia-btn-extra {
+  width: 100%;
+}
+
+.modal-ia-nota {
+  margin-top: 0;
+}
+
+.toast-aviso {
+  position: fixed;
+  left: 50%;
+  bottom: calc(5rem + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 140;
+  max-width: min(92vw, 380px);
+  padding: 0.7rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid var(--borda-ativa);
+  background-color: var(--fundo);
+  color: var(--tinta);
+  font-family: var(--fonte-ui);
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-align: center;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}

@@ -3,6 +3,7 @@
   const Banco = window.TutoriaBanco;
   const Sessao = window.TutoriaSessao;
   const Wiki = window.TutoriaWiki;
+  const IA = window.TutoriaIA;
   const Icones = window.TutoriaIcones;
   const Views = window.TutoriaViews || {};
 
@@ -27,6 +28,7 @@
   const elMenuBackdrop = document.getElementById("menu-semestre-backdrop");
   const btnsSemestre = document.querySelectorAll("[data-semestre-opcao]");
   const btnsTema = document.querySelectorAll(".btn-tema");
+  const btnsIaPadrao = document.querySelectorAll("[data-ia-padrao]");
   const elSecaoInstalar = document.getElementById("menu-secao-instalar");
   const elBtnInstalar = document.getElementById("btn-instalar-app");
 
@@ -368,6 +370,23 @@
         atualizarTemaAtivo(escolhido);
       });
     });
+
+    if (IA && btnsIaPadrao.length > 0) {
+      const atualizarIaAtiva = (iaAtual) => {
+        btnsIaPadrao.forEach((b) => {
+          const ativo = b.dataset.iaPadrao === iaAtual;
+          b.classList.toggle("ativo", ativo);
+          b.setAttribute("aria-checked", String(ativo));
+        });
+      };
+      atualizarIaAtiva(IA.lerIaPadrao());
+      btnsIaPadrao.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const salva = IA.salvarIaPadrao(btn.dataset.iaPadrao);
+          atualizarIaAtiva(salva);
+        });
+      });
+    }
 
     const atualizarBotaoInstalar = () => {
       const mostrar = !appEstaInstalado() && Boolean(estado.eventoInstalacao);
@@ -758,6 +777,32 @@
       });
       frag.appendChild(btnWiki);
       totalSugestoes += 1;
+
+      if (IA) {
+        const btnIa = document.createElement("button");
+        btnIa.type = "button";
+        btnIa.className = "est-linha-aberta busca-item busca-item-ia";
+        btnIa.dataset.buscaIa = termoBruto.trim();
+
+        const linhaIa = document.createElement("div");
+        linhaIa.className = "busca-linha-topo";
+
+        const esqIa = document.createElement("span");
+        esqIa.className = "busca-wiki-esq";
+        esqIa.append(Icones.criar("sparkles", "icone-ui-sm"));
+        const txtIa = document.createElement("span");
+        txtIa.className = "busca-item-titulo";
+        txtIa.textContent = `Perguntar "${termoBruto.trim()}" na IA`;
+        esqIa.appendChild(txtIa);
+
+        linhaIa.appendChild(esqIa);
+        btnIa.appendChild(linhaIa);
+        btnIa.addEventListener("click", () => {
+          IA.abrirPainelDuvida({ tipo: "tema", termo: termoBruto.trim() });
+        });
+        frag.appendChild(btnIa);
+        totalSugestoes += 1;
+      }
     }
 
     if (totalSugestoes === 0) {
