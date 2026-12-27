@@ -106,13 +106,25 @@
       linhas.push(`Estou estudando${disc ? ` ${disc}${unid}` : ""} (graduação) e tenho uma dúvida neste flashcard:`);
       linhas.push("");
       linhas.push(`Pergunta: ${String(contexto.frente || "").trim()}`);
+      if (contexto.graficoFrente && window.TutoriaGraficos) {
+        const descG = window.TutoriaGraficos.descreverGraficoTexto(contexto.graficoFrente);
+        if (descG) linhas.push(`Gráfico da pergunta: ${descG}`);
+      }
       if (contexto.verso) {
         linhas.push(`Resposta de referência: ${String(contexto.verso).trim()}`);
+      }
+      if (contexto.graficoVerso && window.TutoriaGraficos) {
+        const descGV = window.TutoriaGraficos.descreverGraficoTexto(contexto.graficoVerso);
+        if (descGV) linhas.push(`Gráfico da resposta: ${descGV}`);
       }
     } else if (tipo === "quiz") {
       linhas.push(`Estou resolvendo uma questão de${disc ? ` ${disc}${unid}` : ""} (graduação):`);
       linhas.push("");
       linhas.push(`Enunciado: ${String(contexto.enunciado || "").trim()}`);
+      if (contexto.grafico && window.TutoriaGraficos) {
+        const descGQ = window.TutoriaGraficos.descreverGraficoTexto(contexto.grafico);
+        if (descGQ) linhas.push(`Gráfico da questão: ${descGQ}`);
+      }
       if (Array.isArray(contexto.alternativas) && contexto.alternativas.length > 0) {
         const letras = ["A", "B", "C", "D", "E"];
         linhas.push("Alternativas:");

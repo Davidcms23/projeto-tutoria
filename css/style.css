@@ -4052,6 +4052,47 @@ body.cards-tela-cheia-ativa {
   animation: pulsoMic 1.2s ease-in-out infinite;
 }
 
+/* ===== 25. Gráficos declarativos em Cards e Quizzes ===== */
+.card-grafico-wrap {
+  margin: 0.85rem 0 1rem;
+  padding: 0.65rem 0.65rem 0.55rem;
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  background-color: var(--superficie-hover);
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.card-grafico-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 250px;
+  color: var(--tinta);
+}
+
+.card-grafico-img {
+  display: block;
+  max-width: 100%;
+  max-height: 250px;
+  margin: 0 auto;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+.card-grafico-legenda {
+  margin: 0.45rem 0 0;
+  font-family: var(--fonte-mono);
+  font-size: 0.7rem;
+  color: var(--tinta-media);
+  text-align: center;
+  line-height: 1.35;
+}
+
+.grafico-rotulo-destaque {
+  font-weight: 700;
+}
+
 .toggle-anexar-nota {
   display: flex;
   align-items: flex-start;

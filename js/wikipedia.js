@@ -378,8 +378,17 @@
     txtResp.className = "explicacao-texto";
     txtResp.textContent = card.verso;
     verso.append(rotResp, txtResp);
+    if (card.graficoVerso && window.TutoriaGraficos) {
+      const figV = window.TutoriaGraficos.renderizarGrafico(card.graficoVerso);
+      if (figV) verso.appendChild(figV);
+    }
 
-    secCard.append(meta, frente, verso);
+    secCard.append(meta, frente);
+    if (card.graficoFrente && window.TutoriaGraficos) {
+      const figF = window.TutoriaGraficos.renderizarGrafico(card.graficoFrente);
+      if (figF) secCard.appendChild(figF);
+    }
+    secCard.appendChild(verso);
 
     const acoesCard = document.createElement("div");
     acoesCard.className = "wiki-acoes-linha";
@@ -406,7 +415,9 @@
           disciplina: nomeDisciplina,
           unidade: unidade || card.unidade,
           frente: card.frente,
-          verso: card.verso
+          verso: card.verso,
+          graficoFrente: card.graficoFrente,
+          graficoVerso: card.graficoVerso
         }),
         window.TutoriaIA.criarBotaoIconeNota(card)
       );
@@ -502,8 +513,17 @@
     txtResp.className = "explicacao-texto";
     txtResp.textContent = card.verso;
     verso.append(rotResp, txtResp);
+    if (card.graficoVerso && window.TutoriaGraficos) {
+      const figV = window.TutoriaGraficos.renderizarGrafico(card.graficoVerso);
+      if (figV) verso.appendChild(figV);
+    }
 
-    secCard.append(frente, verso);
+    secCard.appendChild(frente);
+    if (card.graficoFrente && window.TutoriaGraficos) {
+      const figF = window.TutoriaGraficos.renderizarGrafico(card.graficoFrente);
+      if (figF) secCard.appendChild(figF);
+    }
+    secCard.appendChild(verso);
 
     if (disciplinaId) {
       const btnIrDisc = document.createElement("button");

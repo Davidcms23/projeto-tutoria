@@ -72,6 +72,10 @@
     txtResp.className = "explicacao-texto";
     txtResp.textContent = card.verso;
     verso.append(rotResp, txtResp);
+    if (card.graficoVerso && window.TutoriaGraficos) {
+      const figV = window.TutoriaGraficos.renderizarGrafico(card.graficoVerso);
+      if (figV) verso.appendChild(figV);
+    }
 
     const metricas = document.createElement("p");
     metricas.className = "est-nota-rodape";
@@ -81,7 +85,12 @@
       metricas.textContent = `S = ${st.stability.toFixed(1)}d · D = ${st.difficulty.toFixed(1)} · R = ${rPct}`;
     }
 
-    painel.append(topo, frente, verso, metricas);
+    painel.append(topo, frente);
+    if (card.graficoFrente && window.TutoriaGraficos) {
+      const figF = window.TutoriaGraficos.renderizarGrafico(card.graficoFrente);
+      if (figF) painel.appendChild(figF);
+    }
+    painel.append(verso, metricas);
     ov.replaceChildren(backdrop, painel);
     ov.hidden = false;
     document.body.classList.add("cards-tela-cheia-ativa");

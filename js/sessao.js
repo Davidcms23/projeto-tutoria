@@ -340,6 +340,11 @@
     frente.textContent = cardAtual.frente;
     conteudo.appendChild(frente);
 
+    if (cardAtual.graficoFrente && window.TutoriaGraficos) {
+      const figFrente = window.TutoriaGraficos.renderizarGrafico(cardAtual.graficoFrente);
+      if (figFrente) conteudo.appendChild(figFrente);
+    }
+
     if (estado.revelado || estado.tipo === "preview") {
       const verso = document.createElement("div");
       verso.className = "bloco-explicacao";
@@ -353,6 +358,10 @@
       textoVerso.textContent = cardAtual.verso;
 
       verso.append(rotulo, textoVerso);
+      if (cardAtual.graficoVerso && window.TutoriaGraficos) {
+        const figVerso = window.TutoriaGraficos.renderizarGrafico(cardAtual.graficoVerso);
+        if (figVerso) verso.appendChild(figVerso);
+      }
       if (window.TutoriaIA) {
         const barraExtras = document.createElement("div");
         barraExtras.className = "sessao-acoes-extras";
@@ -364,7 +373,9 @@
             disciplina: estado.nomeDisciplina,
             unidade: cardAtual.unidade,
             frente: cardAtual.frente,
-            verso: cardAtual.verso
+            verso: cardAtual.verso,
+            graficoFrente: cardAtual.graficoFrente,
+            graficoVerso: cardAtual.graficoVerso
           })
         );
         verso.appendChild(barraExtras);
@@ -827,6 +838,11 @@
 
           if (vaiAbrir && !populado) {
             populado = true;
+            if (card.graficoFrente && window.TutoriaGraficos) {
+              const figF = window.TutoriaGraficos.renderizarGrafico(card.graficoFrente);
+              if (figF) detalhes.appendChild(figF);
+            }
+
             const verso = document.createElement("div");
             verso.className = "bloco-explicacao explorar-item-verso";
 
@@ -839,6 +855,11 @@
             txt.textContent = card.verso;
             verso.append(rot, txt);
 
+            if (card.graficoVerso && window.TutoriaGraficos) {
+              const figV = window.TutoriaGraficos.renderizarGrafico(card.graficoVerso);
+              if (figV) verso.appendChild(figV);
+            }
+
             const acoes = document.createElement("div");
             acoes.className = "explorar-item-acoes";
 
@@ -850,7 +871,9 @@
                   disciplina: nomeDisciplina,
                   unidade: unidadeAtual,
                   frente: card.frente,
-                  verso: card.verso
+                  verso: card.verso,
+                  graficoFrente: card.graficoFrente,
+                  graficoVerso: card.graficoVerso
                 }, "Dúvida na IA")
               );
             }

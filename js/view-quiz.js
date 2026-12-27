@@ -195,7 +195,12 @@
         listaAlt.appendChild(btn);
       });
 
-      caixa.append(cabecalho, enunciado, listaAlt);
+      caixa.append(cabecalho, enunciado);
+      if (questao.grafico && window.TutoriaGraficos) {
+        const figQ = window.TutoriaGraficos.renderizarGrafico(questao.grafico);
+        if (figQ) caixa.appendChild(figQ);
+      }
+      caixa.appendChild(listaAlt);
 
       if (respondida) {
         const acertou = estado.respostaEscolhida === questao.correta;
@@ -211,6 +216,10 @@
         textoFb.textContent = questao.explicacao;
 
         feedback.append(tituloFb, textoFb);
+        if (questao.graficoExplicacao && window.TutoriaGraficos) {
+          const figExp = window.TutoriaGraficos.renderizarGrafico(questao.graficoExplicacao);
+          if (figExp) feedback.appendChild(figExp);
+        }
         if (window.TutoriaIA) {
           feedback.appendChild(
             window.TutoriaIA.criarBotaoDuvida({
@@ -219,7 +228,8 @@
               unidade: questao.unidade,
               enunciado: questao.enunciado,
               alternativas: questao.alternativas,
-              explicacao: questao.explicacao
+              explicacao: questao.explicacao,
+              grafico: questao.grafico
             })
           );
         }
