@@ -405,7 +405,9 @@
     const revisado = progresso.cards[card.id] === true;
 
     const caixa = document.createElement("article");
-    caixa.className = "bloco-conteudo bloco-card-minimizado";
+    caixa.className = estado.revelado
+      ? "bloco-conteudo bloco-card-minimizado bloco-card-revelado"
+      : "bloco-conteudo bloco-card-minimizado";
 
     const btnTelaCheia = document.createElement("button");
     btnTelaCheia.type = "button";
@@ -427,16 +429,19 @@
     const selos = criarSelosCard(revisado);
     if (selos) cabecalho.appendChild(selos);
 
+    const corpo = document.createElement("div");
+    corpo.className = "bloco-card-corpo";
+
     const frente = document.createElement("p");
     frente.className = "texto-principal";
     frente.textContent = card.frente;
-
-    caixa.append(btnTelaCheia, cabecalho, frente);
+    corpo.appendChild(frente);
 
     if (estado.revelado) {
-      caixa.appendChild(criarVersoCard(card));
+      corpo.appendChild(criarVersoCard(card));
     }
-    caixa.appendChild(criarBotaoAcaoCard(card, revisado));
+
+    caixa.append(btnTelaCheia, cabecalho, corpo, criarBotaoAcaoCard(card, revisado));
 
     const nav = Tutoria.criarNavegacao(estado.indiceAtual, total, navegarPara);
     elArea.replaceChildren(caixa, nav);

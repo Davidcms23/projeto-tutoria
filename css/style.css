@@ -748,6 +748,7 @@ mjx-container[display="true"] {
 }
 
 .painel-anki {
+  display: none;
   border: 1px solid var(--borda);
   border-radius: 6px;
   padding: 1.15rem 1.1rem;
@@ -830,6 +831,25 @@ mjx-container[display="true"] {
     grid-template-columns: minmax(0, 1fr) 268px;
     gap: 1.25rem;
   }
+
+  .painel-anki {
+    display: block;
+  }
+}
+
+/* Oculta AnkiConnect em dispositivos touch (celulares/tablets) mesmo em paisagem */
+@media (hover: none) and (pointer: coarse) {
+  .largura-cards {
+    max-width: 680px;
+  }
+
+  .layout-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .painel-anki {
+    display: none;
+  }
 }
 
 /* ===== 13. Botão discreto de instalação PWA ===== */
@@ -893,11 +913,46 @@ body.cards-tela-cheia-ativa {
 
 .bloco-card-minimizado {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 290px;
+}
+
+.bloco-card-minimizado.bloco-card-revelado {
+  height: 480px;
 }
 
 .bloco-card-minimizado .bloco-topo {
+  flex-shrink: 0;
   padding-right: 3.1rem;
   min-height: 28px;
+}
+
+.bloco-card-corpo {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 0.15rem;
+}
+
+.bloco-card-minimizado .texto-principal {
+  margin-bottom: 0;
+}
+
+.bloco-card-minimizado .btn-acao-primaria,
+.bloco-card-minimizado .btn-acao-secundaria {
+  flex-shrink: 0;
+  margin-top: 0.9rem;
+}
+
+@media (min-width: 860px) {
+  .bloco-card-minimizado {
+    height: 270px;
+  }
+
+  .bloco-card-minimizado.bloco-card-revelado {
+    height: 440px;
+  }
 }
 
 .btn-tela-cheia {
