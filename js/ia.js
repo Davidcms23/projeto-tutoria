@@ -291,10 +291,34 @@
     if (!ov || !card || !card.id) return;
 
     const notaAtual = Tutoria.obterNotaCard ? Tutoria.obterNotaCard(card.id) : "";
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    let reconhecimento = null;
+    let gravando = false;
+    let textoBaseVoz = "";
+
+    function pararDitado(abortar = false) {
+      if (reconhecimento) {
+        const inst = reconhecimento;
+        reconhecimento = null;
+        try {
+          if (abortar && typeof inst.abort === "function") inst.abort();
+          else if (typeof inst.stop === "function") inst.stop();
+        } catch {
+          // Ignora erro ao encerrar reconhecimento
+        }
+      }
+      gravando = false;
+      atualizarBotaoMic();
+    }
+
+    function fecharNota() {
+      pararDitado(true);
+      Tutoria.fecharModalSimples("overlay-modal-ui");
+    }
 
     const backdrop = document.createElement("div");
     backdrop.className = "sheet-backdrop";
-    backdrop.addEventListener("click", () => Tutoria.fecharModalSimples("overlay-modal-ui"));
+    backdrop.addEventListener("click", fecharNota);
 
     const painel = document.createElement("div");
     painel.className = "sheet-painel modal-nota";
@@ -317,7 +341,7 @@
     btnX.className = "btn-icone-compacto";
     btnX.setAttribute("aria-label", "Fechar anotação");
     if (Icones) btnX.appendChild(Icones.criar("x", "icone-ui"));
-    btnX.addEventListener("click", () => Tutoria.fecharModalSimples("overlay-modal-ui"));
+    btnX.addEventListener("click", fecharNota);
     topo.append(titWrap, btnX);
 
     const textarea = document.createElement("textarea");
@@ -328,8 +352,107 @@
     textarea.placeholder = "Escreva sua dificuldade neste card, uma forma intuitiva que você usou para entender, um macete ou exemplo próprio...";
     textarea.setAttribute("aria-label", "Texto da anotação do card");
 
+    const statusVoz = document.createElement("p");
+    statusVoz.id = "status-voz-nota";
+    statusVoz.className = "est-nota-rodape modal-nota-status";
+    statusVoz.setAttribute("aria-live", "polite");
+    statusVoz.hidden = true;
+
     const acoes = document.createElement("div");
     acoes.className = "modal-nota-acoes";
+
+    const btnMic = document.createElement("button");
+    btnMic.type = "button";
+    btnMic.id = "btn-ditar-nota";
+    btnMic.className = "btn-icone-card btn-mic-nota";
+    btnMic.setAttribute("aria-label", "Ditar anotação por voz");
+    btnMic.title = "Ditar por voz";
+
+    function atualizarBotaoMic() {
+      btnMic.classList.toggle("gravando", gravando);
+      btnMic.setAttribute("aria-pressed", String(gravando));
+      btnMic.setAttribute("aria-label", gravando ? "Parar transcrição por voz" : "Ditar anotação por voz");
+      btnMic.title = gravando ? "Parar gravação" : "Ditar por voz";
+      if (Icones) {
+        btnMic.replaceChildren(Icones.criar(gravando ? "square" : "mic", "icone-ui"));
+      }
+    }
+    atualizarBotaoMic();
+
+    btnMic.addEventListener("click", () => {
+      if (gravando) {
+        pararDitado(false);
+        statusVoz.hidden = true;
+        return;
+      }
+
+      if (!SpeechRec) {
+        statusVoz.textContent = "Transcrição por voz indisponível neste navegador (você pode usar o microfone do teclado).";
+        statusVoz.hidden = false;
+        return;
+      }
+
+      try {
+        const rec = new SpeechRec();
+        rec.lang = "pt-BR";
+        rec.interimResults = true;
+        rec.continuous = false;
+        reconhecimento = rec;
+        gravando = true;
+        textoBaseVoz = textarea.value.trim();
+        atualizarBotaoMic();
+        statusVoz.textContent = "Ouvindo... fale sua anotação.";
+        statusVoz.hidden = false;
+
+        rec.onresult = (ev) => {
+          let transcrito = "";
+          for (let i = 0; i < ev.results.length; i += 1) {
+            const res = ev.results[i];
+            if (res && res[0] && res[0].transcript) {
+              transcrito += res[0].transcript;
+            }
+          }
+          const limpo = transcrito.trim();
+          if (limpo) {
+            textarea.value = textoBaseVoz ? `${textoBaseVoz} ${limpo}` : limpo;
+          }
+        };
+
+        rec.onerror = (ev) => {
+          const cod = ev?.error || "";
+          if (cod === "not-allowed" || cod === "service-not-allowed") {
+            statusVoz.textContent = "Permissão de microfone negada no navegador.";
+          } else if (cod === "no-speech") {
+            statusVoz.textContent = "Nenhuma fala detectada. Toque no microfone para tentar novamente.";
+          } else if (cod === "network") {
+            statusVoz.textContent = "A transcrição por voz precisa de conexão com a internet.";
+          } else if (cod !== "aborted") {
+            statusVoz.textContent = "Não foi possível transcrever agora.";
+          }
+          if (cod !== "aborted") statusVoz.hidden = false;
+          reconhecimento = null;
+          gravando = false;
+          atualizarBotaoMic();
+        };
+
+        rec.onend = () => {
+          reconhecimento = null;
+          gravando = false;
+          atualizarBotaoMic();
+          if (statusVoz.textContent === "Ouvindo... fale sua anotação.") {
+            statusVoz.hidden = true;
+          }
+        };
+
+        rec.start();
+      } catch {
+        reconhecimento = null;
+        gravando = false;
+        atualizarBotaoMic();
+        statusVoz.textContent = "Não foi possível iniciar o microfone.";
+        statusVoz.hidden = false;
+      }
+    });
 
     const btnSalvar = document.createElement("button");
     btnSalvar.type = "button";
@@ -337,12 +460,13 @@
     btnSalvar.className = "btn-acao-primaria";
     btnSalvar.textContent = "Salvar anotação";
     btnSalvar.addEventListener("click", () => {
+      pararDitado(true);
       const salva = Tutoria.salvarNotaCard ? Tutoria.salvarNotaCard(card.id, textarea.value) : "";
       Tutoria.fecharModalSimples("overlay-modal-ui");
       mostrarToast(salva ? "Anotação salva" : "Anotação removida");
       if (typeof aoSalvar === "function") aoSalvar(salva);
     });
-    acoes.appendChild(btnSalvar);
+    acoes.append(btnMic, btnSalvar);
 
     if (notaAtual) {
       const btnApagar = document.createElement("button");
@@ -351,6 +475,7 @@
       btnApagar.className = "btn-acao-secundaria";
       btnApagar.textContent = "Apagar";
       btnApagar.addEventListener("click", () => {
+        pararDitado(true);
         if (Tutoria.salvarNotaCard) Tutoria.salvarNotaCard(card.id, "");
         Tutoria.fecharModalSimples("overlay-modal-ui");
         mostrarToast("Anotação removida");
@@ -359,7 +484,7 @@
       acoes.appendChild(btnApagar);
     }
 
-    painel.append(topo, textarea, acoes);
+    painel.append(topo, textarea, statusVoz, acoes);
     ov.replaceChildren(backdrop, painel);
     ov.hidden = false;
     document.body.classList.add("cards-tela-cheia-ativa");
