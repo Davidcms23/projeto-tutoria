@@ -9,7 +9,7 @@
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="css/style.css?v=12">
+  <link rel="stylesheet" href="css/style.css?v=13">
 
   <!-- MathJax v3 (Apache 2.0) -->
   <script>
@@ -29,11 +29,14 @@
   <!-- Barra superior compacta fixa (sempre preta) -->
   <header class="barra-topo barra-topo-app">
     <div class="largura-padrao barra-conteudo-app">
-      <a href="#disciplinas" class="marca marca-horizontal" aria-label="Tutoria — Início">
-        <svg class="marca-icone" viewBox="0 0 48 26" fill="none" aria-hidden="true">
-          <path d="M3 20.5C13 20.5 16.5 3.5 24 3.5C31.5 3.5 35 20.5 45 20.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          <line x1="2" y1="23" x2="46" y2="23" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
+      <a href="#inicio" class="marca marca-horizontal" aria-label="Tutoria — Início">
+        <span class="marca-caixa" aria-hidden="true">
+          <svg class="marca-icone-suave" viewBox="0 0 48 32" fill="none">
+            <path d="M5 24 C14 24, 17.5 6, 24 6 C30.5 6, 34 24, 43 24 L43 25.5 L5 25.5 Z" fill="currentColor" fill-opacity="0.14"/>
+            <path d="M5 24 C14 24, 17.5 6, 24 6 C30.5 6, 34 24, 43 24" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="4.5" y1="27.5" x2="43.5" y2="27.5" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
         <span>TUTORIA</span>
       </a>
 
@@ -43,6 +46,13 @@
             <circle cx="11" cy="11" r="8"/>
             <path d="m21 21-4.3-4.3"/>
           </svg>
+        </button>
+
+        <button type="button" id="btn-menu-streak" class="btn-topo-streak" aria-label="Sequência e metas diárias" aria-haspopup="true" aria-expanded="false" title="Sequência e metas">
+          <svg class="icone-streak-topo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
+          </svg>
+          <span id="valor-streak-topo" class="streak-topo-num">0</span>
         </button>
 
         <button type="button" id="btn-menu-semestre" class="btn-semestre-avatar" aria-label="Trocar semestre e tema" aria-haspopup="true" aria-expanded="false" title="Semestre e tema">
@@ -55,10 +65,20 @@
   <!-- Conteúdo dinâmico das telas -->
   <main id="app-conteudo" class="principal principal-app largura-padrao" aria-live="polite"></main>
 
-  <!-- Barra de navegação inferior fixa (estilo app Google) -->
+  <!-- Barra de navegação inferior fixa (4 abas estilo app Google) -->
   <nav id="barra-inferior" class="barra-inferior" aria-label="Navegação principal">
-    <div class="largura-padrao barra-inferior-grade">
-      <a href="#disciplinas" class="aba-inferior ativo" data-aba="disciplinas" aria-current="page">
+    <div class="largura-padrao barra-inferior-grade barra-inferior-4">
+      <a href="#inicio" class="aba-inferior ativo" data-aba="inicio" aria-current="page">
+        <span class="aba-icone-wrap" aria-hidden="true">
+          <svg class="icone-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/>
+            <path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          </svg>
+        </span>
+        <span class="aba-rotulo">Início</span>
+      </a>
+
+      <a href="#disciplinas" class="aba-inferior" data-aba="disciplinas">
         <span class="aba-icone-wrap" aria-hidden="true">
           <svg class="icone-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
             <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/>
@@ -94,6 +114,29 @@
       </a>
     </div>
   </nav>
+
+  <!-- Popover de Sequência e Metas Diárias -->
+  <div id="menu-streak" class="menu-popover-wrap" hidden>
+    <div id="menu-streak-backdrop" class="menu-popover-backdrop"></div>
+    <div class="menu-popover menu-popover-streak" role="dialog" aria-modal="true" aria-label="Sequência e metas diárias">
+      <div class="menu-secao">
+        <p class="rotulo-secao">CONSTÂNCIA</p>
+        <div class="streak-popover-resumo">
+          <strong id="streak-popover-dias">0 dias seguidos</strong>
+          <span id="streak-popover-hoje" class="est-linha-metricas">0 revisões hoje</span>
+        </div>
+      </div>
+
+      <div class="menu-secao menu-secao-dividida">
+        <p class="rotulo-secao">METAS DE HOJE</p>
+        <div id="streak-popover-metas" class="streak-popover-lista"></div>
+      </div>
+
+      <div class="menu-secao menu-secao-dividida">
+        <a href="#plano" id="link-streak-plano" class="btn-acao-secundaria link-botao btn-popover-compacto">Ajustar metas</a>
+      </div>
+    </div>
+  </div>
 
   <!-- Menu do Semestre + Temas + Instalar App (estilo conta do YouTube) -->
   <div id="menu-semestre" class="menu-popover-wrap" hidden>
@@ -152,7 +195,7 @@
     </div>
   </div>
 
-  <!-- Overlay de Busca Rápida -->
+  <!-- Overlay de Busca Inteligente -->
   <div id="overlay-busca" class="tela-cheia-overlay overlay-busca" role="dialog" aria-modal="true" aria-label="Buscar disciplinas e cards" hidden>
     <header class="busca-topo">
       <div class="largura-padrao busca-topo-linha">
@@ -162,7 +205,7 @@
             <path d="M19 12H5"/>
           </svg>
         </button>
-        <input id="input-busca" class="busca-input" type="search" autocomplete="off" spellcheck="false" placeholder="Buscar disciplinas ou cards do semestre...">
+        <input id="input-busca" class="busca-input" type="search" autocomplete="off" spellcheck="false" placeholder="Ex.: cal 1, c1 card 2, cal u1 crd 3...">
       </div>
     </header>
     <div class="busca-corpo">
@@ -196,16 +239,17 @@
     </div>
   </div>
 
-  <script src="js/comum.js?v=12"></script>
-  <script src="js/icones.js?v=12"></script>
-  <script src="js/fsrs.js?v=12"></script>
-  <script src="js/banco.js?v=12"></script>
-  <script src="js/sessao.js?v=12"></script>
-  <script src="js/view-disciplinas.js?v=12"></script>
-  <script src="js/view-disciplina.js?v=12"></script>
-  <script src="js/view-quiz.js?v=12"></script>
-  <script src="js/view-plano.js?v=12"></script>
-  <script src="js/view-estatisticas.js?v=12"></script>
-  <script src="js/app.js?v=12"></script>
+  <script src="js/comum.js?v=13"></script>
+  <script src="js/icones.js?v=13"></script>
+  <script src="js/fsrs.js?v=13"></script>
+  <script src="js/banco.js?v=13"></script>
+  <script src="js/sessao.js?v=13"></script>
+  <script src="js/view-inicio.js?v=13"></script>
+  <script src="js/view-disciplinas.js?v=13"></script>
+  <script src="js/view-disciplina.js?v=13"></script>
+  <script src="js/view-quiz.js?v=13"></script>
+  <script src="js/view-plano.js?v=13"></script>
+  <script src="js/view-estatisticas.js?v=13"></script>
+  <script src="js/app.js?v=13"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
   const Icones = window.TutoriaIcones;
 
   async function renderizar(container, ctx, disciplinaId) {
-    const { semestreId, catalogo, obterCardsDisciplina, obterQuizzesDisciplina, registrarUltimaDisciplina } = ctx;
+    const { semestreId, catalogo, obterCardsDisciplina, obterQuizzesDisciplina, registrarUltimaDisciplina, atualizarStreakTopo } = ctx;
     const semestre = catalogo[semestreId];
     const disc = semestre?.disciplinas.find((d) => d.id === disciplinaId);
 
@@ -152,11 +152,10 @@
       ultimaSessaoInfo = sessaoInfo;
 
       slotProgresso.replaceChildren(
-        Tutoria.criarBarraProgressoDupla({
-          rotulo: "Domínio de memória",
+        Tutoria.criarBarraHud({
+          titulo: "Domínio",
           ...geral,
-          compacta: false,
-          mostrarLegenda: true
+          destaqueGeral: true
         })
       );
 
@@ -216,6 +215,13 @@
           : "0 questões";
     }
 
+    async function aoEncerrarSessao() {
+      if (typeof atualizarStreakTopo === "function") {
+        await atualizarStreakTopo();
+      }
+      await atualizarEstado();
+    }
+
     btnSessao.addEventListener("click", () => {
       if (!ultimaSessaoInfo || ultimaSessaoInfo.fila.length === 0) return;
       Sessao.iniciarSessao({
@@ -226,7 +232,7 @@
         cardsPorUnidade,
         mapaFsrs: ultimoMapaFsrs,
         fila: ultimaSessaoInfo.fila,
-        aoEncerrar: atualizarEstado
+        aoEncerrar: aoEncerrarSessao
       });
     });
 
@@ -240,7 +246,7 @@
         cardsPorUnidade,
         mapaFsrs: ultimoMapaFsrs,
         fila: ultimaSessaoInfo.cardsFeitosHoje,
-        aoEncerrar: atualizarEstado
+        aoEncerrar: aoEncerrarSessao
       });
     });
 
@@ -250,7 +256,7 @@
         nomeDisciplina: disc.nome,
         cardsPorUnidade,
         mapaFsrs: ultimoMapaFsrs,
-        aoEncerrar: atualizarEstado
+        aoEncerrar: aoEncerrarSessao
       });
     });
 

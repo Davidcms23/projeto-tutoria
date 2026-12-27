@@ -1,14 +1,16 @@
 (function () {
   const Tutoria = window.Tutoria;
+  const Banco = window.TutoriaBanco;
   const Sessao = window.TutoriaSessao;
+  const Icones = window.TutoriaIcones;
   const Views = window.TutoriaViews || {};
 
   const estado = {
     semestreId: Tutoria.lerSemestreAtivo(),
     catalogo: null,
     ultimaDisciplinaId: "",
-    cacheCardsSemestre: new Map(), // semId -> Map(discId -> {1,2,3})
-    cacheQuizzes: new Map(), // `${semId}:${discId}` -> {1,2,3}
+    cacheCardsSemestre: new Map(),
+    cacheQuizzes: new Map(),
     eventoInstalacao: null,
     graficoFsAberto: false,
     buscaAberta: false,
@@ -25,12 +27,24 @@
   const elSecaoInstalar = document.getElementById("menu-secao-instalar");
   const elBtnInstalar = document.getElementById("btn-instalar-app");
 
+  // Streak topo + popover
+  const elBtnStreak = document.getElementById("btn-menu-streak");
+  const elValorStreakTopo = document.getElementById("valor-streak-topo");
+  const elMenuStreak = document.getElementById("menu-streak");
+  const elStreakBackdrop = document.getElementById("menu-streak-backdrop");
+  const elStreakDias = document.getElementById("streak-popover-dias");
+  const elStreakHoje = document.getElementById("streak-popover-hoje");
+  const elStreakMetas = document.getElementById("streak-popover-metas");
+  const elLinkStreakPlano = document.getElementById("link-streak-plano");
+
+  // Busca
   const elBtnAbrirBusca = document.getElementById("btn-abrir-busca");
   const elOverlayBusca = document.getElementById("overlay-busca");
   const elBtnFecharBusca = document.getElementById("btn-fechar-busca");
   const elInputBusca = document.getElementById("input-busca");
   const elBuscaResultados = document.getElementById("busca-resultados");
 
+  // Gráfico fullscreen
   const elOverlayGraficoFs = document.getElementById("overlay-grafico-fs");
   const elGraficoFsTag = document.getElementById("grafico-fs-tag");
   const elGraficoFsTitulo = document.getElementById("grafico-fs-titulo");
@@ -107,10 +121,10 @@
 
   function parsearHash() {
     const bruto = (window.location.hash || "").replace(/^#\/?/, "").trim();
-    if (!bruto) return { rota: "disciplinas", param: "" };
+    if (!bruto) return { rota: "inicio", param: "" };
     const [rota, ...resto] = bruto.split("/");
     return {
-      rota: rota || "disciplinas",
+      rota: rota || "inicio",
       param: resto.length > 0 ? decodeURIComponent(resto.join("/")) : ""
     };
   }
@@ -136,6 +150,101 @@
     document.body.classList.remove("cards-tela-cheia-ativa");
   }
 
+  /* ===== Streak no Topo + Popover de Metas Diárias ===== */
+  async function atualizarStreakTopo() {
+    const revlogTodos = Banco ? await Banco.listarRevlog() : [];
+    const seq = Tutoria.calcularSequenciaDias(revlogTodos);
+    if (elValorStreakTopo) {
+      elValorStreakTopo.textContent = String(seq.diasSeguidos);
+    }
+    if (elBtnStreak) {
+      elBtnStreak.classList.toggle("ativo", seq.ativoHoje);
+    }
+    return { seq, revlogTodos };
+  }
+
+  async function abrirMenuStreak() {
+    fecharMenuSemestre();
+    if (!elMenuStreak) return;
+    elMenuStreak.hidden = false;
+    elBtnStreak.setAttribute("aria-expanded", "true");
+
+    const [{ seq, revlogTodos }, mapaCards, mapaFsrs] = await Promise.all([
+      atualizarStreakTopo(),
+      obterCardsSemestre(estado.semestreId),
+      Banco ? Banco.obterMapaCards() : Promise.resolve({})
+    ]);
+
+    elStreakDias.textContent = seq.diasSeguidos === 1
+      ? "1 dia seguido"
+      : `${seq.diasSeguidos} dias seguidos`;
+    elStreakHoje.textContent = seq.revisoesHoje === 1
+      ? "1 revisão feita hoje"
+      : `${seq.revisoesHoje} revisões feitas hoje`;
+
+    const sem = estado.catalogo?.[estado.semestreId];
+    const linhas = [];
+
+    (sem?.disciplinas || []).forEach((disc) => {
+      const cardsPorUnid = mapaCards.get(disc.id) || { 1: [], 2: [], 3: [] };
+      const meta = Tutoria.obterMetaDisciplina(disc.id, disc.nome);
+      const revDisc = revlogTodos.filter((l) => l.disciplinaId === disc.id);
+      const info = Tutoria.montarFilaSessaoDiaria({
+        metaNovos: Tutoria.obterMetaNovos(disc.id),
+        cardsPorUnidade: cardsPorUnid,
+        mapaFsrs,
+        revlog: revDisc
+      });
+
+      if (info.totalCardsDisciplina === 0) return;
+
+      const row = document.createElement("div");
+      row.className = "streak-meta-item";
+
+      const nome = document.createElement("span");
+      nome.className = "streak-meta-nome";
+      nome.textContent = meta.nomeCurto;
+
+      const st = document.createElement("span");
+      if (info.fila.length === 0) {
+        st.className = "streak-meta-status concluida";
+        st.textContent = "Concluída";
+      } else {
+        st.className = "streak-meta-status";
+        st.textContent = `Faltam ${info.fila.length}`;
+      }
+
+      row.append(nome, st);
+      linhas.push(row);
+    });
+
+    if (linhas.length === 0) {
+      const p = document.createElement("p");
+      p.className = "est-linha-metricas";
+      p.textContent = "Nenhuma disciplina com cards neste semestre.";
+      elStreakMetas.replaceChildren(p);
+    } else {
+      elStreakMetas.replaceChildren(...linhas);
+    }
+  }
+
+  function fecharMenuStreak() {
+    if (!elMenuStreak || elMenuStreak.hidden) return;
+    elMenuStreak.hidden = true;
+    elBtnStreak.setAttribute("aria-expanded", "false");
+  }
+
+  function configurarMenuStreak() {
+    elBtnStreak.addEventListener("click", () => {
+      if (elMenuStreak.hidden) abrirMenuStreak();
+      else fecharMenuStreak();
+    });
+    elStreakBackdrop.addEventListener("click", fecharMenuStreak);
+    if (elLinkStreakPlano) {
+      elLinkStreakPlano.addEventListener("click", fecharMenuStreak);
+    }
+  }
+
   async function renderizarRotaAtual() {
     if (!estado.catalogo) return;
     const seq = ++estado.renderSeq;
@@ -149,12 +258,16 @@
       obterCardsSemestre,
       obterCardsDisciplina,
       obterQuizzesDisciplina,
-      abrirGraficoFullscreen
+      abrirGraficoFullscreen,
+      atualizarStreakTopo
     };
 
     window.scrollTo(0, 0);
 
-    if (rota === "disciplina" && param && Views.disciplina) {
+    if (rota === "disciplinas" && Views.disciplinas) {
+      atualizarAbaInferior("disciplinas");
+      await Views.disciplinas.renderizar(elConteudo, ctx);
+    } else if (rota === "disciplina" && param && Views.disciplina) {
       atualizarAbaInferior("disciplinas");
       await Views.disciplina.renderizar(elConteudo, ctx, param);
     } else if (rota === "quiz" && param && Views.quiz) {
@@ -166,16 +279,18 @@
     } else if (rota === "estatisticas" && Views.estatisticas) {
       atualizarAbaInferior("estatisticas");
       await Views.estatisticas.renderizar(elConteudo, ctx, param);
-    } else if (Views.disciplinas) {
-      atualizarAbaInferior("disciplinas");
-      await Views.disciplinas.renderizar(elConteudo, ctx);
+    } else if (Views.inicio) {
+      atualizarAbaInferior("inicio");
+      await Views.inicio.renderizar(elConteudo, ctx);
     }
 
     if (seq !== estado.renderSeq) return;
+    atualizarStreakTopo().catch(() => {});
   }
 
   /* ===== Menu do Semestre + Temas + PWA ===== */
   function abrirMenuSemestre() {
+    fecharMenuStreak();
     if (!elMenuSemestre) return;
     elMenuSemestre.hidden = false;
     elBtnMenuSemestre.setAttribute("aria-expanded", "true");
@@ -213,9 +328,11 @@
         } else if (rota === "estatisticas") {
           window.location.hash = "#estatisticas";
           renderizarRotaAtual();
+        } else if (rota === "disciplinas") {
+          renderizarRotaAtual();
         } else {
-          if (window.location.hash !== "#disciplinas") {
-            window.location.hash = "#disciplinas";
+          if (window.location.hash !== "#inicio") {
+            window.location.hash = "#inicio";
           } else {
             renderizarRotaAtual();
           }
@@ -223,7 +340,6 @@
       });
     });
 
-    // Temas
     const atualizarTemaAtivo = (temaAtual) => {
       btnsTema.forEach((b) => {
         const ativo = b.dataset.temaOpcao === temaAtual;
@@ -239,7 +355,6 @@
       });
     });
 
-    // Instalação PWA discreta dentro do menu
     const atualizarBotaoInstalar = () => {
       const mostrar = !appEstaInstalado() && Boolean(estado.eventoInstalacao);
       if (elBtnInstalar) elBtnInstalar.hidden = !mostrar;
@@ -275,104 +390,232 @@
     }
   }
 
-  /* ===== Busca Rápida (disciplinas + cards do semestre ativo) ===== */
+  /* ===== Busca Inteligente (aliases, fuzzy, atalhos de card, trava de outro semestre) ===== */
   async function executarBusca(termoBruto) {
-    const termo = Tutoria.normalizarBusca(termoBruto);
-    const sem = estado.catalogo?.[estado.semestreId];
-    const disciplinas = sem?.disciplinas || [];
+    const semAtual = estado.catalogo?.[estado.semestreId];
+    const queryLimpa = Tutoria.normalizarBusca(termoBruto);
 
-    if (!termo) {
+    if (!queryLimpa) {
       const p = document.createElement("p");
       p.className = "est-nota-rodape";
-      p.textContent = `Digite para buscar em ${sem ? sem.titulo : "este semestre"} (disciplinas e cards).`;
+      p.textContent = "Tente: cal 1, c1 card 2, cal u1 crd 3 ou um conceito (ex.: limite).";
       elBuscaResultados.replaceChildren(p);
       return;
     }
 
-    const mapaCards = await obterCardsSemestre(estado.semestreId);
-    const discEncontradas = disciplinas.filter((d) =>
-      Tutoria.normalizarBusca(d.nome).includes(termo)
-    );
-
-    const cardsEncontrados = [];
-    for (const d of disciplinas) {
-      const porUnid = mapaCards.get(d.id) || { 1: [], 2: [], 3: [] };
-      for (const u of Tutoria.UNIDADES_PADRAO) {
-        const lista = porUnid[u] || [];
-        for (const c of lista) {
-          if (cardsEncontrados.length >= 25) break;
-          const texto = Tutoria.normalizarBusca(`${c.id} ${c.frente} ${c.verso}`);
-          if (texto.includes(termo)) {
-            cardsEncontrados.push({ card: c, disc: d });
-          }
-        }
-        if (cardsEncontrados.length >= 25) break;
-      }
-      if (cardsEncontrados.length >= 25) break;
-    }
-
-    if (discEncontradas.length === 0 && cardsEncontrados.length === 0) {
-      const p = document.createElement("p");
-      p.className = "est-nota-rodape";
-      p.textContent = "Nenhum resultado encontrado neste semestre.";
-      elBuscaResultados.replaceChildren(p);
-      return;
-    }
+    const parsed = Tutoria.interpretarConsultaBusca(termoBruto, estado.catalogo, estado.semestreId);
+    const mapaCardsAtivo = await obterCardsSemestre(estado.semestreId);
 
     const frag = document.createDocumentFragment();
+    let totalSugestoes = 0;
 
-    if (discEncontradas.length > 0) {
+    // 1. Sugestões diretas de card (ex.: "cal 1 card 2", "cal u1 crd 3", "c1 u2 c3")
+    if (parsed.cardNum && parsed.disciplinas.length > 0) {
+      const sugestoesCard = [];
+      parsed.disciplinas.slice(0, 3).forEach((m) => {
+        if (m.bloqueada) {
+          sugestoesCard.push({ bloqueada: true, match: m, unidade: parsed.unidade, cardNum: parsed.cardNum });
+          return;
+        }
+        const porUnid = mapaCardsAtivo.get(m.disc.id) || { 1: [], 2: [], 3: [] };
+        const unidadesBusca = parsed.unidade ? [parsed.unidade] : Tutoria.UNIDADES_PADRAO;
+        unidadesBusca.forEach((u) => {
+          const lista = porUnid[u] || [];
+          const idx = parsed.cardNum - 1;
+          if (idx >= 0 && idx < lista.length) {
+            sugestoesCard.push({ bloqueada: false, match: m, unidade: u, cardNum: parsed.cardNum, card: lista[idx] });
+          }
+        });
+      });
+
+      if (sugestoesCard.length > 0) {
+        const rot = document.createElement("p");
+        rot.className = "rotulo-secao busca-secao-rotulo";
+        rot.textContent = "SUGESTÕES DE CARD";
+        frag.appendChild(rot);
+
+        sugestoesCard.forEach((item) => {
+          totalSugestoes += 1;
+          if (item.bloqueada) {
+            const box = document.createElement("div");
+            box.className = "est-linha-aberta busca-item busca-item-bloqueado";
+            box.setAttribute("aria-disabled", "true");
+
+            const linha = document.createElement("div");
+            linha.className = "busca-linha-topo";
+            const titulo = document.createElement("span");
+            titulo.className = "busca-item-titulo";
+            const unidTxt = item.unidade ? ` · Unid. ${item.unidade}` : "";
+            titulo.textContent = `${item.match.nomeCurto}${unidTxt} · Card ${item.cardNum}`;
+
+            const lockBadge = document.createElement("span");
+            lockBadge.className = "pill-bloqueado";
+            lockBadge.append(Icones.criar("lock", "icone-lock-xs"));
+            const spLock = document.createElement("span");
+            spLock.textContent = `S${item.match.semestreId}`;
+            lockBadge.appendChild(spLock);
+
+            linha.append(titulo, lockBadge);
+            const dica = document.createElement("span");
+            dica.className = "est-linha-metricas";
+            dica.textContent = `Troque o perfil para S${item.match.semestreId} para acessar`;
+            box.append(linha, dica);
+            frag.appendChild(box);
+            return;
+          }
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "est-linha-aberta busca-item";
+          btn.dataset.buscaCardSugestao = item.card.id;
+
+          const titulo = document.createElement("span");
+          titulo.className = "busca-item-titulo";
+          titulo.textContent = `${item.match.nomeCurto} · Unid. ${item.unidade} · Card ${item.cardNum}`;
+
+          const frente = document.createElement("p");
+          frente.className = "busca-item-frente";
+          frente.textContent = item.card.frente;
+
+          btn.append(titulo, frente);
+          btn.addEventListener("click", () => {
+            fecharBusca();
+            Sessao.abrirPreviewCard({
+              card: item.card,
+              disciplinaId: item.match.disc.id,
+              nomeDisciplina: item.match.nomeCurto
+            });
+          });
+          frag.appendChild(btn);
+        });
+      }
+    }
+
+    // 2. Sugestões de disciplina (usando nome curto corrigido + trava para outro semestre)
+    if (parsed.disciplinas.length > 0 && !parsed.cardNum) {
       const rot = document.createElement("p");
       rot.className = "rotulo-secao busca-secao-rotulo";
       rot.textContent = "DISCIPLINAS";
       frag.appendChild(rot);
 
-      discEncontradas.forEach((d) => {
+      parsed.disciplinas.forEach((m) => {
+        totalSugestoes += 1;
+        if (m.bloqueada) {
+          const box = document.createElement("div");
+          box.className = "est-linha-aberta busca-item busca-item-bloqueado";
+          box.dataset.buscaBloqueada = m.disc.id;
+          box.setAttribute("aria-disabled", "true");
+
+          const linha = document.createElement("div");
+          linha.className = "busca-linha-topo";
+          const nome = document.createElement("span");
+          nome.className = "busca-item-titulo";
+          nome.textContent = m.nomeCurto;
+
+          const lockBadge = document.createElement("span");
+          lockBadge.className = "pill-bloqueado";
+          lockBadge.append(Icones.criar("lock", "icone-lock-xs"));
+          const spLock = document.createElement("span");
+          spLock.textContent = `S${m.semestreId}`;
+          lockBadge.appendChild(spLock);
+
+          linha.append(nome, lockBadge);
+          const dica = document.createElement("span");
+          dica.className = "est-linha-metricas";
+          dica.textContent = `Troque o perfil para S${m.semestreId} para acessar`;
+          box.append(linha, dica);
+          frag.appendChild(box);
+          return;
+        }
+
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "est-linha-aberta busca-item";
+        btn.dataset.buscaDisciplina = m.disc.id;
+
+        const linha = document.createElement("div");
+        linha.className = "busca-linha-topo";
         const nome = document.createElement("span");
         nome.className = "busca-item-titulo";
-        nome.textContent = d.nome;
-        btn.appendChild(nome);
+        nome.textContent = m.nomeCurto;
+
+        const sigla = document.createElement("span");
+        sigla.className = "pill-contagem-cards";
+        sigla.textContent = m.sigla;
+
+        linha.append(nome, sigla);
+        btn.appendChild(linha);
         btn.addEventListener("click", () => {
           fecharBusca();
-          window.location.hash = `#disciplina/${encodeURIComponent(d.id)}`;
+          window.location.hash = `#disciplina/${encodeURIComponent(m.disc.id)}`;
         });
         frag.appendChild(btn);
       });
     }
 
-    if (cardsEncontrados.length > 0) {
-      const rot = document.createElement("p");
-      rot.className = "rotulo-secao busca-secao-rotulo";
-      rot.textContent = "CARDS";
-      frag.appendChild(rot);
+    // 3. Busca textual livre em cards do semestre ativo (quando usuário busca conceito, ex.: "limite")
+    if (!parsed.cardNum && queryLimpa.length >= 2) {
+      const disciplinasAtivas = semAtual?.disciplinas || [];
+      const cardsEncontrados = [];
 
-      cardsEncontrados.forEach(({ card, disc }) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "est-linha-aberta busca-item";
+      for (const d of disciplinasAtivas) {
+        const meta = Tutoria.obterMetaDisciplina(d.id, d.nome);
+        const porUnid = mapaCardsAtivo.get(d.id) || { 1: [], 2: [], 3: [] };
+        for (const u of Tutoria.UNIDADES_PADRAO) {
+          const lista = porUnid[u] || [];
+          for (let i = 0; i < lista.length; i += 1) {
+            if (cardsEncontrados.length >= 20) break;
+            const c = lista[i];
+            const texto = Tutoria.normalizarBusca(`${c.id} ${c.frente} ${c.verso}`);
+            if (texto.includes(queryLimpa)) {
+              cardsEncontrados.push({ card: c, disc: d, nomeCurto: meta.nomeCurto, num: i + 1 });
+            }
+          }
+          if (cardsEncontrados.length >= 20) break;
+        }
+        if (cardsEncontrados.length >= 20) break;
+      }
 
-        const meta = document.createElement("span");
-        meta.className = "est-linha-metricas";
-        meta.textContent = `${disc.nome} · Unid. ${card.unidade}`;
+      if (cardsEncontrados.length > 0) {
+        const rot = document.createElement("p");
+        rot.className = "rotulo-secao busca-secao-rotulo";
+        rot.textContent = "CARDS";
+        frag.appendChild(rot);
 
-        const frente = document.createElement("p");
-        frente.className = "busca-item-frente";
-        frente.textContent = card.frente;
+        cardsEncontrados.forEach(({ card, disc, nomeCurto, num }) => {
+          totalSugestoes += 1;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "est-linha-aberta busca-item";
 
-        btn.append(meta, frente);
-        btn.addEventListener("click", () => {
-          fecharBusca();
-          Sessao.abrirPreviewCard({
-            card,
-            disciplinaId: disc.id,
-            nomeDisciplina: disc.nome
+          const metaTxt = document.createElement("span");
+          metaTxt.className = "est-linha-metricas";
+          metaTxt.textContent = `${nomeCurto} · Unid. ${card.unidade} · Card ${num}`;
+
+          const frente = document.createElement("p");
+          frente.className = "busca-item-frente";
+          frente.textContent = card.frente;
+
+          btn.append(metaTxt, frente);
+          btn.addEventListener("click", () => {
+            fecharBusca();
+            Sessao.abrirPreviewCard({
+              card,
+              disciplinaId: disc.id,
+              nomeDisciplina: nomeCurto
+            });
           });
+          frag.appendChild(btn);
         });
-        frag.appendChild(btn);
-      });
+      }
+    }
+
+    if (totalSugestoes === 0) {
+      const p = document.createElement("p");
+      p.className = "est-nota-rodape";
+      p.textContent = "Nenhuma sugestão encontrada.";
+      elBuscaResultados.replaceChildren(p);
+      return;
     }
 
     elBuscaResultados.replaceChildren(frag);
@@ -381,6 +624,7 @@
 
   function abrirBusca() {
     fecharMenuSemestre();
+    fecharMenuStreak();
     estado.buscaAberta = true;
     elOverlayBusca.hidden = false;
     document.body.classList.add("cards-tela-cheia-ativa");
@@ -411,6 +655,9 @@
       } else if (estado.buscaAberta) {
         evento.preventDefault();
         fecharBusca();
+      } else if (!elMenuStreak.hidden) {
+        evento.preventDefault();
+        fecharMenuStreak();
       } else if (!elMenuSemestre.hidden) {
         evento.preventDefault();
         fecharMenuSemestre();
@@ -420,6 +667,7 @@
 
   async function iniciar() {
     configurarMenuSemestre();
+    configurarMenuStreak();
     configurarBuscaEOverlays();
 
     try {
@@ -433,7 +681,7 @@
     window.addEventListener("hashchange", renderizarRotaAtual);
 
     if (!window.location.hash) {
-      window.location.hash = "#disciplinas";
+      window.location.hash = "#inicio";
     } else {
       await renderizarRotaAtual();
     }

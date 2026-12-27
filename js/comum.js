@@ -9,6 +9,195 @@
   const SEMESTRES_DISPONIVEIS = ["1", "2"];
   const PRIOR_NOTAS = [0.8, 1.2, 4.8, 1.2]; // Dirichlet prior (10% Errei, 15% Difícil, 60% Bom, 15% Fácil)
 
+  const DISCIPLINAS_META = {
+    algoritmos: {
+      nomeCurto: "Algoritmos",
+      sigla: "ALG",
+      aliases: ["alg", "apc", "algoritmo", "algoritmos", "programacao", "prog"]
+    },
+    "estatistica-descritiva": {
+      nomeCurto: "Estatística",
+      sigla: "EST",
+      aliases: ["est", "estat", "estatistica", "descritiva", "ed"]
+    },
+    "orientacao-profissional": {
+      nomeCurto: "OPS",
+      sigla: "OPS",
+      aliases: ["ops", "orientacao", "profissional", "social"]
+    },
+    "calculo-1": {
+      nomeCurto: "Cálculo I",
+      sigla: "C1",
+      aliases: ["cal 1", "cal1", "c1", "calc 1", "calc1", "calculo 1", "calculo1", "cauculo 1", "cauculo1", "calculo i", "cal i", "cal"]
+    },
+    "geometria-analitica": {
+      nomeCurto: "GAV",
+      sigla: "GAV",
+      aliases: ["gav", "ga", "geo", "geometria", "analitica", "vetorial"]
+    },
+    "linguagens-programacao": {
+      nomeCurto: "Linguagens",
+      sigla: "LP",
+      aliases: ["lp", "ling", "linguagem", "linguagens"]
+    },
+    "probabilidade-1": {
+      nomeCurto: "Probabilidade I",
+      sigla: "P1",
+      aliases: ["prob 1", "prob1", "p1", "prob", "probabilidade", "probabilidade 1", "probabilidade i"]
+    },
+    "algebra-linear": {
+      nomeCurto: "Álgebra Linear",
+      sigla: "AL",
+      aliases: ["alglin", "al", "alg lin", "algebra", "linear", "algebra linear"]
+    },
+    "calculo-2": {
+      nomeCurto: "Cálculo II",
+      sigla: "C2",
+      aliases: ["cal 2", "cal2", "c2", "calc 2", "calc2", "calculo 2", "calculo2", "cauculo 2", "cauculo2", "calculo ii", "cal ii"]
+    }
+  };
+
+  function obterMetaDisciplina(disciplinaId, nomeFallback = "") {
+    const meta = DISCIPLINAS_META[disciplinaId];
+    if (meta) return meta;
+    const limpo = String(nomeFallback || disciplinaId || "").replace(/\u00A0/g, " ").trim();
+    return {
+      nomeCurto: limpo || disciplinaId,
+      sigla: (limpo || disciplinaId).slice(0, 3).toUpperCase(),
+      aliases: [normalizarBusca(limpo), normalizarBusca(disciplinaId)].filter(Boolean)
+    };
+  }
+
+  function distanciaEdicao(a, b) {
+    const m = a.length;
+    const n = b.length;
+    if (m === 0) return n;
+    if (n === 0) return m;
+    const prev = new Array(n + 1);
+    const curr = new Array(n + 1);
+    for (let j = 0; j <= n; j += 1) prev[j] = j;
+    for (let i = 1; i <= m; i += 1) {
+      curr[0] = i;
+      for (let j = 1; j <= n; j += 1) {
+        const custo = a[i - 1] === b[j - 1] ? 0 : 1;
+        curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + custo);
+      }
+      for (let j = 0; j <= n; j += 1) prev[j] = curr[j];
+    }
+    return prev[n];
+  }
+
+  function interpretarConsultaBusca(termoBruto, catalogo, semestreAtivo) {
+    const limpo = normalizarBusca(termoBruto)
+      .replace(/[-_./]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    if (!limpo) {
+      return { disciplinas: [], unidade: null, cardNum: null, textoLivre: "" };
+    }
+
+    let trabalho = limpo;
+    let unidade = null;
+    let cardNum = null;
+
+    // 1. Extrai unidade (u1, u2, u3, unid 2, unidade 3)
+    const mUnid = trabalho.match(/(?:^|\s)(?:unidade|unid|und|u)\s*([123])(?=\s|$)/);
+    if (mUnid) {
+      unidade = Number(mUnid[1]);
+      trabalho = trabalho.replace(mUnid[0], " ").replace(/\s+/g, " ").trim();
+    }
+
+    // 2. Extrai número do card (card 2, crd 3, cd 4, cartao 5, #2)
+    const mCardExplicit = trabalho.match(/(?:^|\s)(?:cards?|crd|cd|cartao|#)\s*(\d+)(?=\s|$)/);
+    if (mCardExplicit) {
+      cardNum = Number(mCardExplicit[1]);
+      trabalho = trabalho.replace(mCardExplicit[0], " ").replace(/\s+/g, " ").trim();
+    } else {
+      // Também aceita padrão compacto após a disciplina, ex.: "c1 c2", "cal 1 c3", "est c1"
+      const mCardCurto = trabalho.match(/\s+c\s*(\d+)$/);
+      if (mCardCurto) {
+        cardNum = Number(mCardCurto[1]);
+        trabalho = trabalho.slice(0, mCardCurto.index).trim();
+      }
+    }
+
+    // Extrai possível número de disciplina na consulta (1 ou 2)
+    const mNumDisc = trabalho.match(/(?:^|\s|(?<=[a-z]))([12])(?=\s|$)/);
+    const numDiscConsulta = mNumDisc ? mNumDisc[1] : null;
+    const baseSemNum = trabalho.replace(/(?:^|\s)[12](?=\s|$)/g, " ").replace(/\s+/g, " ").trim();
+
+    const resultados = [];
+    Object.keys(catalogo || {}).forEach((semId) => {
+      const sem = catalogo[semId];
+      (sem?.disciplinas || []).forEach((disc) => {
+        const meta = obterMetaDisciplina(disc.id, disc.nome);
+        const nomeNorm = normalizarBusca(disc.nome.replace(/\u00A0/g, " "));
+        const curtoNorm = normalizarBusca(meta.nomeCurto);
+        const aliases = [curtoNorm, nomeNorm, ...meta.aliases.map((a) => normalizarBusca(a))];
+
+        // Se a disciplina tem 1 ou 2 no ID e o usuário digitou explicitamente o número oposto, ignora
+        const numId = disc.id.endsWith("-1") ? "1" : (disc.id.endsWith("-2") ? "2" : null);
+        if (numDiscConsulta && numId && numId !== numDiscConsulta) return;
+
+        let melhor = 0;
+
+        for (const alias of aliases) {
+          if (!alias || !trabalho) continue;
+          if (alias === trabalho) {
+            melhor = Math.max(melhor, 100);
+          } else if (alias.startsWith(trabalho) || trabalho.startsWith(alias)) {
+            melhor = Math.max(melhor, 86);
+          } else if (alias.includes(trabalho)) {
+            melhor = Math.max(melhor, 76);
+          } else {
+            // Fuzzy por distância de edição (ex.: "cauculo 1" -> "calculo 1", "algeba" -> "algebra")
+            const aliasSemNum = alias.replace(/(?:^|\s)[12](?=\s|$)/g, " ").trim();
+            const alvo = baseSemNum || trabalho;
+            if (alvo.length >= 3 && aliasSemNum.length >= 3) {
+              const dist = distanciaEdicao(alvo, aliasSemNum);
+              const limiar = alvo.length <= 4 ? 1 : 2;
+              if (dist <= limiar) {
+                melhor = Math.max(melhor, 74 - dist * 4);
+              } else {
+                // Compara contra a primeira palavra do alias (ex.: "cauculo" vs "calculo")
+                const primAlias = aliasSemNum.split(" ")[0];
+                const primAlvo = alvo.split(" ")[0];
+                if (primAlvo.length >= 4 && primAlias.length >= 4) {
+                  const dPrim = distanciaEdicao(primAlvo, primAlias);
+                  if (dPrim <= 2) {
+                    melhor = Math.max(melhor, 68 - dPrim * 4);
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        if (melhor > 0) {
+          const bloqueada = String(semId) !== String(semestreAtivo);
+          resultados.push({
+            disc,
+            semestreId: String(semId),
+            nomeCurto: meta.nomeCurto,
+            sigla: meta.sigla,
+            bloqueada,
+            score: melhor + (bloqueada ? 0 : 3)
+          });
+        }
+      });
+    });
+
+    resultados.sort((a, b) => b.score - a.score);
+
+    return {
+      disciplinas: resultados,
+      unidade,
+      cardNum,
+      textoLivre: trabalho
+    };
+  }
+
   function lerSemestreAtivo() {
     try {
       const salvo = localStorage.getItem(CHAVE_SEMESTRE);
@@ -405,6 +594,90 @@
     }
 
     return bloco;
+  }
+
+  /* ===== Barra estilo HUD de jogo (Dark Souls / Zelda — minimalista, sem bloco) ===== */
+  function criarBarraHud({
+    titulo = "",
+    consolidados = 0,
+    aprendendo = 0,
+    total = 0,
+    pctConsolidado = 0,
+    pctIniciado = 0,
+    destaqueGeral = false
+  }) {
+    const wrap = document.createElement("div");
+    wrap.className = destaqueGeral ? "hud-barra hud-barra-geral" : "hud-barra hud-barra-disciplina";
+
+    const trilha = document.createElement("div");
+    trilha.className = destaqueGeral ? "hud-trilha hud-trilha-geral" : "hud-trilha hud-trilha-disciplina";
+    trilha.setAttribute("role", "progressbar");
+    trilha.setAttribute(
+      "aria-label",
+      `${titulo || "Progresso"}: ${consolidados} consolidados (${pctConsolidado}%), ${aprendendo} aprendendo, de ${total} cards`
+    );
+    trilha.setAttribute("aria-valuemin", "0");
+    trilha.setAttribute("aria-valuemax", "100");
+    trilha.setAttribute("aria-valuenow", String(pctConsolidado));
+
+    const camApr = document.createElement("span");
+    camApr.className = "hud-camada-aprendendo";
+    camApr.style.width = `${pctIniciado}%`;
+
+    const camCons = document.createElement("span");
+    camCons.className = "hud-camada-consolidado";
+    camCons.style.width = `${pctConsolidado}%`;
+
+    const marcas = document.createElement("span");
+    marcas.className = "hud-marcas";
+    marcas.setAttribute("aria-hidden", "true");
+
+    trilha.append(camApr, camCons, marcas);
+
+    if (destaqueGeral) {
+      const topo = document.createElement("div");
+      topo.className = "hud-topo";
+
+      const elTitulo = document.createElement("span");
+      elTitulo.className = "hud-titulo";
+      elTitulo.textContent = titulo || "Domínio geral";
+
+      const nums = document.createElement("div");
+      nums.className = "hud-numeros";
+
+      const elPct = document.createElement("span");
+      elPct.className = "hud-pct";
+      elPct.textContent = `${pctConsolidado}%`;
+
+      const elRatio = document.createElement("span");
+      elRatio.className = "hud-contagem";
+      elRatio.textContent = `${consolidados} / ${total}`;
+
+      nums.append(elPct, elRatio);
+      topo.append(elTitulo, nums);
+      wrap.append(topo, trilha);
+      return wrap;
+    }
+
+    // Dentro dos cards de disciplina: sem texto "Domínio" acima, barra mais grossa + números HUD limpos
+    const linha = document.createElement("div");
+    linha.className = "hud-disciplina-linha";
+
+    const nums = document.createElement("div");
+    nums.className = "hud-disc-nums";
+
+    const elPct = document.createElement("span");
+    elPct.className = "hud-disc-pct";
+    elPct.textContent = `${pctConsolidado}%`;
+
+    const elRatio = document.createElement("span");
+    elRatio.className = "hud-disc-ratio";
+    elRatio.textContent = `${consolidados}/${total}`;
+
+    nums.append(elPct, elRatio);
+    linha.append(trilha, nums);
+    wrap.appendChild(linha);
+    return wrap;
   }
 
   /* ===== Progresso hierárquico (somente cards revisados) ===== */
@@ -1165,6 +1438,9 @@
     lerSemestreAtivo,
     salvarSemestreAtivo,
     normalizarBusca,
+    obterMetaDisciplina,
+    distanciaEdicao,
+    interpretarConsultaBusca,
     lerTema,
     aplicarTema,
     lerProgresso,
@@ -1201,6 +1477,7 @@
     reinserirCardErrei,
     criarBarraProgresso,
     criarBarraProgressoDupla,
+    criarBarraHud,
     embaralhar,
     formatarUnidades,
     mostrarAviso,

@@ -1,7 +1,6 @@
 (function () {
   const Tutoria = window.Tutoria;
   const Banco = window.TutoriaBanco;
-  const Icones = window.TutoriaIcones;
 
   async function renderizar(container, ctx) {
     const { semestreId, catalogo, obterCardsSemestre } = ctx;
@@ -17,33 +16,10 @@
     const wrap = document.createElement("div");
     wrap.className = "view-fade";
 
-    // Cabeçalho gamificado compacto (sem repetir "1º Semestre", pois S1/S2 já está no topo)
-    const painelTopo = document.createElement("section");
-    painelTopo.className = "resumo-gamificado";
-    painelTopo.setAttribute("aria-label", "Resumo de constância e domínio");
-
-    const linhaStreak = document.createElement("div");
-    linhaStreak.className = "streak-linha";
-
-    const pillStreak = document.createElement("span");
-    pillStreak.id = "pill-streak";
-    pillStreak.className = "pill-streak";
-    pillStreak.append(Icones.criar("flame", "icone-ui-sm"));
-    const txtStreak = document.createElement("span");
-    txtStreak.textContent = "0d seguidos";
-    pillStreak.appendChild(txtStreak);
-
-    const pillHoje = document.createElement("span");
-    pillHoje.id = "pill-revisoes-hoje";
-    pillHoje.className = "pill-meta-dia";
-    pillHoje.textContent = "0 revisões hoje";
-
-    linhaStreak.append(pillStreak, pillHoje);
-
-    const slotGeral = document.createElement("div");
-    slotGeral.className = "semestre-barra-topo";
-
-    painelTopo.append(linhaStreak, slotGeral);
+    // Barra de Domínio geral aberta (sem bloco ao redor)
+    const slotGeral = document.createElement("section");
+    slotGeral.className = "secao-hud-geral";
+    slotGeral.setAttribute("aria-label", "Domínio geral do semestre");
 
     const lista = document.createElement("nav");
     lista.className = "lista-disciplinas lista-disciplinas-amigavel";
@@ -90,25 +66,15 @@
       lista.appendChild(link);
     });
 
-    wrap.append(painelTopo, lista);
+    wrap.append(slotGeral, lista);
     container.replaceChildren(wrap);
 
-    const [mapaCardsSemestre, mapaFsrs, revlogTodos] = await Promise.all([
+    const [mapaCardsSemestre, mapaFsrs] = await Promise.all([
       obterCardsSemestre(semestreId),
-      Banco ? Banco.obterMapaCards() : Promise.resolve({}),
-      Banco ? Banco.listarRevlog() : Promise.resolve([])
+      Banco ? Banco.obterMapaCards() : Promise.resolve({})
     ]);
 
     if (!container.contains(wrap)) return;
-
-    const seq = Tutoria.calcularSequenciaDias(revlogTodos);
-    txtStreak.textContent = seq.diasSeguidos === 1
-      ? "1 dia seguido"
-      : `${seq.diasSeguidos} dias seguidos`;
-    pillStreak.classList.toggle("ativo", seq.ativoHoje);
-    pillHoje.textContent = seq.revisoesHoje === 1
-      ? "1 revisão hoje"
-      : `${seq.revisoesHoje} revisões hoje`;
 
     const listaParaSemestre = [];
     semestre.disciplinas.forEach((disc) => {
@@ -119,10 +85,9 @@
       const slot = mapaSlots.get(disc.id);
       if (slot) {
         slot.replaceChildren(
-          Tutoria.criarBarraProgressoDupla({
-            rotulo: "Domínio",
+          Tutoria.criarBarraHud({
             ...geral,
-            compacta: true
+            destaqueGeral: false
           })
         );
       }
@@ -145,10 +110,10 @@
 
     const progSem = Tutoria.calcularProgressoFSRSSemestre(listaParaSemestre, mapaFsrs);
     slotGeral.replaceChildren(
-      Tutoria.criarBarraProgressoDupla({
-        rotulo: "Domínio geral",
+      Tutoria.criarBarraHud({
+        titulo: "Domínio geral",
         ...progSem,
-        compacta: false
+        destaqueGeral: true
       })
     );
   }
