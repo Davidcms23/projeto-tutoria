@@ -382,6 +382,79 @@
     };
   }
 
+  async function resetarDadosFsrs(disciplinaId = null, idsCardsDisciplina = null) {
+    const db = await iniciar();
+    const escopoGeral = !disciplinaId;
+    const conjuntoIds = Array.isArray(idsCardsDisciplina) ? new Set(idsCardsDisciplina) : null;
+
+    const todosCards = await listarTodosCardsInterno(db);
+    const todosLogs = await listarRevlog();
+
+    const cardsRemover = escopoGeral
+      ? todosCards
+      : todosCards.filter(
+          (c) => c.disciplinaId === disciplinaId || (conjuntoIds && conjuntoIds.has(c.cardId))
+        );
+    const idsRemovidos = new Set(cardsRemover.map((c) => c.cardId));
+
+    const logsRemover = escopoGeral
+      ? todosLogs
+      : todosLogs.filter(
+          (l) => l.disciplinaId === disciplinaId || idsRemovidos.has(l.cardId) || (conjuntoIds && conjuntoIds.has(l.cardId))
+        );
+
+    if (!db) {
+      const mem = usarMemoriaFallback();
+      if (escopoGeral) {
+        mem.cards.clear();
+        mem.revlog = [];
+      } else {
+        cardsRemover.forEach((c) => mem.cards.delete(c.cardId));
+        const logIds = new Set(logsRemover.map((l) => l.id));
+        mem.revlog = mem.revlog.filter((l) => !logIds.has(l.id));
+      }
+    } else {
+      const tx = db.transaction([STORE_CARDS, STORE_REVLOG], "readwrite");
+      const storeCards = tx.objectStore(STORE_CARDS);
+      const storeLog = tx.objectStore(STORE_REVLOG);
+
+      if (escopoGeral) {
+        storeCards.clear();
+        storeLog.clear();
+      } else {
+        cardsRemover.forEach((c) => storeCards.delete(c.cardId));
+        logsRemover.forEach((l) => {
+          if (l.id !== undefined) storeLog.delete(l.id);
+        });
+      }
+      await aguardarTx(tx);
+    }
+
+    if (window.Tutoria) {
+      try {
+        const prog = window.Tutoria.lerProgresso();
+        if (escopoGeral) {
+          prog.cards = {};
+        } else {
+          idsRemovidos.forEach((id) => delete prog.cards[id]);
+          if (conjuntoIds) {
+            conjuntoIds.forEach((id) => delete prog.cards[id]);
+          }
+        }
+        localStorage.setItem(window.Tutoria.CHAVE_STORAGE, JSON.stringify(prog));
+      } catch {
+        // Ignora bloqueio de localStorage
+      }
+    }
+
+    await salvarMetaInterno(db, "migracao_v1_concluida", true);
+
+    return {
+      cardsRemovidos: cardsRemover.length,
+      revisoesRemovidas: logsRemover.length
+    };
+  }
+
   window.TutoriaBanco = {
     DB_NOME,
     DB_VERSAO,
@@ -396,6 +469,7 @@
     salvarMeta,
     obterStatusPersistencia,
     exportarBackup,
-    importarBackup
+    importarBackup,
+    resetarDadosFsrs
   };
 })();

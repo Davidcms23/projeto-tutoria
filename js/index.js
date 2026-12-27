@@ -115,6 +115,29 @@
     }
   });
 
+  function configurarSeletorTemas() {
+    const botoes = document.querySelectorAll(".btn-tema");
+    if (!botoes.length) return;
+
+    const atualizarAtivo = (temaAtual) => {
+      botoes.forEach((btn) => {
+        const ativo = btn.dataset.temaOpcao === temaAtual;
+        btn.classList.toggle("ativo", ativo);
+        btn.setAttribute("aria-pressed", String(ativo));
+      });
+    };
+
+    atualizarAtivo(Tutoria.lerTema());
+
+    botoes.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const escolhido = Tutoria.aplicarTema(btn.dataset.temaOpcao);
+        atualizarAtivo(escolhido);
+      });
+    });
+  }
+
+  configurarSeletorTemas();
   configurarBotaoInstalacao();
   carregarProgressoSemestres();
 })();

@@ -13,7 +13,8 @@
     cardsEscopo: [],
     mapaFsrs: {},
     revlog: [],
-    cardSelecionadoId: "__media__"
+    cardSelecionadoId: "__media__",
+    graficoFullscreen: null
   };
 
   const elVoltar = document.getElementById("link-voltar");
@@ -23,6 +24,15 @@
   const elBarraGeral = document.getElementById("est-barra-geral");
   const elKpis = document.getElementById("est-kpis");
   const elPersistencia = document.getElementById("est-persistencia");
+
+  // Meta
+  const elSecaoMeta = document.getElementById("est-secao-meta");
+  const elMetaHoje = document.getElementById("est-meta-hoje");
+  const elMetaDivisao = document.getElementById("est-meta-divisao");
+  const elMetaPrevisao = document.getElementById("est-meta-previsao");
+  const btnsMetaPreset = document.querySelectorAll("[data-est-meta]");
+
+  // Gráficos
   const elPrevisaoResumo = document.getElementById("est-previsao-resumo");
   const elGraficoPrevisao = document.getElementById("grafico-previsao");
   const elFormula = document.getElementById("est-formula");
@@ -32,11 +42,29 @@
   const elTabelaCards = document.getElementById("tabela-cards-fsrs");
   const elFixacaoResumo = document.getElementById("est-fixacao-resumo");
   const elGraficoFixacao = document.getElementById("grafico-fixacao");
+
+  // Fullscreen gráficos
+  const elOverlayGrafico = document.getElementById("overlay-grafico-fs");
+  const elGraficoFsTitulo = document.getElementById("grafico-fs-titulo");
+  const elGraficoFsDesc = document.getElementById("grafico-fs-desc");
+  const elGraficoFsSlot = document.getElementById("grafico-fs-slot");
+  const elBtnFecharGrafico = document.getElementById("btn-fechar-grafico-fs");
+  const btnsAbrirGraficoFs = document.querySelectorAll("[data-grafico-fs]");
+
+  // Backup e Reset
   const elUltimoBackup = document.getElementById("est-ultimo-backup");
   const elBtnExportar = document.getElementById("btn-exportar-backup");
   const elBtnImportar = document.getElementById("btn-importar-backup");
   const elInputImportar = document.getElementById("input-importar-backup");
   const elStatusBackup = document.getElementById("status-backup");
+
+  const elAcoesResetInicial = document.getElementById("acoes-reset-inicial");
+  const elAcoesResetConfirmar = document.getElementById("acoes-reset-confirmar");
+  const elTextoConfirmarReset = document.getElementById("texto-confirmar-reset");
+  const elBtnPedirReset = document.getElementById("btn-pedir-reset-fsrs");
+  const elBtnConfirmarReset = document.getElementById("btn-confirmar-reset-fsrs");
+  const elBtnCancelarReset = document.getElementById("btn-cancelar-reset-fsrs");
+  const elStatusReset = document.getElementById("status-reset");
 
   function criarSvg(tag, attrs = {}, texto = null) {
     const el = document.createElementNS(SVG_NS, tag);
@@ -47,7 +75,7 @@
 
   function criarKpi(rotulo, valor) {
     const item = document.createElement("div");
-    item.className = "kpi-card";
+    item.className = "kpi-limpo";
 
     const v = document.createElement("p");
     v.className = "kpi-valor";
@@ -134,6 +162,7 @@
     }
 
     renderizarResumo(persistInfo);
+    renderizarPlanoMeta();
     renderizarPrevisao14Dias();
     renderizarModeloECurva();
     renderizarFixacao28Dias();
@@ -169,8 +198,47 @@
       elPersistencia.textContent = "Armazenamento: IndexedDB com persistência protegida ativa.";
     } else {
       elPersistencia.textContent =
-        "Armazenamento: IndexedDB padrão. Instale como aplicativo e faça backups .json periodicamente.";
+        "Armazenamento: IndexedDB padrão. Instale como app e faça backups .json periodicamente.";
     }
+  }
+
+  function renderizarPlanoMeta() {
+    if (!elSecaoMeta) return;
+    if (estado.escopoGeral || !estado.disciplinaId) {
+      elSecaoMeta.hidden = true;
+      return;
+    }
+
+    elSecaoMeta.hidden = false;
+    const metaDiaria = Tutoria.obterMetaDiaria(estado.disciplinaId);
+    const plano = Tutoria.calcularPlanoDiario({
+      metaDiaria,
+      cards: estado.cardsEscopo,
+      mapaFsrs: estado.mapaFsrs,
+      revlog: estado.revlog
+    });
+
+    elMetaHoje.textContent = `Hoje: ${plano.feitosHoje}/${plano.metaDiaria} cards`;
+    elMetaDivisao.textContent =
+      plano.feitosHoje >= plano.metaDiaria
+        ? "Meta de hoje concluída."
+        : `Divisão sugerida restante hoje: ${plano.pendentesHoje} pendente(s) + ${plano.novosHoje} novo(s).`;
+
+    if (plano.total === 0) {
+      elMetaPrevisao.textContent = "Sem cards cadastrados nesta disciplina.";
+    } else if (plano.concluido) {
+      elMetaPrevisao.textContent = "Meta concluída: todos os cards consolidados.";
+    } else if (plano.novosTotal > 0) {
+      elMetaPrevisao.textContent =
+        `Previsão (~${plano.ritmoNovosDia} novos/dia): ver todos até ${formatarDataCurta(plano.dataVerTodos)} (~${plano.diasVerTodos}d) · domínio estimado em ${formatarDataCurta(plano.dataConsolidar)}.`;
+    } else {
+      elMetaPrevisao.textContent =
+        `Todos os ${plano.total} cards iniciados · domínio estimado até ${formatarDataCurta(plano.dataConsolidar)}.`;
+    }
+
+    btnsMetaPreset.forEach((b) => {
+      b.classList.toggle("ativo", Number(b.dataset.estMeta) === metaDiaria);
+    });
   }
 
   function renderizarPrevisao14Dias() {
@@ -196,16 +264,16 @@
         : "Nenhuma revisão agendada para os próximos 14 dias. Avalie cards para gerar previsões.";
 
     const largura = 560;
-    const altura = 170;
+    const altura = 190;
     const padL = 24;
-    const padR = 12;
-    const padT = 22;
-    const padB = 28;
+    const padR = 14;
+    const padT = 24;
+    const padB = 30;
     const areaW = largura - padL - padR;
     const areaH = altura - padT - padB;
     const maxVal = Math.max(1, ...contagens);
     const passo = areaW / 14;
-    const barW = Math.max(12, passo * 0.62);
+    const barW = Math.max(12, passo * 0.6);
 
     const svg = criarSvg("svg", {
       class: "est-svg",
@@ -214,7 +282,6 @@
       "aria-label": "Gráfico de barras de revisões previstas nos próximos 14 dias"
     });
 
-    // Linha de base e linha média
     svg.appendChild(criarSvg("line", {
       x1: padL, y1: padT + areaH, x2: largura - padR, y2: padT + areaH,
       class: "svg-eixo"
@@ -241,7 +308,7 @@
       if (qtd > 0) {
         svg.appendChild(criarSvg("text", {
           x: (x + barW / 2).toFixed(1),
-          y: (y - 5).toFixed(1),
+          y: (y - 6).toFixed(1),
           "text-anchor": "middle",
           class: "svg-valor"
         }, String(qtd)));
@@ -283,7 +350,6 @@
       criarKpi("Retenção (R)", estudados.length > 0 ? `${Math.round(mediaR * 100)}%` : "—")
     );
 
-    // Popula seletor de curva
     const optMedia = document.createElement("option");
     optMedia.value = "__media__";
     optMedia.textContent =
@@ -329,11 +395,11 @@
     const serie = FSRS.gerarCurvaEsquecimento(sAlvo, diasMax, 41);
 
     const largura = 560;
-    const altura = 190;
-    const padL = 36;
+    const altura = 210;
+    const padL = 38;
     const padR = 16;
-    const padT = 18;
-    const padB = 28;
+    const padT = 20;
+    const padB = 30;
     const areaW = largura - padL - padR;
     const areaH = altura - padT - padB;
 
@@ -347,7 +413,6 @@
       "aria-label": `Curva de esquecimento FSRS para estabilidade S igual a ${sAlvo.toFixed(1)} dias`
     });
 
-    // Grades horizontais (100%, 90% alvo, 50%, 0%)
     [1, 0.5, 0].forEach((nivel) => {
       const y = mapY(nivel);
       svg.appendChild(criarSvg("line", {
@@ -359,17 +424,15 @@
       }, `${Math.round(nivel * 100)}%`));
     });
 
-    // Linha tracejada da meta de 90%
     const y90 = mapY(0.9);
     svg.appendChild(criarSvg("line", {
       x1: padL, y1: y90.toFixed(1), x2: largura - padR, y2: y90.toFixed(1),
       class: "svg-meta-90"
     }));
     svg.appendChild(criarSvg("text", {
-      x: largura - padR, y: (y90 - 4).toFixed(1), "text-anchor": "end", class: "svg-rotulo"
+      x: largura - padR, y: (y90 - 5).toFixed(1), "text-anchor": "end", class: "svg-rotulo"
     }, "meta 90%"));
 
-    // Polilinha da curva R(t)
     const pontosStr = serie.map((p) => `${mapX(p.dia).toFixed(1)},${mapY(p.retentividade).toFixed(1)}`).join(" ");
     svg.appendChild(criarSvg("polyline", {
       points: pontosStr,
@@ -377,28 +440,25 @@
       class: "svg-curva"
     }));
 
-    // Marcador no ponto t = S (onde R = 90%)
     if (sAlvo <= diasMax) {
       svg.appendChild(criarSvg("circle", {
         cx: mapX(sAlvo).toFixed(1),
         cy: mapY(0.9).toFixed(1),
-        r: 3.5,
+        r: 3.8,
         class: "svg-ponto-meta"
       }));
     }
 
-    // Marcador do estado atual do card selecionado
     if (diasDecorridosPonto !== null && diasDecorridosPonto <= diasMax) {
       const rHoje = Math.pow(1 + (FSRS.FATOR * diasDecorridosPonto) / sAlvo, FSRS.DECAIMENTO);
       svg.appendChild(criarSvg("circle", {
         cx: mapX(diasDecorridosPonto).toFixed(1),
         cy: mapY(rHoje).toFixed(1),
-        r: 4.5,
+        r: 4.8,
         class: "svg-ponto-atual"
       }));
     }
 
-    // Eixo X
     [0, Math.round(diasMax / 2), diasMax].forEach((dia) => {
       svg.appendChild(criarSvg("text", {
         x: mapX(dia).toFixed(1), y: altura - 8, "text-anchor": "middle", class: "svg-rotulo"
@@ -419,13 +479,13 @@
 
     const ordenados = estudados.slice().sort((a, b) => (a.st.due || 0) - (b.st.due || 0)).slice(0, 20);
     const lista = document.createElement("div");
-    lista.className = "est-tabela";
+    lista.className = "est-tabela-aberta";
 
     ordenados.forEach(({ card, st }) => {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className =
-        estado.cardSelecionadoId === card.id ? "est-linha-card ativo" : "est-linha-card";
+        estado.cardSelecionadoId === card.id ? "est-linha-aberta ativo" : "est-linha-aberta";
 
       const nivel = FSRS.classificarDominio(st);
       const rHoje = FSRS.calcularRetentividade(st, agora);
@@ -485,11 +545,11 @@
         : "Nenhuma revisão registrada nos últimos 28 dias.";
 
     const largura = 560;
-    const altura = 150;
+    const altura = 170;
     const padL = 20;
-    const padR = 12;
-    const padT = 16;
-    const padB = 26;
+    const padR = 14;
+    const padT = 18;
+    const padB = 28;
     const areaW = largura - padL - padR;
     const areaH = altura - padT - padB;
     const maxVal = Math.max(1, ...dias.map((d) => d.acertos + d.lapsos));
@@ -574,14 +634,70 @@
     elUltimoBackup.textContent = `Último backup: ${dataFmt}`;
   }
 
+  function abrirGraficoFullscreen(tipo) {
+    const mapa = {
+      previsao: {
+        titulo: "PREVISÃO (14 DIAS)",
+        desc: elPrevisaoResumo.textContent,
+        origem: elGraficoPrevisao
+      },
+      curva: {
+        titulo: "CURVA FSRS-5",
+        desc: elSeletorCurva.selectedOptions[0]?.textContent || "Curva de esquecimento R(t)",
+        origem: elGraficoCurva
+      },
+      fixacao: {
+        titulo: "FIXAÇÃO (28 DIAS)",
+        desc: elFixacaoResumo.textContent,
+        origem: elGraficoFixacao
+      }
+    };
+
+    const alvo = mapa[tipo];
+    if (!alvo || !alvo.origem) return;
+    const svgOriginal = alvo.origem.querySelector("svg");
+    if (!svgOriginal) return;
+
+    estado.graficoFullscreen = tipo;
+    elGraficoFsTitulo.textContent = alvo.titulo;
+    elGraficoFsDesc.textContent = alvo.desc;
+    const clone = svgOriginal.cloneNode(true);
+    clone.classList.add("est-svg-ampliado");
+    elGraficoFsSlot.replaceChildren(clone);
+    elOverlayGrafico.hidden = false;
+    document.body.classList.add("cards-tela-cheia-ativa");
+  }
+
+  function fecharGraficoFullscreen() {
+    if (!estado.graficoFullscreen) return;
+    estado.graficoFullscreen = null;
+    elOverlayGrafico.hidden = true;
+    document.body.classList.remove("cards-tela-cheia-ativa");
+    elGraficoFsSlot.replaceChildren();
+  }
+
+  function fecharConfirmacaoReset() {
+    elAcoesResetConfirmar.hidden = true;
+    elAcoesResetInicial.hidden = false;
+  }
+
   function configurarEventos() {
     if (elBtnEscopo) {
       elBtnEscopo.addEventListener("click", async () => {
         estado.escopoGeral = !estado.escopoGeral;
         estado.cardSelecionadoId = "__media__";
+        fecharConfirmacaoReset();
         await recarregarTudo();
       });
     }
+
+    btnsMetaPreset.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        if (!estado.disciplinaId) return;
+        Tutoria.salvarMetaDiaria(estado.disciplinaId, Number(btn.dataset.estMeta));
+        renderizarPlanoMeta();
+      });
+    });
 
     if (elSeletorCurva) {
       elSeletorCurva.addEventListener("change", () => {
@@ -589,6 +705,21 @@
         renderizarModeloECurva();
       });
     }
+
+    btnsAbrirGraficoFs.forEach((btn) => {
+      btn.addEventListener("click", () => abrirGraficoFullscreen(btn.dataset.graficoFs));
+    });
+
+    if (elBtnFecharGrafico) {
+      elBtnFecharGrafico.addEventListener("click", fecharGraficoFullscreen);
+    }
+
+    window.addEventListener("keydown", (evento) => {
+      if (evento.key === "Escape" && estado.graficoFullscreen) {
+        evento.preventDefault();
+        fecharGraficoFullscreen();
+      }
+    });
 
     if (elBtnExportar) {
       elBtnExportar.addEventListener("click", async () => {
@@ -631,6 +762,40 @@
           await recarregarTudo();
         } catch (erro) {
           elStatusBackup.textContent = `Erro ao importar backup: ${erro.message}`;
+        }
+      });
+    }
+
+    // Reset FSRS em 2 cliques (sem confirm() nativo)
+    if (elBtnPedirReset) {
+      elBtnPedirReset.addEventListener("click", () => {
+        const alvoTexto = estado.escopoGeral
+          ? "todas as disciplinas"
+          : estado.nomeDisciplina;
+        elTextoConfirmarReset.textContent =
+          `Tem certeza? Isso apagará todos os cálculos e o histórico FSRS de ${alvoTexto}.`;
+        elAcoesResetInicial.hidden = true;
+        elAcoesResetConfirmar.hidden = false;
+        elStatusReset.textContent = "";
+      });
+    }
+
+    if (elBtnCancelarReset) {
+      elBtnCancelarReset.addEventListener("click", fecharConfirmacaoReset);
+    }
+
+    if (elBtnConfirmarReset) {
+      elBtnConfirmarReset.addEventListener("click", async () => {
+        try {
+          const escopoDisc = estado.escopoGeral ? null : estado.disciplinaId;
+          const idsEscopo = estado.escopoGeral ? null : estado.cardsEscopo.map((c) => c.id);
+          const res = await Banco.resetarDadosFsrs(escopoDisc, idsEscopo);
+          fecharConfirmacaoReset();
+          estado.cardSelecionadoId = "__media__";
+          elStatusReset.textContent = `Cálculos FSRS resetados (${res.cardsRemovidos} card(s) e ${res.revisoesRemovidas} revisão(ões) removidos).`;
+          await recarregarTudo();
+        } catch (erro) {
+          elStatusReset.textContent = `Erro ao resetar FSRS: ${erro.message}`;
         }
       });
     }

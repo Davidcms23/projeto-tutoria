@@ -1,6 +1,31 @@
 (function () {
   const CHAVE_STORAGE = "tutoria_progresso_v1";
+  const CHAVE_TEMA = "tutoria_tema_v1";
   const UNIDADES_PADRAO = [1, 2, 3];
+  const META_DIARIA_PADRAO = 20;
+  const TEMAS_DISPONIVEIS = ["grafite", "azul", "musgo", "ambar", "claro"];
+
+  function lerTema() {
+    try {
+      const salvo = localStorage.getItem(CHAVE_TEMA);
+      return TEMAS_DISPONIVEIS.includes(salvo) ? salvo : "grafite";
+    } catch {
+      return "grafite";
+    }
+  }
+
+  function aplicarTema(temaId) {
+    const valido = TEMAS_DISPONIVEIS.includes(temaId) ? temaId : "grafite";
+    if (document.documentElement) {
+      document.documentElement.dataset.tema = valido;
+    }
+    try {
+      localStorage.setItem(CHAVE_TEMA, valido);
+    } catch {
+      // Ignora bloqueio de localStorage
+    }
+    return valido;
+  }
 
   function objetoSeguro(valor) {
     return valor && typeof valor === "object" && !Array.isArray(valor) ? valor : {};
@@ -11,22 +36,41 @@
     try {
       const bruto = localStorage.getItem(CHAVE_STORAGE);
       if (!bruto) {
-        return { quiz: {}, cards: {}, ankiExportados: {}, ankiDecks: {} };
+        return { quiz: {}, cards: {}, ankiExportados: {}, ankiDecks: {}, metasDiarias: {} };
       }
       const parsed = JSON.parse(bruto);
       if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-        return { quiz: {}, cards: {}, ankiExportados: {}, ankiDecks: {} };
+        return { quiz: {}, cards: {}, ankiExportados: {}, ankiDecks: {}, metasDiarias: {} };
       }
       return {
         ...parsed,
         quiz: objetoSeguro(parsed.quiz),
         cards: objetoSeguro(parsed.cards),
         ankiExportados: objetoSeguro(parsed.ankiExportados),
-        ankiDecks: objetoSeguro(parsed.ankiDecks)
+        ankiDecks: objetoSeguro(parsed.ankiDecks),
+        metasDiarias: objetoSeguro(parsed.metasDiarias)
       };
     } catch {
-      return { quiz: {}, cards: {}, ankiExportados: {}, ankiDecks: {} };
+      return { quiz: {}, cards: {}, ankiExportados: {}, ankiDecks: {}, metasDiarias: {} };
     }
+  }
+
+  function obterMetaDiaria(disciplinaId) {
+    const metas = lerProgresso().metasDiarias;
+    const salvo = Number(metas[disciplinaId]);
+    if (Number.isFinite(salvo) && salvo >= 5 && salvo <= 200) {
+      return Math.round(salvo);
+    }
+    return META_DIARIA_PADRAO;
+  }
+
+  function salvarMetaDiaria(disciplinaId, valor) {
+    const num = Math.round(Number(valor));
+    const limpo = Number.isFinite(num) ? Math.min(200, Math.max(5, num)) : META_DIARIA_PADRAO;
+    if (disciplinaId) {
+      salvarProgresso("metasDiarias", disciplinaId, limpo);
+    }
+    return limpo;
   }
 
   function salvarProgresso(tipo, id, valor) {
@@ -449,6 +493,69 @@
     return nav;
   }
 
+  function calcularPlanoDiario({ metaDiaria, cards, mapaFsrs, revlog, agoraMs = Date.now() }) {
+    const MS_DIA = 24 * 60 * 60 * 1000;
+    const meta = Math.min(200, Math.max(5, Math.round(Number(metaDiaria) || META_DIARIA_PADRAO)));
+    const prog = calcularProgressoFSRSLista(cards, mapaFsrs, agoraMs);
+
+    const inicioHoje = new Date(agoraMs);
+    inicioHoje.setHours(0, 0, 0, 0);
+    const hojeMs = inicioHoje.getTime();
+
+    const idsNoEscopo = new Set((cards || []).map((c) => c.id));
+    const feitosHojeSet = new Set();
+    (revlog || []).forEach((log) => {
+      if (
+        log &&
+        typeof log.timestamp === "number" &&
+        log.timestamp >= hojeMs &&
+        (idsNoEscopo.size === 0 || idsNoEscopo.has(log.cardId))
+      ) {
+        feitosHojeSet.add(log.cardId);
+      }
+    });
+
+    const feitosHoje = feitosHojeSet.size;
+    const restanteHoje = Math.max(0, meta - feitosHoje);
+    const pendentesHoje = Math.min(prog.pendentes, restanteHoje);
+    const novosHoje = Math.min(prog.novos, Math.max(0, restanteHoje - pendentesHoje));
+    const pctMetaHoje = meta > 0 ? Math.min(100, Math.round((feitosHoje / meta) * 100)) : 0;
+
+    // Ritmo sustentável de novos/dia (40% da meta diária na média, pois revisões crescem junto)
+    const ritmoNovosDia = Math.max(1, Math.round(meta * 0.4));
+    const concluido = prog.total > 0 && prog.consolidados === prog.total;
+
+    let diasVerTodos = 0;
+    let diasConsolidar = 0;
+
+    if (prog.novos > 0) {
+      diasVerTodos = Math.ceil(prog.novos / ritmoNovosDia);
+      diasConsolidar = diasVerTodos + 18;
+    } else if (prog.aprendendo > 0) {
+      diasVerTodos = 0;
+      diasConsolidar = 14;
+    }
+
+    return {
+      metaDiaria: meta,
+      feitosHoje,
+      pendentesHoje,
+      novosHoje,
+      pendentesTotal: prog.pendentes,
+      novosTotal: prog.novos,
+      consolidados: prog.consolidados,
+      aprendendo: prog.aprendendo,
+      total: prog.total,
+      pctMetaHoje,
+      ritmoNovosDia,
+      diasVerTodos,
+      dataVerTodos: diasVerTodos > 0 ? agoraMs + diasVerTodos * MS_DIA : null,
+      diasConsolidar,
+      dataConsolidar: diasConsolidar > 0 ? agoraMs + diasConsolidar * MS_DIA : null,
+      concluido
+    };
+  }
+
   /* ===== Registro do Service Worker (PWA) ===== */
   function registrarServiceWorker() {
     if (!("serviceWorker" in navigator)) return;
@@ -468,9 +575,16 @@
 
   window.Tutoria = {
     CHAVE_STORAGE,
+    CHAVE_TEMA,
     UNIDADES_PADRAO,
+    META_DIARIA_PADRAO,
+    TEMAS_DISPONIVEIS,
+    lerTema,
+    aplicarTema,
     lerProgresso,
     salvarProgresso,
+    obterMetaDiaria,
+    salvarMetaDiaria,
     renderizarMath,
     obterParametrosEstudo,
     montarQueryEstudo,
@@ -487,6 +601,7 @@
     calcularProgressoFSRSLista,
     calcularProgressoFSRSDisciplina,
     calcularProgressoFSRSSemestre,
+    calcularPlanoDiario,
     criarBarraProgresso,
     criarBarraProgressoDupla,
     embaralhar,
@@ -496,5 +611,6 @@
     registrarServiceWorker
   };
 
+  aplicarTema(lerTema());
   registrarServiceWorker();
 })();

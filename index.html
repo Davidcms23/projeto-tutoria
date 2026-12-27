@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0a0b">
   <title>Tutoria</title>
+  <script>try{var t=localStorage.getItem("tutoria_tema_v1");if(t)document.documentElement.dataset.tema=t;}catch(e){}</script>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=9">
 
   <!-- MathJax v3 (Apache 2.0) -->
   <script>
@@ -75,6 +76,27 @@
       </a>
     </nav>
 
+    <section class="seletor-temas" id="seletor-temas" aria-label="Escolher tema de cor">
+      <span class="seletor-temas-rotulo">TEMA</span>
+      <div class="lista-temas" role="group" aria-label="Paletas de cor">
+        <button type="button" class="btn-tema" data-tema-opcao="grafite" aria-label="Tema Grafite" title="Grafite" aria-pressed="true">
+          <span class="amostra-tema amostra-grafite" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="btn-tema" data-tema-opcao="azul" aria-label="Tema Azul-noite" title="Azul-noite" aria-pressed="false">
+          <span class="amostra-tema amostra-azul" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="btn-tema" data-tema-opcao="musgo" aria-label="Tema Musgo" title="Musgo" aria-pressed="false">
+          <span class="amostra-tema amostra-musgo" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="btn-tema" data-tema-opcao="ambar" aria-label="Tema Âmbar" title="Âmbar" aria-pressed="false">
+          <span class="amostra-tema amostra-ambar" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="btn-tema" data-tema-opcao="claro" aria-label="Tema Papel claro" title="Papel claro" aria-pressed="false">
+          <span class="amostra-tema amostra-claro" aria-hidden="true"></span>
+        </button>
+      </div>
+    </section>
+
     <div class="acoes-instalar">
       <button type="button" id="btn-instalar-app" class="btn-instalar-app" hidden>
         <svg class="icone-instalar" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -85,9 +107,9 @@
     </div>
   </main>
 
-  <script src="js/comum.js?v=8"></script>
-  <script src="js/fsrs.js?v=8"></script>
-  <script src="js/banco.js?v=8"></script>
-  <script src="js/index.js?v=8"></script>
+  <script src="js/comum.js?v=9"></script>
+  <script src="js/fsrs.js?v=9"></script>
+  <script src="js/banco.js?v=9"></script>
+  <script src="js/index.js?v=9"></script>
 </body>
 </html>

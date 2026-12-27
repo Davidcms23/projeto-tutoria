@@ -5,10 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0a0a0b">
   <title>Estatísticas &amp; FSRS — Tutoria</title>
+  <script>try{var t=localStorage.getItem("tutoria_tema_v1");if(t)document.documentElement.dataset.tema=t;}catch(e){}</script>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=9">
 
   <!-- MathJax v3 (Apache 2.0) -->
   <script>
@@ -51,33 +52,64 @@
           <h1 id="titulo-estatisticas">Estatísticas &amp; FSRS</h1>
           <p class="subtitulo-estudo" id="subtitulo-estatisticas">Carregando dados...</p>
         </div>
-        <button type="button" id="btn-alternar-escopo" class="btn-escopo-est" hidden>
+        <button type="button" id="btn-alternar-escopo" class="btn-link-sutil" hidden>
           Todas as disciplinas
         </button>
       </div>
     </section>
 
-    <div class="pilha-estatisticas" id="conteudo-estatisticas">
-      <!-- 1. Resumo -->
-      <section class="bloco-conteudo" aria-label="Resumo de domínio e retenção">
-        <p class="painel-anki-titulo">DOMÍNIO E RETENÇÃO</p>
+    <div class="est-documento" id="conteudo-estatisticas">
+      <!-- 1. Resumo de domínio -->
+      <section class="est-secao est-secao-primeira" aria-label="Resumo de domínio e retenção">
+        <p class="rotulo-secao">DOMÍNIO E RETENÇÃO</p>
         <div id="est-barra-geral"></div>
-        <div class="grade-kpis" id="est-kpis"></div>
+        <div class="grade-kpis-aberta" id="est-kpis"></div>
         <p class="est-nota-rodape" id="est-persistencia"></p>
       </section>
 
-      <!-- 2. Previsão 14 dias -->
-      <section class="bloco-conteudo" aria-label="Previsão de revisões para os próximos 14 dias">
-        <p class="painel-anki-titulo">PREVISÃO DE REVISÕES (14 DIAS)</p>
+      <!-- 2. Plano e meta diária (quando focado em disciplina) -->
+      <section class="est-secao" id="est-secao-meta" aria-label="Plano e meta diária">
+        <div class="linha-secao-topo">
+          <div>
+            <p class="rotulo-secao">META E PREVISÃO DE CONCLUSÃO</p>
+            <p class="meta-resumo-principal" id="est-meta-hoje"></p>
+          </div>
+          <div class="meta-presets-inline" role="group" aria-label="Ajustar meta diária">
+            <button type="button" class="btn-preset-meta" data-est-meta="10">10/d</button>
+            <button type="button" class="btn-preset-meta" data-est-meta="20">20/d</button>
+            <button type="button" class="btn-preset-meta" data-est-meta="30">30/d</button>
+          </div>
+        </div>
+        <p class="meta-detalhe" id="est-meta-divisao"></p>
+        <p class="meta-previsao" id="est-meta-previsao"></p>
+      </section>
+
+      <!-- 3. Previsão 14 dias -->
+      <section class="est-secao" aria-label="Previsão de revisões para os próximos 14 dias">
+        <div class="est-secao-topo">
+          <p class="rotulo-secao">PREVISÃO DE REVISÕES (14 DIAS)</p>
+          <button type="button" class="btn-tela-cheia btn-grafico-fs" data-grafico-fs="previsao" aria-label="Ampliar gráfico de previsão" title="Tela cheia">
+            <svg class="icone-tela-cheia" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3.5 8V3.5H8M16.5 8V3.5H12M3.5 12V16.5H8M16.5 12V16.5H12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
         <p class="est-descricao" id="est-previsao-resumo"></p>
         <div id="grafico-previsao" class="est-grafico-wrap"></div>
       </section>
 
-      <!-- 3. Cálculo e Curva FSRS -->
-      <section class="bloco-conteudo" aria-label="Cálculo FSRS-5 e curva de esquecimento">
-        <p class="painel-anki-titulo">MODELO FSRS-5 · CURVA DE ESQUECIMENTO</p>
+      <!-- 4. Cálculo e Curva FSRS -->
+      <section class="est-secao" aria-label="Cálculo FSRS-5 e curva de esquecimento">
+        <div class="est-secao-topo">
+          <p class="rotulo-secao">MODELO FSRS-5 · CURVA DE ESQUECIMENTO</p>
+          <button type="button" class="btn-tela-cheia btn-grafico-fs" data-grafico-fs="curva" aria-label="Ampliar curva de esquecimento" title="Tela cheia">
+            <svg class="icone-tela-cheia" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3.5 8V3.5H8M16.5 8V3.5H12M3.5 12V16.5H8M16.5 12V16.5H12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
         <p class="est-formula" id="est-formula">$$R(t) = \left(1 + \frac{19}{81}\cdot\frac{t}{S}\right)^{-0.5}$$</p>
-        <div class="grade-kpis grade-kpis-3" id="est-metricas-fsrs"></div>
+        <div class="grade-kpis-aberta grade-kpis-3" id="est-metricas-fsrs"></div>
 
         <label class="campo-rotulo est-seletor-rotulo" for="seletor-card-curva">Inspecionar curva de retenção</label>
         <select id="seletor-card-curva" class="campo-baralho est-select"></select>
@@ -86,18 +118,25 @@
         <div id="tabela-cards-fsrs" class="est-lista-cards"></div>
       </section>
 
-      <!-- 4. Fixação 28 dias -->
-      <section class="bloco-conteudo" aria-label="Histórico de fixação nos últimos 28 dias">
-        <p class="painel-anki-titulo">FIXAÇÃO E CONSTÂNCIA (28 DIAS)</p>
+      <!-- 5. Fixação 28 dias -->
+      <section class="est-secao" aria-label="Histórico de fixação nos últimos 28 dias">
+        <div class="est-secao-topo">
+          <p class="rotulo-secao">FIXAÇÃO E CONSTÂNCIA (28 DIAS)</p>
+          <button type="button" class="btn-tela-cheia btn-grafico-fs" data-grafico-fs="fixacao" aria-label="Ampliar gráfico de fixação" title="Tela cheia">
+            <svg class="icone-tela-cheia" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M3.5 8V3.5H8M16.5 8V3.5H12M3.5 12V16.5H8M16.5 12V16.5H12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
         <p class="est-descricao" id="est-fixacao-resumo"></p>
         <div id="grafico-fixacao" class="est-grafico-wrap"></div>
       </section>
 
-      <!-- 5. Backup JSON -->
-      <section class="bloco-conteudo" aria-label="Backup local dos dados">
-        <p class="painel-anki-titulo">BACKUP LOCAL (.JSON)</p>
+      <!-- 6. Backup JSON -->
+      <section class="est-secao" aria-label="Backup local dos dados">
+        <p class="rotulo-secao">BACKUP LOCAL (.JSON)</p>
         <p class="est-descricao">
-          Exporte um arquivo .json com seu histórico FSRS, progresso de quizzes e configurações para restaurar em outro aparelho ou após limpar o navegador.
+          Exporte um arquivo .json com seu histórico FSRS, metas e progresso de quizzes para restaurar em outro aparelho ou após limpar o navegador.
         </p>
         <p class="est-nota-rodape" id="est-ultimo-backup"></p>
         <div class="acoes-backup">
@@ -111,12 +150,56 @@
         </div>
         <p id="status-backup" class="status-anki" aria-live="polite"></p>
       </section>
+
+      <!-- 7. Reset FSRS -->
+      <section class="est-secao" aria-label="Resetar cálculos do FSRS">
+        <p class="rotulo-secao">RESETAR CÁLCULOS FSRS</p>
+        <p class="est-descricao" id="desc-reset-fsrs">
+          Zera os parâmetros FSRS (estabilidade, dificuldade e histórico de revisões) do escopo atual. O progresso de quizzes e baralhos Anki não são alterados.
+        </p>
+        <div id="acoes-reset-inicial">
+          <button type="button" id="btn-pedir-reset-fsrs" class="btn-acao-secundaria">
+            Resetar cálculos FSRS
+          </button>
+        </div>
+        <div id="acoes-reset-confirmar" class="acoes-reset-confirmar" hidden>
+          <p class="est-nota-rodape" id="texto-confirmar-reset"></p>
+          <div class="acoes-backup">
+            <button type="button" id="btn-confirmar-reset-fsrs" class="btn-acao-primaria">
+              Confirmar reset
+            </button>
+            <button type="button" id="btn-cancelar-reset-fsrs" class="btn-acao-secundaria">
+              Cancelar
+            </button>
+          </div>
+        </div>
+        <p id="status-reset" class="status-anki" aria-live="polite"></p>
+      </section>
+    </div>
+
+    <!-- Overlay tela cheia para gráficos -->
+    <div id="overlay-grafico-fs" class="tela-cheia-overlay" role="dialog" aria-modal="true" aria-label="Gráfico em tela cheia" hidden>
+      <header class="tela-cheia-topo">
+        <span class="bloco-meta" id="grafico-fs-tag">GRÁFICO</span>
+        <span class="tela-cheia-unidade" id="grafico-fs-titulo"></span>
+        <button type="button" id="btn-fechar-grafico-fs" class="btn-tela-cheia btn-sair-tela-cheia" aria-label="Fechar gráfico em tela cheia" title="Sair">
+          <svg class="icone-tela-cheia" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </header>
+      <div class="tela-cheia-corpo grafico-fs-corpo">
+        <div class="grafico-fs-palco">
+          <p class="est-descricao" id="grafico-fs-desc"></p>
+          <div id="grafico-fs-slot" class="est-grafico-wrap grafico-fs-slot"></div>
+        </div>
+      </div>
     </div>
   </main>
 
-  <script src="js/comum.js?v=8"></script>
-  <script src="js/fsrs.js?v=8"></script>
-  <script src="js/banco.js?v=8"></script>
-  <script src="js/estatisticas.js?v=8"></script>
+  <script src="js/comum.js?v=9"></script>
+  <script src="js/fsrs.js?v=9"></script>
+  <script src="js/banco.js?v=9"></script>
+  <script src="js/estatisticas.js?v=9"></script>
 </body>
 </html>
