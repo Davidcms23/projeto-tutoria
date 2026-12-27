@@ -1725,32 +1725,65 @@ body.cards-tela-cheia-ativa {
   align-items: center;
   justify-content: center;
   gap: 0.12rem;
-  border: 1px solid var(--borda-ativa);
+  border: 1.5px solid var(--borda-ativa);
   border-radius: 12px;
   background: transparent;
   color: var(--tinta);
   font-family: var(--fonte-ui);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: border-color 0.16s ease, background-color 0.16s ease;
+  transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.12s ease;
 }
 
-.btn-fsrs:hover,
 .btn-fsrs:active {
-  border-color: var(--acento);
-  background-color: var(--superficie-hover);
+  transform: scale(0.97);
 }
 
+.btn-fsrs[data-nota="1"] {
+  border-color: var(--cor-errei);
+  color: var(--cor-errei);
+  background-color: color-mix(in srgb, var(--cor-errei) 11%, transparent);
+}
+
+.btn-fsrs[data-nota="1"]:hover,
+.btn-fsrs[data-nota="1"]:active {
+  background-color: color-mix(in srgb, var(--cor-errei) 22%, transparent);
+}
+
+.btn-fsrs[data-nota="2"] {
+  border-color: var(--cor-dificil);
+  color: var(--cor-dificil);
+  background-color: color-mix(in srgb, var(--cor-dificil) 11%, transparent);
+}
+
+.btn-fsrs[data-nota="2"]:hover,
+.btn-fsrs[data-nota="2"]:active {
+  background-color: color-mix(in srgb, var(--cor-dificil) 22%, transparent);
+}
+
+.btn-fsrs[data-nota="3"],
 .btn-fsrs-destaque {
-  border-color: var(--acento);
-  background-color: var(--acento);
-  color: var(--tinta-sobre-acento);
+  border-color: var(--cor-novos);
+  color: var(--cor-novos);
+  background-color: color-mix(in srgb, var(--cor-novos) 16%, transparent);
 }
 
+.btn-fsrs[data-nota="3"]:hover,
+.btn-fsrs[data-nota="3"]:active,
 .btn-fsrs-destaque:hover,
 .btn-fsrs-destaque:active {
-  background-color: var(--acento);
-  opacity: 0.92;
+  background-color: color-mix(in srgb, var(--cor-novos) 26%, transparent);
+}
+
+.btn-fsrs[data-nota="4"] {
+  border-color: var(--cor-revisados);
+  color: var(--cor-revisados);
+  background-color: color-mix(in srgb, var(--cor-revisados) 11%, transparent);
+}
+
+.btn-fsrs[data-nota="4"]:hover,
+.btn-fsrs[data-nota="4"]:active {
+  background-color: color-mix(in srgb, var(--cor-revisados) 22%, transparent);
 }
 
 .fsrs-rotulo {
