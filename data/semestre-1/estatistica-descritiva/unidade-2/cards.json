@@ -1,1 +1,398 @@
-[]
+[
+  {
+    "id": "est-u2-c1",
+    "frente": "Em Estatística, o que indica o símbolo de somatório $\\sum_{i=1}^{n} x_i$?",
+    "verso": "Indica a soma de todas as $n$ observações da variável $X$, do primeiro índice ($i = 1$) até o último ($i = n$): $$\\sum_{i=1}^{n} x_i = x_1 + x_2 + \\dots + x_n$$",
+    "tags": ["notacao-estatistica"]
+  },
+  {
+    "id": "est-u2-c2",
+    "frente": "Qual é o resultado do somatório de uma constante $c$ repetida $n$ vezes, isto é, $\\sum_{i=1}^{n} c$?",
+    "verso": "É igual a $n \\cdot c$, pois a constante $c$ é somada $n$ vezes. Ex.: $\\sum_{i=1}^{5} 3 = 5 \\cdot 3 = 15$ (e não $3$).",
+    "tags": ["notacao-estatistica"]
+  },
+  {
+    "id": "est-u2-c3",
+    "frente": "Como se expande o somatório de uma transformação linear $\\sum_{i=1}^{n} (a x_i + b)$, com $a$ e $b$ constantes?",
+    "verso": "A constante multiplicativa sai do somatório e a constante somada é multiplicada por $n$: $$\\sum_{i=1}^{n} (a x_i + b) = a\\sum_{i=1}^{n} x_i + n b$$",
+    "tags": ["notacao-estatistica"]
+  },
+  {
+    "id": "est-u2-c4",
+    "frente": "Por que $\\sum_{i=1}^{n} x_i^2$ em geral é diferente de $\\left(\\sum_{i=1}^{n} x_i\\right)^2$?",
+    "verso": "Em $\\sum x_i^2$ eleva-se cada observação ao quadrado antes de somar; em $\\left(\\sum x_i\\right)^2$ soma-se tudo primeiro e eleva-se o total ao quadrado. Ex.: para $1$ e $2$, $1^2 + 2^2 = 5 \\neq (1 + 2)^2 = 9$.",
+    "tags": ["notacao-estatistica"]
+  },
+  {
+    "id": "est-u2-c5",
+    "frente": "Em Estatística, qual é a diferença entre a notação $x_i$ e a estatística de ordem $x_{(i)}$?",
+    "verso": "$x_i$ representa a $i$-ésima observação na ordem original em que foi coletada; $x_{(i)}$ (com parênteses no índice) representa o $i$-ésimo valor após ordenar os dados em rol crescente: $x_{(1)} \\le x_{(2)} \\le \\dots \\le x_{(n)}$.",
+    "tags": ["notacao-estatistica"]
+  },
+  {
+    "id": "est-u2-c6",
+    "frente": "O que é o desvio de uma observação em relação à média e quanto vale a soma de todos os desvios $\\sum_{i=1}^{n} (x_i - \\bar{x})$?",
+    "verso": "O desvio é a diferença $x_i - \\bar{x}$. Para qualquer conjunto de dados, desvios positivos e negativos se compensam exatamente, de modo que $$\\sum_{i=1}^{n} (x_i - \\bar{x}) = 0$$",
+    "tags": ["notacao-estatistica"]
+  },
+  {
+    "id": "est-u2-c7",
+    "frente": "Por que as medidas de dispersão usam o valor absoluto $|x_i - \\bar{x}|$ ou o quadrado $(x_i - \\bar{x})^2$ em vez dos desvios simples $(x_i - \\bar{x})$?",
+    "verso": "Porque a soma dos desvios simples é sempre nula ($0$), impossibilitando medir o espalhamento. O módulo e o quadrado tornam todas as parcelas não negativas, preservando a magnitude dos afastamentos.",
+    "tags": ["notacao-estatistica"]
+  },
+  {
+    "id": "est-u2-c8",
+    "frente": "O que acontece com a média, a mediana e o desvio padrão quando somamos uma constante $b$ a todas as observações ($Y = X + b$)?",
+    "verso": "A média e a mediana aumentam exatamente $b$ unidades (deslocamento da distribuição), mas o desvio padrão e a variância permanecem inalterados, pois as distâncias entre os dados não mudam.",
+    "tags": ["notacao-estatistica"]
+  },
+  {
+    "id": "est-u2-c9",
+    "frente": "O que acontece com a média, a mediana, o desvio padrão e a variância quando multiplicamos todas as observações por uma constante $a > 0$ ($Y = aX$)?",
+    "verso": "Média, mediana e desvio padrão ficam multiplicados por $a$; a variância fica multiplicada por $a^2$ (se $a < 0$, o desvio padrão é multiplicado por $|a|$).",
+    "tags": ["notacao-estatistica"]
+  },
+  {
+    "id": "est-u2-c10",
+    "frente": "Qual é a função das medidas de posição (ou tendência central) no resumo de um conjunto de dados?",
+    "verso": "Indicar um valor típico ou representativo em torno do qual os dados se distribuem, sintetizando a localização global da distribuição em um único número.",
+    "tags": ["medidas-posicao"]
+  },
+  {
+    "id": "est-u2-c11",
+    "frente": "Como se define a média aritmética para dados não agrupados e quais símbolos diferenciam a média populacional da amostral?",
+    "verso": "É a soma de todas as observações dividida pelo total de elementos: $$\\bar{x} = \\frac{1}{n}\\sum_{i=1}^{n} x_i$$ Usa-se $\\mu$ (mi) para a média populacional e $\\bar{x}$ (x-barra) para a média amostral.",
+    "tags": ["medidas-posicao"]
+  },
+  {
+    "id": "est-u2-c12",
+    "frente": "Como calcular a média aritmética quando os dados estão resumidos em uma tabela de frequências simples (valores $x_i$ com frequências $n_i$ ou $f_i$)?",
+    "verso": "Pondera-se cada valor distinto pela sua frequência: $$\\bar{x} = \\frac{\\sum_{i=1}^{k} n_i x_i}{n} = \\sum_{i=1}^{k} f_i x_i$$ onde $n = \\sum n_i$ e $f_i = \\frac{n_i}{n}$.",
+    "tags": ["medidas-posicao"]
+  },
+  {
+    "id": "est-u2-c13",
+    "frente": "Como estimar a média aritmética quando os dados estão agrupados em intervalos de classe e por que o resultado é aproximado?",
+    "verso": "Substitui-se cada classe pelo seu ponto médio $x_i$ e aplica-se $\\bar{x} \\approx \\frac{\\sum n_i x_i}{n}$. O valor é aproximado porque o agrupamento perde os valores exatos dentro de cada intervalo.",
+    "tags": ["medidas-posicao"]
+  },
+  {
+    "id": "est-u2-c14",
+    "frente": "Qual é a definição conceitual de mediana ($Me$) e qual passo obrigatório deve preceder seu cálculo em dados brutos?",
+    "verso": "É o valor que divide o conjunto ordenado em duas metades com $50\\%$ das observações abaixo e $50\\%$ acima. É obrigatório ordenar primeiro os dados em rol crescente (ou decrescente).",
+    "tags": ["medidas-posicao"]
+  },
+  {
+    "id": "est-u2-c15",
+    "frente": "Como calcular a mediana ($Me$) a partir das estatísticas de ordem $x_{(1)} \\le \\dots \\le x_{(n)}$ quando $n$ é ímpar e quando $n$ é par?",
+    "verso": "Se $n$ é ímpar, é o elemento central único: $Me = x_{(\\frac{n+1}{2})}$. Se $n$ é par, é a média aritmética dos dois elementos centrais: $$Me = \\frac{x_{(n/2)} + x_{(n/2 + 1)}}{2}$$",
+    "tags": ["medidas-posicao"]
+  },
+  {
+    "id": "est-u2-c16",
+    "frente": "Qual é a lógica geométrica e a fórmula para aproximar a mediana em dados agrupados em classes?",
+    "verso": "Busca-se o ponto no eixo horizontal que divide a área do histograma ao meio ($P_{Me} = \\frac{n}{2}$). Identificada a classe mediana pela frequência acumulada, interpola-se: $$Me = l_{Me} + \\left(\\frac{\\frac{n}{2} - F_{\\text{ant}}}{f_{Me}}\\right) \\cdot i_{Me}$$",
+    "tags": ["medidas-posicao"]
+  },
+  {
+    "id": "est-u2-c17",
+    "frente": "Como se define a moda ($Mo$) e como uma distribuição é classificada quanto ao número de modas?",
+    "verso": "É o valor ou categoria que ocorre com maior frequência. A distribuição pode ser amodal (sem moda), unimodal ($1$ moda), bimodal ($2$ modas) ou multimodal/polimodal ($3$ ou mais modas).",
+    "tags": ["medidas-posicao"]
+  },
+  {
+    "id": "est-u2-c18",
+    "frente": "Em dados agrupados em classes de mesma amplitude, o que são a classe modal e a moda bruta?",
+    "verso": "A classe modal é o intervalo com maior frequência (ou maior densidade, se as amplitudes forem desiguais). A moda bruta é simplesmente o ponto médio dessa classe modal.",
+    "tags": ["medidas-posicao"]
+  },
+  {
+    "id": "est-u2-c19",
+    "frente": "Quais medidas de tendência central (média, mediana, moda) são válidas para cada tipo de variável?",
+    "verso": "Qualitativa nominal: apenas moda. Qualitativa ordinal: moda e mediana. Quantitativa (discreta ou contínua): moda, mediana e média aritmética.",
+    "tags": ["medidas-posicao"]
+  },
+  {
+    "id": "est-u2-c20",
+    "frente": "O que significa dizer que uma estatística é robusta (ou resistente)? Entre média e mediana, qual delas é robusta?",
+    "verso": "Uma estatística é robusta quando sofre pouca ou nenhuma alteração diante de valores extremos (outliers) ou perturbações em pequena parcela dos dados. A mediana é robusta; a média aritmética não é.",
+    "tags": ["medidas-posicao"]
+  },
+  {
+    "id": "est-u2-c21",
+    "frente": "Quando a mediana representa melhor o comportamento típico de uma variável quantitativa do que a média aritmética?",
+    "verso": "Em distribuições fortemente assimétricas ou com outliers marcantes (como renda, salários ou preços de imóveis), nas quais poucos valores muito altos ou baixos distorcem a média para longe da maioria dos dados.",
+    "tags": ["medidas-posicao"]
+  },
+  {
+    "id": "est-u2-c22",
+    "frente": "O que é a média aparada a $100\\alpha\\%$ e por que ela serve como alternativa intermediária entre média e mediana?",
+    "verso": "É a média aritmética calculada após descartar $100\\alpha\\%$ das menores observações e $100\\alpha\\%$ das maiores no rol. Ela ganha robustez contra outliers sem descartar a informação numérica do miolo dos dados.",
+    "tags": ["medidas-posicao"]
+  },
+  {
+    "id": "est-u2-c23",
+    "frente": "O que é um quantil empírico de ordem $p$, denotado por $q(p)$ (com $0 < p < 1$)?",
+    "verso": "É o valor que divide o conjunto ordenado de modo que aproximadamente $100p\\%$ das observações fiquem abaixo dele e $100(1 - p)\\%$ fiquem acima.",
+    "tags": ["separatrizes-boxplot"]
+  },
+  {
+    "id": "est-u2-c24",
+    "frente": "Como se definem os quartis ($Q_1, Q_2, Q_3$), decis ($D_1 \\dots D_9$) e percentis ($P_1 \\dots P_{99}$)?",
+    "verso": "Quartis dividem a distribuição em $4$ partes de $25\\%$ ($Q_1 = P_{25}$, $Q_2 = Me = P_{50}$, $Q_3 = P_{75}$); decis dividem em $10$ partes de $10\\%$; percentis dividem em $100$ partes de $1\\%$.",
+    "tags": ["separatrizes-boxplot"]
+  },
+  {
+    "id": "est-u2-c25",
+    "frente": "Que porcentagem das observações de uma amostra está compreendida entre o primeiro quartil ($Q_1$) e o terceiro quartil ($Q_3$)?",
+    "verso": "Exatamente os $50\\%$ centrais dos dados ($75\\% - 25\\% = 50\\%$), deixando $25\\%$ abaixo de $Q_1$ e $25\\%$ acima de $Q_3$.",
+    "tags": ["separatrizes-boxplot"]
+  },
+  {
+    "id": "est-u2-c26",
+    "frente": "Como se calcula a distância interquartílica ($DIQ$ ou $d_q$) e qual sua vantagem sobre a amplitude total?",
+    "verso": "É a diferença entre o terceiro e o primeiro quartil: $$DIQ = Q_3 - Q_1$$ Mede o espalhamento dos $50\\%$ centrais dos dados e é robusta, pois ignora valores extremos nas caudas.",
+    "tags": ["separatrizes-boxplot"]
+  },
+  {
+    "id": "est-u2-c27",
+    "frente": "Qual é a diferença entre o intervalo interquartílico ($DIQ$) e o desvio quartílico ($dq$) presente em textos clássicos?",
+    "verso": "O intervalo interquartílico é $DIQ = Q_3 - Q_1$; o desvio quartílico (semi-intervalo interquartílico) é a metade dessa distância: $$dq = \\frac{Q_3 - Q_1}{2}$$",
+    "tags": ["separatrizes-boxplot"]
+  },
+  {
+    "id": "est-u2-c28",
+    "frente": "Quais medidas compõem o esquema (ou resumo) dos 5 números?",
+    "verso": "O valor mínimo ($x_{(1)}$), o primeiro quartil ($Q_1$), a mediana ($Me$ ou $Q_2$), o terceiro quartil ($Q_3$) e o valor máximo ($x_{(n)}$).",
+    "tags": ["separatrizes-boxplot"]
+  },
+  {
+    "id": "est-u2-c29",
+    "frente": "No esquema dos 5 números, o que são a dispersão inferior e a dispersão superior?",
+    "verso": "Dispersão inferior é a distância $Me - x_{(1)}$; dispersão superior é a distância $x_{(n)} - Me$. Comparar essas duas distâncias ajuda a avaliar a simetria da distribuição.",
+    "tags": ["separatrizes-boxplot"]
+  },
+  {
+    "id": "est-u2-c30",
+    "frente": "Como cada elemento do resumo dos 5 números aparece desenhado em um Boxplot (diagrama de caixa)?",
+    "verso": "A caixa vai de $Q_1$ a $Q_3$ (com extensão igual a $DIQ$), a linha interna marca a mediana ($Me$), e as hastes (bigodes) estendem-se até os valores mais extremos que não sejam outliers.",
+    "graficoVerso": {
+      "tipo": "boxplot",
+      "grupos": [
+        { "rotulo": "Notas", "min": 51, "q1": 69, "mediana": 73, "q3": 81, "max": 95, "outliers": [100] }
+      ],
+      "legenda": "Anatomia do boxplot: caixa (Q1 a Q3), mediana interna, hastes e outlier"
+    },
+    "tags": ["separatrizes-boxplot"]
+  },
+  {
+    "id": "est-u2-c31",
+    "frente": "Quais são as fórmulas da regra de Tukey para os limites inferior ($LI$) e superior ($LS$) de detecção de outliers no Boxplot?",
+    "verso": "Usando $DIQ = Q_3 - Q_1$: $$LI = Q_1 - 1{,}5 \\cdot DIQ \\qquad \\text{e} \\qquad LS = Q_3 + 1{,}5 \\cdot DIQ$$ Observações abaixo de $LI$ ou acima de $LS$ são marcadas individualmente como pontos exteriores (outliers).",
+    "tags": ["separatrizes-boxplot"]
+  },
+  {
+    "id": "est-u2-c32",
+    "frente": "Quando existem outliers na amostra, até onde vão exatamente as extremidades das hastes (bigodes) do Boxplot?",
+    "verso": "Vão até a menor e a maior observação real da amostra que ainda estejam contidas dentro do intervalo $[LI, LS]$ (chamados valores adjacentes), e não até $LI$ e $LS$ diretamente.",
+    "tags": ["separatrizes-boxplot"]
+  },
+  {
+    "id": "est-u2-c33",
+    "frente": "Um outlier detectado pelo Boxplot deve ser automaticamente excluído da análise?",
+    "verso": "Não. Primeiro é preciso investigar sua origem: ele pode ser um erro de digitação ou medição (que deve ser corrigido ou removido), mas também pode ser um valor real e informativo do fenômeno (ex.: populações de grandes metrópoles).",
+    "tags": ["separatrizes-boxplot"]
+  },
+  {
+    "id": "est-u2-c34",
+    "frente": "Quais cinco aspectos de uma distribuição quantitativa podem ser inspecionados simultaneamente em um Boxplot?",
+    "verso": "1) Posição central (mediana); 2) Dispersão central ($DIQ$); 3) Assimetria (posição da mediana na caixa e tamanho das hastes); 4) Extensão das caudas; 5) Presença de outliers.",
+    "tags": ["separatrizes-boxplot"]
+  },
+  {
+    "id": "est-u2-c35",
+    "frente": "Por que resumir um conjunto de dados apenas por uma medida de posição central (como a média) é insuficiente?",
+    "verso": "Porque conjuntos com a mesma média podem ter espalhamentos totalmente distintos. Ex.: $\\{5, 5, 5\\}$ e $\\{1, 5, 9\\}$ têm média $5$, mas homogeneidades completamente diferentes.",
+    "tags": ["medidas-dispersao"]
+  },
+  {
+    "id": "est-u2-c36",
+    "frente": "Qual é a principal limitação da amplitude total ($A_t = x_{(n)} - x_{(1)}$) como medida de dispersão?",
+    "verso": "Ela utiliza apenas os dois valores extremos da amostra, ignorando como as demais observações se distribuem internamente e sendo altamente sensível a um único outlier.",
+    "tags": ["medidas-dispersao"]
+  },
+  {
+    "id": "est-u2-c37",
+    "frente": "Como se define o desvio médio ($dm$) e o que ele expressa intuitivamente?",
+    "verso": "É a média aritmética dos valores absolutos dos desvios em relação à média: $$dm = \\frac{1}{n}\\sum_{i=1}^{n} |x_i - \\bar{x}|$$ Expressa, em média, a distância linear de cada observação até a média.",
+    "tags": ["medidas-dispersao"]
+  },
+  {
+    "id": "est-u2-c38",
+    "frente": "Qual é a definição intuitiva de variância e como ela penaliza observações muito distantes da média?",
+    "verso": "Mede a dispersão média dos desvios elevados ao quadrado em torno da média. Por elevar os desvios ao quadrado, valores muito afastados da média recebem peso proporcionalmente maior do que no desvio médio.",
+    "tags": ["medidas-dispersao"]
+  },
+  {
+    "id": "est-u2-c39",
+    "frente": "Qual é a diferença entre as fórmulas da variância populacional ($\\sigma^2$) e da variância amostral ($S^2$)?",
+    "verso": "A populacional divide por $N$: $$\\sigma^2 = \\frac{1}{N}\\sum_{i=1}^{N}(x_i - \\mu)^2$$ A amostral divide por $n - 1$: $$S^2 = \\frac{1}{n-1}\\sum_{i=1}^{n}(x_i - \\bar{x})^2$$",
+    "tags": ["medidas-dispersao"]
+  },
+  {
+    "id": "est-u2-c40",
+    "frente": "Por que a variância de qualquer conjunto de dados nunca pode ser negativa ($S^2 \\ge 0$)?",
+    "verso": "Porque cada parcela $(x_i - \\bar{x})^2$ é o quadrado de um número real (sempre $\\ge 0$), e a soma de termos não negativos dividida por um denominador positivo nunca resulta em número negativo.",
+    "tags": ["medidas-dispersao"]
+  },
+  {
+    "id": "est-u2-c41",
+    "frente": "Qual é o único caso em que a variância (e o desvio padrão) de um conjunto de dados é igual a zero?",
+    "verso": "Quando todas as observações são idênticas entre si (constantes), pois todo valor coincide com a média ($x_i = \\bar{x}$), zerando todos os desvios.",
+    "tags": ["medidas-dispersao"]
+  },
+  {
+    "id": "est-u2-c42",
+    "frente": "Qual dificuldade de interpretação a variância apresenta quanto à sua unidade de medida e como o desvio padrão resolve isso?",
+    "verso": "A variância fica expressa na unidade original ao quadrado (ex.: $\\text{cm}^2$ ou $\\text{reais}^2$). O desvio padrão ($s = \\sqrt{S^2}$ ou $\\sigma = \\sqrt{\\sigma^2}$) extrai a raiz quadrada positiva, devolvendo a medida à mesma unidade dos dados.",
+    "tags": ["medidas-dispersao"]
+  },
+  {
+    "id": "est-u2-c43",
+    "frente": "Qual é a fórmula algébrica simplificada (computacional) para a soma de quadrados dos desvios $\\sum_{i=1}^{n}(x_i - \\bar{x})^2$?",
+    "verso": "$$\\sum_{i=1}^{n}(x_i - \\bar{x})^2 = \\sum_{i=1}^{n} x_i^2 - n\\bar{x}^2 = \\sum_{i=1}^{n} x_i^2 - \\frac{\\left(\\sum_{i=1}^{n} x_i\\right)^2}{n}$$ Ela evita calcular cada desvio individual quando $\\bar{x}$ tem muitas casas decimais.",
+    "tags": ["medidas-dispersao"]
+  },
+  {
+    "id": "est-u2-c44",
+    "frente": "Como calcular a variância aproximada para dados agrupados em classes de frequências?",
+    "verso": "Usa-se o ponto médio $x_i$ de cada classe ponderado pela frequência $n_i$: $$S^2 \\approx \\frac{1}{n - 1}\\sum_{i=1}^{k} n_i (x_i - \\bar{x})^2$$ (ou dividindo por $n$ na definição populacional/descritiva).",
+    "tags": ["medidas-dispersao"]
+  },
+  {
+    "id": "est-u2-c45",
+    "frente": "Por que o desvio padrão ($s$) não serve sozinho para comparar a variabilidade de variáveis em unidades ou escalas muito diferentes (ex.: altura em cm vs. peso em kg)?",
+    "verso": "Porque o desvio padrão é uma medida absoluta de dispersão que depende da unidade e da ordem de grandeza dos dados (um desvio de $5\\,\\text{cm}$ em alturas não tem o mesmo peso relativo que $5\\,\\text{kg}$ em pesos).",
+    "tags": ["medidas-dispersao"]
+  },
+  {
+    "id": "est-u2-c46",
+    "frente": "Como se define o Coeficiente de Variação ($CV$) e como interpretá-lo ao comparar dois grupos?",
+    "verso": "É a razão adimensional entre o desvio padrão e a média, expressa em porcentagem: $$CV = \\frac{s}{\\bar{x}} \\times 100\\%$$ Quanto menor o $CV$, mais homogêneo (menos disperso em relação à média) é o conjunto de dados.",
+    "tags": ["medidas-dispersao"]
+  },
+  {
+    "id": "est-u2-c47",
+    "frente": "Em quais situações o Coeficiente de Variação ($CV = \\frac{s}{\\bar{x}} \\times 100\\%$) perde o sentido interpretativo ou explode?",
+    "verso": "Quando a variável admite valores negativos (gerando média negativa ou nula, como temperaturas em $^{\\circ}\\text{C}$ ou lucros/prejuízos) ou quando $\\bar{x}$ está muito próxima de zero ($\\lim_{\\bar{x} \\to 0} |CV| = \\infty$). Ele é apropriado para escalas de razão positivas.",
+    "tags": ["medidas-dispersao"]
+  },
+  {
+    "id": "est-u2-c48",
+    "frente": "O que é o escore padronizado (ou escore $Z$) de uma observação $x_i$ e quais são sempre a média e o desvio padrão da variável $Z$?",
+    "verso": "Define-se por $$Z_i = \\frac{x_i - \\bar{x}}{s}$$ Indica quantos desvios padrões $x_i$ está acima ($Z > 0$) ou abaixo ($Z < 0$) da média. A variável padronizada $Z$ tem sempre média $0$ e desvio padrão $1$.",
+    "tags": ["medidas-dispersao"]
+  },
+  {
+    "id": "est-u2-c49",
+    "frente": "O que é o Desvio Absoluto Mediano ($DAM$) e qual sua vantagem frente ao desvio padrão?",
+    "verso": "É a mediana das distâncias absolutas de cada dado em relação à mediana: $$DAM = \\operatorname{med}|x_i - \\operatorname{med}(x)|$$ Por depender apenas de medianas, é uma medida de dispersão altamente robusta a outliers.",
+    "tags": ["medidas-dispersao"]
+  },
+  {
+    "id": "est-u2-c50",
+    "frente": "O que caracteriza uma distribuição simétrica em termos de sua forma visual e da relação entre média, mediana e moda?",
+    "verso": "As metades à esquerda e à direita do centro são imagens espelhadas uma da outra. Em distribuições unimodais simétricas, média, mediana e moda coincidem: $$\\bar{x} = Me = Mo$$",
+    "graficoVerso": {
+      "tipo": "histograma",
+      "categorias": ["385", "390", "395", "400", "405", "410", "415"],
+      "valores": [25, 140, 330, 345, 125, 30, 5],
+      "rotuloX": "Valor",
+      "legenda": "Distribuição aproximadamente simétrica em torno de 400"
+    },
+    "tags": ["assimetria-curtose"]
+  },
+  {
+    "id": "est-u2-c51",
+    "frente": "O que caracteriza uma distribuição assimétrica à direita (ou positiva) em termos de cauda e concentração de dados?",
+    "verso": "A cauda longa estende-se para a direita (valores altos) e a maior concentração de dados fica à esquerda (valores menores). Em geral, os valores extremos altos puxam a média para cima: $Mo < Me < \\bar{x}$.",
+    "graficoVerso": {
+      "tipo": "histograma",
+      "categorias": ["0-1", "1-2", "2-3", "3-4", "4-5", "5-6"],
+      "valores": [360, 220, 140, 65, 25, 10],
+      "rotuloX": "Valor",
+      "legenda": "Assimetria à direita (positiva): cauda alongada para valores maiores"
+    },
+    "tags": ["assimetria-curtose"]
+  },
+  {
+    "id": "est-u2-c52",
+    "frente": "O que caracteriza uma distribuição assimétrica à esquerda (ou negativa) em termos de cauda e relação entre média e mediana?",
+    "verso": "A cauda longa estende-se para a esquerda (valores baixos) e a maior concentração de dados fica à direita (valores maiores). Em geral, os valores extremos baixos puxam a média para baixo: $\\bar{x} < Me < Mo$.",
+    "graficoVerso": {
+      "tipo": "histograma",
+      "categorias": ["24", "26", "28", "30", "32", "34"],
+      "valores": [10, 25, 60, 140, 250, 280],
+      "rotuloX": "Valor",
+      "legenda": "Assimetria à esquerda (negativa): cauda alongada para valores menores"
+    },
+    "tags": ["assimetria-curtose"]
+  },
+  {
+    "id": "est-u2-c53",
+    "frente": "Como identificar a direção da assimetria observando apenas um Boxplot?",
+    "verso": "Na assimetria à direita, a mediana fica mais próxima de $Q_1$, a distância $Q_3 - Me$ supera $Me - Q_1$ e a haste superior (com possíveis outliers) é mais longa. Na assimetria à esquerda ocorre o inverso.",
+    "graficoFrente": {
+      "tipo": "boxplot",
+      "grupos": [
+        { "rotulo": "Simétrica", "min": 2, "q1": 4, "mediana": 5, "q3": 6, "max": 8 },
+        { "rotulo": "Assim. Dir.", "min": 1, "q1": 2, "mediana": 2.8, "q3": 4.5, "max": 7.5, "outliers": [9.5] }
+      ],
+      "legenda": "Comparação visual de simetria e assimetria à direita no boxplot"
+    },
+    "tags": ["assimetria-curtose"]
+  },
+  {
+    "id": "est-u2-c54",
+    "frente": "Como diagnosticar rapidamente a assimetria a partir de uma saída resumida (como summary() no R com Mín, $Q_1$, Mediana, Média, $Q_3$ e Máx)?",
+    "verso": "Comparam-se média e mediana e as distâncias dos quartis/extremos à mediana: $\\bar{x} > Me$ com cauda superior mais longa indica assimetria à direita; $\\bar{x} < Me$ com cauda inferior mais longa indica assimetria à esquerda; valores próximos e distâncias equilibradas indicam simetria.",
+    "tags": ["assimetria-curtose"]
+  },
+  {
+    "id": "est-u2-c55",
+    "frente": "Qual é a fórmula do Índice de Assimetria de Pearson ($a$) e como interpretar seu sinal?",
+    "verso": "$$a = \\frac{\\bar{x} - Mo}{s} \\qquad \\text{ou, via Moda de Pearson } (Mo_P = 3Me - 2\\bar{x}): \\quad a = \\frac{3(\\bar{x} - Me)}{s}$$ $a = 0$ indica simetria; $a > 0$, assimetria positiva (à direita); $a < 0$, assimetria negativa (à esquerda).",
+    "tags": ["assimetria-curtose"]
+  },
+  {
+    "id": "est-u2-c56",
+    "frente": "Como o coeficiente de assimetria baseado no terceiro momento central ($a_3 = \\frac{m_3}{s^3}$) classifica a intensidade da assimetria?",
+    "verso": "O sinal de $a_3$ indica a direção (positivo à direita, negativo à esquerda). Em módulo, classifica-se como: $|a_3| < 0{,}15$ (simétrica/desprezível), $0{,}15 \\le |a_3| < 1$ (moderada) e $|a_3| \\ge 1$ (forte).",
+    "tags": ["assimetria-curtose"]
+  },
+  {
+    "id": "est-u2-c57",
+    "frente": "O que mede a curtose (ou achatamento) de uma distribuição e quais são suas três classificações?",
+    "verso": "Mede o grau de concentração (pico e peso das caudas) em comparação à curva normal: mesocúrtica (padrão normal), leptocúrtica (mais afunilada e concentrada) e platicúrtica (mais achatada e espalhada).",
+    "tags": ["assimetria-curtose"]
+  },
+  {
+    "id": "est-u2-c58",
+    "frente": "Como se calcula e interpreta o coeficiente percentílico de curtose ($k$)?",
+    "verso": "$$k = \\frac{Q_3 - Q_1}{2(P_{90} - P_{10})}$$ Referência normal: $k = 0{,}263$ (mesocúrtica). Atenção ao sentido: $k < 0{,}263$ indica distribuição leptocúrtica (afunilada) e $k > 0{,}263$ indica platicúrtica (achatada).",
+    "tags": ["assimetria-curtose"]
+  },
+  {
+    "id": "est-u2-c59",
+    "frente": "Como se classifica a curtose usando o coeficiente baseado no quarto momento central ($a_4 = \\frac{m_4}{s^4}$)?",
+    "verso": "Referência normal: $a_4 = 3$ (mesocúrtica); $a_4 > 3$ indica distribuição leptocúrtica (afunilada); $a_4 < 3$ indica distribuição platicúrtica (achatada). O sentido das desigualdades é oposto ao do coeficiente percentílico $k$.",
+    "tags": ["assimetria-curtose"]
+  },
+  {
+    "id": "est-u2-c60",
+    "frente": "Por que e como se aplicam transformações de potência ou logarítmica ($\\ln(x)$) em dados positivos fortemente assimétricos à direita?",
+    "verso": "Para tornar a distribuição mais simétrica e próxima da normal, exigência de vários métodos estatísticos. Para assimetria à direita em dados positivos, usam-se potências com $0 < p < 1$ (como $\\sqrt{x}$) ou $\\ln(x)$, pois comprimem mais os valores grandes do que os pequenos.",
+    "tags": ["assimetria-curtose"]
+  }
+]

@@ -1,8 +1,398 @@
 [
   {
     "id": "est-u1-c1",
-    "unidade": 1,
-    "frente": "Qual é a fórmula da variância amostral $s^2$ e por que o denominador é $n - 1$?",
-    "verso": "$$s^2 = \\frac{1}{n - 1} \\sum_{i=1}^{n} (x_i - \\bar{x})^2$$ O denominador $n - 1$ (correção de Bessel) compensa a perda de 1 grau de liberdade ao estimar a média populacional $\\mu$ por $\\bar{x}$, tornando $s^2$ um estimador não viesado de $\\sigma^2$."
+    "frente": "Em um conjunto de $n$ elementos, o que representa a proporção $p = \\frac{k}{n}$ e em qual intervalo numérico ela sempre está contida?",
+    "verso": "Representa a fração do total $n$ que possui determinada característica ($k$ ocorrências). Como $0 \\le k \\le n$, toda proporção satisfaz $0 \\le p \\le 1$.",
+    "tags": ["base-matematica"]
+  },
+  {
+    "id": "est-u1-c2",
+    "frente": "Como converter uma proporção decimal em porcentagem e fazer a conversão inversa?",
+    "verso": "De decimal para porcentagem: multiplique por $100$ (desloque a vírgula duas casas à direita). De porcentagem para decimal: divida por $100$. Ex.: $0{,}25 = 25\\%$ e $8\\% = 0{,}08$.",
+    "tags": ["base-matematica"]
+  },
+  {
+    "id": "est-u1-c3",
+    "frente": "Como calcular a quantidade absoluta $k$ que corresponde a $p\\%$ de um total $n$?",
+    "verso": "Multiplique o total pela forma decimal da porcentagem: $k = n \\cdot \\frac{p}{100}$. Ex.: $30\\%$ de $80$ alunos corresponde a $80 \\cdot 0{,}30 = 24$ alunos.",
+    "tags": ["base-matematica"]
+  },
+  {
+    "id": "est-u1-c4",
+    "frente": "Se $k$ elementos correspondem a uma proporção conhecida $f_r > 0$ de um grupo, como recuperar o tamanho total $n$?",
+    "verso": "Divida a contagem conhecida pela sua proporção decimal: $n = \\frac{k}{f_r}$. Ex.: se $18$ respostas representam $0{,}30$ ($30\\%$), o total é $n = \\frac{18}{0{,}30} = 60$.",
+    "tags": ["base-matematica"]
+  },
+  {
+    "id": "est-u1-c5",
+    "frente": "Por que não se deve comparar diretamente frequências absolutas entre duas amostras com tamanhos totais $n$ diferentes?",
+    "verso": "Porque um grupo maior tende a gerar contagens absolutas maiores mesmo quando a incidência relativa é menor. A comparação válida exige reduzir ambos à mesma base com proporções ou porcentagens.",
+    "tags": ["base-matematica"]
+  },
+  {
+    "id": "est-u1-c6",
+    "frente": "Na notação de intervalos reais, qual é a diferença entre colchetes $[a, b]$ e parênteses $(a, b)$?",
+    "verso": "O colchete indica extremo incluído ($a \\le x \\le b$); o parêntese indica extremo excluído ($a < x < b$).",
+    "tags": ["base-matematica"]
+  },
+  {
+    "id": "est-u1-c7",
+    "frente": "O que significa a notação de classe $a \\vdash b$ (equivalente a $[a, b)$)?",
+    "verso": "Inclui o limite inferior $a$ e exclui o limite superior $b$, ou seja, $a \\le x < b$. Ex.: em $10 \\vdash 20$, o valor $10$ entra na classe, mas o $20$ pertence à classe seguinte.",
+    "tags": ["base-matematica"]
+  },
+  {
+    "id": "est-u1-c8",
+    "frente": "O que significa a notação de classe $(a; b]$ (equivalente a $a \\dashv b$), padrão em histogramas do R?",
+    "verso": "Exclui o limite inferior $a$ e inclui o limite superior $b$, ou seja, $a < x \\le b$. Ex.: em $(70; 80]$, o valor $80$ entra na classe, mas o $70$ pertence à classe anterior.",
+    "tags": ["base-matematica"]
+  },
+  {
+    "id": "est-u1-c9",
+    "frente": "Em gráficos cartesianos univariados usuais (colunas ou histograma), o que representam o eixo horizontal ($x$) e o eixo vertical ($y$)?",
+    "verso": "O eixo horizontal (abscissa) apresenta as categorias ou os intervalos de valores da variável; o eixo vertical (ordenada) apresenta a frequência, a proporção ou a densidade correspondente.",
+    "tags": ["base-matematica"]
+  },
+  {
+    "id": "est-u1-c10",
+    "frente": "Por que a soma das frequências percentuais arredondadas de uma tabela pode dar $99{,}9\\%$ ou $100{,}1\\%$ em vez de $100\\%$ exatos?",
+    "verso": "Pelo acúmulo de pequenos erros de arredondamento nas parcelas individuais. A tabela continua correta, e a linha de total deve indicar $100\\%$ (ou $1{,}00$ nas proporções).",
+    "tags": ["base-matematica"]
+  },
+  {
+    "id": "est-u1-c11",
+    "frente": "Qual é o objetivo central da Estatística enquanto ciência?",
+    "verso": "Fornecer métodos para coletar, organizar, resumir, analisar e interpretar dados, gerando evidências objetivas para a tomada de decisões sob incerteza.",
+    "tags": ["conceitos-iniciais"]
+  },
+  {
+    "id": "est-u1-c12",
+    "frente": "Qual é a diferença entre Estatística Descritiva e Inferência Estatística?",
+    "verso": "A Descritiva organiza, resume e visualiza os dados efetivamente observados; a Inferência utiliza os dados de uma amostra para estimar propriedades e testar hipóteses sobre toda a população.",
+    "tags": ["conceitos-iniciais"]
+  },
+  {
+    "id": "est-u1-c13",
+    "frente": "Quais são, em ordem sequencial, as seis fases clássicas do método estatístico?",
+    "verso": "1) Definição do problema; 2) Planejamento; 3) Coleta dos dados; 4) Crítica dos dados; 5) Apresentação (tabelas e gráficos); 6) Análise e interpretação.",
+    "tags": ["conceitos-iniciais"]
+  },
+  {
+    "id": "est-u1-c14",
+    "frente": "Qual é a função da etapa de crítica dos dados no método estatístico?",
+    "verso": "Revisar os dados coletados antes da análise para identificar, corrigir ou suprimir erros de registro, inconsistências e valores impossíveis que distorceriam os resultados.",
+    "tags": ["conceitos-iniciais"]
+  },
+  {
+    "id": "est-u1-c15",
+    "frente": "Como se classificam as coletas de dados quanto à periodicidade (contínua, periódica e ocasional)?",
+    "verso": "Contínua: registro permanente (ex.: inflação, nascimentos); Periódica: em intervalos regulares (ex.: Censo demográfico); Ocasional: sem época predefinida (ex.: pesquisa de mercado ou eleitoral).",
+    "tags": ["conceitos-iniciais"]
+  },
+  {
+    "id": "est-u1-c16",
+    "frente": "Qual é a diferença entre população estatística e amostra?",
+    "verso": "População é o conjunto completo de todos os elementos que compartilham a característica de interesse no estudo; amostra é qualquer subconjunto extraído dessa população.",
+    "tags": ["conceitos-iniciais"]
+  },
+  {
+    "id": "est-u1-c17",
+    "frente": "Em uma base de dados tabular, o que são unidade observacional (sujeito), variável e observação (dado)?",
+    "verso": "Unidade observacional é cada elemento estudado (linha); variável é cada característica registrada (coluna); observação ou dado é o valor específico assumido por uma variável em uma unidade.",
+    "tags": ["conceitos-iniciais"]
+  },
+  {
+    "id": "est-u1-c18",
+    "frente": "Qual é o critério que distingue uma variável qualitativa de uma variável quantitativa?",
+    "verso": "Variáveis qualitativas representam atributos ou categorias; variáveis quantitativas assumem valores numéricos obtidos por contagem ou mensuração que admitem operações aritméticas interpretáveis.",
+    "tags": ["conceitos-iniciais"]
+  },
+  {
+    "id": "est-u1-c19",
+    "frente": "Qual é a diferença entre variável qualitativa nominal e qualitativa ordinal?",
+    "verso": "Na nominal não há ordenação natural entre categorias (ex.: estado civil, região); na ordinal existe hierarquia natural entre os níveis (ex.: grau de instrução, classe socioeconômica).",
+    "tags": ["conceitos-iniciais"]
+  },
+  {
+    "id": "est-u1-c20",
+    "frente": "Qual é a diferença entre variável quantitativa discreta e quantitativa contínua?",
+    "verso": "A discreta assume valores isolados, geralmente inteiros provenientes de contagem (ex.: número de filhos); a contínua pode assumir qualquer valor em um intervalo real, resultante de medição (ex.: altura, salário).",
+    "tags": ["conceitos-iniciais"]
+  },
+  {
+    "id": "est-u1-c21",
+    "frente": "Por que códigos numéricos como CPF, CEP ou número de matrícula são variáveis qualitativas nominais e não quantitativas?",
+    "verso": "Porque esses algarismos funcionam apenas como rótulos de identificação: somar, subtrair ou tirar a média de dois CEPs não gera uma grandeza com significado.",
+    "tags": ["conceitos-iniciais"]
+  },
+  {
+    "id": "est-u1-c22",
+    "frente": "O que é uma variável dicotômica (binária) e por que costuma ser codificada como $0$ e $1$?",
+    "verso": "É uma variável qualitativa com apenas duas categorias mutuamente exclusivas (ex.: sim/não, sucesso/fracasso). Codificá-la como $0$ e $1$ permite resumir sua proporção por meio de operações numéricas.",
+    "tags": ["conceitos-iniciais"]
+  },
+  {
+    "id": "est-u1-c23",
+    "frente": "Qual é a diferença entre escala de medida intervalar e escala de razão?",
+    "verso": "Na intervalar o zero é arbitrário (ex.: temperatura em $^{\\circ}\\text{C}$), permitindo comparar diferenças mas não razões; na escala de razão existe zero absoluto (ausência da grandeza, ex.: massa, renda), validando razões como 'o dobro'.",
+    "tags": ["conceitos-iniciais"]
+  },
+  {
+    "id": "est-u1-c24",
+    "frente": "Qual é a diferença entre levantamento censitário e levantamento por amostragem?",
+    "verso": "O censo examina todos os elementos da população; a amostragem examina apenas uma fração, reduzindo custo e tempo ou viabilizando testes destrutivos (como testar a duração de lâmpadas).",
+    "tags": ["amostragem"]
+  },
+  {
+    "id": "est-u1-c25",
+    "frente": "O que diferencia a amostragem probabilística da amostragem não probabilística?",
+    "verso": "Na probabilística, cada elemento da população tem probabilidade conhecida e não nula de ser sorteado; na não probabilística, a seleção ocorre por conveniência ou julgamento deliberado do pesquisador.",
+    "tags": ["amostragem"]
+  },
+  {
+    "id": "est-u1-c26",
+    "frente": "Por que apenas a amostragem probabilística fundamenta cientificamente a inferência estatística?",
+    "verso": "Porque o mecanismo aleatório controla o viés de seleção e permite calcular matematicamente a margem de erro ao generalizar resultados da amostra para a população.",
+    "tags": ["amostragem"]
+  },
+  {
+    "id": "est-u1-c27",
+    "frente": "Como funciona a Amostragem Aleatória Simples (AAS)?",
+    "verso": "Identificam-se todos os $N$ elementos da população e sorteiam-se $n$ deles por mecanismo aleatório, garantindo a mesma probabilidade de seleção a cada elemento e a cada amostra possível de tamanho $n$.",
+    "tags": ["amostragem"]
+  },
+  {
+    "id": "est-u1-c28",
+    "frente": "Como funciona a amostragem estratificada e quando ela é recomendada?",
+    "verso": "Divide-se a população em subgrupos internamente homogêneos (estratos, como faixas de renda ou turnos) e sorteia-se uma amostra aleatória dentro de cada estrato. É recomendada quando há diferenças relevantes entre subgrupos.",
+    "tags": ["amostragem"]
+  },
+  {
+    "id": "est-u1-c29",
+    "frente": "Como funciona a amostragem sistemática?",
+    "verso": "Com a população disposta em uma ordem, sorteia-se um ponto inicial aleatório entre os $k$ primeiros elementos e selecionam-se os demais a cada $k$ posições (ex.: $1$ a cada $10$ peças na linha de produção).",
+    "tags": ["amostragem"]
+  },
+  {
+    "id": "est-u1-c30",
+    "frente": "Como funciona a amostragem por conglomerados?",
+    "verso": "Agrupa-se a população em unidades naturais (ex.: quarteirões, escolas ou condomínios), sorteiam-se alguns desses grupos e investigam-se os elementos apenas dos grupos sorteados.",
+    "tags": ["amostragem"]
+  },
+  {
+    "id": "est-u1-c31",
+    "frente": "Qual é a diferença operacional essencial entre amostragem estratificada e amostragem por conglomerados?",
+    "verso": "Na estratificada, todos os grupos (estratos) são incluídos na amostra, sorteando-se elementos dentro de cada um; na por conglomerados, sorteiam-se apenas alguns grupos, deixando os demais de fora.",
+    "tags": ["amostragem"]
+  },
+  {
+    "id": "est-u1-c32",
+    "frente": "Qual é a diferença entre amostragem não probabilística acidental e intencional?",
+    "verso": "Na acidental (conveniência) coletam-se os elementos que aparecem facilmente até atingir o tamanho desejado (ex.: abordagem em shopping); na intencional escolhe-se deliberadamente um público específico considerado típico pelo pesquisador.",
+    "tags": ["amostragem"]
+  },
+  {
+    "id": "est-u1-c33",
+    "frente": "Como funciona a amostragem por cotas e por que ela continua sendo não probabilística?",
+    "verso": "Fixam-se quantidades (cotas) de entrevistados por perfil para reproduzir proporções conhecidas da população, mas o entrevistador escolhe subjetivamente quem abordar dentro da cota, sem sorteio probabilístico.",
+    "tags": ["amostragem"]
+  },
+  {
+    "id": "est-u1-c34",
+    "frente": "Quais são os elementos estruturais obrigatórios de uma tabela estatística bem construída?",
+    "verso": "Título (indicando o quê, onde e quando), cabeçalho das colunas, coluna indicadora (rótulos das linhas), corpo (células com os dados) e rodapé (fonte e notas).",
+    "tags": ["tabelas-frequencias"]
+  },
+  {
+    "id": "est-u1-c35",
+    "frente": "Como se classificam as séries estatísticas simples (temporal, geográfica e especificativa) e a série mista?",
+    "verso": "Temporal: varia a época; Geográfica: varia o local; Especificativa: varia a categoria ou modalidade do fenômeno. Quando dois ou mais desses critérios variam juntos, a série é mista.",
+    "tags": ["tabelas-frequencias"]
+  },
+  {
+    "id": "est-u1-c36",
+    "frente": "Qual é a diferença entre dados brutos e rol?",
+    "verso": "Dados brutos são os valores exatamente na ordem em que foram coletados; rol é a organização desses mesmos dados em ordem crescente ou decrescente.",
+    "tags": ["tabelas-frequencias"]
+  },
+  {
+    "id": "est-u1-c37",
+    "frente": "Em uma distribuição de frequências com total $n$, como se relacionam frequência absoluta ($n_i$), relativa ($f_i$) e percentual ($f_i\\%$)?",
+    "verso": "$n_i$ é a contagem na classe $i$ (com $\\sum n_i = n$); a relativa é $f_i = \\frac{n_i}{n}$ (com $\\sum f_i = 1$); a percentual é $f_i\\% = 100 \\cdot f_i$ (com $\\sum f_i\\% = 100\\%$).",
+    "tags": ["tabelas-frequencias"]
+  },
+  {
+    "id": "est-u1-c38",
+    "frente": "O que indica a frequência acumulada 'abaixo de' ($N_i$ ou $F\\downarrow$) e para quais variáveis seu uso faz sentido?",
+    "verso": "Indica quantos elementos (ou qual percentual) assumem valores menores ou iguais ao limite superior da classe $i$. Só faz sentido quando há ordem natural (variáveis quantitativas ou qualitativas ordinais).",
+    "tags": ["tabelas-frequencias"]
+  },
+  {
+    "id": "est-u1-c39",
+    "frente": "Por que variáveis quantitativas contínuas costumam ser agrupadas em intervalos de classe em tabelas de frequências?",
+    "verso": "Porque observações contínuas raramente se repetem exatamente; tabular cada valor isolado produziria muitas linhas com frequência $1$, falhando em resumir o comportamento dos dados.",
+    "tags": ["tabelas-frequencias"]
+  },
+  {
+    "id": "est-u1-c40",
+    "frente": "Como se define e calcula a amplitude total ($A_t$) de um conjunto de dados numéricos?",
+    "verso": "É a diferença entre o maior valor ($L_s$) e o menor valor ($L_i$) do rol: $$A_t = L_s - L_i$$",
+    "tags": ["tabelas-frequencias"]
+  },
+  {
+    "id": "est-u1-c41",
+    "frente": "Quais critérios práticos e qual fórmula clássica orientam a escolha do número de classes $c$ em uma tabela de frequências?",
+    "verso": "Na prática adotam-se de $5$ a $15$ classes (ou $c \\approx \\sqrt{n}$ para $25 \\le n \\le 200$). A regra clássica de Sturges é $$c = 1 + 3{,}33\\log_{10}(n)$$ arredondada para um inteiro conveniente.",
+    "tags": ["tabelas-frequencias"]
+  },
+  {
+    "id": "est-u1-c42",
+    "frente": "Como se calcula a amplitude do intervalo de classe ($i$ ou $\\Delta$) quando se adotam classes de mesmo tamanho?",
+    "verso": "Divide-se a amplitude total pelo número de classes: $$i = \\frac{A_t}{c}$$ ajustando o resultado (usualmente para um valor redondo ligeiramente maior) para facilitar a leitura dos limites.",
+    "tags": ["tabelas-frequencias"]
+  },
+  {
+    "id": "est-u1-c43",
+    "frente": "O que é e como se calcula o ponto médio $x_i$ de uma classe com limites $l_i$ e $l_s$?",
+    "verso": "É o valor central que representa numericamente todas as observações contidas naquela classe: $$x_i = \\frac{l_i + l_s}{2} = l_i + \\frac{i}{2}$$",
+    "tags": ["tabelas-frequencias"]
+  },
+  {
+    "id": "est-u1-c44",
+    "frente": "Qual perda ocorre ao transformar dados brutos de uma variável contínua em uma distribuição de frequências por classes?",
+    "verso": "Perde-se o conhecimento dos valores exatos de cada observação individual; sabe-se apenas quantas observações pertencem a cada intervalo.",
+    "tags": ["tabelas-frequencias"]
+  },
+  {
+    "id": "est-u1-c45",
+    "frente": "Por que comparar apenas as frequências absolutas $n_i$ pode induzir a erro quando as classes de uma tabela têm amplitudes $\\Delta_i$ desiguais?",
+    "verso": "Porque um intervalo mais largo tende a acumular mais observações apenas por cobrir uma faixa maior, mesmo quando a concentração de dados por unidade da variável é menor.",
+    "tags": ["tabelas-frequencias"]
+  },
+  {
+    "id": "est-u1-c46",
+    "frente": "Como se define a densidade de frequência de uma classe $i$ com amplitude $\\Delta_i$ e o que ela mede?",
+    "verso": "Define-se por $\\frac{n_i}{\\Delta_i}$ (ou $\\frac{f_i}{\\Delta_i}$ usando frequência relativa). Mede a concentração de observações por unidade da variável, tornando comparáveis classes de larguras diferentes.",
+    "tags": ["tabelas-frequencias"]
+  },
+  {
+    "id": "est-u1-c47",
+    "frente": "O que retorna a função de distribuição empírica $F_n(x) = \\frac{N(x)}{n}$ para qualquer número real $x$?",
+    "verso": "Retorna a proporção exata de observações do conjunto de dados que são menores ou iguais a $x$. Seu gráfico é uma função escada que cresce de $0$ até $1$.",
+    "tags": ["tabelas-frequencias"]
+  },
+  {
+    "id": "est-u1-c48",
+    "frente": "Para quais variáveis o gráfico de barras (ou colunas) é indicado e como suas barras devem ser construídas?",
+    "verso": "Indicado para variáveis qualitativas e quantitativas discretas com poucos valores distintos. As barras têm bases iguais, espaços uniformes entre si e comprimento proporcional à frequência ou porcentagem.",
+    "graficoVerso": {
+      "tipo": "barras",
+      "categorias": ["Fundamental", "Médio", "Superior"],
+      "valores": [4, 10, 6],
+      "rotuloX": "Grau de Instrução",
+      "legenda": "Gráfico de barras para variável qualitativa ordinal (n = 20)"
+    },
+    "tags": ["graficos-univariados"]
+  },
+  {
+    "id": "est-u1-c49",
+    "frente": "Quando é preferível usar barras horizontais em vez de colunas verticais?",
+    "verso": "Quando os nomes das categorias são extensos ou há muitas categorias, permitindo leitura direta sem inclinar nem abreviar os rótulos.",
+    "tags": ["graficos-univariados"]
+  },
+  {
+    "id": "est-u1-c50",
+    "frente": "Qual é a finalidade do gráfico de setores (pizza) e qual sua principal desvantagem perceptiva?",
+    "verso": "Representar a participação percentual de cada categoria na composição de um todo ($100\\%$). Sua desvantagem é que a visão humana compara ângulos e áreas com menor precisão do que comprimentos, dificultando comparações com muitas fatias ou valores próximos.",
+    "tags": ["graficos-univariados"]
+  },
+  {
+    "id": "est-u1-c51",
+    "frente": "Para que tipo de série estatística o gráfico de linhas é especificamente recomendado?",
+    "verso": "Para séries temporais, pois os segmentos conectando observações sucessivas evidenciam tendências, ciclos e variações ao longo do tempo.",
+    "tags": ["graficos-univariados"]
+  },
+  {
+    "id": "est-u1-c52",
+    "frente": "Como é estruturado um histograma e qual propriedade geométrica fundamental ele obedece?",
+    "verso": "É formado por retângulos contíguos (sem espaços entre classes) sobre a escala contínua da variável, de modo que a área de cada retângulo seja proporcional à frequência da respectiva classe.",
+    "graficoVerso": {
+      "tipo": "histograma",
+      "categorias": ["(70;80]", "(80;90]", "(90;100]", "(100;110]", "(110;120]", "(120;130]"],
+      "valores": [5, 31, 81, 56, 20, 7],
+      "destaque": 2,
+      "rotuloX": "Pontuação no Teste",
+      "legenda": "Histograma com classes contíguas (destaque na classe mais frequente)"
+    },
+    "tags": ["graficos-univariados"]
+  },
+  {
+    "id": "est-u1-c53",
+    "frente": "Qual é a diferença visual e conceitual entre um gráfico de barras e um histograma?",
+    "verso": "No gráfico de barras há separação entre as barras, pois elas representam categorias distintas; no histograma os retângulos são colados porque representam intervalos consecutivos de uma escala numérica contínua.",
+    "tags": ["graficos-univariados"]
+  },
+  {
+    "id": "est-u1-c54",
+    "frente": "Ao construir um histograma com intervalos de classe de amplitudes desiguais ($\\Delta_i$), qual grandeza deve ser usada na altura dos retângulos?",
+    "verso": "A densidade de frequência ($\\frac{f_i}{\\Delta_i}$ ou $\\frac{n_i}{\\Delta_i}$), nunca a frequência simples, garantindo que a área de cada barra permaneça proporcional à frequência (área total igual a $1$ usando $f_i/\\Delta_i$).",
+    "tags": ["graficos-univariados"]
+  },
+  {
+    "id": "est-u1-c55",
+    "frente": "Como a escolha de poucas ou muitas classes (bins) afeta a interpretação de um histograma?",
+    "verso": "Poucas classes (muito largas) escondem detalhes estruturais, podendo mascarar dois picos (bimodalidade); classes em excesso (muito estreitas) destacam ruído aleatório e fragmentam a forma da distribuição.",
+    "graficoFrente": {
+      "tipo": "histograma",
+      "categorias": ["1.55", "1.60", "1.65", "1.70", "1.75", "1.80", "1.85"],
+      "valores": [14, 37, 39, 30, 41, 29, 7],
+      "destaque": [2, 4],
+      "rotuloX": "Altura (m)",
+      "legenda": "Mais classes revelam dois picos antes ocultos em um agrupamento grosseiro"
+    },
+    "tags": ["graficos-univariados"]
+  },
+  {
+    "id": "est-u1-c56",
+    "frente": "O que representa o histograma alisado (curva suave)?",
+    "verso": "É o formato limite da distribuição quando imaginamos muitas observações e intervalos de classe cada vez menores; regiões onde a curva é mais alta indicam maior densidade de dados.",
+    "tags": ["graficos-univariados"]
+  },
+  {
+    "id": "est-u1-c57",
+    "frente": "Como se constrói um polígono de frequências a partir de uma distribuição em classes?",
+    "verso": "Ligam-se por segmentos de reta os pontos formados pelo ponto médio de cada classe no eixo horizontal e sua respectiva frequência (ou densidade) no eixo vertical, fechando a linha no eixo $x$ antes da primeira e após a última classe.",
+    "tags": ["graficos-univariados"]
+  },
+  {
+    "id": "est-u1-c58",
+    "frente": "O que representa a Ogiva de Galton e qual leitura prática ela facilita?",
+    "verso": "É o gráfico de linhas das frequências acumuladas (ou porcentagens acumuladas) em função dos limites superiores das classes. Permite ler rapidamente qual proporção dos dados está abaixo de determinado valor.",
+    "graficoVerso": {
+      "tipo": "funcao",
+      "x": [4, 24],
+      "y": [0, 100],
+      "curvas": [
+        {
+          "pontos": [[4, 0], [8, 28], [12, 61], [16, 83], [20, 97], [24, 100]],
+          "cor": "azul",
+          "rotulo": "F%(x)"
+        }
+      ],
+      "legenda": "Ogiva de porcentagens acumuladas (salários em salários mínimos)"
+    },
+    "tags": ["graficos-univariados"]
+  },
+  {
+    "id": "est-u1-c59",
+    "frente": "Como funciona o diagrama de ramo-e-folhas e qual sua principal vantagem sobre o histograma?",
+    "verso": "Divide cada observação em dígitos iniciais (ramo, à esquerda da linha vertical) e dígito final (folha, à direita). Revela a forma da distribuição sem perder os valores numéricos individuais dos dados.",
+    "tags": ["graficos-univariados"]
+  },
+  {
+    "id": "est-u1-c60",
+    "frente": "No diagrama de ramo-e-folhas, qual é a utilidade de dividir ramos (ex.: $5^*$ e $5^\\bullet$) e por que verificar a legenda da casa decimal?",
+    "verso": "Dividir ramos (folhas $0$–$4$ em uma linha e $5$–$9$ na seguinte) evita linhas superlotadas e melhora a visualização da forma. A legenda decimal define a escala real (se `2 | 4` representa $24$, $2{,}4$ ou $240$).",
+    "tags": ["graficos-univariados"]
   }
 ]

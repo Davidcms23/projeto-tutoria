@@ -1,1 +1,242 @@
-[]
+[
+  {
+    "id": "alg-u2-q1",
+    "enunciado": "Analise o trecho de código em C abaixo:\n```c\nint x = 10;\nwhile (x < 5) {\n    printf(\"A\");\n    x++;\n}\ndo {\n    printf(\"B\");\n    x++;\n} while (x < 5);\n```\nO que será exibido na tela?",
+    "alternativas": [
+      "`AB`",
+      "`B`",
+      "Nada será exibido na tela.",
+      "`BBBB...` (laço infinito)"
+    ],
+    "correta": 1,
+    "explicacao": "O laço `while` é pré-teste: como `10 < 5` é falso logo de início, ele executa $0$ vezes e não imprime `A`. Já o `do-while` é pós-teste: executa o bloco primeiro (imprimindo `B` e somando $1$ a `x`), testa `11 < 5` (falso) e encerra."
+  },
+  {
+    "id": "alg-u2-q2",
+    "enunciado": "Qual será a saída do trecho em C abaixo?\n```c\nint i = 1, s = 0;\nwhile (i <= 4) {\n    s = s + i;\n    i = i + 2;\n}\nprintf(\"%d\", s);\n```",
+    "alternativas": [
+      "$10$",
+      "$6$",
+      "$9$",
+      "$4$"
+    ],
+    "correta": 3,
+    "explicacao": "Na 1ª volta, `i = 1` ($1 \\leq 4$): `s` vira $0 + 1 = 1$ e `i` passa a $3$. Na 2ª volta, `i = 3` ($3 \\leq 4$): `s` vira $1 + 3 = 4$ e `i` passa a $5$. No teste seguinte, `5 <= 4` é falso e o laço termina imprimindo $4$."
+  },
+  {
+    "id": "alg-u2-q3",
+    "enunciado": "Para calcular $5! = 5 \\times 4 \\times 3 \\times 2 \\times 1 = 120$, um estudante escreveu:\n```c\nint fat = 0;\nfor (int i = 1; i <= 5; i++) {\n    fat = fat * i;\n}\nprintf(\"%d\", fat);\n```\nQual valor será impresso e por quê?",
+    "alternativas": [
+      "$0$, pois o acumulador de produto foi inicializado com $0$ em vez de $1$.",
+      "$120$, pois o `for` começa em `i = 1`.",
+      "$15$, pois `fat` acumula a soma de $1$ a $5$.",
+      "Erro de compilação, pois `fat` não pode aparecer nos dois lados da atribuição."
+    ],
+    "correta": 0,
+    "explicacao": "Em cada iteração, `fat * i` multiplica por $0$, mantendo `fat` igual a $0$ até o fim. Acumuladores de multiplicação devem sempre começar com o elemento neutro do produto ($1$), nunca com $0$."
+  },
+  {
+    "id": "alg-u2-q4",
+    "enunciado": "Observe o laço abaixo escrito por um iniciante para fazer uma contagem regressiva de $5$ até $1$:\n```c\nint i = 5;\nwhile (i >= 1) {\n    printf(\"%d \", i);\n    i++;\n}\n```\nO que acontecerá ao executar esse código?",
+    "alternativas": [
+      "Imprimirá `5 4 3 2 1` normalmente.",
+      "Não imprimirá nada porque `i >= 1` é falso.",
+      "Entrará em laço infinito (até estourar o limite do `int`), pois `i++` aumenta `i` e o afasta da condição de parada.",
+      "Imprimirá apenas `5` e encerrará o programa."
+    ],
+    "correta": 2,
+    "explicacao": "Como `i` começa em $5$ e é incrementado (`i++`: $6, 7, 8, \\dots$), a condição `i >= 1` continua verdadeira indefinidamente. Para contagem regressiva, a atualização deveria ser `i--`."
+  },
+  {
+    "id": "alg-u2-q5",
+    "enunciado": "Analise o comportamento de `continue` e `break` no laço abaixo:\n```c\nfor (int i = 1; i <= 6; i++) {\n    if (i == 2) continue;\n    if (i == 5) break;\n    printf(\"%d\", i);\n}\n```\nO que será exibido na tela?",
+    "alternativas": [
+      "`134`",
+      "`1234`",
+      "`1345`",
+      "`1346`"
+    ],
+    "correta": 0,
+    "explicacao": "Para `i = 1`, imprime `1`. Para `i = 2`, `continue` pula o `printf` e vai para `i = 3`. Para `i = 3` e `i = 4`, imprime `3` e `4`. Para `i = 5`, `break` encerra o laço imediatamente antes de imprimir `5` ou chegar a `6`. Saída: `134`."
+  },
+  {
+    "id": "alg-u2-q6",
+    "enunciado": "Um programa precisa garantir que o usuário digite apenas uma idade estritamente positiva (`idade > 0`), repetindo a leitura enquanto o valor for inválido. Qual estrutura implementa corretamente essa validação?",
+    "alternativas": [
+      "`do { scanf(\"%d\", &idade); } while (idade > 0);`",
+      "`while (idade <= 0) { scanf(\"%d\", &idade); }` (com `int idade;` sem inicialização)",
+      "`do { scanf(\"%d\", &idade); } while (idade <= 0);`",
+      "`for (int i = 0; i <= 0; i++) { scanf(\"%d\", &idade); }`"
+    ],
+    "correta": 2,
+    "explicacao": "O `do-while` garante ao menos uma leitura e deve repetir enquanto a entrada for inválida, isto é, `idade <= 0`. A primeira opção repete justamente quando o valor é válido; a segunda testa `idade` contendo lixo de memória antes da primeira leitura; a quarta lê apenas uma vez."
+  },
+  {
+    "id": "alg-u2-q7",
+    "enunciado": "Considere os laços aninhados abaixo:\n```c\nint cont = 0;\nfor (int i = 0; i < 3; i++) {\n    for (int j = 0; j < 4; j++) {\n        cont++;\n    }\n}\nprintf(\"%d\", cont);\n```\nQual valor será exibido?",
+    "alternativas": [
+      "$7$",
+      "$12$",
+      "$9$",
+      "$16$"
+    ],
+    "correta": 1,
+    "explicacao": "Para cada uma das $3$ iterações do laço externo (`i = 0, 1, 2`), o laço interno executa $4$ vezes completas (`j = 0, 1, 2, 3`). Logo, `cont++` é executado $3 \\times 4 = 12$ vezes."
+  },
+  {
+    "id": "alg-u2-q8",
+    "enunciado": "Considere a declaração em C:\n```c\nint v[5] = {10, 20, 30};\nprintf(\"%d %d\", v[2], v[4]);\n```\nO que será exibido na tela?",
+    "alternativas": [
+      "`20 0`",
+      "`30 30`",
+      "`20` seguido de lixo de memória",
+      "`30 0`"
+    ],
+    "correta": 3,
+    "explicacao": "Como a indexação começa em $0$, `v[0] = 10`, `v[1] = 20` e `v[2] = 30`. Na inicialização parcial em C, os elementos omitidos (`v[3]` e `v[4]`) são preenchidos automaticamente com $0$. Assim, imprime `30 0`."
+  },
+  {
+    "id": "alg-u2-q9",
+    "enunciado": "Um aluno declarou `int v[4] = {5, 8, 2, 9};` e escreveu o laço abaixo para somar os elementos:\n```c\nint soma = 0;\nfor (int i = 0; i <= 4; i++) {\n    soma += v[i];\n}\n```\nQual erro lógico existe nesse código?",
+    "alternativas": [
+      "A condição `i <= 4` acessa `v[4]`, que está fora dos limites do vetor (`0` a `3`), gerando comportamento indefinido.",
+      "O índice `i` deveria começar em `1` em vez de `0`.",
+      "O operador `+=` não funciona com elementos de vetor.",
+      "A variável `soma` deveria ser inicializada com `v[0]` antes do laço começar em `i = 0`."
+    ],
+    "correta": 0,
+    "explicacao": "Um vetor de tamanho $4$ possui apenas os índices `0`, `1`, `2` e `3`. Usar `i <= 4` faz o programa tentar ler `v[4]` na última iteração, invadindo memória fora do vetor. A condição correta é `i < 4`."
+  },
+  {
+    "id": "alg-u2-q10",
+    "enunciado": "Um programa precisa encontrar o maior valor dentro de `int temp[4] = {-12, -5, -20, -8};`. Se o programador inicializar `int maior = 0;` e testar `if (temp[i] > maior) maior = temp[i];`, o que acontecerá?",
+    "alternativas": [
+      "O algoritmo retornará `-5`, que é o maior número do vetor.",
+      "O algoritmo retornará `-20`, pois compara números negativos pelo módulo.",
+      "O algoritmo retornará `0`, um valor errado que sequer pertence ao vetor.",
+      "O código não compilará porque `maior` não pode começar com `0`."
+    ],
+    "correta": 2,
+    "explicacao": "Como todos os valores do vetor são menores que $0$, a condição `temp[i] > 0` nunca será verdadeira e `maior` permanecerá $0$. Inicializar `maior = temp[0];` garante que o valor inicial pertença ao conjunto de dados e produzirá `-5`."
+  },
+  {
+    "id": "alg-u2-q11",
+    "enunciado": "Qual será o conteúdo final do vetor `v` após a execução do trecho abaixo?\n```c\nint v[4] = {2, 4, 6, 8};\nfor (int i = 1; i < 4; i++) {\n    v[i] = v[i] + v[i - 1];\n}\n```",
+    "alternativas": [
+      "`{2, 6, 10, 14}`",
+      "`{2, 6, 12, 20}`",
+      "`{4, 6, 8, 10}`",
+      "`{2, 4, 6, 8}`"
+    ],
+    "correta": 1,
+    "explicacao": "Cada posição é atualizada antes de ser usada na iteração seguinte (soma prefixada): `i = 1`: `v[1] = 4 + 2 = 6`; `i = 2`: `v[2] = 6 + 6 = 12`; `i = 3`: `v[3] = 8 + 12 = 20`. O vetor final é `{2, 6, 12, 20}`."
+  },
+  {
+    "id": "alg-u2-q12",
+    "enunciado": "Qual é o problema de declarar `char sigla[3] = \"UFRN\";` ou tentar armazenar a palavra `\"SOL\"` em `char p[3];` em C?",
+    "alternativas": [
+      "Strings em C não aceitam letras maiúsculas.",
+      "Um vetor `char` só pode ter tamanho par na memória.",
+      "Falta usar aspas simples em volta da palavra.",
+      "Não há espaço para o caractere terminador `'\\0'`, que exige pelo menos uma posição extra além dos caracteres do texto."
+    ],
+    "correta": 3,
+    "explicacao": "Toda string em C precisa terminar com `'\\0'`. A palavra `\"SOL\"` tem $3$ letras e precisa de no mínimo $4$ posições (`char p[4]`); `\"UFRN\"` tem $4$ letras e precisa de no mínimo $5$ posições."
+  },
+  {
+    "id": "alg-u2-q13",
+    "enunciado": "Considere o código abaixo com `#include <string.h>`:\n```c\nchar palavra[20] = \"Natal\";\nprintf(\"%zu\", strlen(palavra));\n```\nQual número será impresso na tela?",
+    "alternativas": [
+      "$5$",
+      "$6$",
+      "$20$",
+      "$19$"
+    ],
+    "correta": 0,
+    "explicacao": "A função `strlen` conta apenas os caracteres efetivos da string até encontrar `'\\0'`, ignorando tanto o próprio `'\\0'` quanto o restante da capacidade alocada no vetor (`20`). Como `\"Natal\"` tem $5$ letras, retorna $5$."
+  },
+  {
+    "id": "alg-u2-q14",
+    "enunciado": "Um usuário digita `Maria Silva` e pressiona Enter quando o programa executa `scanf(\"%s\", nome);`. O que ficará armazenado na string `nome`?",
+    "alternativas": [
+      "`\"Maria Silva\"` completo.",
+      "`\"Silva\"`, pois a segunda palavra sobrescreve a primeira.",
+      "`\"Maria\"`, pois `scanf(\"%s\", ...)` interrompe a leitura no espaço em branco.",
+      "`\"MariaSilva\"`, pois o `scanf` remove espaços automaticamente."
+    ],
+    "correta": 2,
+    "explicacao": "O especificador `%s` do `scanf` lê caracteres apenas até o primeiro espaço, tabulação ou quebra de linha. Assim, apenas `\"Maria\"` é salvo em `nome` (e `\"Silva\"` permanece no buffer). Para ler frases com espaços, usa-se `fgets`."
+  },
+  {
+    "id": "alg-u2-q15",
+    "enunciado": "Um aluno escreveu o código abaixo para validar uma senha digitada em `char senha[20];`:\n```c\nif (senha == \"1234\") {\n    printf(\"Acesso liberado\");\n}\n```\nPor que essa comparação não funciona como esperado em C e como corrigi-la?",
+    "alternativas": [
+      "Porque falta o operador `&` em `senha`; deve-se escrever `&senha == \"1234\"`.",
+      "Porque `==` compara endereços de memória em vez do texto; deve-se usar `strcmp(senha, \"1234\") == 0`.",
+      "Porque `strcmp` só funciona para números; deve-se converter `senha` para `int` com `strcpy`.",
+      "Porque strings não podem ser comparadas dentro de `if`; deve-se usar `switch (senha)`."
+    ],
+    "correta": 1,
+    "explicacao": "Em C, o operador `==` entre duas strings compara seus endereços de memória, não seus caracteres. Para verificar igualdade de conteúdo, usa-se `strcmp(senha, \"1234\") == 0` (da biblioteca `<string.h>`)."
+  },
+  {
+    "id": "alg-u2-q16",
+    "enunciado": "Observe o trecho em C abaixo:\n```c\nchar s[10] = \"abcdef\";\ns[3] = '\\0';\nprintf(\"%s\", s);\n```\nO que será exibido na tela?",
+    "alternativas": [
+      "`abcdef`",
+      "`abc0ef`",
+      "`abcd`",
+      "`abc`"
+    ],
+    "correta": 3,
+    "explicacao": "Os índices iniciais são `s[0]='a'`, `s[1]='b'`, `s[2]='c'` e `s[3]='d'`. Ao substituir `s[3]` por `'\\0'`, o `printf(\"%s\", s)` encerra a impressão ao encontrar o novo terminador no índice $3$, exibindo apenas `abc`."
+  },
+  {
+    "id": "alg-u2-q17",
+    "enunciado": "Considere a matriz declarada abaixo:\n```c\nint m[2][3] = {\n    {1, 2, 3},\n    {4, 5, 6}\n};\nprintf(\"%d\", m[1][0] + m[0][2]);\n```\nQual valor será exibido?",
+    "alternativas": [
+      "$7$",
+      "$5$",
+      "$6$",
+      "$9$"
+    ],
+    "correta": 0,
+    "explicacao": "Na matriz `m[linha][coluna]`, `m[1][0]` é o elemento da 2ª linha e 1ª coluna ($4$), e `m[0][2]` é o elemento da 1ª linha e 3ª coluna ($3$). Portanto, $4 + 3 = 7$."
+  },
+  {
+    "id": "alg-u2-q18",
+    "enunciado": "Um aluno queria calcular e exibir separadamente a soma de cada linha de uma matriz `int m[3][3]`, mas escreveu:\n```c\nint soma = 0;\nfor (int i = 0; i < 3; i++) {\n    for (int j = 0; j < 3; j++) {\n        soma += m[i][j];\n    }\n    printf(\"Linha %d: %d\\n\", i, soma);\n}\n```\nQual erro ocorre na saída a partir da segunda linha?",
+    "alternativas": [
+      "O código soma colunas em vez de linhas porque `j` está no laço interno.",
+      "Como `soma = 0;` ficou fora do laço externo, o valor acumulado das linhas anteriores não é zerado e continua sendo somado nas linhas seguintes.",
+      "O `printf` deveria ficar dentro do laço interno para imprimir o total da linha.",
+      "Falta trocar `i < 3` por `i <= 3` para incluir a última linha."
+    ],
+    "correta": 1,
+    "explicacao": "Para obter a soma individual de cada linha, o acumulador precisa ser reiniciado (`soma = 0;`) no começo de cada iteração do laço externo `for (int i = ...)`. Do jeito escrito, a linha `1` imprime a soma das linhas `0 + 1`, e a linha `2` imprime a soma da matriz inteira."
+  },
+  {
+    "id": "alg-u2-q19",
+    "enunciado": "Dada uma matriz quadrada `int m[4][4]`, qual sequência de elementos pertence à sua **diagonal secundária**?",
+    "alternativas": [
+      "`m[0][0]`, `m[1][1]`, `m[2][2]`, `m[3][3]`",
+      "`m[0][4]`, `m[1][3]`, `m[2][2]`, `m[3][1]`",
+      "`m[0][3]`, `m[1][2]`, `m[2][1]`, `m[3][0]`",
+      "`m[3][3]`, `m[3][2]`, `m[3][1]`, `m[3][0]`"
+    ],
+    "correta": 2,
+    "explicacao": "Em uma matriz quadrada de ordem $n = 4$ (índices de $0$ a $3$), a diagonal secundária satisfaz $i + j = n - 1 = 3$, ou seja: `(0,3)`, `(1,2)`, `(2,1)` e `(3,0)`. A primeira opção é a diagonal principal; a segunda usa índice `4` fora dos limites."
+  },
+  {
+    "id": "alg-u2-q20",
+    "enunciado": "Considere o trecho em C abaixo, que percorre uma matriz `int m[3][3]`:\n```c\nint total = 0;\nfor (int i = 0; i < 3; i++) {\n    total += m[i][1];\n}\n```\nO que esse laço calcula?",
+    "alternativas": [
+      "A soma de todos os elementos da matriz `m`.",
+      "A soma dos elementos da primeira linha da matriz.",
+      "A soma dos elementos da diagonal principal.",
+      "A soma dos elementos da segunda coluna (índice `1`) da matriz."
+    ],
+    "correta": 3,
+    "explicacao": "O segundo índice (coluna) está fixo em `1` — que corresponde à segunda coluna, pois a indexação inicia em $0$ — enquanto o primeiro índice `i` percorre todas as linhas (`0`, `1`, `2`). Logo, soma `m[0][1] + m[1][1] + m[2][1]`."
+  }
+]

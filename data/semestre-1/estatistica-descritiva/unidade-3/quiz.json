@@ -1,1 +1,273 @@
-[]
+[
+  {
+    "id": "est-u3-q1",
+    "enunciado": "Um grupo de $100$ alunos foi classificado por gênero (Masculino e Feminino) e lazer preferido (Cinema, Praia e Esporte). Sabe-se que: há $65$ alunas no total; o total de Cinema é $25$ e o de Esporte é $22$; $10$ alunos do gênero masculino preferem Cinema; e $41$ alunas preferem Praia. Quantos alunos do gênero masculino preferem Praia e quantos preferem Esporte, respectivamente?",
+    "alternativas": [
+      "$12$ e $13$",
+      "$15$ e $10$",
+      "$13$ e $12$",
+      "$12$ e $9$"
+    ],
+    "correta": 0,
+    "explicacao": "O total masculino é $100 - 65 = 35$ e o total de Praia é $100 - 25 - 22 = 53$. Em Cinema, Feminino tem $25 - 10 = 15$; logo, em Feminino restam $65 - 15 - 41 = 9$ para Esporte. Em Praia, Masculino tem $53 - 41 = 12$; em Esporte, Masculino tem $22 - 9 = 13$ (conferindo: $10 + 12 + 13 = 35$)."
+  },
+  {
+    "id": "est-u3-q2",
+    "enunciado": "Em uma pesquisa com $200$ universitários sobre preferência de uso do celular (Falar vs. Mensagem), entrevistaram-se $120$ mulheres (das quais $30$ preferem Falar) e $80$ homens (dos quais $32$ preferem Falar). Qual afirmação interpreta corretamente as proporções dessa tabela?",
+    "alternativas": [
+      "A preferência por Falar é quase idêntica nos dois grupos porque $30$ mulheres e $32$ homens são contagens muito próximas.",
+      "Entre as mulheres, $25\\%$ preferem Falar; entre os homens, $40\\%$ preferem Falar — diferença que indica associação entre gênero e preferência.",
+      "A porcentagem de homens que preferem Falar é $16\\%$ ($32/200$), menor do que a proporção marginal de Falar ($31\\%$).",
+      "Entre as pessoas que preferem Falar, exatamente $40\\%$ são homens."
+    ],
+    "correta": 1,
+    "explicacao": "Como os totais por gênero diferem ($120$ vs. $80$), calculamos as proporções condicionais por linha: para mulheres, $\\frac{30}{120} = 25\\%$; para homens, $\\frac{32}{80} = 40\\%$. O valor $\\frac{32}{200} = 16\\%$ é a proporção conjunta ('homens e Falar'), não a condicional ('entre os homens'). Já entre os $62$ que preferem Falar, os homens são $\\frac{32}{62} \\approx 51{,}6\\%$."
+  },
+  {
+    "id": "est-u3-q3",
+    "enunciado": "Uma tabela de contingência cruzando Curso (Física: $120$; Ciências Sociais: $80$) e Sexo (Homens: $120$; Mulheres: $80$) para $n = 200$ alunos apresentou $90$ homens em Física, $30$ mulheres em Física, $30$ homens em Sociais e $50$ mulheres em Sociais. Qual é a frequência esperada $n_{11}^*$ de homens em Física sob a hipótese de independência e qual o valor de $\\chi^2$?",
+    "alternativas": [
+      "$n_{11}^* = 60$ e $\\chi^2 = 0$",
+      "$n_{11}^* = 72$ e $\\chi^2 = 18{,}00$",
+      "$n_{11}^* = 72$ e $\\chi^2 = 28{,}125$",
+      "$n_{11}^* = 90$ e $\\chi^2 = 28{,}125$"
+    ],
+    "correta": 2,
+    "explicacao": "Sob independência, $n_{ij}^* = \\frac{n_{i\\cdot} n_{\\cdot j}}{n}$, fornecendo esperados de $72$ (Física-H), $48$ (Física-M), $48$ (Sociais-H) e $32$ (Sociais-M). Todos os desvios valem $\\pm 18$, logo $(18)^2 = 324$. Somando $\\frac{324}{72} + \\frac{324}{48} + \\frac{324}{48} + \\frac{324}{32} = 4{,}5 + 6{,}75 + 6{,}75 + 10{,}125 = 28{,}125$."
+  },
+  {
+    "id": "est-u3-q4",
+    "enunciado": "Ao analisar dois estudos sobre associação entre variáveis qualitativas com tabelas $2 \\times 2$, o Estudo I ($n = 100$) obteve $\\chi^2 = 10$ e o Estudo II ($n = 1.000$) obteve $\\chi^2 = 10$. Comparando o grau de associação via coeficiente de contingência $C = \\sqrt{\\frac{\\chi^2}{\\chi^2 + n}}$, conclui-se que:",
+    "alternativas": [
+      "Ambos os estudos possuem exatamente a mesma intensidade de associação porque $\\chi^2 = 10$ nos dois.",
+      "O Estudo II apresenta associação mais forte porque possui amostra dez vezes maior.",
+      "Não é possível calcular $C$ porque as tabelas têm tamanhos amostrais distintos.",
+      "O Estudo I apresenta associação mais forte ($C \\approx 0{,}30$) do que o Estudo II ($C \\approx 0{,}10$), pois $\\chi^2$ bruto cresce com $n$."
+    ],
+    "correta": 3,
+    "explicacao": "No Estudo I, $C_1 = \\sqrt{\\frac{10}{110}} \\approx 0{,}302$; no Estudo II, $C_2 = \\sqrt{\\frac{10}{1010}} \\approx 0{,}0995$. O mesmo valor de $\\chi^2$ obtido com $n$ dez vezes maior representa desvios proporcionais muito menores da independência."
+  },
+  {
+    "id": "est-u3-q5",
+    "enunciado": "Em uma amostra de $5$ observações, obtiveram-se os pares $(x_i, y_i)$: $(1, 2)$, $(2, 3)$, $(3, 5)$, $(4, 4)$ e $(5, 6)$, com médias $\\bar{x} = 3$ e $\\bar{y} = 4$. Sabendo que $\\sum(x_i - \\bar{x})^2 = 10$, $\\sum(y_i - \\bar{y})^2 = 10$ e $\\sum(x_i - \\bar{x})(y_i - \\bar{y}) = 9$, qual é o coeficiente de correlação linear de Pearson ($r$) e sua interpretação?",
+    "grafico": {
+      "tipo": "dispersao",
+      "pontos": [[1, 2], [2, 3], [3, 5], [4, 4], [5, 6]],
+      "reta": { "a": 1.3, "b": 0.9, "cor": "azul" },
+      "rotuloX": "X",
+      "rotuloY": "Y",
+      "legenda": "Diagrama de dispersão dos 5 pares observados"
+    },
+    "alternativas": [
+      "$r = +0{,}90$, indicando correlação linear positiva forte.",
+      "$r = +0{,}09$, indicando correlação linear positiva fraca.",
+      "$r = +1{,}00$, indicando correlação linear positiva perfeita.",
+      "$r = -0{,}90$, indicando correlação linear negativa forte."
+    ],
+    "correta": 0,
+    "explicacao": "Pela fórmula de Pearson, $r = \\frac{\\sum(x_i - \\bar{x})(y_i - \\bar{y})}{\\sqrt{\\sum(x_i - \\bar{x})^2 \\cdot \\sum(y_i - \\bar{y})^2}} = \\frac{9}{\\sqrt{10 \\cdot 10}} = \\frac{9}{10} = +0{,}90$. Esquecer a raiz quadrada no denominador gera o erro clássico $9/100 = 0{,}09$."
+  },
+  {
+    "id": "est-u3-q6",
+    "enunciado": "Um estudo mediu a correlação linear entre duas grandezas físicas em metros e quilogramas, obtendo $r = -0{,}82$. Se o pesquisador converter as medidas para centímetros (multiplicando $X$ por $100$) e gramas (multiplicando $Y$ por $1.000$), qual será o novo coeficiente de correlação linear?",
+    "alternativas": [
+      "$r = -0{,}082$, pois a mudança de unidade altera os desvios padrões.",
+      "$r = -0{,}82$, pois o coeficiente de correlação de Pearson é adimensional e invariante a mudanças positivas de escala.",
+      "$r = +0{,}82$, pois multiplicar por constantes positivas inverte o sinal da correlação.",
+      "$r = -82$, proporcional ao fator de conversão de $X$."
+    ],
+    "correta": 1,
+    "explicacao": "Como $r$ é calculado sobre escores padronizados $z_x = \\frac{x - \\bar{x}}{s_X}$ e $z_y = \\frac{y - \\bar{y}}{s_Y}$, qualquer transformação linear com constantes positivas ($aX + b$ e $cY + d$, com $a, c > 0$) cancela-se no numerador e no denominador, preservando exatamente $r = -0{,}82$."
+  },
+  {
+    "id": "est-u3-q7",
+    "enunciado": "Considere os cinco pares exatos $(-2, 4)$, $(-1, 1)$, $(0, 0)$, $(1, 1)$ e $(2, 4)$, que obedecem rigorosamente à relação determinística $Y = X^2$. O coeficiente de correlação linear de Pearson obtido para esses dados vale $r = 0$. Qual conclusão é correta?",
+    "grafico": {
+      "tipo": "dispersao",
+      "pontos": [[-2, 4], [-1, 1], [0, 0], [1, 1], [2, 4]],
+      "rotuloX": "X",
+      "rotuloY": "Y",
+      "legenda": "Relação quadrática exata Y = X² com r = 0"
+    },
+    "alternativas": [
+      "As variáveis $X$ e $Y$ são estatisticamente independentes, pois $r = 0$.",
+      "Houve erro de arredondamento, pois toda relação funcional exata deve produzir $|r| = 1$.",
+      "Não existe associação linear entre $X$ e $Y$, mas existe forte associação não linear (quadrática), o que evidencia que $r = 0$ não implica independência.",
+      "A correlação é nula apenas porque o tamanho amostral $n = 5$ é pequeno."
+    ],
+    "correta": 2,
+    "explicacao": "A metade esquerda (decrescente) cancela exatamente a metade direita (crescente) na soma de produtos $\\sum(x_i - \\bar{x})(y_i - \\bar{y}) = 0$, resultando em $r = 0$. Isso comprova que o coeficiente de Pearson detecta apenas tendências lineares e nunca dispensa a inspeção do diagrama de dispersão."
+  },
+  {
+    "id": "est-u3-q8",
+    "enunciado": "Em uma empresa com $40$ funcionários, a variância global dos salários é $\\operatorname{var}(S) = 20$. Separando os funcionários em dois setores, obteve-se: Setor A com $n_1 = 30$ e $\\operatorname{var}_1(S) = 6$; Setor B com $n_2 = 10$ e $\\operatorname{var}_2(S) = 14$. Qual porcentagem da variabilidade total dos salários é explicada pela variável Setor ($R^2 = 1 - \\frac{\\overline{\\operatorname{var}(S)}}{\\operatorname{var}(S)}$)?",
+    "alternativas": [
+      "$50\\%$",
+      "$40\\%$",
+      "$20\\%$",
+      "$60\\%$"
+    ],
+    "correta": 3,
+    "explicacao": "Primeiro calculamos a média ponderada das variâncias internas pelos tamanhos de cada grupo: $\\overline{\\operatorname{var}(S)} = \\frac{30 \\cdot 6 + 10 \\cdot 14}{30 + 10} = \\frac{180 + 140}{40} = \\frac{320}{40} = 8$. Então $R^2 = 1 - \\frac{8}{20} = 1 - 0{,}40 = 0{,}60$ ($60\\%$). Usar a média simples $(6+14)/2 = 10$ sem ponderar por $n_i$ gera o distrator $50\\%$."
+  },
+  {
+    "id": "est-u3-q9",
+    "enunciado": "Uma reta de regressão linear simples estimada pelo método dos mínimos quadrados relacionando horas semanais de estudo ($X$) e pontuação em um exame ($Y$) é dada por $\\hat{y} = 12 + 3{,}5x$. Se um estudante estudou $x = 4$ horas e obteve nota observada $y = 29$, quais são o valor previsto ($\\hat{y}$), o resíduo ($y - \\hat{y}$) e a interpretação do coeficiente $3{,}5$?",
+    "alternativas": [
+      "$\\hat{y} = 26$, resíduo $= +3$, e $3{,}5$ indica o aumento médio estimado na nota para cada $1$ hora adicional de estudo.",
+      "$\\hat{y} = 26$, resíduo $= -3$, e $3{,}5$ indica a nota esperada para quem estuda $0$ horas.",
+      "$\\hat{y} = 29$, resíduo $= 0$, e $3{,}5$ indica o coeficiente de correlação linear entre $X$ e $Y$.",
+      "$\\hat{y} = 26$, resíduo $= +3$, e $12$ indica o aumento médio na nota a cada hora de estudo."
+    ],
+    "correta": 0,
+    "explicacao": "Substituindo $x = 4$: $\\hat{y} = 12 + 3{,}5(4) = 26$. O resíduo é $y - \\hat{y} = 29 - 26 = +3$ (o aluno ficou $3$ pontos acima do previsto). O intercepto $a = 12$ é o valor estimado em $x = 0$, e a inclinação $b = 3{,}5$ mede a variação média estimada em $Y$ por unidade adicional de $X$."
+  },
+  {
+    "id": "est-u3-q10",
+    "enunciado": "O gráfico de linhas de uma reportagem mostra a nota média anual de uma disciplina caindo de $67{,}5$ em 2015 para $50{,}0$ em 2018 (escala de $0$ a $100$). Na versão publicada, o eixo vertical vai apenas de $49$ a $68$, fazendo a linha despencar do topo até o rodapé do quadro. Qual problema de visualização caracteriza esse gráfico?",
+    "alternativas": [
+      "Uso indevido de gráfico de linhas para uma série temporal.",
+      "Truncamento do eixo vertical fora do zero, que amplifica visualmente a queda e pode induzir o leitor a superestimar a magnitude proporcional da variação.",
+      "Ausência de variável qualitativa na legenda.",
+      "Erro aritmético na média de 2018 por não usar escala logarítmica."
+    ],
+    "correta": 1,
+    "explicacao": "Embora o gráfico de linhas seja adequado para séries temporais, restringir o eixo $Y$ ao intervalo $[49, 68]$ quando a escala real vai de $0$ a $100$ cria a impressão visual de que a média caiu quase a zero. Exibir o eixo começando em $0$ mostra a real proporção da queda (de $67{,}5$ para $50{,}0$)."
+  },
+  {
+    "id": "est-u3-q11",
+    "enunciado": "Um jornal publica um gráfico comparando o salário médio nominal no Brasil em 1995 e em 2025 em reais correntes, concluindo que o poder de compra cresceu mais de seis vezes no período. Qual item do checklist de auditoria de gráficos problemáticos invalida diretamente essa conclusão?",
+    "alternativas": [
+      "O uso de barras verticais em vez de gráfico de setores em 3D.",
+      "A utilização de média aritmética em vez de moda para salários.",
+      "A falta de ajuste pela inflação (deflacionamento) em séries financeiras ao longo do tempo, confundindo variação nominal com ganho real.",
+      "O fato de o eixo horizontal apresentar anos em ordem cronológica."
+    ],
+    "correta": 2,
+    "explicacao": "Em qualquer série histórica monetária, comparar valores nominais de épocas distantes ignora a inflação acumulada. Sem converter todos os valores para moeda constante (valores reais), o gráfico distorce severamente a evolução do poder de compra."
+  },
+  {
+    "id": "est-u3-q12",
+    "enunciado": "Uma pesquisa com $545$ alunos registrou preferências esportivas muito próximas: Futebol ($211$), Vôlei ($171$) e Basquete ($163$). O relatório inicial apresentou os dados em um gráfico de pizza 3D inclinado, com Basquete na frente e Futebol atrás. Por que substituir essa figura por um gráfico de barras horizontais iniciando em zero é tecnicamente superior?",
+    "grafico": {
+      "tipo": "barras",
+      "categorias": ["Futebol", "Vôlei", "Basquete"],
+      "valores": [211, 171, 163],
+      "rotuloX": "Esporte preferido",
+      "legenda": "Alternativa limpa em barras para frequências próximas (n = 545)"
+    },
+    "alternativas": [
+      "Porque gráficos de barras podem ser usados sem título e sem rótulo nos eixos.",
+      "Porque variáveis qualitativas nominais nunca podem ser representadas em porcentagem.",
+      "Porque o gráfico de pizza só aceita variáveis quantitativas contínuas.",
+      "Porque a perspectiva 3D distorce as áreas relativas das fatias e dificulta distinguir valores próximos ($171$ vs. $163$), enquanto barras sobre base comum em zero permitem comparação precisa por comprimento."
+    ],
+    "correta": 3,
+    "explicacao": "Na pizza 3D inclinada, a fatia frontal (Basquete, $163$) aparenta maior volume visual devido à espessura projetada, além de ser difícil distinguir ângulos de $31{,}4\\%$ (Vôlei) e $29{,}9\\%$ (Basquete). Em barras começando em zero, a hierarquia e as diferenças ficam imediatas e sem distorção."
+  },
+  {
+    "id": "est-u3-q13",
+    "enunciado": "Por que cursos modernos de Estatística adotam linguagens livres como o R em vez de limitar a prática a softwares proprietários operados por menus (como Excel ou SPSS)?",
+    "alternativas": [
+      "Porque o R é gratuito, de código aberto e documenta toda a análise em scripts executáveis, garantindo reprodutibilidade e transparência científica.",
+      "Porque softwares como Excel e SPSS são incapazes de calcular média ou desvio padrão.",
+      "Porque o R dispensa o conhecimento de conceitos estatísticos, escolhendo automaticamente o modelo correto.",
+      "Porque o R funciona exclusivamente em computadores com sistema operacional Linux."
+    ],
+    "correta": 0,
+    "explicacao": "Planilhas e pacotes proprietários conseguem fazer cálculos básicos, mas impõem custos de licença e dificultam rastrear cliques manuais em menus. Scripts em R (multiplataforma, distribuído via CRAN) registram cada etapa da limpeza ao gráfico de modo auditável e reprodutível."
+  },
+  {
+    "id": "est-u3-q14",
+    "enunciado": "Um aluno criou o vetor `notas <- c(6, 8, NA, 10)` no R e executou `mean(notas)`, recebendo `NA` como resposta em vez de `8`. Qual foi o motivo desse resultado e qual comando resolve o problema?",
+    "alternativas": [
+      "O R não aceita vetores com número par de elementos; deve-se rodar `mean(notas, n = 3)`.",
+      "O R retorna `NA` por padrão quando há dados ausentes para alertar o analista; deve-se usar `mean(notas, na.rm = TRUE)`.",
+      "O R interpretou `NA` como zero e dividiu por zero; deve-se rodar `mean(notas, zero = FALSE)`.",
+      "O erro ocorreu por usar `<-` em vez de `=` na criação do vetor."
+    ],
+    "correta": 1,
+    "explicacao": "No R, qualquer operação estatística padrão envolvendo um valor ausente (`NA`) propaga `NA` intencionalmente para que dados faltantes não passem despercebidos. O argumento `na.rm = TRUE` instrui a função a remover os `NA` antes do cálculo, retornando $(6 + 8 + 10)/3 = 8$."
+  },
+  {
+    "id": "est-u3-q15",
+    "enunciado": "No R, seja `tab <- table(dados$sexo, dados$curso)` uma tabela de contingência onde as linhas representam Sexo e as colunas representam Curso. Qual comando calcula a distribuição percentual de cursos dentro de cada sexo (de modo que cada linha some $100\\%$)?",
+    "alternativas": [
+      "`prop.table(tab) * 100`",
+      "`prop.table(tab, margin = 2) * 100`",
+      "`prop.table(tab, margin = 1) * 100`",
+      "`summary(tab) * 100`"
+    ],
+    "correta": 2,
+    "explicacao": "Em `prop.table(tab, margin = ...)`, `margin = 1` normaliza cada linha para somar $1$ (proporções condicionais por sexo, que está nas linhas). Sem `margin`, divide pelo total geral; com `margin = 2`, normaliza cada coluna (distribuição de sexos dentro de cada curso)."
+  },
+  {
+    "id": "est-u3-q16",
+    "enunciado": "Um estudante digitou no R: `x <- c(10, 12, 14, 16)` e depois `var(x)`. Sabendo que a média é $13$ e que a soma dos quadrados dos desvios vale $\\sum(x_i - \\bar{x})^2 = 20$, qual valor o R retornará e por quê?",
+    "alternativas": [
+      "`5`, porque o R calcula a variância populacional dividindo por $n = 4$.",
+      "`20`, porque `var()` retorna apenas a soma dos quadrados dos desvios.",
+      "`2.58`, porque `var()` já extrai automaticamente a raiz quadrada.",
+      "`6.666667`, porque `var()` no R calcula a variância amostral dividindo por $n - 1 = 3$."
+    ],
+    "correta": 3,
+    "explicacao": "As funções nativas `var()` e `sd()` no R implementam a variância e o desvio padrão amostrais com denominador $n - 1$. Assim, $\\frac{20}{4 - 1} = \\frac{20}{3} \\approx 6{,}666667$."
+  },
+  {
+    "id": "est-u3-q17",
+    "enunciado": "Ao investigar a relação entre altura e tamanho da mão de $167$ pessoas, o diagrama de dispersão geral exibiu correlação positiva forte. Ao colorir os pontos por gênero (gráfico simbólico), notou-se que as mulheres concentravam-se na região de menor altura e mão menor, e os homens na região de maior altura e mão maior, embora dentro de cada gênero a relação positiva ainda persistisse com menor inclinação. O que esse estudo de caso ilustra?",
+    "alternativas": [
+      "A importância de incorporar variáveis qualitativas (estratificação) em gráficos de dispersão para identificar subgrupos e evitar atribuir todo o padrão agregado a um único mecanismo.",
+      "Que variáveis qualitativas não devem ser misturadas com gráficos de dispersão de variáveis quantitativas.",
+      "Que a correlação positiva desaparece sempre que dividimos uma amostra em dois grupos.",
+      "Que o coeficiente de correlação de Pearson só pode ser calculado separadamente por gênero."
+    ],
+    "correta": 0,
+    "explicacao": "O gráfico de dispersão simbólico revela estrutura interna oculta no gráfico agregado: parte expressiva da correlação global decorre da diferença de médias entre homens e mulheres (variável de confusão/subgrupo), além da associação biológica existente dentro de cada grupo."
+  },
+  {
+    "id": "est-u3-q18",
+    "enunciado": "Em uma análise de dados salariais da Companhia MB, comparou-se o salário ($S$, quantitativa contínua) segundo o grau de instrução (Fundamental, Médio, Superior — $R^2 = 41{,}5\\%$) e segundo a região de procedência (Capital, Interior, Outra — $R^2 = 1{,}3\\%$). Qual conclusão é apoiada pelos boxplots e pelos valores de $R^2$?",
+    "grafico": {
+      "tipo": "boxplot",
+      "grupos": [
+        { "rotulo": "Fund.", "min": 4, "q1": 6, "mediana": 7.1, "q3": 9.2, "max": 13.6 },
+        { "rotulo": "Médio", "min": 5.7, "q1": 8.8, "mediana": 10.9, "q3": 14.5, "max": 19.4 },
+        { "rotulo": "Sup.", "min": 10.5, "q1": 13.7, "mediana": 16.7, "q3": 18.4, "max": 23.3 }
+      ],
+      "legenda": "Salário (em salários mínimos) por grau de instrução"
+    },
+    "alternativas": [
+      "A região de procedência explica melhor o salário porque tem menor $R^2$.",
+      "O grau de instrução apresenta associação muito mais forte com o salário ($41{,}5\\%$ da variância explicada e medianas crescentes por nível), enquanto a região explica praticamente nada ($1{,}3\\%$).",
+      "Como $R^2 = 41{,}5\\%$ é menor que $50\\%$, não existe relação entre escolaridade e salário.",
+      "O gráfico comprova que o diploma universitário causa $100\\%$ da diferença salarial, sem variação interna."
+    ],
+    "correta": 1,
+    "explicacao": "Nos boxplots, as medianas e caixas sobem nitidamente do ensino fundamental ao superior, reduzindo a variância interna em $41{,}5\\%$ em relação à variância global. Já a região de procedência praticamente não reduz a variância ($1{,}3\\%$), indicando ausência de associação relevante."
+  },
+  {
+    "id": "est-u3-q19",
+    "enunciado": "Um relatório divulgou correlação linear $r = +0{,}89$ entre o número mensal de vendas de sorvete e o número mensal de afogamentos em praias de uma cidade litorânea, sugerindo proibir a venda de sorvete para reduzir afogamentos. Qual é a falha central dessa inferência?",
+    "alternativas": [
+      "O valor $r = +0{,}89$ representa correlação fraca, insuficiente para qualquer conclusão.",
+      "O coeficiente de correlação não pode ser usado quando as duas variáveis são contagens.",
+      "Confundir correlação com causalidade ignorando uma variável de confusão (temperatura/verão), que eleva simultaneamente o consumo de sorvete e a frequência de banhistas nas praias.",
+      "Falta de padronização dos desvios padrões antes de calcular o coeficiente de Pearson."
+    ],
+    "correta": 2,
+    "explicacao": "Trata-se de uma associação espúria causada por uma terceira variável (estação quente/temperatura): no verão, mais pessoas compram sorvete e mais pessoas entram no mar. Forte correlação estatística não estabelece relação de causa e efeito."
+  },
+  {
+    "id": "est-u3-q20",
+    "enunciado": "Você recebeu uma base de dados no R sobre $500$ municípios contendo: `regiao` (qualitativa nominal), `pib_per_capita` (quantitativa contínua, fortemente assimétrica à direita com alguns outliers) e `taxa_alfabetizacao` (quantitativa contínua). Qual conjunto de escolhas é mais adequado para iniciar a análise exploratória?",
+    "alternativas": [
+      "Usar gráfico de dispersão para `regiao` vs. `pib_per_capita`, e média e desvio padrão como único resumo de `pib_per_capita`.",
+      "Usar tabela de contingência para `pib_per_capita` vs. `taxa_alfabetizacao`, e gráfico de pizza 3D para `regiao`.",
+      "Excluir imediatamente todos os municípios com `pib_per_capita` alto antes de olhar qualquer gráfico.",
+      "Resumir `pib_per_capita` com mediana e $DIQ$ (além de histograma/boxplot), comparar `pib_per_capita` entre `regiao` via boxplots paralelos (`boxplot(pib_per_capita ~ regiao)`), e investigar `pib_per_capita` vs. `taxa_alfabetizacao` com gráfico de dispersão."
+    ],
+    "correta": 3,
+    "explicacao": "Para variável contínua fortemente assimétrica com outliers, mediana e $DIQ$ são escolhas robustas (e outliers reais nunca são deletados sem investigação). Qualitativa $\\times$ quantitativa pede boxplots paralelos (`y ~ grupo`), e quantitativa $\\times$ quantitativa pede diagrama de dispersão."
+  }
+]

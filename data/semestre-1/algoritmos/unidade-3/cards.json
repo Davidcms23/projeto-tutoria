@@ -1,1 +1,398 @@
-[]
+[
+  {
+    "id": "alg-u3-c1",
+    "frente": "O que é modularização em programação?",
+    "verso": "É a técnica de dividir um programa grande em partes menores, independentes e bem definidas (subprogramas), facilitando a leitura, os testes e a manutenção do código.",
+    "tags": ["subprogramas"]
+  },
+  {
+    "id": "alg-u3-c2",
+    "frente": "O que é um subprograma (ou função) em C?",
+    "verso": "É um bloco de código nomeado que realiza uma tarefa específica e pode ser chamado (executado) várias vezes a partir de `main()` ou de outras funções.",
+    "tags": ["subprogramas"]
+  },
+  {
+    "id": "alg-u3-c3",
+    "frente": "Qual é a principal vantagem de reutilizar uma função em vez de copiar e colar código?",
+    "verso": "Evita repetição de código: se houver um erro ou melhoria na lógica, basta corrigir a função em um único lugar.",
+    "tags": ["subprogramas"]
+  },
+  {
+    "id": "alg-u3-c4",
+    "frente": "Na teoria de algoritmos, qual é a diferença entre função e procedimento?",
+    "verso": "Uma função calcula e devolve um valor ao ponto onde foi chamada; um procedimento apenas executa ações (como imprimir algo) sem devolver valor.",
+    "tags": ["subprogramas"]
+  },
+  {
+    "id": "alg-u3-c5",
+    "frente": "Como a linguagem C representa um procedimento (subprograma que não retorna valor)?",
+    "verso": "Como uma função cujo tipo de retorno é `void` (ex.: `void exibirMenu() { ... }`).",
+    "tags": ["subprogramas"]
+  },
+  {
+    "id": "alg-u3-c6",
+    "frente": "Quais são os quatro elementos básicos da definição de uma função em C?",
+    "verso": "1) Tipo de retorno; 2) Nome da função; 3) Lista de parâmetros entre parênteses; 4) Corpo entre chaves `{ ... }`.",
+    "tags": ["subprogramas"]
+  },
+  {
+    "id": "alg-u3-c7",
+    "frente": "Na declaração `float media(float a, float b)`, o que representa o primeiro `float`?",
+    "verso": "O tipo do valor que a função devolverá ao chamador através do comando `return`.",
+    "tags": ["subprogramas"]
+  },
+  {
+    "id": "alg-u3-c8",
+    "frente": "O que são parâmetros (ou parâmetros formais) de uma função?",
+    "verso": "São as variáveis declaradas entre os parênteses do cabeçalho da função que servem para receber os dados de entrada enviados na chamada.",
+    "tags": ["subprogramas"]
+  },
+  {
+    "id": "alg-u3-c9",
+    "frente": "O que são argumentos (ou parâmetros reais) em uma chamada de função?",
+    "verso": "São os valores, variáveis ou expressões concretamente passados entre parênteses no momento em que a função é chamada (ex.: `5` e `x` em `soma(5, x)`).",
+    "tags": ["subprogramas"]
+  },
+  {
+    "id": "alg-u3-c10",
+    "frente": "O que acontece com o fluxo de execução quando `main()` chama uma função `f()`?",
+    "verso": "A execução de `main()` pausa temporariamente, o controle passa para o início de `f()` e, quando `f()` termina, o programa retoma exatamente no ponto após a chamada.",
+    "tags": ["subprogramas"]
+  },
+  {
+    "id": "alg-u3-c11",
+    "frente": "Quais são os dois efeitos do comando `return expressao;` dentro de uma função?",
+    "verso": "1) Encerra imediatamente a execução da função; 2) Devolve o valor calculado de `expressao` para o local que chamou a função.",
+    "tags": ["subprogramas"]
+  },
+  {
+    "id": "alg-u3-c12",
+    "frente": "O que acontece com qualquer linha de código escrita logo após um `return` executado no mesmo bloco?",
+    "verso": "Ela nunca é executada, pois o `return` encerra a função naquele exato instante.",
+    "tags": ["subprogramas"]
+  },
+  {
+    "id": "alg-u3-c13",
+    "frente": "É permitido usar o comando `return;` (sem valor) dentro de uma função `void`?",
+    "verso": "Sim. Em uma função `void`, `return;` apenas encerra a função antecipadamente sem devolver nenhum valor.",
+    "tags": ["subprogramas"]
+  },
+  {
+    "id": "alg-u3-c14",
+    "frente": "Qual é o erro conceitual de usar apenas `printf` dentro de uma função que deveria retornar um cálculo?",
+    "verso": "`printf` apenas exibe texto na tela e não devolve o resultado ao programa; sem `return`, o chamador não consegue guardar nem reutilizar o valor em outros cálculos.",
+    "tags": ["subprogramas"]
+  },
+  {
+    "id": "alg-u3-c15",
+    "frente": "O que é o protótipo (ou assinatura) de uma função em C?",
+    "verso": "É a declaração do cabeçalho da função terminado por `;` antes de `main()` (ex.: `int dobro(int n);`), informando nome, retorno e tipos dos parâmetros ao compilador.",
+    "tags": ["subprogramas"]
+  },
+  {
+    "id": "alg-u3-c16",
+    "frente": "Por que é necessário declarar um protótipo quando a função é escrita abaixo de `main()` em C?",
+    "verso": "Porque o compilador C lê o arquivo de cima para baixo e precisa conhecer o tipo de retorno e os parâmetros da função antes de encontrar uma chamada a ela.",
+    "tags": ["subprogramas"]
+  },
+  {
+    "id": "alg-u3-c17",
+    "frente": "Em C, como declarar corretamente dois parâmetros inteiros `a` e `b` no cabeçalho de uma função?",
+    "verso": "`(int a, int b)` — cada parâmetro deve declarar explicitamente seu próprio tipo; escrever `(int a, b)` é inválido.",
+    "tags": ["subprogramas"]
+  },
+  {
+    "id": "alg-u3-c18",
+    "frente": "Quantos valores diretos uma função em C pode devolver através de um único comando `return`?",
+    "verso": "Apenas um único valor (para devolver múltiplos resultados, usa-se passagem por referência via ponteiros ou o retorno de uma `struct`).",
+    "tags": ["subprogramas"]
+  },
+  {
+    "id": "alg-u3-c19",
+    "frente": "O que é o escopo de uma variável em um programa?",
+    "verso": "É a região do código onde essa variável existe, é reconhecida pelo compilador e pode ser acessada.",
+    "tags": ["escopo-e-parametros"]
+  },
+  {
+    "id": "alg-u3-c20",
+    "frente": "O que é uma variável local em C?",
+    "verso": "É uma variável declarada dentro de uma função ou de um bloco `{ ... }` (incluindo parâmetros da função), acessível apenas dentro daquele bloco.",
+    "tags": ["escopo-e-parametros"]
+  },
+  {
+    "id": "alg-u3-c21",
+    "frente": "O que acontece na memória com as variáveis locais quando uma função termina sua execução?",
+    "verso": "Elas são destruídas automaticamente e o espaço de memória que ocupavam é liberado.",
+    "tags": ["escopo-e-parametros"]
+  },
+  {
+    "id": "alg-u3-c22",
+    "frente": "Duas funções diferentes podem ter variáveis locais com o mesmo nome (ex.: `int x`)?",
+    "verso": "Sim. Cada variável local ocupa uma região distinta na memória e é totalmente independente da variável de mesmo nome na outra função.",
+    "tags": ["escopo-e-parametros"]
+  },
+  {
+    "id": "alg-u3-c23",
+    "frente": "O que é uma variável global em C?",
+    "verso": "É uma variável declarada fora de todas as funções (geralmente no topo do arquivo), visível por todas as funções declaradas abaixo dela durante toda a execução.",
+    "tags": ["escopo-e-parametros"]
+  },
+  {
+    "id": "alg-u3-c24",
+    "frente": "Por que o uso excessivo de variáveis globais é considerado uma má prática de programação?",
+    "verso": "Porque qualquer função pode alterar seu valor a qualquer momento, dificultando rastrear erros e quebrando a independência dos subprogramas.",
+    "tags": ["escopo-e-parametros"]
+  },
+  {
+    "id": "alg-u3-c25",
+    "frente": "O que acontece quando uma função declara uma variável local com o mesmo nome de uma variável global?",
+    "verso": "Ocorre sombreamento (*shadowing*): dentro daquela função, o nome refere-se apenas à variável local, ocultando temporariamente a global.",
+    "tags": ["escopo-e-parametros"]
+  },
+  {
+    "id": "alg-u3-c26",
+    "frente": "Como funciona a passagem de parâmetros por valor em C?",
+    "verso": "A função recebe apenas uma cópia do valor do argumento original; alterações feitas no parâmetro dentro da função não afetam a variável original fora dela.",
+    "tags": ["escopo-e-parametros"]
+  },
+  {
+    "id": "alg-u3-c27",
+    "frente": "Qual é o modo padrão de passagem de parâmetros para tipos simples (`int`, `float`, `char`) em C?",
+    "verso": "Passagem por valor (por cópia).",
+    "tags": ["escopo-e-parametros"]
+  },
+  {
+    "id": "alg-u3-c28",
+    "frente": "Em C, o que é um ponteiro em termos básicos?",
+    "verso": "É uma variável especial que armazena o endereço de memória de outra variável, em vez de guardar um dado comum diretamente.",
+    "tags": ["escopo-e-parametros"]
+  },
+  {
+    "id": "alg-u3-c29",
+    "frente": "Qual é o papel do operador `&` quando usado antes de uma variável comum `x` (ex.: `&x`)?",
+    "verso": "Obtém o endereço de memória onde a variável `x` está armazenada.",
+    "tags": ["escopo-e-parametros"]
+  },
+  {
+    "id": "alg-u3-c30",
+    "frente": "O que faz o operador `*` (desreferência) aplicado a um ponteiro `p` dentro de uma função (ex.: `*p = 10;`)?",
+    "verso": "Acessa ou modifica diretamente o conteúdo armazenado no endereço de memória para o qual `p` aponta.",
+    "tags": ["escopo-e-parametros"]
+  },
+  {
+    "id": "alg-u3-c31",
+    "frente": "Como se implementa a passagem por referência na linguagem C?",
+    "verso": "Declarando o parâmetro como ponteiro (`int *p`), passando o endereço da variável na chamada (`&x`) e manipulando o conteúdo original via `*p`.",
+    "tags": ["escopo-e-parametros"]
+  },
+  {
+    "id": "alg-u3-c32",
+    "frente": "Qual é a diferença prática entre passagem por valor e passagem por referência?",
+    "verso": "Por valor protege a variável original (trabalha em uma cópia); por referência permite que a função altere diretamente a variável original do chamador.",
+    "tags": ["escopo-e-parametros"]
+  },
+  {
+    "id": "alg-u3-c33",
+    "frente": "Por que uma função de troca `trocar(int a, int b)` por valor não consegue trocar duas variáveis de `main()`?",
+    "verso": "Porque troca apenas os valores das cópias locais `a` e `b`, que são descartadas ao fim da função sem modificar as variáveis originais em `main()`.",
+    "tags": ["escopo-e-parametros"]
+  },
+  {
+    "id": "alg-u3-c34",
+    "frente": "Como um vetor é passado como parâmetro para uma função em C?",
+    "verso": "Passando o endereço do seu primeiro elemento (comportamento de referência), portanto qualquer alteração feita em `v[i]` dentro da função modifica o vetor original.",
+    "tags": ["escopo-e-parametros"]
+  },
+  {
+    "id": "alg-u3-c35",
+    "frente": "Por que funções em C que recebem um vetor geralmente precisam de um segundo parâmetro `int n`?",
+    "verso": "Porque o vetor chega à função apenas como um endereço inicial, sem carregar consigo a informação de quantos elementos ele possui.",
+    "tags": ["escopo-e-parametros"]
+  },
+  {
+    "id": "alg-u3-c36",
+    "frente": "Ao passar uma matriz bidimensional para uma função em C, qual dimensão deve ser obrigatoriamente informada nos colchetes do parâmetro?",
+    "verso": "O número de colunas (ex.: `void imprimir(int m[][4], int linhas)`), para que o compilador saiba calcular a posição de cada linha na memória.",
+    "tags": ["escopo-e-parametros"]
+  },
+  {
+    "id": "alg-u3-c37",
+    "frente": "Qual é a diferença estrutural entre um vetor e um registro (`struct`)?",
+    "verso": "O vetor é homogêneo (todos os elementos têm o mesmo tipo), enquanto a `struct` é heterogênea (agrupa campos de tipos diferentes sob um mesmo nome).",
+    "tags": ["registros-structs"]
+  },
+  {
+    "id": "alg-u3-c38",
+    "frente": "O que é uma `struct` (registro) em C?",
+    "verso": "É um tipo de dado composto definido pelo programador para agrupar variáveis relacionadas de diferentes tipos (ex.: nome, matrícula e nota de um aluno).",
+    "tags": ["registros-structs"]
+  },
+  {
+    "id": "alg-u3-c39",
+    "frente": "Como são chamadas as variáveis declaradas dentro da definição de uma `struct`?",
+    "verso": "Campos ou membros da `struct`.",
+    "tags": ["registros-structs"]
+  },
+  {
+    "id": "alg-u3-c40",
+    "frente": "Qual detalhe de sintaxe obrigatório deve aparecer logo após a chave de fechamento `}` na definição de uma `struct` em C?",
+    "verso": "Um ponto e vírgula (`;`), como em `struct Ponto { float x; float y; };`.",
+    "tags": ["registros-structs"]
+  },
+  {
+    "id": "alg-u3-c41",
+    "frente": "Definir `struct Aluno { ... };` já reserva espaço na memória para guardar um aluno?",
+    "verso": "Não. A definição cria apenas o molde (o novo tipo); a memória só é reservada quando declaramos variáveis desse tipo (ex.: `struct Aluno a1;`).",
+    "tags": ["registros-structs"]
+  },
+  {
+    "id": "alg-u3-c42",
+    "frente": "Para que serve usar `typedef struct { ... } Aluno;` em C?",
+    "verso": "Para criar um apelido de tipo (`Aluno`), permitindo declarar variáveis escrevendo apenas `Aluno a1;` em vez de repetir `struct Aluno a1;`.",
+    "tags": ["registros-structs"]
+  },
+  {
+    "id": "alg-u3-c43",
+    "frente": "Qual operador é usado para acessar um campo de uma variável do tipo `struct`?",
+    "verso": "O operador ponto (`.`), como em `a1.nota = 8.5;`.",
+    "tags": ["registros-structs"]
+  },
+  {
+    "id": "alg-u3-c44",
+    "frente": "Como ler com `scanf` um campo numérico `idade` de uma variável `struct Pessoa p;`?",
+    "verso": "`scanf(\"%d\", &p.idade);` (o `&` obtém o endereço do campo `p.idade`, pois `.` tem prioridade sobre `&`).",
+    "tags": ["registros-structs"]
+  },
+  {
+    "id": "alg-u3-c45",
+    "frente": "Em C, é permitido copiar todos os campos de uma `struct` `p1` para outra `p2` do mesmo tipo usando `p2 = p1;`?",
+    "verso": "Sim. Ao contrário de vetores, variáveis do mesmo tipo `struct` aceitam atribuição direta, copiando todos os seus campos de uma só vez.",
+    "tags": ["registros-structs"]
+  },
+  {
+    "id": "alg-u3-c46",
+    "frente": "Em C, é possível comparar diretamente se duas variáveis `struct` são iguais escrevendo `if (p1 == p2)`?",
+    "verso": "Não. C não permite `==` diretamente entre structs; é necessário comparar campo por campo (ex.: `p1.x == p2.x && p1.y == p2.y`).",
+    "tags": ["registros-structs"]
+  },
+  {
+    "id": "alg-u3-c47",
+    "frente": "Como declarar um vetor capaz de armazenar $30$ registros do tipo `Aluno`?",
+    "verso": "`Aluno turma[30];` (ou `struct Aluno turma[30];`), combinando vetor com `struct`.",
+    "tags": ["registros-structs"]
+  },
+  {
+    "id": "alg-u3-c48",
+    "frente": "Dado um vetor `Aluno turma[30];`, como acessar o campo `media` do aluno no índice `i`?",
+    "verso": "`turma[i].media` (primeiro seleciona o registro no índice `i`, depois acessa o campo com `.`).",
+    "tags": ["registros-structs"]
+  },
+  {
+    "id": "alg-u3-c49",
+    "frente": "O que é uma `struct` aninhada?",
+    "verso": "É quando um campo de uma `struct` tem como tipo outra `struct` (ex.: `Aluno` contendo um campo `Data nascimento`, acessado por `a.nascimento.ano`).",
+    "tags": ["registros-structs"]
+  },
+  {
+    "id": "alg-u3-c50",
+    "frente": "Como uma variável `struct` é passada por padrão para uma função em C?",
+    "verso": "Por valor (uma cópia completa de todos os campos é feita); alterações feitas dentro da função não alteram o registro original.",
+    "tags": ["registros-structs"]
+  },
+  {
+    "id": "alg-u3-c51",
+    "frente": "Qual operador é usado para acessar um campo de uma `struct` a partir de um ponteiro `Aluno *p`?",
+    "verso": "O operador seta (`->`), como em `p->nota` (forma abreviada e equivalente a `(*p).nota`).",
+    "tags": ["registros-structs"]
+  },
+  {
+    "id": "alg-u3-c52",
+    "frente": "Por que frequentemente passamos um ponteiro `struct` (`Aluno *p`) em vez da `struct` por valor para uma função?",
+    "verso": "Para permitir modificar os campos do registro original e para evitar o custo de copiar todos os campos quando a `struct` é grande.",
+    "tags": ["registros-structs"]
+  },
+  {
+    "id": "alg-u3-c53",
+    "frente": "Por que usamos arquivos em programas de computador?",
+    "verso": "Para armazenar dados de forma persistente na memória secundária (SSD/HD), evitando que se percam quando o programa termina e libera a RAM.",
+    "tags": ["arquivos-texto"]
+  },
+  {
+    "id": "alg-u3-c54",
+    "frente": "O que caracteriza um arquivo de texto (como `.txt` ou `.csv`)?",
+    "verso": "Armazena informações como sequências de caracteres legíveis por humanos, organizadas em linhas separadas por quebras de linha (`\\n`).",
+    "tags": ["arquivos-texto"]
+  },
+  {
+    "id": "alg-u3-c55",
+    "frente": "Qual biblioteca e qual tipo de ponteiro são usados em C para manipular arquivos?",
+    "verso": "A biblioteca `#include <stdio.h>` e o tipo ponteiro `FILE *` (ex.: `FILE *arq;`).",
+    "tags": ["arquivos-texto"]
+  },
+  {
+    "id": "alg-u3-c56",
+    "frente": "Qual função abre um arquivo em C e quais são seus dois argumentos?",
+    "verso": "`fopen(\"nome_arquivo.txt\", \"modo\")`: o primeiro argumento é o caminho/nome do arquivo e o segundo é a string com o modo de abertura.",
+    "tags": ["arquivos-texto"]
+  },
+  {
+    "id": "alg-u3-c57",
+    "frente": "O que significa abrir um arquivo no modo `\"r\"` (*read*) em `fopen`?",
+    "verso": "Abre um arquivo existente apenas para leitura; se o arquivo não existir, `fopen` falha e retorna `NULL`.",
+    "tags": ["arquivos-texto"]
+  },
+  {
+    "id": "alg-u3-c58",
+    "frente": "O que acontece ao abrir um arquivo no modo `\"w\"` (*write*) em `fopen`?",
+    "verso": "Abre para escrita: cria o arquivo se ele não existir, ou apaga (sobrescreve) todo o conteúdo anterior se o arquivo já existir.",
+    "tags": ["arquivos-texto"]
+  },
+  {
+    "id": "alg-u3-c59",
+    "frente": "Qual é a diferença entre os modos `\"w\"` e `\"a\"` (*append*) em `fopen`?",
+    "verso": "`\"w\"` apaga o conteúdo existente e começa do zero, enquanto `\"a\"` preserva o conteúdo anterior e escreve os novos dados ao final do arquivo.",
+    "tags": ["arquivos-texto"]
+  },
+  {
+    "id": "alg-u3-c60",
+    "frente": "Qual verificação obrigatória deve ser feita imediatamente após chamar `FILE *arq = fopen(...);`?",
+    "verso": "Verificar `if (arq == NULL)` para detectar falha na abertura (arquivo inexistente ou sem permissão) antes de tentar ler ou escrever.",
+    "tags": ["arquivos-texto"]
+  },
+  {
+    "id": "alg-u3-c61",
+    "frente": "Qual função escreve dados formatados em um arquivo de texto e como ela se diferencia do `printf`?",
+    "verso": "`fprintf(arq, \"formato\", ...);` — funciona exatamente como `printf`, mas recebe o ponteiro `FILE *` como primeiro argumento.",
+    "tags": ["arquivos-texto"]
+  },
+  {
+    "id": "alg-u3-c62",
+    "frente": "Qual função lê dados formatados de um arquivo de texto e como ela se diferencia do `scanf`?",
+    "verso": "`fscanf(arq, \"formato\", &var);` — funciona como `scanf`, mas lê do arquivo apontado por `arq` (primeiro argumento) em vez do teclado.",
+    "tags": ["arquivos-texto"]
+  },
+  {
+    "id": "alg-u3-c63",
+    "frente": "Como ler uma linha inteira (incluindo espaços) de um arquivo de texto `arq` para uma string `linha`?",
+    "verso": "Usando `fgets(linha, tamanho, arq);`, que retorna `NULL` quando não há mais linhas para ler (fim do arquivo).",
+    "tags": ["arquivos-texto"]
+  },
+  {
+    "id": "alg-u3-c64",
+    "frente": "O que significa a constante `EOF` na manipulação de arquivos em C?",
+    "verso": "*End Of File* (fim de arquivo): valor especial retornado por funções como `fscanf` ou `fgetc` quando a leitura atinge o final do arquivo ou ocorre erro.",
+    "tags": ["arquivos-texto"]
+  },
+  {
+    "id": "alg-u3-c65",
+    "frente": "Como percorrer um arquivo de texto contendo uma quantidade desconhecida de inteiros usando `fscanf`?",
+    "verso": "Com um laço verificando o retorno da leitura: `while (fscanf(arq, \"%d\", &x) == 1) { ... }` (ou `!= EOF`).",
+    "tags": ["arquivos-texto"]
+  },
+  {
+    "id": "alg-u3-c66",
+    "frente": "Por que é obrigatório chamar `fclose(arq);` após terminar de usar um arquivo?",
+    "verso": "Para descarregar o buffer (garantindo que os dados pendentes sejam realmente gravados no disco) e liberar o descritor de arquivo do sistema operacional.",
+    "tags": ["arquivos-texto"]
+  }
+]

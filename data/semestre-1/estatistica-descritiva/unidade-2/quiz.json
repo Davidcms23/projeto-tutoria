@@ -1,1 +1,257 @@
-[]
+[
+  {
+    "id": "est-u2-q1",
+    "enunciado": "Considere uma amostra de $n = 5$ observações cuja soma vale $\\sum_{i=1}^{5} x_i = 40$. Quais são, respectivamente, os valores de $\\sum_{i=1}^{5} (2x_i - 3)$ e de $\\sum_{i=1}^{5} (x_i - \\bar{x})$?",
+    "alternativas": [
+      "$77$ e $0$",
+      "$65$ e $0$",
+      "$65$ e $8$",
+      "$77$ e $40$"
+    ],
+    "correta": 1,
+    "explicacao": "Pela linearidade do somatório, $\\sum_{i=1}^{5}(2x_i - 3) = 2\\sum_{i=1}^{5} x_i - 5 \\cdot 3 = 2(40) - 15 = 65$. Um erro clássico é subtrair $3$ apenas uma vez ($80 - 3 = 77$). Além disso, a soma dos desvios em relação à média $\\sum_{i=1}^{n}(x_i - \\bar{x})$ é sempre igual a $0$."
+  },
+  {
+    "id": "est-u2-q2",
+    "enunciado": "O tempo de espera (em minutos) de $11$ clientes em uma fila foi registrado na ordem de chegada: $12,\\; 5,\\; 8,\\; 5,\\; 10,\\; 6,\\; 6,\\; 9,\\; 14,\\; 6,\\; 7$. Quais são, respectivamente, a média, a mediana e a moda dessa amostra?",
+    "alternativas": [
+      "Média $= 8$; mediana $= 6$; moda $= 6$.",
+      "Média $= 8$; mediana $= 7$; moda $= 5$.",
+      "Média $= 8$; mediana $= 7$; moda $= 6$.",
+      "Média $= 7$; mediana $= 7$; moda $= 6$."
+    ],
+    "correta": 2,
+    "explicacao": "A soma dos $11$ valores é $88$, logo $\\bar{x} = \\frac{88}{11} = 8$. Ordenando os dados em rol crescente: $5, 5, 6, 6, 6, 7, 8, 9, 10, 12, 14$. Como $n = 11$ é ímpar, a mediana é a $6^a$ observação ordenada ($7$). O valor mais frequente é $6$ ($3$ ocorrências). Pegar o $6^o$ elemento sem ordenar daria o erro clássico $Me = 6$."
+  },
+  {
+    "id": "est-u2-q3",
+    "enunciado": "Considere a amostra $A = \\{3, 4, 4, 5, 6, 6, 7\\}$. Por um erro de digitação, o último valor foi registrado como $77$, originando a amostra $B = \\{3, 4, 4, 5, 6, 6, 77\\}$. O que acontece com a média e a mediana ao passar de $A$ para $B$?",
+    "alternativas": [
+      "A média passa de $5$ para $15$, e a mediana passa de $5$ para $6$.",
+      "Ambas permanecem iguais a $5$, pois apenas $1$ dos $7$ dados foi alterado.",
+      "A média passa de $5$ para $10$, e a mediana permanece $5$.",
+      "A média passa de $5$ para $15$, enquanto a mediana permanece igual a $5$, ilustrando a robustez da mediana."
+    ],
+    "correta": 3,
+    "explicacao": "Em $A$, $\\bar{x}_A = \\frac{35}{7} = 5$ e $Me_A = x_{(4)} = 5$. Em $B$, o erro somou $70$ ao total ($\\sum x_i = 105$), elevando a média em $\\frac{70}{7} = 10$ unidades ($\\bar{x}_B = 15$). A $4^a$ observação ordenada continua sendo $5$, mostrando que a mediana é resistente a outliers enquanto a média não é."
+  },
+  {
+    "id": "est-u2-q4",
+    "enunciado": "Em uma pesquisa com $40$ alunos sobre o número de horas semanais de estudo individual, obtiveram-se as classes: $0 \\vdash 4$ ($4$ alunos), $4 \\vdash 8$ ($10$ alunos), $8 \\vdash 12$ ($16$ alunos) e $12 \\vdash 16$ ($10$ alunos). Usando os pontos médios das classes, qual é a média aproximada de horas de estudo?",
+    "alternativas": [
+      "$9{,}2$ horas",
+      "$8{,}0$ horas",
+      "$10{,}0$ horas",
+      "$7{,}2$ horas"
+    ],
+    "correta": 0,
+    "explicacao": "Os pontos médios das classes são $2, 6, 10$ e $14$. Multiplicando pelas frequências: $(4 \\cdot 2) + (10 \\cdot 6) + (16 \\cdot 10) + (10 \\cdot 14) = 8 + 60 + 160 + 140 = 368$. Dividindo por $n = 40$, obtém-se $\\bar{x} \\approx \\frac{368}{40} = 9{,}2$ horas. Usar a média simples dos pontos médios sem ponderar pelas frequências gera o distrator $8{,}0$."
+  },
+  {
+    "id": "est-u2-q5",
+    "enunciado": "Uma distribuição de frequências para $n = 40$ notas apresenta as classes: $[0, 10)$ com $8$ alunos; $[10, 20)$ com $10$ alunos; $[20, 30)$ com $16$ alunos; e $[30, 40)$ com $6$ alunos. Qual é o valor aproximado da mediana obtido por interpolação linear na classe mediana?",
+    "alternativas": [
+      "$25{,}00$",
+      "$21{,}25$",
+      "$22{,}50$",
+      "$20{,}00$"
+    ],
+    "correta": 1,
+    "explicacao": "A posição da mediana é $P_{Me} = \\frac{40}{2} = 20$. As frequências acumuladas são $8$, $18$, $34$ e $40$; logo, a mediana está na $3^a$ classe ($[20, 30)$, com $l_{Me} = 20$, $F_{\\text{ant}} = 18$, $f_{Me} = 16$ e $i = 10$). Aplicando a fórmula: $Me = 20 + \\frac{20 - 18}{16} \\cdot 10 = 20 + 1{,}25 = 21{,}25$."
+  },
+  {
+    "id": "est-u2-q6",
+    "enunciado": "Um hospital registra duas variáveis de seus pacientes: (I) tipo sanguíneo ($A, B, AB, O$) e (II) classificação de risco na triagem (azul, verde, amarela, laranja, vermelha — em ordem crescente de gravidade). Quais medidas de tendência central podem ser legitimamente calculadas para (I) e (II), respectivamente?",
+    "alternativas": [
+      "Para (I), moda e mediana; para (II), moda, mediana e média.",
+      "Para (I), apenas média; para (II), moda e mediana.",
+      "Para (I), apenas moda; para (II), moda e mediana.",
+      "Para ambas, apenas a moda, pois variáveis qualitativas nunca admitem mediana."
+    ],
+    "correta": 2,
+    "explicacao": "Tipo sanguíneo é qualitativa nominal (sem ordem natural), permitindo apenas a moda. A classificação de risco é qualitativa ordinal (possui hierarquia de gravidade), admitindo moda e mediana (basta ordenar os pacientes por gravidade), mas não média aritmética."
+  },
+  {
+    "id": "est-u2-q7",
+    "enunciado": "Considere o rol de $10$ tempos de entrega (em dias): $2,\\; 4,\\; 5,\\; 6,\\; 6,\\; 7,\\; 8,\\; 8,\\; 9,\\; 45$. Calcule a média aritmética usual ($\\bar{x}$) e a média aparada a $10\\%$ ($\\bar{x}(0{,}10)$).",
+    "alternativas": [
+      "$\\bar{x} = 10{,}0$ e $\\bar{x}(0{,}10) = 6{,}500$",
+      "$\\bar{x} = 10{,}0$ e $\\bar{x}(0{,}10) = 6{,}111$",
+      "$\\bar{x} = 6{,}625$ e $\\bar{x}(0{,}10) = 6{,}500$",
+      "$\\bar{x} = 10{,}0$ e $\\bar{x}(0{,}10) = 6{,}625$"
+    ],
+    "correta": 3,
+    "explicacao": "A soma total é $100$, logo $\\bar{x} = \\frac{100}{10} = 10{,}0$. Para a média aparada a $10\\%$ de $10$ dados, eliminam-se $10\\%$ de cada extremo ($1$ menor valor, $2$, e $1$ maior valor, $45$), somando os $8$ valores centrais ($4+5+6+6+7+8+8+9 = 53$): $\\bar{x}(0{,}10) = \\frac{53}{8} = 6{,}625$. Um erro comum é cortar apenas o outlier superior ($45$) sem cortar o extremo inferior ($2$)."
+  },
+  {
+    "id": "est-u2-q8",
+    "enunciado": "As pontuações de candidatos em um teste de raciocínio lógico apresentaram o seguinte resumo dos 5 números: $\\text{Mín} = 421$, $Q_1 = 478$, $Me = 498$, $Q_3 = 520$ e $\\text{Máx} = 600$. Considerando a regra de Tukey para outliers e o corte para convocar os $75\\%$ melhores candidatos, conclui-se corretamente que:",
+    "alternativas": [
+      "A nota mínima para estar entre os $75\\%$ melhores é $478$, e o valor máximo ($600$) é classificado como outlier superior.",
+      "A nota mínima para estar entre os $75\\%$ melhores é $520$, e não existe nenhum outlier na amostra.",
+      "A nota mínima para estar entre os $75\\%$ melhores é $478$, e tanto $421$ quanto $600$ são outliers.",
+      "A nota mínima para estar entre os $75\\%$ melhores é $498$, e o valor máximo ($600$) está dentro do limite superior."
+    ],
+    "correta": 0,
+    "explicacao": "Os $75\\%$ melhores candidatos estão acima dos $25\\%$ inferiores, isto é, a partir de $Q_1 = 478$. Quanto aos outliers: $DIQ = 520 - 478 = 42$ e $1{,}5 \\cdot DIQ = 63$. Logo, $LI = 478 - 63 = 415$ (como $421 > 415$, o mínimo não é outlier) e $LS = 520 + 63 = 583$ (como $600 > 583$, há pelo menos um outlier superior)."
+  },
+  {
+    "id": "est-u2-q9",
+    "enunciado": "Uma distribuição quantitativa possui $Q_1 = 20$, $Me = 26$ e $Q_3 = 32$. De acordo com o critério do Boxplot ($1{,}5 \\cdot DIQ$), qual das observações abaixo seria obrigatoriamente sinalizada como outlier?",
+    "alternativas": [
+      "$48$",
+      "$51$",
+      "$3$",
+      "$50$"
+    ],
+    "correta": 1,
+    "explicacao": "Calculamos $DIQ = 32 - 20 = 12$, logo $1{,}5 \\cdot DIQ = 18$. Os limites são $LI = 20 - 18 = 2$ e $LS = 32 + 18 = 50$. Valores estritamente abaixo de $2$ ou estritamente acima de $50$ são outliers. Apenas $51$ ultrapassa o limite superior $LS = 50$."
+  },
+  {
+    "id": "est-u2-q10",
+    "enunciado": "O gráfico abaixo compara as notas de duas turmas ($A$ e $B$) em uma mesma avaliação por meio de Boxplots paralelos. Analisando os dois diagramas, qual afirmação é correta?",
+    "grafico": {
+      "tipo": "boxplot",
+      "grupos": [
+        { "rotulo": "Turma A", "min": 4, "q1": 6, "mediana": 7, "q3": 8, "max": 9.5 },
+        { "rotulo": "Turma B", "min": 2, "q1": 4, "mediana": 6, "q3": 8.5, "max": 10, "outliers": [0.5] }
+      ],
+      "legenda": "Boxplots das notas finais das Turmas A e B"
+    },
+    "alternativas": [
+      "A Turma B tem mediana maior e menor variabilidade nos $50\\%$ centrais do que a Turma A.",
+      "A Turma A apresenta maior dispersão interquartílica ($DIQ$) do que a Turma B.",
+      "A Turma A tem mediana superior ($7$ contra $6$) e menor $DIQ$ ($2$ contra $4{,}5$), sendo mais homogênea e sem outliers, enquanto a Turma B apresenta um outlier inferior.",
+      "Pelo menos $75\\%$ dos alunos da Turma B tiraram nota superior à mediana da Turma A."
+    ],
+    "correta": 2,
+    "explicacao": "Na Turma A, $Me = 7$ e $DIQ = 8 - 6 = 2$, sem pontos exteriores. Na Turma B, $Me = 6$, $DIQ = 8{,}5 - 4 = 4{,}5$ (mais do dobro do espalhamento central) e há um outlier inferior em $0{,}5$. Além disso, mais de $50\\%$ da Turma B tirou abaixo de $6$, portanto abaixo da mediana da Turma A."
+  },
+  {
+    "id": "est-u2-q11",
+    "enunciado": "Sabendo que a variância amostral é definida por $S^2 = \\frac{1}{n-1}\\sum_{i=1}^{n}(x_i - \\bar{x})^2$, quais são, respectivamente, a variância amostral ($S^2$) e o desvio padrão amostral ($S$) das observações $62,\\; 68,\\; 74,\\; 76$?",
+    "alternativas": [
+      "$S^2 = 30$ e $S \\approx 5{,}48$",
+      "$S^2 = 120$ e $S \\approx 10{,}95$",
+      "$S^2 = 40$ e $S = 20$",
+      "$S^2 = 40$ e $S \\approx 6{,}32$"
+    ],
+    "correta": 3,
+    "explicacao": "A média é $\\bar{x} = \\frac{62 + 68 + 74 + 76}{4} = 70$. Os desvios são $-8, -2, +4, +6$, cujos quadrados somam $64 + 4 + 16 + 36 = 120$. Dividindo por $n - 1 = 3$, temos $S^2 = \\frac{120}{3} = 40$ e $S = \\sqrt{40} \\approx 6{,}32$. Dividir por $n = 4$ gera o erro clássico $30$ e $5{,}48$."
+  },
+  {
+    "id": "est-u2-q12",
+    "enunciado": "Considere a amostra de temperaturas mínimas registradas durante quatro dias consecutivos: $-5\\,^{\\circ}\\text{C},\\; -5\\,^{\\circ}\\text{C},\\; -5\\,^{\\circ}\\text{C},\\; -5\\,^{\\circ}\\text{C}$. Qual é o valor da variância amostral $S^2$ desse conjunto?",
+    "alternativas": [
+      "$S^2 = 0$, pois todas as observações são iguais à média, independentemente de serem negativas.",
+      "$S^2 = -5$, pois a variância acompanha o sinal dos dados.",
+      "$S^2 = 25$, pois eleva-se $-5$ ao quadrado.",
+      "Não é possível calcular $S^2$ quando todos os valores são negativos."
+    ],
+    "correta": 0,
+    "explicacao": "A média é $\\bar{x} = -5$. Logo, cada desvio vale $-5 - (-5) = 0$, fazendo $S^2 = 0$. A variância mede dispersão em torno da média, nunca o sinal dos dados, e zera sempre que todas as observações forem constantes."
+  },
+  {
+    "id": "est-u2-q13",
+    "enunciado": "Os salários mensais de uma empresa têm média $\\bar{x} = \\text{R\\$}\\,3.000$, mediana $Me = \\text{R\\$}\\,2.800$ e desvio padrão $s = \\text{R\\$}\\,500$. A diretoria concede a todos os funcionários um reajuste de $10\\%$ seguido de um abono fixo de $\\text{R\\$}\\,200$ ($Y = 1{,}1X + 200$). Quais serão a nova média, a nova mediana e o novo desvio padrão?",
+    "alternativas": [
+      "Média $= \\text{R\\$}\\,3.500$; mediana $= \\text{R\\$}\\,3.280$; desvio padrão $= \\text{R\\$}\\,750$.",
+      "Média $= \\text{R\\$}\\,3.500$; mediana $= \\text{R\\$}\\,3.280$; desvio padrão $= \\text{R\\$}\\,550$.",
+      "Média $= \\text{R\\$}\\,3.300$; mediana $= \\text{R\\$}\\,3.080$; desvio padrão $= \\text{R\\$}\\,550$.",
+      "Média $= \\text{R\\$}\\,3.500$; mediana $= \\text{R\\$}\\,3.000$; desvio padrão $= \\text{R\\$}\\,500$."
+    ],
+    "correta": 1,
+    "explicacao": "Medidas de posição sofrem tanto o fator multiplicativo quanto a constante somada: $\\bar{y} = 1{,}1(3000) + 200 = 3.500$ e $Me_Y = 1{,}1(2800) + 200 = 3.280$. Já o desvio padrão só é afetado pela multiplicação ($s_Y = 1{,}1 \\cdot 500 = 550$); somar $\\text{R\\$}\\,200$ a todos não altera a dispersão. Somar $200$ ao desvio padrão ($750$) é o erro mais frequente."
+  },
+  {
+    "id": "est-u2-q14",
+    "enunciado": "Dois conjuntos de dados ($A$ e $B$, ambos com $n = 500$ observações e média $0$) têm histogramas com o mesmo formato de sino. No entanto, os valores do Conjunto $A$ espalham-se no eixo horizontal de $-0{,}3$ até $+0{,}3$, enquanto os do Conjunto $B$ vão de $-6$ até $+6$. Sobre a variabilidade (desvio padrão) desses conjuntos, é correto afirmar que:",
+    "alternativas": [
+      "Ambos possuem o mesmo desvio padrão, pois os dois histogramas têm o mesmo formato visual de sino e a mesma média $0$.",
+      "O Conjunto $A$ tem maior variabilidade porque suas classes são mais estreitas.",
+      "O Conjunto $B$ tem variabilidade muito maior do que o Conjunto $A$, pois a dispersão depende da escala numérica do eixo horizontal e não apenas da silhueta do gráfico.",
+      "Não é possível comparar a variabilidade sem calcular primeiro o coeficiente de variação."
+    ],
+    "correta": 2,
+    "explicacao": "A largura aparente de um histograma no papel depende da escala escolhida para o eixo $x$. Enquanto os dados de $A$ variam em um intervalo de comprimento $0{,}6$, os de $B$ variam em um intervalo de comprimento $12$ ($20$ vezes maior). Logo, $s_B$ é drasticamente maior que $s_A$."
+  },
+  {
+    "id": "est-u2-q15",
+    "enunciado": "Ao estudar a renda familiar anual (em milhares de reais) em dois bairros, observou-se: Bairro $A$ com média $10$ e desvio padrão $4$; Bairro $B$ com média $25$ e desvio padrão $6$. Qual bairro apresenta distribuição de renda relativamente mais homogênea?",
+    "alternativas": [
+      "O Bairro $A$, porque possui o menor desvio padrão absoluto ($4 < 6$).",
+      "Ambos têm a mesma homogeneidade, pois a razão entre suas médias compensa a diferença de desvios.",
+      "O Bairro $A$, porque sua média é menor, indicando menor desigualdade.",
+      "O Bairro $B$, pois seu coeficiente de variação ($24\\%$) é menor do que o do Bairro $A$ ($40\\%$)."
+    ],
+    "correta": 3,
+    "explicacao": "Como as médias estão em patamares muito diferentes, comparamos a dispersão relativa via Coeficiente de Variação: $CV_A = \\frac{4}{10} \\times 100\\% = 40\\%$ e $CV_B = \\frac{6}{25} \\times 100\\% = 24\\%$. Como $24\\% < 40\\%$, o Bairro $B$ é relativamente mais homogêneo, mesmo com desvio padrão absoluto maior."
+  },
+  {
+    "id": "est-u2-q16",
+    "enunciado": "Um analista calculou o Coeficiente de Variação ($CV = \\frac{s}{\\bar{x}}$) para o retorno financeiro mensal (lucro positivo ou prejuízo negativo) de um fundo de investimento cuja média foi $\\bar{x} = -0{,}02\\%$ e desvio padrão $s = 4{,}0\\%$, obtendo $CV = -200$. Por que o uso do $CV$ é inadequado nessa situação?",
+    "alternativas": [
+      "Porque o $CV$ exige variáveis estritamente positivas em escala de razão; com média negativa ou próxima de zero, o $CV$ torna-se negativo ou explode sem interpretação válida.",
+      "Porque o desvio padrão $s$ foi calculado com sinal negativo na fórmula.",
+      "Porque o $CV$ só pode ser calculado para variáveis discretas e não para porcentagens.",
+      "Porque qualquer $CV$ cujo valor absoluto excede $100\\%$ indica erro aritmético na média."
+    ],
+    "correta": 0,
+    "explicacao": "Como $s \\ge 0$ sempre, um $CV$ negativo ocorre quando $\\bar{x} < 0$; além disso, se $\\bar{x} \\to 0$ (com $s > 0$ fixo), $|CV| \\to \\infty$, explodindo artificialmente. Por isso o $CV$ só faz sentido interpretativo em variáveis com zero absoluto e valores não negativos (escala de razão)."
+  },
+  {
+    "id": "est-u2-q17",
+    "enunciado": "Um estudante tirou nota $8{,}0$ em Estatística (turma com média $6{,}0$ e desvio padrão $0{,}8$) e nota $8{,}5$ em Cálculo (turma com média $7{,}5$ e desvio padrão $1{,}0$). Avaliando o desempenho relativo pela padronização $Z = \\frac{x - \\bar{x}}{s}$, em qual disciplina ele se destacou mais em relação à respectiva turma?",
+    "alternativas": [
+      "Em Cálculo, porque a nota absoluta $8{,}5$ é maior que $8{,}0$.",
+      "Em Estatística, pois obteve $Z = +2{,}5$ desvios padrões acima da média, contra $Z = +1{,}0$ em Cálculo.",
+      "Em ambas igualmente, pois nas duas disciplinas ele superou a média da turma.",
+      "Em Cálculo, porque o desvio padrão da turma ($1{,}0$) é maior que o de Estatística ($0{,}8$)."
+    ],
+    "correta": 1,
+    "explicacao": "Calculando os escores padronizados: em Estatística, $Z = \\frac{8{,}0 - 6{,}0}{0{,}8} = +2{,}5$; em Cálculo, $Z = \\frac{8{,}5 - 7{,}5}{1{,}0} = +1{,}0$. Apesar de sua nota bruta ser menor em Estatística, ele ficou muito mais acima da média de sua turma nessa disciplina."
+  },
+  {
+    "id": "est-u2-q18",
+    "enunciado": "A saída do comando summary() no R para uma amostra de dados apresentou os seguintes valores:\n\nMin. = -59,35 | 1st Qu. = 70,90 | Median = 84,96 | Mean = 79,20 | 3rd Qu. = 93,71 | Max. = 99,98\n\nQual é o diagnóstico correto sobre a simetria dessa distribuição?",
+    "alternativas": [
+      "Simétrica, pois o terceiro quartil e o máximo estão próximos.",
+      "Assimétrica à direita (positiva), porque a mediana é maior que o primeiro quartil.",
+      "Assimétrica à esquerda (negativa), pois a média ($79{,}20$) está abaixo da mediana ($84{,}96$) e a dispersão inferior ($Me - \\text{Mín} = 144{,}31$) é muito maior do que a superior ($\\text{Máx} - Me = 15{,}02$).",
+      "Assimétrica à direita (positiva), pois a presença de valor negativo no mínimo empurra a média para a direita."
+    ],
+    "correta": 2,
+    "explicacao": "Na assimetria à esquerda (negativa), há uma cauda longa para valores baixos (aqui indo até $-59{,}35$), o que puxa a média ($79{,}20$) para baixo da mediana ($84{,}96$). Além disso, $Me - Q_1 = 14{,}06 > Q_3 - Me = 8{,}75$, confirmando o alongamento à esquerda."
+  },
+  {
+    "id": "est-u2-q19",
+    "enunciado": "Observe o histograma abaixo, que mostra a distribuição do tempo (em horas) até a falha de um lote de sensores. Ao construir o Boxplot desses mesmos dados, qual característica visual será observada?",
+    "grafico": {
+      "tipo": "histograma",
+      "categorias": ["0-1", "1-2", "2-3", "3-4", "4-5", "5-6", "6-7"],
+      "valores": [350, 210, 130, 65, 30, 10, 5],
+      "rotuloX": "Tempo até falha (h)",
+      "legenda": "Histograma do tempo de operação até a falha"
+    },
+    "alternativas": [
+      "A mediana ficará exatamente no centro da caixa, com hastes de igual comprimento.",
+      "A mediana ficará deslocada para perto de $Q_3$, com a haste inferior muito mais longa e outliers abaixo de $Q_1$.",
+      "O Boxplot mostrará $Q_1 = Me = Q_3$, pois a maioria dos dados está na primeira barra.",
+      "A mediana ficará mais próxima de $Q_1$, a distância $Q_3 - Me$ será maior que $Me - Q_1$, e a haste superior (com possíveis outliers) será mais longa."
+    ],
+    "correta": 3,
+    "explicacao": "O histograma é fortemente assimétrico à direita (positivamente), com grande concentração perto de $0$ e cauda longa para valores maiores. No Boxplot correspondente, a parte inferior da caixa fica comprimida (mediana perto de $Q_1$), enquanto a parte superior e a haste acima de $Q_3$ se alongam, frequentemente exibindo outliers superiores."
+  },
+  {
+    "id": "est-u2-q20",
+    "enunciado": "Uma distribuição de notas apresentou $Q_1 = 40$, $Q_3 = 60$, $P_{10} = 30$ e $P_{90} = 80$. Calculando o coeficiente percentílico de curtose $k = \\frac{Q_3 - Q_1}{2(P_{90} - P_{10})}$, qual é o valor de $k$ e a classificação correta da distribuição quanto ao achatamento?",
+    "alternativas": [
+      "$k = 0{,}20$; como $k < 0{,}263$, a distribuição é leptocúrtica (mais afunilada que a normal).",
+      "$k = 0{,}20$; como $k < 0{,}263$, a distribuição é platicúrtica (mais achatada que a normal).",
+      "$k = 0{,}40$; como $k > 0{,}263$, a distribuição é platicúrtica (mais achatada que a normal).",
+      "$k = 0{,}40$; como $k > 0{,}263$, a distribuição é leptocúrtica (mais afunilada que a normal)."
+    ],
+    "correta": 0,
+    "explicacao": "Substituindo os valores: $k = \\frac{60 - 40}{2(80 - 30)} = \\frac{20}{100} = 0{,}20$. Um erro muito comum é esquecer o fator $2$ no denominador ($0{,}40$) ou inverter a regra do coeficiente percentílico com a de momentos ($a_4$): para $k$, valores menores que $0{,}263$ indicam maior concentração central relativa (leptocúrtica)."
+  }
+]

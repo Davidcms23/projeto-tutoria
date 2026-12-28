@@ -1,15 +1,270 @@
 [
   {
     "id": "est-u1-q1",
-    "unidade": 1,
-    "enunciado": "Para qualquer conjunto finito de observações numéricas $x_1, x_2, \\dots, x_n$ com média aritmética $\\bar{x}$, qual é sempre o valor da soma dos desvios $\\sum_{i=1}^{n} (x_i - \\bar{x})$?",
+    "enunciado": "Um grupo de $80$ estudantes respondeu qual é sua atividade de lazer preferida entre Cinema, Esporte e Praia. Sabe-se que Cinema apresentou frequência relativa igual a $0{,}3125$ e Praia teve frequência absoluta igual a $40$. Quais são, respectivamente, a frequência absoluta e a frequência percentual da categoria Esporte?",
     "alternativas": [
-      "$n \\cdot \\bar{x}$",
-      "$0$",
-      "$\\frac{1}{n}$",
-      "Depende da variância do conjunto"
+      "$25$ e $31{,}25\\%$",
+      "$15$ e $18{,}75\\%$",
+      "$20$ e $25{,}00\\%$",
+      "$15$ e $15{,}00\\%$"
     ],
     "correta": 1,
-    "explicacao": "Pela linearidade do somatório, $\\sum_{i=1}^{n} (x_i - \\bar{x}) = \\sum_{i=1}^{n} x_i - n\\bar{x}$. Como $\\bar{x} = \\frac{1}{n}\\sum_{i=1}^{n} x_i$, segue que $\\sum_{i=1}^{n} x_i = n\\bar{x}$, resultando em $n\\bar{x} - n\\bar{x} = 0$."
+    "explicacao": "A frequência absoluta de Cinema é $80 \\times 0{,}3125 = 25$. Somando Cinema ($25$) e Praia ($40$), temos $65$ estudantes; restam $80 - 65 = 15$ para Esporte. Em porcentagem, $\\frac{15}{80} \\times 100\\% = 18{,}75\\%$. Um erro frequente é confundir a contagem absoluta ($15$) diretamente com a porcentagem ($15\\%$)."
+  },
+  {
+    "id": "est-u1-q2",
+    "enunciado": "Em uma empresa, o Setor A possui $30$ funcionários, dos quais $12$ têm ensino superior; o Setor B possui $150$ funcionários, dos quais $45$ têm ensino superior. Comparando o perfil de escolaridade dos dois setores, conclui-se corretamente que:",
+    "alternativas": [
+      "O Setor B possui maior nível de escolaridade relativa porque concentra $45$ graduados contra apenas $12$ do Setor A.",
+      "Os dois setores não podem ser comparados sob nenhum critério porque têm tamanhos amostrais distintos.",
+      "O Setor A tem maior proporção de graduados ($40\\%$) do que o Setor B ($30\\%$), embora o Setor B tenha maior contagem absoluta.",
+      "O Setor B tem maior proporção de graduados ($45\\%$) do que o Setor A ($12\\%$)."
+    ],
+    "correta": 2,
+    "explicacao": "Para comparar grupos de tamanhos diferentes, convertemos as contagens para proporções: no Setor A, $\\frac{12}{30} = 0{,}40$ ($40\\%$); no Setor B, $\\frac{45}{150} = 0{,}30$ ($30\\%$). Embora o Setor B tenha mais graduados em números absolutos, a incidência relativa é maior no Setor A."
+  },
+  {
+    "id": "est-u1-q3",
+    "enunciado": "Considere o valor observado $x = 20$ sendo tabulado em duas tabelas distintas: a Tabela I usa classes no padrão $10 \\vdash 20$ e $20 \\vdash 30$; a Tabela II usa classes no padrão do R, $(10; 20]$ e $(20; 30]$. Em qual classe o valor $x = 20$ deve ser contabilizado em cada tabela?",
+    "alternativas": [
+      "Em $10 \\vdash 20$ na Tabela I e em $(10; 20]$ na Tabela II.",
+      "Em $10 \\vdash 20$ na Tabela I e em $(20; 30]$ na Tabela II.",
+      "Em $20 \\vdash 30$ na Tabela I e em $(20; 30]$ na Tabela II.",
+      "Em $20 \\vdash 30$ na Tabela I e em $(10; 20]$ na Tabela II."
+    ],
+    "correta": 3,
+    "explicacao": "A notação $a \\vdash b$ significa $[a, b)$, ou seja, inclui o limite inferior e exclui o superior; logo, $20$ entra em $20 \\vdash 30$. Já a notação $(a; b]$ exclui o limite inferior e inclui o superior; portanto, $20$ pertence à classe $(10; 20]$."
+  },
+  {
+    "id": "est-u1-q4",
+    "enunciado": "Um sociólogo compilou uma base de dados contendo taxa de pobreza, renda per capita, taxa de crimes violentos e taxa de gravidez na adolescência para os $26$ estados brasileiros e o Distrito Federal. Quais são, respectivamente, os sujeitos (unidades observacionais), o tamanho $n$ e o número de variáveis desse conjunto?",
+    "alternativas": [
+      "Unidades federativas (estados e DF); $n = 27$; $4$ variáveis.",
+      "Habitantes do Brasil; $n = 27$; $4$ variáveis.",
+      "Unidades federativas (estados e DF); $n = 4$; $27$ variáveis.",
+      "Indicadores sociais; $n = 26$; $5$ variáveis."
+    ],
+    "correta": 0,
+    "explicacao": "Os valores são medidos de forma agregada para cada unidade da federação, logo os sujeitos são os estados e o DF ($26 + 1 = 27$ linhas, isto é, $n = 27$), e cada indicador coletado corresponde a uma coluna ($4$ variáveis). Confundir o sujeito da análise com indivíduos (pessoas) é um erro conceitual clássico em dados agregados."
+  },
+  {
+    "id": "est-u1-q5",
+    "enunciado": "Em um formulário de matrícula universitária, coletam-se quatro informações: (I) CEP residencial, (II) nível de fluência em inglês (básico, intermediário, avançado), (III) número de irmãos e (IV) tempo diário de deslocamento até o campus em minutos. Qual é a classificação correta dessas variáveis, nessa ordem?",
+    "alternativas": [
+      "Quantitativa discreta; qualitativa nominal; quantitativa discreta; quantitativa contínua.",
+      "Qualitativa nominal; qualitativa ordinal; quantitativa discreta; quantitativa contínua.",
+      "Qualitativa nominal; qualitativa ordinal; quantitativa contínua; quantitativa discreta.",
+      "Quantitativa discreta; qualitativa ordinal; quantitativa discreta; quantitativa contínua."
+    ],
+    "correta": 1,
+    "explicacao": "(I) CEP usa algarismos apenas como rótulo sem sentido aritmético (qualitativa nominal); (II) fluência possui categorias com ordem natural (qualitativa ordinal); (III) número de irmãos resulta de contagem inteira (quantitativa discreta); (IV) tempo resulta de medição em escala contínua (quantitativa contínua)."
+  },
+  {
+    "id": "est-u1-q6",
+    "enunciado": "Em um relatório, afirmou-se que uma temperatura de $30\\,^{\\circ}\\text{C}$ é 'o dobro de quente' de $15\\,^{\\circ}\\text{C}$, e que uma renda de $\\text{R\\$}\\,6.000$ é 'o dobro' de $\\text{R\\$}\\,3.000$. À luz das escalas de medida, qual avaliação é correta?",
+    "alternativas": [
+      "Ambas as afirmações são válidas porque as duas variáveis são quantitativas contínuas.",
+      "Ambas as afirmações são inválidas porque nenhuma das variáveis aceita multiplicação.",
+      "Apenas a afirmação sobre a renda é válida, pois renda está em escala de razão (zero absoluto), enquanto graus Celsius está em escala intervalar (zero arbitrário).",
+      "Apenas a afirmação sobre a temperatura é válida, pois a renda depende da unidade monetária escolhida."
+    ],
+    "correta": 2,
+    "explicacao": "Na escala Celsius, $0\\,^{\\circ}\\text{C}$ não significa ausência de calor, mas um ponto de referência arbitrário (tanto que $30\\,^{\\circ}\\text{C} = 86\\,^{\\circ}\\text{F}$ não é o dobro de $15\\,^{\\circ}\\text{C} = 59\\,^{\\circ}\\text{F}$). Já a renda possui zero absoluto (ausência de rendimento), caracterizando uma escala de razão que preserva quocientes mesmo ao trocar de moeda."
+  },
+  {
+    "id": "est-u1-q7",
+    "enunciado": "Uma universidade tem $70\\%$ de seus estudantes matriculados em cursos diurnos e $30\\%$ em cursos noturnos. A pró-reitoria quer realizar uma pesquisa amostral que garanta exatamente essa proporção entre os turnos e permita generalizar os resultados com margem de erro calculável. Qual técnica deve ser adotada?",
+    "alternativas": [
+      "Amostragem por cotas, definindo $70\\%$ das entrevistas de dia e $30\\%$ à noite por abordagem livre.",
+      "Amostragem por conglomerados, sorteando apenas um turno inteiro para entrevistar todos os seus alunos.",
+      "Amostragem intencional, escolhendo representantes estudantis de cada turno.",
+      "Amostragem probabilística estratificada por turno, sorteando aleatoriamente os participantes dentro de cada estrato."
+    ],
+    "correta": 3,
+    "explicacao": "A estratificação garante a representatividade exata de cada subgrupo (diurno e noturno) e, por realizar sorteio aleatório dentro de cada estrato, mantém o caráter probabilístico necessário à inferência. A amostragem por cotas reproduziria o $70\\%/30\\%$, mas sem sorteio aleatório não fundamenta margem de erro inferencial."
+  },
+  {
+    "id": "est-u1-q8",
+    "enunciado": "Para avaliar a satisfação dos moradores de uma capital com o transporte público, entrevistadores coletaram respostas de $500$ pessoas que passaram pela entrada principal de um shopping de alto padrão em uma tarde de terça-feira. Qual é a principal falha metodológica ao usar esses dados para inferir a opinião da cidade inteira?",
+    "alternativas": [
+      "A amostra é não probabilística (acidental), excluindo ou sub-representando grandes parcelas da população e gerando viés de seleção.",
+      "O tamanho amostral de $500$ pessoas é sempre insuficiente para qualquer cidade, independentemente de como foi selecionado.",
+      "O levantamento deveria ser necessariamente censitário, pois pesquisas de opinião nunca aceitam amostragem.",
+      "Os entrevistadores deveriam ter usado uma variável contínua em vez de qualitativa para medir satisfação."
+    ],
+    "correta": 0,
+    "explicacao": "Abordar quem passa em um local e horário específicos configura amostragem acidental (por conveniência). Frequentadores de um shopping de alto padrão em horário comercial não representam os usuários típicos de transporte público; aumentar $n$ sob o mesmo método enviesado não corrige o viés de seleção."
+  },
+  {
+    "id": "est-u1-q9",
+    "enunciado": "A secretaria estadual de educação deseja avaliar o tempo de leitura de alunos do ensino médio distribuídos em $600$ escolas públicas. Por restrição logística de deslocamento, a equipe sorteia aleatoriamente $30$ escolas e aplica o questionário a todos os alunos do ensino médio dessas $30$ escolas. Qual método de amostragem foi empregado?",
+    "alternativas": [
+      "Amostragem estratificada.",
+      "Amostragem por conglomerados.",
+      "Amostragem sistemática.",
+      "Amostragem por cotas."
+    ],
+    "correta": 1,
+    "explicacao": "As escolas funcionam como agrupamentos naturais (conglomerados). Como apenas alguns grupos ($30$ de $600$) foram sorteados e investigados por completo — deixando as outras $570$ escolas de fora —, trata-se de amostragem por conglomerados, e não estratificada (na qual todas as escolas entrariam)."
+  },
+  {
+    "id": "est-u1-q10",
+    "enunciado": "Ao construir a tabela de frequências da variável 'Região geográfica de origem' (Norte, Nordeste, Centro-Oeste, Sudeste e Sul) para $200$ pacientes, um aluno adicionou uma coluna de frequência percentual acumulada ($F\\%\\downarrow$). Qual crítica técnica deve ser feita a essa coluna?",
+    "alternativas": [
+      "A frequência acumulada está incorreta porque só pode ser calculada para variáveis quantitativas contínuas agrupadas em classes.",
+      "A coluna é válida, mas deveria somar $100\\%$ apenas na primeira linha da tabela.",
+      "A frequência acumulada não tem sentido interpretativo para variáveis qualitativas nominais, pois não existe ordem natural entre as regiões.",
+      "A frequência acumulada só é proibida quando o tamanho amostral é inferior a $500$ observações."
+    ],
+    "correta": 2,
+    "explicacao": "Acumular frequências exige uma relação de ordem ('menor ou igual a' / 'até a categoria X'). Como 'Região geográfica' é qualitativa nominal, trocar a ordem das linhas alteraria arbitrariamente os valores acumulados. Já em variáveis qualitativas ordinais e quantitativas, o acumulado é plenamente interpretável."
+  },
+  {
+    "id": "est-u1-q11",
+    "enunciado": "Em uma amostra de $n = 64$ medições de tempo (em segundos), o menor valor observado foi $18$ e o maior foi $60$. Adotando a regra de Sturges ($c \\approx 1 + 3{,}33\\log_{10}(64) \\approx 7$) e classes de mesma amplitude a partir do valor mínimo, quais são a amplitude total ($A_t$), a amplitude de cada classe ($i$) e o ponto médio da primeira classe?",
+    "alternativas": [
+      "$A_t = 42$, $i = 7$ e ponto médio igual a $21{,}5$.",
+      "$A_t = 60$, $i = 6$ e ponto médio igual a $21$.",
+      "$A_t = 42$, $i = 6$ e ponto médio igual a $24$.",
+      "$A_t = 42$, $i = 6$ e ponto médio igual a $21$."
+    ],
+    "correta": 3,
+    "explicacao": "A amplitude total é $A_t = 60 - 18 = 42$. Dividindo pelas $c = 7$ classes, a amplitude de cada intervalo é $i = \\frac{42}{7} = 6$. Assim, a primeira classe vai de $18$ a $24$, cujo ponto médio é $\\frac{18 + 24}{2} = 21$ (ou $18 + \\frac{6}{2} = 21$)."
+  },
+  {
+    "id": "est-u1-q12",
+    "enunciado": "Uma tabela agrupa $115$ empresas segundo o número de funcionários em classes de amplitudes desiguais: $[0, 10)$ com $15$ empresas; $[10, 20)$ com $28$ empresas; $[20, 40)$ com $40$ empresas; e $[40, 80)$ com $32$ empresas. Qual classe apresenta a maior concentração (densidade de frequência) de empresas por unidade da variável?",
+    "alternativas": [
+      "$[10, 20)$, com densidade de $2{,}8$ empresas por unidade de amplitude.",
+      "$[20, 40)$, por possuir a maior frequência absoluta ($40$ empresas).",
+      "$[40, 80)$, por cobrir o maior intervalo de funcionários ($\\Delta = 40$).",
+      "$[0, 10)$, pois possui a menor contagem em um intervalo pequeno."
+    ],
+    "correta": 0,
+    "explicacao": "Calculando a densidade absoluta $n_i / \\Delta_i$ de cada classe: $[0, 10) \\to 15/10 = 1{,}5$; $[10, 20) \\to 28/10 = 2{,}8$; $[20, 40) \\to 40/20 = 2{,}0$; $[40, 80) \\to 32/40 = 0{,}8$. Embora $[20, 40)$ tenha mais empresas no total, sua largura é o dobro de $[10, 20)$, tornando $[10, 20)$ a faixa mais densa."
+  },
+  {
+    "id": "est-u1-q13",
+    "enunciado": "O histograma abaixo mostra a distribuição dos salários (em salários mínimos, convenção $a \\vdash b$) de $40$ funcionários de uma empresa. Com base no gráfico, qual é o percentual de funcionários que recebem menos de $10$ salários mínimos e o percentual que recebe $14$ ou mais?",
+    "grafico": {
+      "tipo": "histograma",
+      "categorias": ["2|-6", "6|-10", "10|-14", "14|-18", "18|-22"],
+      "valores": [8, 14, 10, 6, 2],
+      "rotuloX": "Salário (salários mínimos)",
+      "legenda": "Distribuição de salários de n = 40 funcionários"
+    },
+    "alternativas": [
+      "$35\\%$ e $15\\%$",
+      "$55\\%$ e $20\\%$",
+      "$55\\%$ e $45\\%$",
+      "$80\\%$ e $20\\%$"
+    ],
+    "correta": 1,
+    "explicacao": "Pela convenção $a \\vdash b$ ($[a, b)$), 'menos de $10$' reúne as duas primeiras classes: $8 + 14 = 22$ funcionários, ou $\\frac{22}{40} = 55\\%$. Já '$14$ ou mais' reúne as duas últimas classes: $6 + 2 = 8$ funcionários, ou $\\frac{8}{40} = 20\\%$."
+  },
+  {
+    "id": "est-u1-q14",
+    "enunciado": "Considere o diagrama de ramo-e-folhas da temperatura média (em $^{\\circ}\\text{C}$, onde cada folha representa a casa das unidades, ex.: `1 | 8` $= 18$) de $20$ cidades:\n\n`1 | 8 8`\n`2 | 0 1 1 2 2 2 3 4 4 4 4`\n`2 | 5 7 8 8 8 9`\n`3 | 3`\n\nQuais são, respectivamente, a amplitude total da amostra e a porcentagem de cidades com temperatura média de $28\\,^{\\circ}\\text{C}$ ou maior?",
+    "alternativas": [
+      "$15\\,^{\\circ}\\text{C}$ e $10\\%$",
+      "$11\\,^{\\circ}\\text{C}$ e $25\\%$",
+      "$15\\,^{\\circ}\\text{C}$ e $25\\%$",
+      "$33\\,^{\\circ}\\text{C}$ e $20\\%$"
+    ],
+    "correta": 2,
+    "explicacao": "O menor valor é $18\\,^{\\circ}\\text{C}$ e o maior é $33\\,^{\\circ}\\text{C}$, logo $A_t = 33 - 18 = 15\\,^{\\circ}\\text{C}$. As observações maiores ou iguais a $28$ são cinco: $28, 28, 28, 29$ e $33$. Como $n = 20$, o percentual é $\\frac{5}{20} \\times 100\\% = 25\\%$. Um erro comum é contar apenas os valores estritamente maiores que $28$ ($2$ cidades, $10\\%$) ou esquecer as repetições do $28$."
+  },
+  {
+    "id": "est-u1-q15",
+    "enunciado": "Ao analisar as alturas de $200$ funcionários adultos (homens e mulheres) de uma empresa, um histograma inicial com apenas $5$ classes largas mostrou um único pico central. Ao refazer o gráfico com $10$ classes mais estreitas (abaixo), surgiram dois picos bem definidos. Qual é a interpretação estatística adequada?",
+    "grafico": {
+      "tipo": "histograma",
+      "categorias": ["1.55", "1.60", "1.65", "1.70", "1.75", "1.80", "1.85", "1.90"],
+      "valores": [14, 37, 39, 30, 41, 29, 7, 3],
+      "destaque": [2, 4],
+      "rotuloX": "Altura (m)",
+      "legenda": "Histograma refinado das alturas dos funcionários"
+    },
+    "alternativas": [
+      "O segundo gráfico está incorreto porque o número de modas de um conjunto de dados não pode mudar com a largura das classes.",
+      "A presença de dois picos comprova erro de digitação na coleta das alturas.",
+      "O primeiro gráfico é sempre superior porque histogramas com menos classes eliminam toda perda de informação.",
+      "Os dados apresentam bimodalidade real (provavelmente associada à mistura de alturas de mulheres e homens), que havia sido mascarada pelo excesso de agrupamento no primeiro histograma."
+    ],
+    "correta": 3,
+    "explicacao": "A escolha de classes excessivamente largas pode aglutinar duas concentrações distintas no mesmo intervalo, ocultando uma estrutura bimodal real. Em conjuntos mistos de alturas adultas, os dois picos refletem as distribuições distintas de mulheres e homens."
+  },
+  {
+    "id": "est-u1-q16",
+    "enunciado": "Um analista precisa escolher o gráfico univariado mais adequado para três bases distintas: (I) taxa anual de desemprego no Brasil de 2010 a 2025; (II) modalidade de transporte usada por $300$ alunos para chegar à universidade; (III) duração, em minutos, das ligações em uma central de atendimento. Qual associação é a mais apropriada?",
+    "alternativas": [
+      "(I) Gráfico de linhas; (II) gráfico de barras; (III) histograma.",
+      "(I) Gráfico de setores; (II) histograma; (III) gráfico de linhas.",
+      "(I) Histograma; (II) gráfico de barras; (III) gráfico de setores.",
+      "(I) Gráfico de linhas; (II) histograma; (III) gráfico de barras."
+    ],
+    "correta": 0,
+    "explicacao": "(I) é uma série temporal, melhor visualizada por gráfico de linhas para destacar tendências no tempo; (II) é uma variável qualitativa nominal, adequada a gráfico de barras; (III) é quantitativa contínua, representada adequadamente por histograma."
+  },
+  {
+    "id": "est-u1-q17",
+    "enunciado": "A Ogiva de Galton abaixo representa a porcentagem acumulada de salários (em salários mínimos) dos funcionários de uma companhia. Qual é, aproximadamente, a porcentagem de funcionários que recebem entre $8$ e $16$ salários mínimos?",
+    "grafico": {
+      "tipo": "funcao",
+      "x": [4, 24],
+      "y": [0, 100],
+      "curvas": [
+        {
+          "pontos": [[4, 0], [8, 28], [12, 61], [16, 83], [20, 97], [24, 100]],
+          "cor": "acento",
+          "rotulo": "F%(x)"
+        }
+      ],
+      "legenda": "Ogiva de frequências percentuais acumuladas"
+    },
+    "alternativas": [
+      "$28\\%$",
+      "$55\\%$",
+      "$83\\%$",
+      "$17\\%$"
+    ],
+    "correta": 1,
+    "explicacao": "Pela curva acumulada, aproximadamente $83\\%$ dos funcionários ganham até $16$ salários mínimos e $28\\%$ ganham até $8$ salários mínimos. A fração situada entre $8$ e $16$ é a diferença entre os dois acumulados: $83\\% - 28\\% = 55\\%$."
+  },
+  {
+    "id": "est-u1-q18",
+    "enunciado": "Ao explorar um conjunto pequeno ($n = 30$) de tempos de atendimento de uma clínica, por que o diagrama de ramo-e-folhas oferece uma vantagem informacional sobre o histograma?",
+    "alternativas": [
+      "Porque o ramo-e-folhas dispensa a ordenação dos dados e aceita variáveis qualitativas nominais.",
+      "Porque o ramo-e-folhas usa área proporcional à densidade para classes de amplitudes desiguais.",
+      "Porque o ramo-e-folhas mostra a forma da distribuição preservando os valores numéricos originais das observações, enquanto o histograma perde os valores exatos dentro de cada classe.",
+      "Porque o ramo-e-folhas funciona melhor do que o histograma quando o tamanho amostral supera dezenas de milhares de observações."
+    ],
+    "correta": 2,
+    "explicacao": "No ramo-e-folhas cada observação permanece recuperável a partir do ramo e de sua folha, mantendo simultaneamente a silhueta da distribuição. Para conjuntos muito grandes ($n$ na casa dos milhares), o ramo-e-folhas torna-se impraticável e o histograma é preferível."
+  },
+  {
+    "id": "est-u1-q19",
+    "enunciado": "Considere uma tabela intitulada 'Matrículas iniciais na graduação no Brasil, segundo a dependência administrativa (pública e particular), 2019–2024', em que as linhas trazem os anos e as colunas separam universidades públicas e particulares. Como essa série estatística é classificada?",
+    "alternativas": [
+      "Série geográfica simples.",
+      "Série temporal simples.",
+      "Série mista geográfica-temporal.",
+      "Série mista temporal-especificativa."
+    ],
+    "correta": 3,
+    "explicacao": "O local (Brasil) permanece fixo no título, enquanto variam o tempo (anos de 2019 a 2024, critério temporal) e a modalidade do fenômeno (rede pública vs. particular, critério especificativo). Logo, trata-se de uma série mista temporal-especificativa."
+  },
+  {
+    "id": "est-u1-q20",
+    "enunciado": "Dado o conjunto ordenado de $5$ observações $\\{2,\\; 4,\\; 4,\\; 7,\\; 10\\}$, quais são os valores da função de distribuição empírica $F_5(4)$ e $F_5(6)$, sabendo que $F_n(x) = \\frac{N(x)}{n}$?",
+    "alternativas": [
+      "$F_5(4) = 0{,}6$ e $F_5(6) = 0{,}6$",
+      "$F_5(4) = 0{,}4$ e $F_5(6) = 0{,}6$",
+      "$F_5(4) = 0{,}6$ e $F_5(6) = 0{,}8$",
+      "$F_5(4) = 0{,}2$ e $F_5(6) = 0{,}0$"
+    ],
+    "correta": 0,
+    "explicacao": "$N(x)$ conta quantas observações são menores ou iguais a $x$. Para $x = 4$, há $3$ observações ($2, 4, 4$), resultando em $F_5(4) = \\frac{3}{5} = 0{,}6$. Como não há nenhuma observação entre $4$ e $6$, a função permanece constante nesse patamar: $N(6) = 3$, logo $F_5(6) = 0{,}6$."
   }
 ]

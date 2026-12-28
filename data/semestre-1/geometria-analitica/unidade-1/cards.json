@@ -1,1 +1,620 @@
-[]
+[
+  {
+    "id": "gav-u1-c1",
+    "frente": "No plano cartesiano $\\mathbb{R}^2$, o que representam as coordenadas de um ponto $P = (x, y)$?",
+    "verso": "$x$ é a abscissa (posição horizontal no eixo $Ox$) e $y$ é a ordenada (posição vertical no eixo $Oy$). A ordem importa: $(3, 2) \\neq (2, 3)$.",
+    "tags": ["base-matematica"],
+    "graficoVerso": {
+      "tipo": "funcao",
+      "x": [-1, 5],
+      "y": [-1, 4],
+      "curvas": [
+        { "pontos": [[3, 0], [3, 2], [0, 2]], "cor": "secundaria", "estilo": "tracejada" }
+      ],
+      "pontos": [
+        { "x": 3, "y": 2, "aberto": false, "cor": "acento", "rotulo": "P(3,2)" }
+      ],
+      "legenda": "Ponto P com abscissa x = 3 e ordenada y = 2"
+    }
+  },
+  {
+    "id": "gav-u1-c2",
+    "frente": "O que afirma o Teorema de Pitágoras para um triângulo retângulo de hipotenusa $a$ e catetos $b$ e $c$?",
+    "verso": "$$a^2 = b^2 + c^2$$ Logo, o comprimento da hipotenusa é $a = \\sqrt{b^2 + c^2}$. Ex.: catetos $3$ e $4$ geram hipotenusa $\\sqrt{3^2 + 4^2} = 5$.",
+    "tags": ["base-matematica"]
+  },
+  {
+    "id": "gav-u1-c3",
+    "frente": "Qual é a fórmula da distância entre dois pontos $A = (x_1, y_1)$ e $B = (x_2, y_2)$ no plano cartesiano $\\mathbb{R}^2$?",
+    "verso": "$$d(A, B) = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$$ Ela decorre diretamente do Teorema de Pitágoras aplicado aos catetos $|x_2 - x_1|$ e $|y_2 - y_1|$.",
+    "tags": ["base-matematica"]
+  },
+  {
+    "id": "gav-u1-c4",
+    "frente": "Em um triângulo retângulo, como se definem $\\operatorname{sen}\\theta$, $\\cos\\theta$ e $\\operatorname{tg}\\theta$ para um ângulo agudo $\\theta$?",
+    "verso": "$\\operatorname{sen}\\theta = \\frac{\\text{cateto oposto}}{\\text{hipotenusa}}$, $\\cos\\theta = \\frac{\\text{cateto adjacente}}{\\text{hipotenusa}}$ e $\\operatorname{tg}\\theta = \\frac{\\text{cateto oposto}}{\\text{cateto adjacente}} = \\frac{\\operatorname{sen}\\theta}{\\cos\\theta}$.",
+    "tags": ["base-matematica"]
+  },
+  {
+    "id": "gav-u1-c5",
+    "frente": "Quais são os valores de $\\operatorname{sen}\\theta$ e $\\cos\\theta$ para $0^\\circ$, $30^\\circ$ ($\\frac{\\pi}{6}$), $45^\\circ$ ($\\frac{\\pi}{4}$), $60^\\circ$ ($\\frac{\\pi}{3}$) e $90^\\circ$ ($\\frac{\\pi}{2}$)?",
+    "verso": "$\\operatorname{sen}$: $0,\\; \\frac{1}{2},\\; \\frac{\\sqrt{2}}{2},\\; \\frac{\\sqrt{3}}{2},\\; 1$. $\\cos$: $1,\\; \\frac{\\sqrt{3}}{2},\\; \\frac{\\sqrt{2}}{2},\\; \\frac{1}{2},\\; 0$. Para converter graus em radianos, use $\\pi\\text{ rad} = 180^\\circ$.",
+    "tags": ["base-matematica"]
+  },
+  {
+    "id": "gav-u1-c6",
+    "frente": "Qual é o sinal de $\\cos\\theta$ quando o ângulo $\\theta \\in [0^\\circ, 180^\\circ]$ é agudo, reto ou obtuso?",
+    "verso": "Agudo ($0^\\circ \\le \\theta < 90^\\circ$): $\\cos\\theta > 0$. Reto ($\\theta = 90^\\circ$): $\\cos\\theta = 0$. Obtuso ($90^\\circ < \\theta \\le 180^\\circ$): $\\cos\\theta < 0$. Além disso, $\\cos(180^\\circ - \\theta) = -\\cos\\theta$.",
+    "tags": ["base-matematica"]
+  },
+  {
+    "id": "gav-u1-c7",
+    "frente": "Qual é a fórmula da Lei dos Cossenos para um triângulo qualquer de lados $a, b, c$ e ângulo $\\theta$ oposto ao lado $a$?",
+    "verso": "$$a^2 = b^2 + c^2 - 2bc\\cos\\theta$$ Quando $\\theta = 90^\\circ$, $\\cos\\theta = 0$ e a expressão reduz-se ao Teorema de Pitágoras.",
+    "tags": ["base-matematica"]
+  },
+  {
+    "id": "gav-u1-c8",
+    "frente": "Quais são as três classificações possíveis de um sistema linear quanto à quantidade de soluções?",
+    "verso": "Sistema Possível e Determinado (SPD): solução única. Sistema Possível e Indeterminado (SPI): infinitas soluções. Sistema Impossível ou Incompatível (SI): nenhuma solução.",
+    "tags": ["base-matematica"]
+  },
+  {
+    "id": "gav-u1-c9",
+    "frente": "Em uma matriz $M = (a_{ij})$ de ordem $m \\times n$, o que indicam os índices $i$, $j$ e as dimensões $m$, $n$?",
+    "verso": "$m$ é o número de linhas e $n$ é o número de colunas. O elemento $a_{ij}$ ocupa exatamente a linha $i$ e a coluna $j$ (sempre linha primeiro, coluna depois).",
+    "tags": ["base-matematica"]
+  },
+  {
+    "id": "gav-u1-c10",
+    "frente": "Como se calcula o determinante de uma matriz $2 \\times 2$ dada por $\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$?",
+    "verso": "Multiplica-se a diagonal principal e subtrai-se o produto da diagonal secundária: $$\\det\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} = ad - bc$$",
+    "tags": ["base-matematica"]
+  },
+  {
+    "id": "gav-u1-c11",
+    "frente": "Como se calcula o determinante de uma matriz $3 \\times 3$ pela Regra de Sarrus?",
+    "verso": "Repetem-se as duas primeiras colunas à direita da matriz: somam-se os produtos das 3 diagonais no sentido da principal e subtraem-se os produtos das 3 diagonais no sentido da secundária.",
+    "tags": ["base-matematica"]
+  },
+  {
+    "id": "gav-u1-c12",
+    "frente": "O que ocorre com o determinante de uma matriz quadrada ao: (1) trocar duas linhas entre si, (2) ter uma linha nula ou proporcional a outra, ou (3) transpor a matriz?",
+    "verso": "(1) O determinante muda de sinal. (2) O determinante vale $0$. (3) O determinante não muda: $\\det(M^t) = \\det(M)$.",
+    "tags": ["base-matematica"]
+  },
+  {
+    "id": "gav-u1-c13",
+    "frente": "Para um sistema linear homogêneo $3 \\times 3$ (com termos independentes nulos) de matriz dos coeficientes $M$, qual condição garante que a única solução é a trivial $(0, 0, 0)$?",
+    "verso": "A solução trivial é única se, e somente se, $\\det(M) \\neq 0$ (Regra de Cramer). Se $\\det(M) = 0$, o sistema admite infinitas soluções não triviais.",
+    "tags": ["base-matematica"]
+  },
+  {
+    "id": "gav-u1-c14",
+    "frente": "Em lógica matemática, qual é a diferença entre implicação ($P \\Rightarrow Q$) e equivalência ($P \\Leftrightarrow Q$)?",
+    "verso": "$P \\Rightarrow Q$ significa que $P$ é condição suficiente para $Q$ (e $Q$ é necessária para $P$), não garantindo a volta. $P \\Leftrightarrow Q$ ('se e somente se') garante ida ($P \\Rightarrow Q$) e volta ($Q \\Rightarrow P$).",
+    "tags": ["base-matematica"]
+  },
+  {
+    "id": "gav-u1-c15",
+    "frente": "Em que consiste a demonstração direta de uma proposição $P \\Rightarrow Q$?",
+    "verso": "Assume-se a hipótese $P$ como verdadeira e, por uma cadeia de deduções lógicas válidas (definições, axiomas e teoremas já provados), conclui-se a tese $Q$.",
+    "tags": ["base-matematica"]
+  },
+  {
+    "id": "gav-u1-c16",
+    "frente": "Em que consiste a demonstração indireta (por redução ao absurdo) de uma proposição $P \\Rightarrow Q$?",
+    "verso": "Assume-se a hipótese $P$ verdadeira junto com a negação da tese ($\\neg Q$) e deduz-se uma contradição lógica; isso obriga que $Q$ seja verdadeira.",
+    "tags": ["base-matematica"]
+  },
+  {
+    "id": "gav-u1-c17",
+    "frente": "Qual é a diferença entre uma grandeza escalar e uma grandeza vetorial?",
+    "verso": "Grandezas escalares ficam determinadas apenas por um número real e sua unidade (ex.: massa, área). Grandezas vetoriais exigem três informações: módulo (intensidade), direção e sentido (ex.: força, velocidade).",
+    "tags": ["vetores-e-bases"]
+  },
+  {
+    "id": "gav-u1-c18",
+    "frente": "Qual é a definição formal de segmento orientado $(A, B)$ e de segmento orientado nulo?",
+    "verso": "Um segmento orientado é um par ordenado $(A, B)$ de pontos do espaço $E^3$, onde $A$ é a origem e $B$ é a extremidade. Se $A \\neq B$, $(A, B) \\neq (B, A)$. O segmento é nulo quando $A = B$, isto é, $(A, A)$.",
+    "tags": ["vetores-e-bases"]
+  },
+  {
+    "id": "gav-u1-c19",
+    "frente": "Quando dois segmentos orientados $(A, B)$ e $(C, D)$ são ditos equipolentes, $(A, B) \\sim (C, D)$?",
+    "verso": "Quando ambos são nulos, ou quando nenhum é nulo e eles possuem simultaneamente mesmo comprimento, mesma direção (retas suportes paralelas ou coincidentes) e mesmo sentido.",
+    "tags": ["vetores-e-bases"]
+  },
+  {
+    "id": "gav-u1-c20",
+    "frente": "Qual é a definição formal de vetor em $V^3$ e por que é incorreto falar em 'vetores equipolentes'?",
+    "verso": "Um vetor é a classe de equipolência de um segmento orientado (o conjunto de todas as flechas com mesmo módulo, direção e sentido). Equipolência relaciona segmentos orientados; se $(A, B) \\sim (C, D)$, os vetores $\\vec{AB}$ e $\\vec{CD}$ são iguais ($\\vec{AB} = \\vec{CD}$).",
+    "tags": ["vetores-e-bases"]
+  },
+  {
+    "id": "gav-u1-c21",
+    "frente": "Como se definem norma $\\|\\vec{v}\\|$, vetor nulo $\\vec{0}$, vetor oposto $-\\vec{v}$ e vetor unitário?",
+    "verso": "Norma $\\|\\vec{v}\\|$: comprimento de qualquer representante de $\\vec{v}$. Vetor nulo $\\vec{0}$: representado por $(A, A)$, tem norma $0$ e é paralelo a qualquer vetor. Oposto $-\\vec{v}$ (ou $\\vec{BA}$ para $\\vec{AB}$): mesma norma e direção, sentido contrário. Unitário: $\\|\\vec{v}\\| = 1$.",
+    "tags": ["vetores-e-bases"]
+  },
+  {
+    "id": "gav-u1-c22",
+    "frente": "Como se constrói geometricamente o vetor soma $\\vec{u} + \\vec{v}$ pelas regras do triângulo e do paralelogramo?",
+    "verso": "Regra do triângulo: coloca-se a origem de $\\vec{v}$ na extremidade de $\\vec{u}$; $\\vec{u} + \\vec{v}$ vai da origem de $\\vec{u}$ à extremidade de $\\vec{v}$. Regra do paralelogramo: com representantes na mesma origem $A$, $\\vec{u} + \\vec{v}$ é a diagonal que parte de $A$.",
+    "tags": ["vetores-e-bases"],
+    "graficoVerso": {
+      "tipo": "vetores",
+      "x": [-1, 5],
+      "y": [-1, 5],
+      "vetores": [
+        { "para": [3, 1], "rotulo": "u", "cor": "azul" },
+        { "de": [3, 1], "para": [4, 4], "rotulo": "v", "cor": "verde" },
+        { "para": [4, 4], "rotulo": "u+v", "cor": "amarelo", "estilo": "tracejada" }
+      ],
+      "legenda": "Regra do triângulo: origem de v na extremidade de u"
+    }
+  },
+  {
+    "id": "gav-u1-c23",
+    "frente": "Como se define a subtração $\\vec{u} - \\vec{v}$ e qual diagonal do paralelogramo gerado por $\\vec{u} = \\vec{AB}$ e $\\vec{v} = \\vec{AC}$ ela representa?",
+    "verso": "Por definição, $\\vec{u} - \\vec{v} = \\vec{u} + (-\\vec{v})$. No paralelogramo de lados $\\vec{AB} = \\vec{u}$ e $\\vec{AC} = \\vec{v}$, o vetor $\\vec{u} - \\vec{v}$ é representado por $\\vec{CB}$ (aponta da extremidade de $\\vec{v}$ para a extremidade de $\\vec{u}$).",
+    "tags": ["vetores-e-bases"],
+    "graficoVerso": {
+      "tipo": "vetores",
+      "x": [-1, 5],
+      "y": [-1, 4],
+      "vetores": [
+        { "para": [4, 1], "rotulo": "u", "cor": "azul" },
+        { "para": [1, 3], "rotulo": "v", "cor": "verde" },
+        { "de": [1, 3], "para": [4, 1], "rotulo": "u-v", "cor": "vermelho", "estilo": "tracejada" }
+      ],
+      "legenda": "Diferença u - v apontando da extremidade de v para a de u"
+    }
+  },
+  {
+    "id": "gav-u1-c24",
+    "frente": "Dado um escalar $\\alpha \\in \\mathbb{R}$ e um vetor $\\vec{v} \\neq \\vec{0}$, quais são direção, sentido e norma do vetor $\\alpha\\vec{v}$?",
+    "verso": "Se $\\alpha = 0$, $\\alpha\\vec{v} = \\vec{0}$. Se $\\alpha \\neq 0$: (1) mesma direção ($\\alpha\\vec{v} // \\vec{v}$); (2) mesmo sentido se $\\alpha > 0$ e sentido contrário se $\\alpha < 0$; (3) norma $\\|\\alpha\\vec{v}\\| = |\\alpha|\\|\\vec{v}\\|$.",
+    "tags": ["vetores-e-bases"],
+    "graficoVerso": {
+      "tipo": "vetores",
+      "x": [-3, 5],
+      "y": [-2, 3],
+      "vetores": [
+        { "para": [2, 1], "rotulo": "v", "cor": "azul" },
+        { "para": [4, 2], "rotulo": "2v", "cor": "verde", "estilo": "tracejada" },
+        { "para": [-2, -1], "rotulo": "-v", "cor": "vermelho" }
+      ],
+      "legenda": "Escalar positivo mantém o sentido; negativo inverte"
+    }
+  },
+  {
+    "id": "gav-u1-c25",
+    "frente": "Qual é a tradução algébrica do paralelismo entre dois vetores não nulos $\\vec{u}$ e $\\vec{v}$?",
+    "verso": "$$\\vec{u} // \\vec{v} \\iff \\exists\\,\\lambda \\in \\mathbb{R} \\text{ tal que } \\vec{u} = \\lambda\\vec{v}$$ Se $\\lambda > 0$, têm mesmo sentido; se $\\lambda < 0$, têm sentidos contrários.",
+    "tags": ["vetores-e-bases"]
+  },
+  {
+    "id": "gav-u1-c26",
+    "frente": "Dado um vetor não nulo $\\vec{v}$, qual é a fórmula do seu versor (vetor unitário de mesma direção e sentido)?",
+    "verso": "$$\\vec{u} = \\frac{\\vec{v}}{\\|\\vec{v}\\|}$$ De fato, $\\left\\|\\frac{1}{\\|\\vec{v}\\|}\\vec{v}\\right\\| = \\frac{1}{\\|\\vec{v}\\|}\\|\\vec{v}\\| = 1$ e o escalar $\\frac{1}{\\|\\vec{v}\\|} > 0$ preserva o sentido.",
+    "tags": ["vetores-e-bases"]
+  },
+  {
+    "id": "gav-u1-c27",
+    "frente": "Como se define a soma de um ponto $P \\in E^3$ com um vetor $\\vec{v} \\in V^3$ e o que significa a notação de Grassmann $B - A$?",
+    "verso": "$P + \\vec{v} = Q \\iff \\vec{PQ} = \\vec{v}$ (translada o ponto $P$ pelo vetor $\\vec{v}$ até o único ponto $Q$). Na notação de Grassmann, escreve-se $\\vec{AB} = B - A$ pois $A + \\vec{AB} = B$.",
+    "tags": ["vetores-e-bases"]
+  },
+  {
+    "id": "gav-u1-c28",
+    "frente": "Dados quaisquer três pontos $A, B, C \\in E^3$, como reescrever o vetor $\\vec{AB}$ fazendo 'aparecer' o ponto $C$?",
+    "verso": "Pela soma de vetores, $\\vec{AC} + \\vec{CB} = \\vec{AB}$, ou equivalentemente (com origem comum em $C$): $$\\vec{AB} = \\vec{CB} - \\vec{CA}$$",
+    "tags": ["vetores-e-bases"]
+  },
+  {
+    "id": "gav-u1-c29",
+    "frente": "Qual é a definição geométrica de dependência linear (LD) para sequências de $1$, $2$, $3$ e $4$ ou mais vetores em $V^3$?",
+    "verso": "$1$ vetor $(\\vec{v})$: LD se $\\vec{v} = \\vec{0}$. $2$ vetores $(\\vec{u}, \\vec{v})$: LD se paralelos a uma mesma reta. $3$ vetores $(\\vec{u}, \\vec{v}, \\vec{w})$: LD se paralelos a um mesmo plano (coplanares). $4$ ou mais vetores em $V^3$: sempre LD.",
+    "tags": ["vetores-e-bases"],
+    "graficoVerso": {
+      "tipo": "vetores",
+      "x": [-1, 5],
+      "y": [-1, 4],
+      "vetores": [
+        { "para": [3, 1], "rotulo": "u", "cor": "azul" },
+        { "para": [1, 3], "rotulo": "v", "cor": "verde" }
+      ],
+      "legenda": "Par (u, v) LI: não são paralelos a uma mesma reta"
+    }
+  },
+  {
+    "id": "gav-u1-c30",
+    "frente": "O que é uma combinação linear dos vetores $\\vec{v}_1, \\dots, \\vec{v}_n$ e como ela caracteriza uma sequência LD ($n \\ge 2$)?",
+    "verso": "É todo vetor da forma $\\alpha_1\\vec{v}_1 + \\dots + \\alpha_n\\vec{v}_n$ ($\\alpha_i \\in \\mathbb{R}$). Uma sequência com $n \\ge 2$ vetores é LD se, e somente se, pelo menos um vetor da sequência for combinação linear dos demais.",
+    "tags": ["vetores-e-bases"]
+  },
+  {
+    "id": "gav-u1-c31",
+    "frente": "Qual é a caracterização algébrica de independência linear (LI) para $(\\vec{v}_1, \\dots, \\vec{v}_n)$ via combinação linear nula?",
+    "verso": "$(\\vec{v}_1, \\dots, \\vec{v}_n)$ é LI $\\iff$ a equação $\\alpha_1\\vec{v}_1 + \\dots + \\alpha_n\\vec{v}_n = \\vec{0}$ admite exclusivamente a solução trivial $\\alpha_1 = \\dots = \\alpha_n = 0$. Se existir solução com algum $\\alpha_i \\neq 0$, a sequência é LD.",
+    "tags": ["vetores-e-bases"]
+  },
+  {
+    "id": "gav-u1-c32",
+    "frente": "Quando é válido igualar os coeficientes em $\\alpha_1\\vec{v}_1 + \\dots + \\alpha_n\\vec{v}_n = \\beta_1\\vec{v}_1 + \\dots + \\beta_n\\vec{v}_n$ para concluir que $\\alpha_i = \\beta_i$?",
+    "verso": "Exclusivamente quando a sequência $(\\vec{v}_1, \\dots, \\vec{v}_n)$ for linearmente independente (LI). Se for LD, a representação não é única e igualar coeficientes gera erro.",
+    "tags": ["vetores-e-bases"]
+  },
+  {
+    "id": "gav-u1-c33",
+    "frente": "O que é uma base $E$ de $V^3$ e o que são as coordenadas $(a_1, a_2, a_3)_E$ de um vetor $\\vec{v}$?",
+    "verso": "Uma base de $V^3$ é qualquer tripla ordenada LI $E = (\\vec{e}_1, \\vec{e}_2, \\vec{e}_3)$. Todo $\\vec{v} \\in V^3$ escreve-se de modo único como $\\vec{v} = a_1\\vec{e}_1 + a_2\\vec{e}_2 + a_3\\vec{e}_3$; a tripla ordenada $(a_1, a_2, a_3)_E$ são suas coordenadas em $E$.",
+    "tags": ["vetores-e-bases"]
+  },
+  {
+    "id": "gav-u1-c34",
+    "frente": "Fixada uma mesma base $E$, como se calculam $\\vec{u} + \\vec{v}$ e $\\lambda\\vec{u}$ para $\\vec{u} = (a_1, a_2, a_3)_E$ e $\\vec{v} = (b_1, b_2, b_3)_E$?",
+    "verso": "Opera-se coordenada a coordenada: $\\vec{u} + \\vec{v} = (a_1+b_1,\\; a_2+b_2,\\; a_3+b_3)_E$ e $\\lambda\\vec{u} = (\\lambda a_1,\\; \\lambda a_2,\\; \\lambda a_3)_E$. Os vetores precisam estar na mesma base.",
+    "tags": ["vetores-e-bases"]
+  },
+  {
+    "id": "gav-u1-c35",
+    "frente": "Em coordenadas de uma base $E$, qual é o teste algébrico para verificar se (a) $2$ vetores ou (b) $3$ vetores são LD ou LI?",
+    "verso": "(a) $\\vec{u}$ e $\\vec{v}$ são LD $\\iff$ suas coordenadas são proporcionais ($\\vec{u} = \\lambda\\vec{v}$ ou $\\vec{v} = \\mu\\vec{u}$). (b) $\\vec{u}, \\vec{v}, \\vec{w}$ são LI $\\iff$ o determinante $3 \\times 3$ formado por suas coordenadas é diferente de zero.",
+    "tags": ["vetores-e-bases"]
+  },
+  {
+    "id": "gav-u1-c36",
+    "frente": "O que é uma base ortonormal $E = (\\vec{e}_1, \\vec{e}_2, \\vec{e}_3)$ e qual fórmula de norma só é válida nesse tipo de base?",
+    "verso": "É uma base cujos vetores são unitários ($\\|\\vec{e}_i\\| = 1$) e dois a dois ortogonais ($\\vec{e}_i \\perp \\vec{e}_j$ para $i \\neq j$). Somente em base ortonormal vale $\\|\\vec{u}\\| = \\sqrt{x^2 + y^2 + z^2}$ para $\\vec{u} = (x, y, z)_E$.",
+    "tags": ["vetores-e-bases"]
+  },
+  {
+    "id": "gav-u1-c37",
+    "frente": "Como se constrói a matriz $M$ de mudança da base $E = (\\vec{e}_1, \\vec{e}_2, \\vec{e}_3)$ para a base $F = (\\vec{f}_1, \\vec{f}_2, \\vec{f}_3)$?",
+    "verso": "Escreve-se cada vetor $\\vec{f}_j$ como combinação linear da base $E$ e dispõem-se suas coordenadas nas **colunas** de $M$: a $1^{\\text{a}}$ coluna contém as coordenadas de $\\vec{f}_1$ em $E$, a $2^{\\text{a}}$ de $\\vec{f}_2$ e a $3^{\\text{a}}$ de $\\vec{f}_3$.",
+    "tags": ["vetores-e-bases"]
+  },
+  {
+    "id": "gav-u1-c38",
+    "frente": "Sendo $M$ a matriz de mudança da base $E$ para a base $F$, como se relacionam as coordenadas coluna $[\\vec{v}]_E$ e $[\\vec{v}]_F$, e qual é a matriz de mudança de $F$ para $E$?",
+    "verso": "Vale $[\\vec{v}]_E = M[\\vec{v}]_F$ e, consequentemente, $[\\vec{v}]_F = M^{-1}[\\vec{v}]_E$ (pois $\\det M \\neq 0$). A matriz de mudança de $F$ para $E$ é $M^{-1}$. Se $E \\xrightarrow{M} F \\xrightarrow{N} G$, então $E \\xrightarrow{MN} G$.",
+    "tags": ["vetores-e-bases"]
+  },
+  {
+    "id": "gav-u1-c39",
+    "frente": "Como é definido o ângulo $\\theta$ entre dois vetores não nulos $\\vec{u}$ e $\\vec{v}$ e a qual intervalo ele pertence?",
+    "verso": "Tomando representantes $\\vec{OP} = \\vec{u}$ e $\\vec{OQ} = \\vec{v}$ com a mesma origem $O$, $\\theta$ é a medida do menor ângulo $P\\hat{O}Q$, satisfazendo $0 \\le \\theta \\le \\pi$ (ou $0^\\circ \\le \\theta \\le 180^\\circ$).",
+    "tags": ["produtos-vetoriais"]
+  },
+  {
+    "id": "gav-u1-c40",
+    "frente": "Qual é a definição geométrica do produto escalar $\\vec{u} \\cdot \\vec{v}$ e o que o seu sinal indica sobre o ângulo $\\theta$ entre vetores não nulos?",
+    "verso": "$\\vec{u} \\cdot \\vec{v} = 0$ se algum vetor for nulo; caso contrário, $\\vec{u} \\cdot \\vec{v} = \\|\\vec{u}\\|\\|\\vec{v}\\|\\cos\\theta$ (um número real). $\\vec{u}\\cdot\\vec{v} > 0 \\Rightarrow \\theta$ agudo; $= 0 \\Rightarrow \\theta = 90^\\circ$; $< 0 \\Rightarrow \\theta$ obtuso.",
+    "tags": ["produtos-vetoriais"]
+  },
+  {
+    "id": "gav-u1-c41",
+    "frente": "Qual é a fórmula do produto escalar $\\vec{u} \\cdot \\vec{v}$ em coordenadas e qual hipótese sobre a base é obrigatória?",
+    "verso": "Para $\\vec{u} = (x_1, y_1, z_1)$ e $\\vec{v} = (x_2, y_2, z_2)$: $$\\vec{u} \\cdot \\vec{v} = x_1x_2 + y_1y_2 + z_1z_2$$ Essa fórmula exige obrigatoriamente que as coordenadas estejam em uma **base ortonormal**.",
+    "tags": ["produtos-vetoriais"]
+  },
+  {
+    "id": "gav-u1-c42",
+    "frente": "Como calcular $\\cos\\theta$ (ângulo entre $\\vec{u}, \\vec{v}$ não nulos) e a norma $\\|\\vec{u}\\|$ usando produto escalar?",
+    "verso": "$$\\cos\\theta = \\frac{\\vec{u} \\cdot \\vec{v}}{\\|\\vec{u}\\|\\|\\vec{v}\\|} \\quad \\text{e} \\quad \\|\\vec{u}\\| = \\sqrt{\\vec{u} \\cdot \\vec{u}}$$ (ou seja, $\\vec{u} \\cdot \\vec{u} = \\|\\vec{u}\\|^2$).",
+    "tags": ["produtos-vetoriais"]
+  },
+  {
+    "id": "gav-u1-c43",
+    "frente": "Qual é a condição de ortogonalidade via produto escalar, e por que NÃO vale a lei do cancelamento $\\vec{u}\\cdot\\vec{v} = \\vec{u}\\cdot\\vec{w} \\Rightarrow \\vec{v} = \\vec{w}$?",
+    "verso": "$\\vec{u} \\perp \\vec{v} \\iff \\vec{u} \\cdot \\vec{v} = 0$. De $\\vec{u}\\cdot\\vec{v} = \\vec{u}\\cdot\\vec{w}$ obtém-se $\\vec{u}\\cdot(\\vec{v}-\\vec{w}) = 0$, o que significa apenas que $\\vec{u} \\perp (\\vec{v}-\\vec{w})$, podendo haver $\\vec{v} \\neq \\vec{w}$.",
+    "tags": ["produtos-vetoriais"]
+  },
+  {
+    "id": "gav-u1-c44",
+    "frente": "Como se expandem $\\|\\vec{u} + \\vec{v}\\|^2$ e $\\|\\vec{u} - \\vec{v}\\|^2$ usando as propriedades do produto escalar?",
+    "verso": "$$\\|\\vec{u} \\pm \\vec{v}\\|^2 = \\|\\vec{u}\\|^2 \\pm 2(\\vec{u}\\cdot\\vec{v}) + \\|\\vec{v}\\|^2$$ Atenção: em geral $\\|\\vec{u} + \\vec{v}\\| \\neq \\|\\vec{u}\\| + \\|\\vec{v}\\|$; o termo $2(\\vec{u}\\cdot\\vec{v})$ só zera se $\\vec{u} \\perp \\vec{v}$.",
+    "tags": ["produtos-vetoriais"]
+  },
+  {
+    "id": "gav-u1-c45",
+    "frente": "Enuncie a desigualdade de Cauchy-Schwarz e a desigualdade triangular para vetores em $V^3$.",
+    "verso": "Cauchy-Schwarz: $|\\vec{u} \\cdot \\vec{v}| \\le \\|\\vec{u}\\|\\|\\vec{v}\\|$ (igualdade $\\iff$ $\\vec{u}, \\vec{v}$ são LD). Triangular: $\\|\\vec{u} + \\vec{v}\\| \\le \\|\\vec{u}\\| + \\|\\vec{v}\\|$.",
+    "tags": ["produtos-vetoriais"]
+  },
+  {
+    "id": "gav-u1-c46",
+    "frente": "Qual é a fórmula da projeção ortogonal de $\\vec{w}$ sobre um vetor não nulo $\\vec{v}$ ($\\operatorname{proj}_{\\vec{v}}\\vec{w}$)?",
+    "verso": "$$\\operatorname{proj}_{\\vec{v}}\\vec{w} = \\frac{\\vec{w} \\cdot \\vec{v}}{\\|\\vec{v}\\|^2}\\vec{v}$$ Ela decompõe $\\vec{w} = \\vec{w}_1 + \\vec{w}_2$, com $\\vec{w}_1 = \\operatorname{proj}_{\\vec{v}}\\vec{w} // \\vec{v}$ e $\\vec{w}_2 = \\vec{w} - \\vec{w}_1 \\perp \\vec{v}$.",
+    "tags": ["produtos-vetoriais"],
+    "graficoVerso": {
+      "tipo": "vetores",
+      "x": [-1, 5],
+      "y": [-1, 4],
+      "vetores": [
+        { "para": [4, 0], "rotulo": "v", "cor": "secundaria" },
+        { "para": [3, 3], "rotulo": "w", "cor": "azul" },
+        { "para": [3, 0], "rotulo": "proj", "cor": "verde" },
+        { "de": [3, 0], "para": [3, 3], "rotulo": "w2", "cor": "amarelo", "estilo": "tracejada" }
+      ],
+      "legenda": "Decomposição w = proj + w2, com proj // v e w2 ⊥ v"
+    }
+  },
+  {
+    "id": "gav-u1-c47",
+    "frente": "O que são os cossenos diretores de um vetor $\\vec{v} = (x, y, z) \\neq \\vec{0}$ em base ortonormal $(\\vec{i}, \\vec{j}, \\vec{k})$ e qual identidade eles satisfazem?",
+    "verso": "São os cossenos dos ângulos $\\alpha, \\beta, \\gamma$ que $\\vec{v}$ forma com $\\vec{i}, \\vec{j}, \\vec{k}$: eles coincidem com as coordenadas do versor $\\frac{\\vec{v}}{\\|\\vec{v}\\|}$ e satisfazem $\\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = 1$.",
+    "tags": ["produtos-vetoriais"]
+  },
+  {
+    "id": "gav-u1-c48",
+    "frente": "Quando duas bases $E$ e $F$ de $V^3$ têm a mesma orientação e o que define uma base positiva?",
+    "verso": "$E$ e $F$ têm a mesma orientação se a matriz $M$ de mudança de $E$ para $F$ satisfaz $\\det M > 0$ (orientação oposta se $\\det M < 0$). Escolhida a orientação dextrógira (regra da mão direita), suas bases são chamadas positivas.",
+    "tags": ["produtos-vetoriais"]
+  },
+  {
+    "id": "gav-u1-c49",
+    "frente": "Quais são as três características geométricas do produto vetorial $\\vec{u} \\wedge \\vec{v}$ para $(\\vec{u}, \\vec{v})$ LI, e qual erro de notação deve ser evitado?",
+    "verso": "(1) Norma: $\\|\\vec{u} \\wedge \\vec{v}\\| = \\|\\vec{u}\\|\\|\\vec{v}\\|\\operatorname{sen}\\theta$; (2) Direção: ortogonal a $\\vec{u}$ e a $\\vec{v}$; (3) Sentido: $(\\vec{u}, \\vec{v}, \\vec{u} \\wedge \\vec{v})$ é base positiva. Erro grave: escrever $\\vec{u} \\wedge \\vec{v} = \\|\\vec{u}\\|\\|\\vec{v}\\|\\operatorname{sen}\\theta$ sem norma (vetor $\\neq$ escalar).",
+    "tags": ["produtos-vetoriais"]
+  },
+  {
+    "id": "gav-u1-c50",
+    "frente": "Quando o produto vetorial $\\vec{u} \\wedge \\vec{v}$ resulta no vetor nulo $\\vec{0}$?",
+    "verso": "$$\\vec{u} \\wedge \\vec{v} = \\vec{0} \\iff (\\vec{u}, \\vec{v}) \\text{ é LD}$$ Ou seja, quando $\\vec{u}$ e $\\vec{v}$ são paralelos (incluindo o caso em que algum deles é $\\vec{0}$). Em particular, $\\vec{u} \\wedge \\vec{u} = \\vec{0}$.",
+    "tags": ["produtos-vetoriais"]
+  },
+  {
+    "id": "gav-u1-c51",
+    "frente": "Como calcular $\\vec{u} \\wedge \\vec{v}$ em coordenadas de uma base ortonormal positiva $(\\vec{i}, \\vec{j}, \\vec{k})$?",
+    "verso": "Pelo determinante simbólico: $$\\vec{u} \\wedge \\vec{v} = \\begin{vmatrix} \\vec{i} & \\vec{j} & \\vec{k} \\\\ x_1 & y_1 & z_1 \\\\ x_2 & y_2 & z_2 \\end{vmatrix}$$ Exige base **ortonormal e positiva** (em base negativa, o resultado inverte o sinal).",
+    "tags": ["produtos-vetoriais"]
+  },
+  {
+    "id": "gav-u1-c52",
+    "frente": "Quais propriedades algébricas diferenciam o produto vetorial da multiplicação usual de números reais?",
+    "verso": "Ele é **anticomutativo** ($\\vec{u} \\wedge \\vec{v} = -\\vec{v} \\wedge \\vec{u}$), **não é associativo** ($(\\vec{u}\\wedge\\vec{v})\\wedge\\vec{w} \\neq \\vec{u}\\wedge(\\vec{v}\\wedge\\vec{w})$ em geral) e **não admite cancelamento** ($\\vec{u}\\wedge\\vec{v}=\\vec{u}\\wedge\\vec{w}$ implica apenas $(\\vec{u}, \\vec{v}-\\vec{w})$ LD).",
+    "tags": ["produtos-vetoriais"]
+  },
+  {
+    "id": "gav-u1-c53",
+    "frente": "Como calcular a área de um paralelogramo gerado por $\\vec{u}$ e $\\vec{v}$ e a área de um triângulo $ABC$ usando produto vetorial?",
+    "verso": "Área do paralelogramo: $S_{\\text{par}} = \\|\\vec{u} \\wedge \\vec{v}\\|$. Área do triângulo $ABC$: $$S_{\\triangle ABC} = \\frac{1}{2}\\|\\vec{AB} \\wedge \\vec{AC}\\|$$",
+    "tags": ["produtos-vetoriais"]
+  },
+  {
+    "id": "gav-u1-c54",
+    "frente": "Quais são as fórmulas do duplo produto vetorial para $(\\vec{u} \\wedge \\vec{v}) \\wedge \\vec{w}$ e $\\vec{u} \\wedge (\\vec{v} \\wedge \\vec{w})$?",
+    "verso": "$(\\vec{u} \\wedge \\vec{v}) \\wedge \\vec{w} = -(\\vec{v}\\cdot\\vec{w})\\vec{u} + (\\vec{u}\\cdot\\vec{w})\\vec{v}$ e $\\vec{u} \\wedge (\\vec{v} \\wedge \\vec{w}) = (\\vec{u}\\cdot\\vec{w})\\vec{v} - (\\vec{u}\\cdot\\vec{v})\\vec{w}$. O resultado é sempre combinação linear dos vetores entre parênteses.",
+    "tags": ["produtos-vetoriais"]
+  },
+  {
+    "id": "gav-u1-c55",
+    "frente": "Como se define o produto misto $[\\vec{u}, \\vec{v}, \\vec{w}]$ e como calculá-lo em uma base ortonormal positiva?",
+    "verso": "Define-se como o número real $[\\vec{u}, \\vec{v}, \\vec{w}] = (\\vec{u} \\wedge \\vec{v}) \\cdot \\vec{w}$. Em base ortonormal positiva, vale o determinante $3 \\times 3$ formado pelas coordenadas de $\\vec{u}$, $\\vec{v}$ e $\\vec{w}$ nas linhas. Além disso, $\\vec{u}\\wedge\\vec{v}\\cdot\\vec{w} = \\vec{u}\\cdot\\vec{v}\\wedge\\vec{w}$.",
+    "tags": ["produtos-vetoriais"]
+  },
+  {
+    "id": "gav-u1-c56",
+    "frente": "Quais são as três principais aplicações geométricas do produto misto $[\\vec{u}, \\vec{v}, \\vec{w}]$?",
+    "verso": "(1) Volume do paralelepípedo: $V = |[\\vec{u}, \\vec{v}, \\vec{w}]|$; (2) Volume do tetraedro $ABCD$: $V_{\\text{tet}} = \\frac{1}{6}|[\\vec{AB}, \\vec{AC}, \\vec{AD}]|$; (3) Coplanaridade: $[\\vec{u}, \\vec{v}, \\vec{w}] = 0 \\iff (\\vec{u}, \\vec{v}, \\vec{w})$ é LD.",
+    "tags": ["produtos-vetoriais"]
+  },
+  {
+    "id": "gav-u1-c57",
+    "frente": "O que é um sistema de coordenadas em $E^3$ e quando ele é chamado de sistema ortogonal?",
+    "verso": "É um par $(O, B)$ formado por um ponto origem $O \\in E^3$ e uma base $B = (\\vec{e}_1, \\vec{e}_2, \\vec{e}_3)$, determinando os eixos $Ox$ (abscissas), $Oy$ (ordenadas) e $Oz$ (cotas). Ele é **ortogonal** quando $B$ é uma base ortonormal positiva $(\\vec{i}, \\vec{j}, \\vec{k})$.",
+    "tags": ["retas-e-planos"]
+  },
+  {
+    "id": "gav-u1-c58",
+    "frente": "Em um sistema de coordenadas, dados $A = (x_1, y_1, z_1)$, $B = (x_2, y_2, z_2)$ e $\\vec{v} = (a, b, c)$, quais são as coordenadas de $\\vec{AB}$ e do ponto $A + \\lambda\\vec{v}$?",
+    "verso": "$\\vec{AB} = B - A = (x_2 - x_1,\\; y_2 - y_1,\\; z_2 - z_1)$ e $A + \\lambda\\vec{v} = (x_1 + \\lambda a,\\; y_1 + \\lambda b,\\; z_1 + \\lambda c)$. Vale em qualquer sistema de coordenadas (mesmo não ortogonal).",
+    "tags": ["retas-e-planos"]
+  },
+  {
+    "id": "gav-u1-c59",
+    "frente": "Em coordenadas, como calcular o ponto médio $M$ de $AB$ e o ponto $P'$ simétrico de $P$ em relação a $M$?",
+    "verso": "Ponto médio: $M = \\left(\\frac{x_1+x_2}{2},\\; \\frac{y_1+y_2}{2},\\; \\frac{z_1+z_2}{2}\\right)$. Simétrico $P'$ de $P$ em relação a $M$: como $\\vec{MP'} = \\vec{PM}$, tem-se $P' = M + \\vec{PM} = 2M - P$.",
+    "tags": ["retas-e-planos"]
+  },
+  {
+    "id": "gav-u1-c60",
+    "frente": "Qual é a equação vetorial da reta $r$ que passa por $A$ e é paralela ao vetor $\\vec{v}$, e quais exigências recaem sobre $\\vec{v}$?",
+    "verso": "$$r: X = A + \\lambda\\vec{v} \\quad (\\lambda \\in \\mathbb{R})$$ O vetor diretor $\\vec{v}$ deve ser **não nulo** ($\\vec{v} \\neq \\vec{0}$). A equação não é única: qualquer ponto de $r$ e qualquer múltiplo não nulo de $\\vec{v}$ definem a mesma reta.",
+    "tags": ["retas-e-planos"],
+    "graficoVerso": {
+      "tipo": "vetores",
+      "x": [-1, 6],
+      "y": [-1, 5],
+      "vetores": [
+        { "para": [1, 1], "rotulo": "OA", "cor": "secundaria", "estilo": "tracejada" },
+        { "de": [1, 1], "para": [3, 2], "rotulo": "v", "cor": "azul" },
+        { "de": [1, 1], "para": [5, 3], "rotulo": "2v", "cor": "verde", "estilo": "tracejada" }
+      ],
+      "legenda": "Pontos X = A + λv percorrem toda a reta na direção de v"
+    }
+  },
+  {
+    "id": "gav-u1-c61",
+    "frente": "Quais são as equações paramétricas da reta $r$ que passa por $A = (x_0, y_0, z_0)$ com vetor diretor $\\vec{v} = (a, b, c)$?",
+    "verso": "$$r:\\begin{cases} x = x_0 + a\\lambda \\\\ y = y_0 + b\\lambda \\\\ z = z_0 + c\\lambda \\end{cases} \\quad (\\lambda \\in \\mathbb{R}, \\; a^2+b^2+c^2 \\neq 0)$$ Os termos constantes dão um ponto da reta; os coeficientes de $\\lambda$ dão um vetor diretor.",
+    "tags": ["retas-e-planos"]
+  },
+  {
+    "id": "gav-u1-c62",
+    "frente": "Qual é a forma simétrica das equações de uma reta $r$ e quando ela existe?",
+    "verso": "$$\\frac{x - x_0}{a} = \\frac{y - y_0}{b} = \\frac{z - z_0}{c}$$ Ela só existe quando $a \\neq 0$, $b \\neq 0$ e $c \\neq 0$. Atenção: os coeficientes de $x, y, z$ nos numeradores devem ser estritamente $+1$ para ler o ponto e o diretor diretamente.",
+    "tags": ["retas-e-planos"]
+  },
+  {
+    "id": "gav-u1-c63",
+    "frente": "Como verificar se um ponto dado $P = (x_1, y_1, z_1)$ pertence a uma reta $r: X = A + \\lambda\\vec{v}$?",
+    "verso": "Substituem-se as coordenadas de $P$ nas equações paramétricas de $r$ e resolve-se para $\\lambda$. $P \\in r$ se, e somente se, o **mesmo** valor real de $\\lambda$ satisfizer simultaneamente as três equações.",
+    "tags": ["retas-e-planos"]
+  },
+  {
+    "id": "gav-u1-c64",
+    "frente": "Qual é a equação vetorial de um plano $\\pi$ por um ponto $A$ com vetores diretores $\\vec{u}$ e $\\vec{v}$, e qual condição é obrigatória sobre $\\vec{u}$ e $\\vec{v}$?",
+    "verso": "$$\\pi: X = A + \\lambda\\vec{u} + \\mu\\vec{v} \\quad (\\lambda, \\mu \\in \\mathbb{R})$$ Os vetores diretores $\\vec{u}$ e $\\vec{v}$ precisam ser **linearmente independentes (LI)** (não paralelos); se fossem LD, a equação geraria apenas uma reta ou ponto.",
+    "tags": ["retas-e-planos"]
+  },
+  {
+    "id": "gav-u1-c65",
+    "frente": "Como obter a equação geral $ax + by + cz + d = 0$ de um plano $\\pi$ a partir de um ponto $A$ e dois vetores diretores LI $\\vec{u}, \\vec{v}$ (sem exigir sistema ortogonal)?",
+    "verso": "Impõe-se que $(\\vec{AX}, \\vec{u}, \\vec{v})$ seja LD, igualando o determinante $3 \\times 3$ das suas coordenadas a zero: $$\\begin{vmatrix} x-x_0 & y-y_0 & z-z_0 \\\\ u_1 & u_2 & u_3 \\\\ v_1 & v_2 & v_3 \\end{vmatrix} = 0$$ resultando em $ax+by+cz+d=0$ com $a^2+b^2+c^2 \\neq 0$.",
+    "tags": ["retas-e-planos"]
+  },
+  {
+    "id": "gav-u1-c66",
+    "frente": "Por que a equação $x + y - 2 = 0$ representa uma reta em $E^2$, mas representa um **plano** em $E^3$?",
+    "verso": "Em $E^3$, a coordenada $z$ é livre ($1x + 1y + 0z - 2 = 0$): todo ponto $(x, y, z)$ com $x+y=2$ e qualquer $z \\in \\mathbb{R}$ satisfaz a equação, formando um plano paralelo ao eixo $Oz$. Para obter a reta no plano $Oxy$, exige-se também $z = 0$.",
+    "tags": ["retas-e-planos"]
+  },
+  {
+    "id": "gav-u1-c67",
+    "frente": "O que é um vetor normal $\\vec{n}$ a um plano $\\pi$, e quando os coeficientes $(a, b, c)$ de $ax + by + cz + d = 0$ formam um vetor normal?",
+    "verso": "Vetor normal é qualquer vetor não nulo ortogonal ao plano $\\pi$. Os coeficientes $\\vec{n} = (a, b, c)$ da equação geral são coordenadas de um vetor normal **exclusivamente quando o sistema de coordenadas é ortogonal**.",
+    "tags": ["retas-e-planos"]
+  },
+  {
+    "id": "gav-u1-c68",
+    "frente": "Em um sistema ortogonal, como obter rapidamente um vetor normal $\\vec{n}$ a um plano dado por (a) dois vetores diretores LI $\\vec{u}, \\vec{v}$ ou (b) três pontos não colineares $A, B, C$?",
+    "verso": "(a) $\\vec{n} = \\vec{u} \\wedge \\vec{v}$. (b) $\\vec{n} = \\vec{AB} \\wedge \\vec{AC}$. Depois, determina-se $d$ substituindo um ponto $A \\in \\pi$ em $ax + by + cz + d = 0$.",
+    "tags": ["retas-e-planos"]
+  },
+  {
+    "id": "gav-u1-c69",
+    "frente": "Dada uma reta $r$ como interseção de dois planos não paralelos $\\pi_1$ e $\\pi_2$, como encontrar um vetor diretor de $r$ em sistema ortogonal?",
+    "verso": "Como $r$ está contida em $\\pi_1$ e $\\pi_2$, seu vetor diretor é ortogonal a $\\vec{n}_1$ e a $\\vec{n}_2$ simultaneamente; logo, $\\vec{v} = \\vec{n}_1 \\wedge \\vec{n}_2$ é um vetor diretor de $r$.",
+    "tags": ["retas-e-planos"]
+  },
+  {
+    "id": "gav-u1-c70",
+    "frente": "Qual é a equação do feixe de planos que contêm a reta $r = \\pi_1 \\cap \\pi_2$?",
+    "verso": "$$\\alpha(a_1x + b_1y + c_1z + d_1) + \\beta(a_2x + b_2y + c_2z + d_2) = 0$$ com $\\alpha, \\beta \\in \\mathbb{R}$ não ambos nulos ($\\alpha^2 + \\beta^2 \\neq 0$). Todo plano que contém $r$ tem equação dessa forma.",
+    "tags": ["retas-e-planos"]
+  },
+  {
+    "id": "gav-u1-c71",
+    "frente": "Quais são todas as posições relativas possíveis entre duas retas $r$ e $s$ no espaço $E^3$?",
+    "verso": "Coplanares: **paralelas coincidentes** ($r = s$), **paralelas distintas** ($r // s$, $r \\cap s = \\emptyset$) ou **concorrentes** (um único ponto comum). Não coplanares: **reversas** (não paralelas e $r \\cap s = \\emptyset$).",
+    "tags": ["posicoes-relativas"]
+  },
+  {
+    "id": "gav-u1-c72",
+    "frente": "Dadas duas retas $r$ (por $A$, diretor $\\vec{u}$) e $s$ (por $B$, diretor $\\vec{v}$), o que concluir se $(\\vec{u}, \\vec{v})$ for LD e como concluir a classificação?",
+    "verso": "Se $(\\vec{u}, \\vec{v})$ é LD, $r$ e $s$ são paralelas. Testa-se então se o ponto $A \\in r$ pertence a $s$: se $A \\in s$, são coincidentes ($r = s$); se $A \\notin s$, são paralelas distintas.",
+    "tags": ["posicoes-relativas"]
+  },
+  {
+    "id": "gav-u1-c73",
+    "frente": "Dadas duas retas $r$ (por $A$, diretor $\\vec{u}$) e $s$ (por $B$, diretor $\\vec{v}$) com $(\\vec{u}, \\vec{v})$ LI, como distinguir se são concorrentes ou reversas?",
+    "verso": "Analisa-se a dependência linear da tripla $(\\vec{u}, \\vec{v}, \\vec{AB})$ pelo determinante $3 \\times 3$: se $\\det \\neq 0$ (LI), são **reversas**; se $\\det = 0$ (LD), são coplanares e não paralelas, logo **concorrentes**.",
+    "tags": ["posicoes-relativas"]
+  },
+  {
+    "id": "gav-u1-c74",
+    "frente": "Ao resolver um sistema para encontrar o ponto de interseção de duas retas $r$ e $s$ em forma paramétrica, por que é obrigatório usar parâmetros com letras diferentes ($\\lambda$ e $\\mu$)?",
+    "verso": "Porque o mesmo ponto de interseção $P \\in r \\cap s$ pode corresponder a valores numéricos distintos do parâmetro em cada reta. Usar a mesma letra $\\lambda$ impõe artificialmente $\\lambda = \\mu$ e pode indicar falsamente sistema impossível.",
+    "tags": ["posicoes-relativas"]
+  },
+  {
+    "id": "gav-u1-c75",
+    "frente": "Quais são as três posições relativas possíveis entre uma reta $r$ e um plano $\\pi$ em $E^3$?",
+    "verso": "**Transversal** ($r \\pitchfork \\pi$): fura $\\pi$ em um único ponto. **Paralela distinta** ($r // \\pi$): interseção vazia. **Contida no plano** ($r \\subset \\pi$): todos os pontos de $r$ pertencem a $\\pi$.",
+    "tags": ["posicoes-relativas"]
+  },
+  {
+    "id": "gav-u1-c76",
+    "frente": "Qual é a condição algébrica para que uma reta $r$ de vetor diretor $\\vec{v} = (m, n, p)$ seja transversal ao plano $\\pi: ax + by + cz + d = 0$?",
+    "verso": "$$am + bn + cp \\neq 0$$ Em sistema ortogonal, isso equivale a $\\vec{v} \\cdot \\vec{n} \\neq 0$ (o vetor diretor da reta não é ortogonal ao vetor normal do plano).",
+    "tags": ["posicoes-relativas"]
+  },
+  {
+    "id": "gav-u1-c77",
+    "frente": "Quando uma reta $r$ e um plano $\\pi: ax+by+cz+d=0$ satisfazem $am + bn + cp = 0$, como decidir se $r \\subset \\pi$ ou se $r // \\pi$ (distinta)?",
+    "verso": "Escolhe-se um ponto qualquer $A \\in r$ e substituem-se suas coordenadas na equação geral de $\\pi$: se $A \\in \\pi$, então $r \\subset \\pi$; se $A \\notin \\pi$, então $r // \\pi$ (paralela distinta).",
+    "tags": ["posicoes-relativas"]
+  },
+  {
+    "id": "gav-u1-c78",
+    "frente": "Quais são as três posições relativas possíveis entre dois planos $\\pi_1$ e $\\pi_2$ em $E^3$?",
+    "verso": "**Coincidentes** ($\\pi_1 = \\pi_2$), **paralelos distintos** ($\\pi_1 \\cap \\pi_2 = \\emptyset$) ou **transversais/concorrentes** ($\\pi_1 \\pitchfork \\pi_2$, cuja interseção é uma reta).",
+    "tags": ["posicoes-relativas"]
+  },
+  {
+    "id": "gav-u1-c79",
+    "frente": "Dadas as equações gerais $a_1x+b_1y+c_1z+d_1=0$ e $a_2x+b_2y+c_2z+d_2=0$, como classificar a posição relativa entre $\\pi_1$ e $\\pi_2$ pelos coeficientes?",
+    "verso": "Se $(a_1,b_1,c_1)$ não é proporcional a $(a_2,b_2,c_2)$: **transversais**. Se é proporcional e $d_1, d_2$ seguem a mesma razão: **coincidentes**. Se é proporcional mas $d_1, d_2$ não seguem a razão: **paralelos distintos**.",
+    "tags": ["posicoes-relativas"]
+  },
+  {
+    "id": "gav-u1-c80",
+    "frente": "Em um sistema ortogonal, como os vetores normais $\\vec{n}_1$ e $\\vec{n}_2$ caracterizam a posição relativa de dois planos $\\pi_1$ e $\\pi_2$?",
+    "verso": "Se $(\\vec{n}_1, \\vec{n}_2)$ é LI, os planos são transversais ($\\pi_1 \\cap \\pi_2$ é reta). Se $(\\vec{n}_1, \\vec{n}_2)$ é LD, os planos são paralelos (coincidentes se um ponto de $\\pi_1$ pertence a $\\pi_2$, ou paralelos distintos caso contrário).",
+    "tags": ["posicoes-relativas"]
+  },
+  {
+    "id": "gav-u1-c81",
+    "frente": "Qual é a diferença conceitual entre **retas ortogonais** e **retas perpendiculares** no espaço $E^3$?",
+    "verso": "Retas ortogonais têm vetores diretores ortogonais ($\\vec{u} \\cdot \\vec{v} = 0$) e podem ser concorrentes ou reversas. Retas **perpendiculares** são obrigatoriamente ortogonais **e** concorrentes (coplanares com ponto em comum).",
+    "tags": ["ortogonalidade-e-angulos"]
+  },
+  {
+    "id": "gav-u1-c82",
+    "frente": "Em sistema ortogonal, quais são as duas verificações necessárias para provar que duas retas $r$ (por $A$, diretor $\\vec{u}$) e $s$ (por $B$, diretor $\\vec{v}$) são perpendiculares?",
+    "verso": "1) Ortogonalidade dos diretores: $\\vec{u} \\cdot \\vec{v} = 0$; 2) Coplanaridade/concorrência: $(\\vec{u}, \\vec{v}, \\vec{AB})$ LD (ou seja, $\\det(\\vec{u}, \\vec{v}, \\vec{AB}) = 0$, ou existência de solução no sistema $r \\cap s$).",
+    "tags": ["ortogonalidade-e-angulos"]
+  },
+  {
+    "id": "gav-u1-c83",
+    "frente": "Em sistema ortogonal, qual é a condição para uma reta $r$ (vetor diretor $\\vec{v}$) ser perpendicular a um plano $\\pi$ (vetor normal $\\vec{n}$)?",
+    "verso": "$$r \\perp \\pi \\iff \\vec{v} // \\vec{n} \\iff (\\vec{v}, \\vec{n}) \\text{ é LD}$$ Cuidado para não confundir: reta paralela ao plano usa $\\vec{v} \\cdot \\vec{n} = 0$; reta **perpendicular** ao plano exige $\\vec{v}$ proporcional a $\\vec{n}$!",
+    "tags": ["ortogonalidade-e-angulos"]
+  },
+  {
+    "id": "gav-u1-c84",
+    "frente": "Em sistema ortogonal, qual é a condição para que dois planos $\\pi_1$ (normal $\\vec{n}_1$) e $\\pi_2$ (normal $\\vec{n}_2$) sejam perpendiculares?",
+    "verso": "$$\\pi_1 \\perp \\pi_2 \\iff \\vec{n}_1 \\perp \\vec{n}_2 \\iff \\vec{n}_1 \\cdot \\vec{n}_2 = 0$$",
+    "tags": ["ortogonalidade-e-angulos"]
+  },
+  {
+    "id": "gav-u1-c85",
+    "frente": "Qual é o roteiro para determinar a projeção ortogonal $M$ e o simétrico $P'$ de um ponto $P$ em relação a um plano $\\pi$ (de vetor normal $\\vec{n}$)?",
+    "verso": "1) Escreve-se a reta auxiliar $r: X = P + \\lambda\\vec{n}$ (perpendicular a $\\pi$ por $P$). 2) Determina-se a interseção $M = r \\cap \\pi$ (projeção ortogonal). 3) Como $M$ é ponto médio de $PP'$, calcula-se $P' = 2M - P$.",
+    "tags": ["ortogonalidade-e-angulos"]
+  },
+  {
+    "id": "gav-u1-c86",
+    "frente": "Qual é a fórmula do ângulo $\\theta \\in \\left[0, \\frac{\\pi}{2}\\right]$ entre duas retas $r$ e $s$ com vetores diretores $\\vec{u}$ e $\\vec{v}$, e por que aparece o módulo no numerador?",
+    "verso": "$$\\cos\\theta = \\frac{|\\vec{u} \\cdot \\vec{v}|}{\\|\\vec{u}\\|\\|\\vec{v}\\|}$$ O módulo garante $\\cos\\theta \\ge 0$, selecionando sempre o ângulo **agudo** (ou reto) entre as retas, independentemente do sentido escolhido para $\\vec{u}$ e $\\vec{v}$.",
+    "tags": ["ortogonalidade-e-angulos"]
+  },
+  {
+    "id": "gav-u1-c87",
+    "frente": "Qual é a fórmula do ângulo $\\theta \\in \\left[0, \\frac{\\pi}{2}\\right]$ entre uma reta $r$ (diretor $\\vec{u}$) e um plano $\\pi$ (normal $\\vec{n}$), e por que ela usa **seno** em vez de cosseno?",
+    "verso": "$$\\operatorname{sen}\\theta = \\frac{|\\vec{u} \\cdot \\vec{n}|}{\\|\\vec{u}\\|\\|\\vec{n}\\|}$$ O ângulo $\\alpha$ entre $\\vec{u}$ e $\\vec{n}$ é complementar a $\\theta$ ($\\theta + \\alpha = \\frac{\\pi}{2}$); logo, $\\operatorname{sen}\\theta = \\cos\\alpha$.",
+    "tags": ["ortogonalidade-e-angulos"]
+  },
+  {
+    "id": "gav-u1-c88",
+    "frente": "Qual é a fórmula do ângulo $\\theta \\in \\left[0, \\frac{\\pi}{2}\\right]$ entre dois planos $\\pi_1$ e $\\pi_2$ de vetores normais $\\vec{n}_1$ e $\\vec{n}_2$?",
+    "verso": "$$\\cos\\theta = \\frac{|\\vec{n}_1 \\cdot \\vec{n}_2|}{\\|\\vec{n}_1\\|\\|\\vec{n}_2\\|}$$ Por definição, o ângulo entre dois planos é o ângulo agudo (ou reto) entre duas retas respectivamente normais a eles.",
+    "tags": ["ortogonalidade-e-angulos"]
+  },
+  {
+    "id": "gav-u1-c89",
+    "frente": "Como se caracterizam algebricamente os dois semi-espaços abertos $S_1$ e $S_2$ determinados por um plano $\\pi: ax + by + cz + d = 0$?",
+    "verso": "São definidos pelas inequações estritas: $S_1: ax + by + cz + d > 0$ e $S_2: ax + by + cz + d < 0$. Os semi-espaços fechados (incluindo $\\pi$) usam $\\ge 0$ e $\\le 0$.",
+    "tags": ["ortogonalidade-e-angulos"]
+  },
+  {
+    "id": "gav-u1-c90",
+    "frente": "Dados dois pontos $A$ e $B$ fora do plano $\\pi: ax + by + cz + d = 0$, como saber se eles pertencem ao mesmo semi-espaço ou a semi-espaços opostos?",
+    "verso": "Substituem-se $A$ e $B$ na expressão $f(x,y,z) = ax+by+cz+d$: se $f(A)$ e $f(B)$ têm o **mesmo sinal** ($f(A)\\cdot f(B) > 0$), estão no mesmo semi-espaço; se têm **sinais opostos** ($f(A)\\cdot f(B) < 0$), estão em semi-espaços opostos.",
+    "tags": ["ortogonalidade-e-angulos"]
+  }
+]

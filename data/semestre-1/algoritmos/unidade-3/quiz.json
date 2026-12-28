@@ -1,1 +1,242 @@
-[]
+[
+  {
+    "id": "alg-u3-q1",
+    "enunciado": "Considere a função em C abaixo:\n```c\nint calcular(int x) {\n    if (x > 0) {\n        return x * 2;\n    }\n    return -1;\n    return x + 10;\n}\n```\nQual valor será retornado pela chamada `calcular(4)`?",
+    "alternativas": [
+      "$14$",
+      "$8$",
+      "$-1$",
+      "Erro de compilação por haver mais de um `return` na função."
+    ],
+    "correta": 1,
+    "explicacao": "Para `x = 4`, a condição `x > 0` é verdadeira e o comando `return x * 2;` devolve $8$ e encerra a função imediatamente. Uma função pode conter múltiplos `return`, mas apenas o primeiro alcançado na execução é efetivado."
+  },
+  {
+    "id": "alg-u3-q2",
+    "enunciado": "Um estudante escreveu a função abaixo para calcular o quadrado de um número:\n```c\nvoid quadrado(int n) {\n    printf(\"%d\", n * n);\n}\n```\nEm seguida, dentro de `main()`, tentou escrever `int r = quadrado(5) + 1;`. Por que esse código não compila?",
+    "alternativas": [
+      "Porque o parâmetro `n` deveria ser passado com `&5`.",
+      "Porque a função `quadrado` não tem protótipo no início do arquivo.",
+      "Porque `quadrado` retorna `void` (nenhum valor), não podendo ser usada em uma expressão aritmética ou atribuição.",
+      "Porque não é permitido somar `+ 1` ao resultado de qualquer função em C."
+    ],
+    "correta": 2,
+    "explicacao": "Uma função `void` (procedimento) apenas executa uma ação (imprimir na tela) e não devolve valor algum. Para usar o resultado em `quadrado(5) + 1`, a função deveria ter retorno `int` e usar `return n * n;`."
+  },
+  {
+    "id": "alg-u3-q3",
+    "enunciado": "Analise a estrutura do programa em C abaixo:\n```c\n#include <stdio.h>\nint main() {\n    printf(\"%d\", triplo(4));\n    return 0;\n}\nint triplo(int x) {\n    return 3 * x;\n}\n```\nPor que o compilador reclama da chamada `triplo(4)` dentro de `main()`?",
+    "alternativas": [
+      "Porque `triplo` foi definida após `main()` sem que um protótipo (`int triplo(int x);`) tenha sido declarado antes de `main()`.",
+      "Porque funções auxiliares em C nunca podem ficar abaixo de `main()`.",
+      "Porque `printf` não aceita chamadas de funções como argumento.",
+      "Porque o nome do parâmetro `x` não existe dentro de `main()`."
+    ],
+    "correta": 0,
+    "explicacao": "O compilador C analisa o código de cima para baixo. Quando encontra `triplo(4)` dentro de `main()`, ainda não conhece a função. Declarar o protótipo `int triplo(int x);` antes de `main()` (ou mover toda a definição para cima) resolve o problema."
+  },
+  {
+    "id": "alg-u3-q4",
+    "enunciado": "Observe o programa em C abaixo envolvendo escopo de variáveis:\n```c\nint x = 10;\nvoid teste() {\n    int x = 25;\n    printf(\"%d \", x);\n}\nint main() {\n    teste();\n    printf(\"%d\", x);\n    return 0;\n}\n```\nQual será a saída exibida na tela?",
+    "alternativas": [
+      "`10 10`",
+      "`25 25`",
+      "`10 25`",
+      "`25 10`"
+    ],
+    "correta": 3,
+    "explicacao": "Dentro de `teste()`, a declaração `int x = 25;` cria uma variável local que sombreia (*shadows*) a variável global `x`, imprimindo `25`. Quando `teste()` termina, a local é destruída e `main()` enxerga a global `x` intacta (`10`). Saída: `25 10`."
+  },
+  {
+    "id": "alg-u3-q5",
+    "enunciado": "Qual será a saída do programa abaixo?\n```c\nvoid dobrar(int n) {\n    n = n * 2;\n}\nint main() {\n    int a = 7;\n    dobrar(a);\n    printf(\"%d\", a);\n    return 0;\n}\n```",
+    "alternativas": [
+      "$0$",
+      "$14$",
+      "$7$",
+      "Erro de compilação porque `dobrar` é `void`."
+    ],
+    "correta": 2,
+    "explicacao": "Em C, tipos primitivos como `int` são passados por valor (cópia). `dobrar(a)` multiplica por $2$ apenas a cópia local `n`, deixando a variável `a` de `main()` inalterada em $7$."
+  },
+  {
+    "id": "alg-u3-q6",
+    "enunciado": "Agora considere a versão com ponteiro:\n```c\nvoid dobrar(int *n) {\n    *n = (*n) * 2;\n}\nint main() {\n    int a = 7;\n    dobrar(&a);\n    printf(\"%d\", a);\n    return 0;\n}\n```\nQual será a saída exibida na tela?",
+    "alternativas": [
+      "$14$",
+      "$7$",
+      "O endereço de memória de `a`.",
+      "$49$"
+    ],
+    "correta": 0,
+    "explicacao": "`dobrar(&a)` envia o endereço de `a` para o ponteiro `n`. Dentro da função, `*n` acessa diretamente o conteúdo da variável `a` em `main()`, alterando-o para $7 \\times 2 = 14$."
+  },
+  {
+    "id": "alg-u3-q7",
+    "enunciado": "Um aluno escreveu a função abaixo para trocar dois inteiros por referência:\n```c\nvoid trocar(int *a, int *b) {\n    int aux = *a;\n    *a = *b;\n    *b = aux;\n}\n```\nDentro de `main()`, tendo `int x = 3, y = 8;`, qual chamada invoca corretamente essa função?",
+    "alternativas": [
+      "`trocar(x, y);`",
+      "`trocar(&x, &y);`",
+      "`trocar(*x, *y);`",
+      "`trocar(int *x, int *y);`"
+    ],
+    "correta": 1,
+    "explicacao": "Como os parâmetros de `trocar` são ponteiros (`int *`), os argumentos da chamada devem ser os endereços de memória das variáveis, obtidos com o operador `&`: `trocar(&x, &y);`."
+  },
+  {
+    "id": "alg-u3-q8",
+    "enunciado": "Observe o código abaixo envolvendo passagem de vetor para função:\n```c\nvoid zerarPrimeiro(int v[], int n) {\n    if (n > 0) v[0] = 0;\n}\nint main() {\n    int dados[3] = {9, 4, 2};\n    zerarPrimeiro(dados, 3);\n    printf(\"%d %d\", dados[0], dados[1]);\n    return 0;\n}\n```\nO que será exibido na tela?",
+    "alternativas": [
+      "`9 4`",
+      "`0 0`",
+      "`9 0`",
+      "`0 4`"
+    ],
+    "correta": 3,
+    "explicacao": "Em C, vetores são passados para funções pelo endereço de seu primeiro elemento. Portanto, alterar `v[0] = 0;` modifica diretamente `dados[0]` em `main()`, mantendo `dados[1]` igual a `4`. Saída: `0 4`."
+  },
+  {
+    "id": "alg-u3-q9",
+    "enunciado": "Considere a função `void f(int x, int *y) { x = 10; *y = 20; }` chamada a partir de `main()`, onde `int a = 1, b = 2; f(a, &b);`. Quais serão os valores finais de `a` e `b` em `main()`?",
+    "alternativas": [
+      "`a = 1` e `b = 20`",
+      "`a = 10` e `b = 20`",
+      "`a = 10` e `b = 2`",
+      "`a = 1` e `b = 2`"
+    ],
+    "correta": 0,
+    "explicacao": "O primeiro parâmetro (`x`) foi passado por valor, logo `a` permanece $1$. O segundo parâmetro (`*y`) recebeu o endereço `&b` (passagem por referência), logo `*y = 20` altera `b` diretamente para $20$."
+  },
+  {
+    "id": "alg-u3-q10",
+    "enunciado": "Em qual situação a escolha de uma `struct` é mais adequada do que o uso de um único vetor?",
+    "alternativas": [
+      "Para armazenar as $50$ notas (`float`) de uma turma em uma lista simples.",
+      "Para armazenar os caracteres de uma única frase digitada pelo usuário.",
+      "Para guardar uma tabela $4 \\times 4$ contendo apenas números inteiros.",
+      "Para agrupar dados de tipos distintos de um mesmo produto (código `int`, nome `char[40]` e preço `float`)."
+    ],
+    "correta": 3,
+    "explicacao": "Vetores e matrizes são estruturas homogêneas (todos os elementos têm o mesmo tipo). Quando precisamos agrupar atributos de tipos diferentes pertencentes à mesma entidade (um produto), usamos a estrutura heterogênea `struct`."
+  },
+  {
+    "id": "alg-u3-q11",
+    "enunciado": "Considere a definição e o código abaixo:\n```c\ntypedef struct {\n    int x;\n    int y;\n} Ponto;\n\nPonto p1 = {3, 5};\nPonto p2 = p1;\np2.x = 10;\nprintf(\"%d %d\", p1.x, p2.x);\n```\nO que será exibido na tela?",
+    "alternativas": [
+      "`10 10`",
+      "`3 10`",
+      "`3 3`",
+      "Erro de compilação, porque `p2 = p1;` não é permitido em C."
+    ],
+    "correta": 1,
+    "explicacao": "Em C, atribuir `p2 = p1;` entre structs do mesmo tipo copia os valores de todos os campos de `p1` para uma nova variável independente `p2`. Alterar `p2.x = 10;` não afeta `p1.x`, que continua $3$. Saída: `3 10`."
+  },
+  {
+    "id": "alg-u3-q12",
+    "enunciado": "Dada a definição:\n```c\ntypedef struct {\n    char nome[30];\n    float nota;\n} Aluno;\nAluno turma[10];\n```\nComo ler do teclado a nota do terceiro aluno do vetor (`índice 2`) usando `scanf`?",
+    "alternativas": [
+      "`scanf(\"%f\", &turma.nota[2]);`",
+      "`scanf(\"%f\", turma[2].nota);`",
+      "`scanf(\"%f\", &turma[2].nota);`",
+      "`scanf(\"%f\", &Aluno[2].nota);`"
+    ],
+    "correta": 2,
+    "explicacao": "Primeiro indexamos o vetor (`turma[2]`), depois acessamos o campo com ponto (`.nota`) e aplicamos `&` para obter o endereço desse `float`: `&turma[2].nota`. `Aluno` é o nome do tipo, não do vetor."
+  },
+  {
+    "id": "alg-u3-q13",
+    "enunciado": "Analise a função abaixo que recebe uma `struct` por valor:\n```c\ntypedef struct { float preco; } Produto;\nvoid aplicarDesconto(Produto p) {\n    p.preco = p.preco * 0.9;\n}\n```\nSe `main()` tiver `Produto item = {100.0}; aplicarDesconto(item);`, qual será o valor de `item.preco` após a chamada?",
+    "alternativas": [
+      "Erro de compilação, pois `struct` não pode ser parâmetro de função.",
+      "$90.0$, pois `struct` em C é sempre passada por referência como vetores.",
+      "$10.0$, pois `p.preco` substitui o valor de `item` pelo desconto.",
+      "$100.0$, pois a `struct` foi passada por valor (cópia) e a função alterou apenas a cópia local `p`."
+    ],
+    "correta": 3,
+    "explicacao": "Diferente dos vetores, structs em C são passadas por valor por padrão. Para modificar `item.preco` dentro da função, o parâmetro deveria ser um ponteiro (`Produto *p`), recebendo `&item` e usando `p->preco = p->preco * 0.9;`."
+  },
+  {
+    "id": "alg-u3-q14",
+    "enunciado": "Em uma função que recebe um ponteiro para registro `void atualizar(Aluno *p)`, qual das expressões abaixo acessa corretamente o campo `idade` do registro apontado por `p`?",
+    "alternativas": [
+      "`p->idade`",
+      "`p.idade`",
+      "`*p.idade`",
+      "`&p->idade`"
+    ],
+    "correta": 0,
+    "explicacao": "Para acessar campos através de um ponteiro para `struct`, utiliza-se o operador seta `p->idade` (equivalente a `(*p).idade`). Escrever `*p.idade` falha porque `.` tem precedência sobre `*`, tentando fazer `*(p.idade)`."
+  },
+  {
+    "id": "alg-u3-q15",
+    "enunciado": "Um aluno tentou verificar se dois registros `Ponto a = {1, 2}, b = {1, 2};` são iguais escrevendo `if (a == b)`. O que acontece ao compilar esse código em C?",
+    "alternativas": [
+      "Compila e avalia como verdadeiro ($1$).",
+      "Compila, mas compara apenas o primeiro campo (`x`).",
+      "Gera erro de compilação, pois C não define o operador `==` para structs; deve-se comparar `a.x == b.x && a.y == b.y`.",
+      "Compila, mas avalia sempre como falso ($0$)."
+    ],
+    "correta": 2,
+    "explicacao": "A linguagem C não permite aplicar `==` diretamente entre duas structs (inclusive devido a possíveis bytes de alinhamento interno). A comparação deve ser feita campo a campo."
+  },
+  {
+    "id": "alg-u3-q16",
+    "enunciado": "Um arquivo `notas.txt` já existe no disco e contém $50$ linhas com notas de alunos. Um programa executa:\n```c\nFILE *f = fopen(\"notas.txt\", \"w\");\nfprintf(f, \"Ana 9.5\\n\");\nfclose(f);\n```\nO que conterá o arquivo `notas.txt` após a execução?",
+    "alternativas": [
+      "As $50$ linhas originais seguidas da nova linha `Ana 9.5`.",
+      "Apenas a linha `Ana 9.5`, pois o modo `\"w\"` apaga (sobrescreve) todo o conteúdo anterior do arquivo.",
+      "Nada mudará, pois o modo `\"w\"` falha se o arquivo já existir.",
+      "A nova linha `Ana 9.5` no topo seguida das $50$ linhas originais."
+    ],
+    "correta": 1,
+    "explicacao": "Abrir um arquivo existente no modo `\"w\"` trunca o arquivo para tamanho zero, descartando todo o conteúdo anterior. Para manter as $50$ linhas e adicionar `Ana 9.5` ao final, o modo correto seria `\"a\"` (*append*)."
+  },
+  {
+    "id": "alg-u3-q17",
+    "enunciado": "Um programa tenta abrir um arquivo inexistente chamado `dados.txt` usando `FILE *arq = fopen(\"dados.txt\", \"r\");`. Qual valor será atribuído a `arq`?",
+    "alternativas": [
+      "O valor inteiro `EOF`.",
+      "Um ponteiro válido, pois o modo `\"r\"` cria um arquivo vazio automaticamente.",
+      "`NULL`, indicando que o arquivo não pôde ser aberto para leitura.",
+      "Um endereço aleatório apontando para o teclado (`stdin`)."
+    ],
+    "correta": 2,
+    "explicacao": "O modo `\"r\"` exige que o arquivo já exista no disco. Caso não exista (ou falte permissão), `fopen` retorna `NULL`. Por isso é essencial testar `if (arq == NULL)` antes de ler ou escrever."
+  },
+  {
+    "id": "alg-u3-q18",
+    "enunciado": "Um arquivo `numeros.txt` contém exatamente a linha `10 20 30`. Analise o laço abaixo (supondo que `arq` foi aberto com sucesso em modo `\"r\"`):\n```c\nint x, soma = 0;\nwhile (fscanf(arq, \"%d\", &x) == 1) {\n    soma += x;\n}\nprintf(\"%d\", soma);\n```\nQual valor será exibido?",
+    "alternativas": [
+      "$60$",
+      "$10$",
+      "$30$",
+      "$3$"
+    ],
+    "correta": 0,
+    "explicacao": "`fscanf` retorna a quantidade de itens lidos com sucesso. Ele lê `10` (retorna `1`, `soma = 10`), depois `20` (retorna `1`, `soma = 30`) e `30` (retorna `1`, `soma = 60`). Na tentativa seguinte atinge o fim do arquivo (`EOF`), encerra o laço e imprime $60$."
+  },
+  {
+    "id": "alg-u3-q19",
+    "enunciado": "Por que um programa que grava dados com `fprintf(arq, ...)` pode produzir um arquivo incompleto ou vazio no disco caso o programador esqueça de chamar `fclose(arq);` e o programa seja interrompido?",
+    "alternativas": [
+      "Porque `fprintf` apenas imprime no terminal até que `fclose` mova o texto para o arquivo.",
+      "Porque o modo `\"w\"` apaga o arquivo automaticamente quando `fclose` não é chamado.",
+      "Porque `fclose` é a função responsável por criar o arquivo no diretório.",
+      "Porque os dados escritos ficam temporariamente em um buffer na memória RAM, e `fclose` garante a gravação final no disco e libera o recurso."
+    ],
+    "correta": 3,
+    "explicacao": "Operações de escrita em C são bufferizadas para melhorar o desempenho. Chamar `fclose(arq)` força o esvaziamento (*flush*) do buffer para o disco e devolve o descritor de arquivo ao sistema operacional."
+  },
+  {
+    "id": "alg-u3-q20",
+    "enunciado": "Qual combinação de funções da biblioteca `<stdio.h>` é mais adequada para ler um arquivo de texto `texto.txt` linha por linha (preservando espaços entre palavras) e exibir todo o seu conteúdo na tela?",
+    "alternativas": [
+      "`fopen(\"texto.txt\", \"w\")`, laço com `fscanf(arq, \"%s\", linha)` e `fclose(arq)`.",
+      "`fopen(\"texto.txt\", \"r\")`, laço com `fgets(linha, sizeof(linha), arq) != NULL` e `fclose(arq)`.",
+      "`fopen(\"texto.txt\", \"r\")`, laço com `scanf(\"%s\", linha)` e `fclose(arq)`.",
+      "`fopen(\"texto.txt\", \"a\")`, laço com `fprintf(arq, \"%s\", linha)` e `fclose(arq)`."
+    ],
+    "correta": 1,
+    "explicacao": "Para ler um arquivo sem apagá-lo usa-se modo `\"r\"`; para preservar espaços e ler linha por linha usa-se `fgets(..., arq)` até que retorne `NULL` (fim do arquivo); ao final fecha-se com `fclose(arq)`."
+  }
+]

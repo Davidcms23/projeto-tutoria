@@ -1,1 +1,369 @@
-[]
+[
+  {
+    "id": "est-u3-c1",
+    "frente": "Qual é o objetivo central da análise bidimensional em Estatística Descritiva?",
+    "verso": "Investigar o comportamento conjunto de duas variáveis e verificar se existe associação (dependência) entre elas — isto é, se conhecer o valor de uma altera o que esperamos observar na outra.",
+    "tags": ["associacao-qualitativas"]
+  },
+  {
+    "id": "est-u3-c2",
+    "frente": "O que é uma tabela de dupla entrada (ou tabela de contingência) e o que representam suas caselas internas e margens?",
+    "verso": "É a tabela que cruza duas variáveis qualitativas (ou quantitativas agrupadas). As caselas internas trazem a distribuição conjunta (contagens simultâneas $n_{ij}$); a linha e a coluna de totais trazem as distribuições marginais de cada variável isoladamente.",
+    "tags": ["associacao-qualitativas"]
+  },
+  {
+    "id": "est-u3-c3",
+    "frente": "Quais são as três maneiras de calcular porcentagens em uma tabela de dupla entrada?",
+    "verso": "1) Em relação ao total geral ($n$); 2) em relação ao total de cada linha ($n_{i\\cdot}$); 3) em relação ao total de cada coluna ($n_{\\cdot j}$). A escolha depende de qual grupo serve de referência para a pergunta.",
+    "tags": ["associacao-qualitativas"]
+  },
+  {
+    "id": "est-u3-c4",
+    "frente": "Por que, ao investigar associação em uma tabela de contingência com totais marginais diferentes, não basta comparar frequências absolutas?",
+    "verso": "Porque grupos maiores (ex.: mais homens do que mulheres na amostra) geram contagens absolutas maiores mesmo sem preferência real. É necessário calcular proporções condicionais por linha ou por coluna.",
+    "tags": ["associacao-qualitativas"]
+  },
+  {
+    "id": "est-u3-c5",
+    "frente": "Qual é a diferença de interpretação entre 'a porcentagem de alunos que são homens e cursam Física' e 'a porcentagem de homens que cursam Física'?",
+    "verso": "A primeira é uma frequência relativa conjunta (divide pelo total geral $n$); a segunda é uma frequência relativa condicional (divide apenas pelo total de homens).",
+    "tags": ["associacao-qualitativas"]
+  },
+  {
+    "id": "est-u3-c6",
+    "frente": "Quando dizemos, em uma tabela de contingência, que duas variáveis qualitativas parecem não associadas (independentes)?",
+    "verso": "Quando a distribuição condicional das proporções dentro de cada categoria de uma variável coincide (ou fica muito próxima) da distribuição marginal da outra variável.",
+    "tags": ["associacao-qualitativas"]
+  },
+  {
+    "id": "est-u3-c7",
+    "frente": "Em uma tabela de contingência com total geral $n$, total da linha $i$ igual a $n_{i\\cdot}$ e total da coluna $j$ igual a $n_{\\cdot j}$, como se calcula a frequência esperada $n_{ij}^*$ sob independência?",
+    "verso": "Multiplica-se o total da linha pelo total da coluna e divide-se pelo total geral: $$n_{ij}^* = \\frac{n_{i\\cdot} \\cdot n_{\\cdot j}}{n}$$",
+    "tags": ["associacao-qualitativas"]
+  },
+  {
+    "id": "est-u3-c8",
+    "frente": "Como se define a estatística qui-quadrado de Pearson ($\\chi^2$) em uma tabela de contingência e como interpretar seu valor?",
+    "verso": "Mede o afastamento global entre frequências observadas ($n_{ij}$) e esperadas sob independência ($n_{ij}^*$): $$\\chi^2 = \\sum_{i=1}^{r}\\sum_{j=1}^{s}\\frac{(n_{ij} - n_{ij}^*)^2}{n_{ij}^*}$$ Valores próximos de $0$ indicam ausência de associação; valores grandes indicam associação.",
+    "tags": ["associacao-qualitativas"]
+  },
+  {
+    "id": "est-u3-c9",
+    "frente": "Por que usamos os coeficientes de contingência $C$ ou $T$ em vez de comparar diretamente o valor bruto de $\\chi^2$ entre tabelas de tamanhos diferentes?",
+    "verso": "Porque $\\chi^2$ cresce proporcionalmente ao tamanho amostral $n$. Os coeficientes normalizam a escala: $$C = \\sqrt{\\frac{\\chi^2}{\\chi^2 + n}} \\qquad \\text{e} \\qquad T = \\sqrt{\\frac{\\chi^2 / n}{(r - 1)(s - 1)}}$$ variando perto de $[0, 1]$ (sendo $0$ ausência de associação).",
+    "tags": ["associacao-qualitativas"]
+  },
+  {
+    "id": "est-u3-c10",
+    "frente": "Quais são os dois principais formatos de gráfico de barras para cruzar duas variáveis qualitativas e qual a diferença visual entre eles?",
+    "verso": "Barras empilhadas (superpostas), que destacam o total e a composição interna de cada grupo, e barras agrupadas (lado a lado), que facilitam a comparação direta das alturas entre subgrupos.",
+    "tags": ["associacao-qualitativas"]
+  },
+  {
+    "id": "est-u3-c11",
+    "frente": "O que é um diagrama (ou gráfico) de dispersão e o que cada ponto representa nele?",
+    "verso": "É o gráfico cartesiano usado para investigar a relação entre duas variáveis quantitativas $X$ e $Y$. Cada ponto $(x_i, y_i)$ representa uma unidade observacional (um sujeito) com seus respectivos valores nas duas variáveis.",
+    "graficoVerso": {
+      "tipo": "dispersao",
+      "pontos": [[1, 2.2], [2, 3.5], [3, 4.8], [4, 6.1], [5, 7.3], [6, 8.8]],
+      "rotuloX": "Anos de serviço (X)",
+      "rotuloY": "Clientes (Y)",
+      "legenda": "Diagrama de dispersão evidenciando tendência linear crescente"
+    },
+    "tags": ["correlacao-regressao"]
+  },
+  {
+    "id": "est-u3-c12",
+    "frente": "Como identificar visualmente correlação linear positiva, negativa ou ausência de correlação em um diagrama de dispersão?",
+    "verso": "Positiva (direta): nuvem inclinada para cima ($Y$ tende a crescer com $X$). Negativa (inversa): nuvem inclinada para baixo ($Y$ tende a cair quando $X$ cresce). Nula: nuvem espalhada sem direção linear definida.",
+    "tags": ["correlacao-regressao"]
+  },
+  {
+    "id": "est-u3-c13",
+    "frente": "O que é a covariância entre duas variáveis quantitativas $X$ e $Y$ e qual é sua principal limitação interpretativa?",
+    "verso": "É a média dos produtos dos desvios centrados: $$\\operatorname{cov}(X, Y) = \\frac{1}{n}\\sum_{i=1}^{n}(x_i - \\bar{x})(y_i - \\bar{y})$$ (ou com $n-1$ na versão amostral). Seu sinal indica a direção da associação, mas sua magnitude depende das unidades de medida de $X$ e $Y$.",
+    "tags": ["correlacao-regressao"]
+  },
+  {
+    "id": "est-u3-c14",
+    "frente": "Como o coeficiente de correlação linear de Pearson ($r$) elimina o problema de escala da covariância?",
+    "verso": "Padronizando os desvios pelos respectivos desvios padrões antes de multiplicá-los: $$r = \\operatorname{corr}(X, Y) = \\frac{1}{n}\\sum_{i=1}^{n}\\left(\\frac{x_i - \\bar{x}}{s_X}\\right)\\left(\\frac{y_i - \\bar{y}}{s_Y}\\right) = \\frac{\\operatorname{cov}(X, Y)}{s_X \\cdot s_Y}$$ Isso torna $r$ adimensional e restrito a $-1 \\le r \\le 1$.",
+    "tags": ["correlacao-regressao"]
+  },
+  {
+    "id": "est-u3-c15",
+    "frente": "Como interpretar o sinal e o valor absoluto $|r|$ do coeficiente de correlação linear de Pearson?",
+    "verso": "O sinal indica a direção ($r > 0$ direta; $r < 0$ inversa). A força depende apenas de $|r|$: quanto mais próximo de $1$ ($r = \\pm 1$ é linear perfeita), mais próximos de uma reta estão os pontos; próximo de $0$ indica fraca ou nenhuma relação linear.",
+    "tags": ["correlacao-regressao"]
+  },
+  {
+    "id": "est-u3-c16",
+    "frente": "Entre duas correlações, $r_1 = -0{,}88$ e $r_2 = +0{,}45$, qual indica uma associação linear mais forte e por quê?",
+    "verso": "$r_1 = -0{,}88$ indica associação linear muito mais forte, pois a intensidade é medida pelo módulo ($|-0{,}88| = 0{,}88 > 0{,}45$). O sinal negativo indica apenas que a relação é inversa.",
+    "tags": ["correlacao-regressao"]
+  },
+  {
+    "id": "est-u3-c17",
+    "frente": "Por que um coeficiente de correlação linear $r = 0$ não garante que as variáveis $X$ e $Y$ sejam independentes?",
+    "verso": "Porque o coeficiente de Pearson mede exclusivamente associação linear. Duas variáveis podem ter uma relação determinística curvilínea perfeita (como uma parábola $Y = X^2$ simétrica em torno de $0$) e ainda assim apresentar $r = 0$.",
+    "tags": ["correlacao-regressao"]
+  },
+  {
+    "id": "est-u3-c18",
+    "frente": "Por que 'correlação não implica causalidade'?",
+    "verso": "Porque duas variáveis podem variar juntas por coincidência, por causalidade reversa ou por influência de uma terceira variável oculta (variável de confusão), sem que uma seja a causa direta da outra.",
+    "tags": ["correlacao-regressao"]
+  },
+  {
+    "id": "est-u3-c19",
+    "frente": "Como a presença de um único outlier extremo pode afetar o coeficiente de correlação linear de Pearson ($r$)?",
+    "verso": "Como $r$ depende de médias e desvios padrões, ele não é robusto: um único ponto muito afastado da nuvem principal pode inflar artificialmente uma correlação inexistente ou mascarar uma correlação forte. Por isso deve-se sempre inspecionar o gráfico de dispersão.",
+    "tags": ["correlacao-regressao"]
+  },
+  {
+    "id": "est-u3-c20",
+    "frente": "Como analisar a associação quando temos uma variável qualitativa e uma variável quantitativa?",
+    "verso": "Compara-se o comportamento da variável quantitativa dentro de cada categoria da qualitativa, usando medidas-resumo por grupo (média, mediana, variância) e gráficos comparativos como boxplots paralelos.",
+    "graficoVerso": {
+      "tipo": "boxplot",
+      "grupos": [
+        { "rotulo": "Fund.", "min": 4, "q1": 6, "mediana": 7.1, "q3": 9.2, "max": 13.6 },
+        { "rotulo": "Médio", "min": 5.7, "q1": 8.8, "mediana": 10.9, "q3": 14.5, "max": 19.4 },
+        { "rotulo": "Sup.", "min": 10.5, "q1": 13.7, "mediana": 16.7, "q3": 18.4, "max": 23.3 }
+      ],
+      "legenda": "Boxplots paralelos de salário por grau de instrução"
+    },
+    "tags": ["correlacao-regressao"]
+  },
+  {
+    "id": "est-u3-c21",
+    "frente": "Na análise entre uma variável qualitativa e uma quantitativa $S$, o que mede o índice $R^2 = 1 - \\frac{\\overline{\\operatorname{var}(S)}}{\\operatorname{var}(S)}$?",
+    "verso": "Mede a proporção da variância total de $S$ explicada pela variável qualitativa, onde $\\overline{\\operatorname{var}(S)} = \\frac{\\sum n_i \\operatorname{var}_i(S)}{n}$ é a média ponderada das variâncias dentro das categorias. Varia de $0$ a $1$: quanto menor a variância interna frente à global, maior $R^2$ e mais forte a associação.",
+    "tags": ["correlacao-regressao"]
+  },
+  {
+    "id": "est-u3-c22",
+    "frente": "Em modelagem estatística, o que significa a decomposição esquemática $\\text{Dados} = \\text{Modelo} + \\text{Resíduos}$ ($D = M + R$)?",
+    "verso": "Separa as observações em uma parte regular/previsível explicada pelo modelo ($M$, como a reta ajustada) e uma parte aleatória não explicada ($R$, o resíduo $y_i - \\hat{y}_i$). Se os resíduos ainda exibirem padrão claro, o modelo precisa ser aprimorado.",
+    "tags": ["correlacao-regressao"]
+  },
+  {
+    "id": "est-u3-c23",
+    "frente": "Na Regressão Linear Simples $\\hat{y} = a + bx$, o que representam geometricamente os coeficientes $a$ e $b$, e qual é o critério do método dos mínimos quadrados?",
+    "verso": "$a$ é o intercepto (valor estimado de $Y$ quando $X = 0$) e $b$ é a inclinação (variação média estimada em $Y$ para cada aumento de $1$ unidade em $X$). Os mínimos quadrados escolhem $a$ e $b$ que minimizam a soma dos quadrados dos resíduos $\\sum (y_i - \\hat{y}_i)^2$.",
+    "graficoVerso": {
+      "tipo": "dispersao",
+      "pontos": [[1, 2], [2, 3], [3, 5], [4, 4], [5, 6]],
+      "reta": { "a": 1.3, "b": 0.9, "cor": "azul" },
+      "rotuloX": "X",
+      "rotuloY": "Y",
+      "legenda": "Reta ajustada por mínimos quadrados: y = 1,3 + 0,9x"
+    },
+    "tags": ["correlacao-regressao"]
+  },
+  {
+    "id": "est-u3-c24",
+    "frente": "Para que serve um gráfico quantil-quantil ($q \\times q$) e o que indica quando os pontos se alinham próximos à reta $y = x$?",
+    "verso": "Compara a distribuição de duas variáveis medidas na mesma unidade plotando os quantis ordenados de uma contra os da outra. Pontos próximos à reta $y = x$ indicam que as duas distribuições são semelhantes em posição, dispersão e forma.",
+    "tags": ["correlacao-regressao"]
+  },
+  {
+    "id": "est-u3-c25",
+    "frente": "Quais são os três princípios fundamentais de um gráfico estatístico bem construído?",
+    "verso": "1) Destacar claramente os dados em relação ao fundo; 2) Conter rótulos completos e inequívocos (título/propósito, significado dos elementos, escalas e unidades dos eixos); 3) Manter o mínimo possível de elementos decorativos irrelevantes.",
+    "tags": ["graficos-criticos"]
+  },
+  {
+    "id": "est-u3-c26",
+    "frente": "Qual distorção visual ocorre ao truncar o eixo vertical (não iniciá-lo em zero) em um gráfico de barras ou de linhas?",
+    "verso": "Exagera visualmente pequenas variações ou diferenças entre grupos. Em gráficos de barras, isso viola diretamente a proporcionalidade entre o comprimento da barra e a magnitude real do dado.",
+    "tags": ["graficos-criticos"]
+  },
+  {
+    "id": "est-u3-c27",
+    "frente": "Quando iniciar um gráfico de linhas fora do zero pode ser aceitável e qual cuidado obrigatório deve acompanhá-lo?",
+    "verso": "Quando todas as observações de uma série temporal variam em uma faixa estreita muito distante de zero (ex.: temperatura corporal entre $36\\,^{\\circ}\\text{C}$ e $39\\,^{\\circ}\\text{C}$). Mesmo assim, a escala deve ser explicitamente sinalizada para evitar a ilusão de variações abruptas.",
+    "tags": ["graficos-criticos"]
+  },
+  {
+    "id": "est-u3-c28",
+    "frente": "Por que manter uma escala constante e sem intervalos faltantes nos eixos é essencial em gráficos de séries temporais?",
+    "verso": "Pular anos ou variar o espaçamento entre marcações do eixo horizontal distorce a inclinação das retas, fazendo crescimentos lentos parecerem acelerados ou ocultando períodos de queda.",
+    "tags": ["graficos-criticos"]
+  },
+  {
+    "id": "est-u3-c29",
+    "frente": "Por que gráficos de pizza (setores) em 3D com inclinação em perspectiva são considerados problemáticos na comunicação estatística?",
+    "verso": "Porque a perspectiva tridimensional distorce a área aparente das fatias: setores posicionados na frente parecem muito maiores do que setores de mesma ou maior porcentagem posicionados no fundo.",
+    "tags": ["graficos-criticos"]
+  },
+  {
+    "id": "est-u3-c30",
+    "frente": "Por que a substituição de um gráfico de pizza por um gráfico de barras horizontais costuma melhorar a legibilidade dos dados?",
+    "verso": "Porque o cérebro humano compara comprimentos alinhados sobre uma mesma linha de base com muito mais precisão do que ângulos ou áreas circulares, além de comportar melhor rótulos longos e valores próximos.",
+    "tags": ["graficos-criticos"]
+  },
+  {
+    "id": "est-u3-c31",
+    "frente": "Por que valores monetários apresentados em séries históricas (ex.: salários ou PIB ao longo de décadas) devem ser ajustados pela inflação?",
+    "verso": "Porque comparar valores nominais sem deflacionar mistura crescimento real com perda do poder de compra da moeda, inflando artificialmente a tendência de alta ao longo do tempo.",
+    "tags": ["graficos-criticos"]
+  },
+  {
+    "id": "est-u3-c32",
+    "frente": "O que é o 'ruído visual' (ou excesso de informação não relevante) em gráficos estatísticos e como evitá-lo?",
+    "verso": "São adornos que não carregam dado algum (efeitos 3D, sombras, grades pesadas, cores redundantes para a mesma categoria). Evita-se priorizando contraste limpo, paleta contida e foco nos próprios dados.",
+    "tags": ["graficos-criticos"]
+  },
+  {
+    "id": "est-u3-c33",
+    "frente": "Por que reportar a fonte dos dados no gráfico ou no texto que o acompanha é um requisito básico de integridade estatística?",
+    "verso": "Permite auditar a credibilidade e a metodologia da coleta, verificar se os dados são oficiais ou amostrais e reproduzir a análise independentemente.",
+    "tags": ["graficos-criticos"]
+  },
+  {
+    "id": "est-u3-c34",
+    "frente": "Que problemas ocorrem quando um gráfico omite unidades de medida ou usa dois eixos verticais com escalas arbitrárias?",
+    "verso": "Omitir unidades impede saber a magnitude real (milhares vs. milhões, reais vs. dólares); dois eixos $Y$ independentes permitem manipular os limites para fabricar visualmente cruzamentos ou correlações ilusórias.",
+    "tags": ["graficos-criticos"]
+  },
+  {
+    "id": "est-u3-c35",
+    "frente": "O que é o R e qual é o repositório oficial gratuito onde ele é distribuído?",
+    "verso": "R é uma linguagem de programação livre e de código aberto voltada para análise estatística, gráficos e ciência de dados, multiplataforma (Linux, Windows, macOS) e distribuída oficialmente pelo CRAN (cran.r-project.org).",
+    "tags": ["pratica-r-base"]
+  },
+  {
+    "id": "est-u3-c36",
+    "frente": "Quais são as duas grandes limitações de programas estatísticos proprietários baseados em menus (como Excel, SPSS ou Minitab) em comparação ao R?",
+    "verso": "1) Baixa reprodutibilidade: cliques manuais em menus são difíceis de documentar e auditar passo a passo; 2) Alto custo de licença proprietária, restringindo o acesso aberto.",
+    "tags": ["pratica-r-base"]
+  },
+  {
+    "id": "est-u3-c37",
+    "frente": "Como o uso de scripts em uma linguagem de programação (como R, Python ou Julia) garante a reprodutibilidade de uma análise de dados?",
+    "verso": "Todo o fluxo — da importação e limpeza dos dados até cálculos e gráficos — fica registrado em código-fonte executável, permitindo que qualquer pessoa reexecute o script e obtenha exatamente os mesmos resultados.",
+    "tags": ["pratica-r-base"]
+  },
+  {
+    "id": "est-u3-c38",
+    "frente": "Qual é a diferença entre o R e ambientes como RStudio, Posit Cloud ou Google Colab?",
+    "verso": "O R é o motor/linguagem que executa os comandos estatísticos; RStudio (local) e Posit Cloud ou Google Colab (em nuvem, direto no navegador) são ambientes de desenvolvimento que facilitam escrever scripts, inspecionar objetos e visualizar gráficos.",
+    "tags": ["pratica-r-base"]
+  },
+  {
+    "id": "est-u3-c39",
+    "frente": "No R, para que servem o operador `<-`, a função `c()` e o símbolo `#`?",
+    "verso": "`<-` atribui um valor ou objeto a um nome (ex.: `notas <- c(7, 8, 9)`); `c()` concatena valores formando um vetor; `#` inicia um comentário ignorado na execução, usado para documentar o script.",
+    "tags": ["pratica-r-base"]
+  },
+  {
+    "id": "est-u3-c40",
+    "frente": "Como um `data.frame` no R organiza um conjunto de dados e como acessar uma variável específica dentro dele?",
+    "verso": "Organiza os dados em formato tabular onde cada linha é uma observação (sujeito) e cada coluna é uma variável. Usa-se o cifrão `$` para extrair uma coluna como vetor (ex.: `dados$idade`).",
+    "tags": ["pratica-r-base"]
+  },
+  {
+    "id": "est-u3-c41",
+    "frente": "No R, o que representa `NA`, o que acontece ao rodar `mean(x)` se houver um `NA` no vetor e como contornar isso?",
+    "verso": "`NA` (Not Available) indica dado ausente. Por segurança, `mean(x)` retorna `NA` para alertar sobre a ausência; para calcular a média ignorando faltantes, usa-se o argumento `na.rm = TRUE`: `mean(x, na.rm = TRUE)`.",
+    "tags": ["pratica-r-base"]
+  },
+  {
+    "id": "est-u3-c42",
+    "frente": "No R, qual é a função de `table()` e como `prop.table()` calcula proporções gerais, por linha e por coluna em uma tabela bidimensional?",
+    "verso": "`table(x)` gera frequências absolutas (e `table(x, y)` gera tabela de contingência). Aplicando `prop.table(tab)`: sem `margin` divide pelo total geral; `margin = 1` divide pelo total de cada linha; `margin = 2` divide pelo total de cada coluna.",
+    "tags": ["pratica-r-base"]
+  },
+  {
+    "id": "est-u3-c43",
+    "frente": "Quais funções do R base calculam média, mediana, variância, desvio padrão e distância interquartílica, e qual denominador `var()` e `sd()` utilizam?",
+    "verso": "`mean()`, `median()`, `var()`, `sd()` e `IQR()`. Tanto `var()` quanto `sd()` calculam as medidas amostrais, usando sempre o denominador $n - 1$.",
+    "tags": ["pratica-r-base"]
+  },
+  {
+    "id": "est-u3-c44",
+    "frente": "Quais seis estatísticas a função `summary(x)` do R retorna para uma variável numérica?",
+    "verso": "Retorna o resumo dos 5 números acrescido da média aritmética: `Min.`, `1st Qu.` ($Q_1$), `Median` ($Me$), `Mean` ($\\bar{x}$), `3rd Qu.` ($Q_3$) e `Max.` (além da contagem de `NA's`, se houver).",
+    "tags": ["pratica-r-base"]
+  },
+  {
+    "id": "est-u3-c45",
+    "frente": "Quais funções gráficas nativas do R base geram gráfico de barras, histograma, ramo-e-folhas, boxplot e diagrama de dispersão?",
+    "verso": "`barplot(table(x))` para barras; `hist(x)` para histograma; `stem(x)` para ramo-e-folhas em texto; `boxplot(x)` (ou `boxplot(y ~ grupo)`) para boxplot; `plot(x, y)` para dispersão.",
+    "tags": ["pratica-r-base"]
+  },
+  {
+    "id": "est-u3-c46",
+    "frente": "No R, como calcular o coeficiente de correlação linear de Pearson entre dois vetores numéricos `x` e `y` (incluindo o caso com dados ausentes)?",
+    "verso": "Usa-se `cor(x, y)`. Quando há valores ausentes (`NA`), passa-se `use = \"complete.obs\"` (ou `\"pairwise.complete.obs\"`), pois `cor()` não usa `na.rm = TRUE`.",
+    "tags": ["pratica-r-base"]
+  },
+  {
+    "id": "est-u3-c47",
+    "frente": "Qual sequência lógica orienta uma Análise Exploratória de Dados (AED) univariada diante de uma base nova?",
+    "verso": "1) Identificar os sujeitos, $n$ e o tipo de cada variável; 2) Verificar erros de digitação, `NA`s e outliers; 3) Visualizar a distribuição no gráfico adequado; 4) Escolher medidas-resumo compatíveis com a escala e a simetria.",
+    "tags": ["estudos-de-caso"]
+  },
+  {
+    "id": "est-u3-c48",
+    "frente": "Em um estudo de caso univariado quantitativo, como decidir entre reportar (média e desvio padrão) ou (mediana e $DIQ$)?",
+    "verso": "Usa-se média e desvio padrão quando a distribuição é aproximadamente simétrica e sem outliers severos; usa-se mediana e $DIQ$ (ou ambos juntos) quando há assimetria marcante ou outliers que distorcem a média.",
+    "tags": ["estudos-de-caso"]
+  },
+  {
+    "id": "est-u3-c49",
+    "frente": "Qual combinação de tabela/medida e gráfico deve ser escolhida para investigar a relação entre duas variáveis qualitativas em um estudo de caso?",
+    "verso": "Tabela de dupla entrada com proporções condicionais (linha ou coluna), estatísticas $\\chi^2$/$C$/$T$ para quantificar associação e gráfico de barras agrupadas ou empilhadas.",
+    "tags": ["estudos-de-caso"]
+  },
+  {
+    "id": "est-u3-c50",
+    "frente": "Qual combinação de medidas e gráfico deve ser escolhida para investigar a relação entre duas variáveis quantitativas?",
+    "verso": "Diagrama de dispersão (para checar forma linear, direção e outliers), coeficiente de correlação linear de Pearson ($r$) e, se a relação for linear, ajuste de reta por regressão linear simples.",
+    "tags": ["estudos-de-caso"]
+  },
+  {
+    "id": "est-u3-c51",
+    "frente": "Qual combinação de medidas e gráfico deve ser escolhida para investigar a relação entre uma variável qualitativa e uma quantitativa?",
+    "verso": "Medidas-resumo (média, mediana, desvio padrão e quartis) separadas por categoria, boxplots paralelos lado a lado e, opcionalmente, o índice $R^2$ de redução de variância.",
+    "tags": ["estudos-de-caso"]
+  },
+  {
+    "id": "est-u3-c52",
+    "frente": "Por que estratificar um gráfico de dispersão por uma terceira variável qualitativa (gráfico de dispersão simbólico) pode mudar a conclusão de um estudo de caso?",
+    "verso": "Porque pode revelar que uma correlação aparente no conjunto total resulta, na verdade, da mistura de dois subgrupos deslocados (ex.: homens e mulheres em altura vs. tamanho da mão), ou que a tendência muda de comportamento em cada subgrupo.",
+    "tags": ["estudos-de-caso"]
+  },
+  {
+    "id": "est-u3-c53",
+    "frente": "No estudo de caso da distância mínima de leitura de uma placa de trânsito vs. idade, o que significa observar correlação negativa entre idade e distância de visão?",
+    "verso": "Significa que, à medida que a idade aumenta, a distância máxima a partir da qual a pessoa consegue enxergar a placa tende a diminuir, refletindo queda gradual da acuidade visual com o envelhecimento.",
+    "graficoVerso": {
+      "tipo": "dispersao",
+      "pontos": [[20, 175], [25, 155], [32, 130], [45, 135], [55, 125], [65, 110], [72, 95], [80, 100]],
+      "rotuloX": "Idade (anos)",
+      "rotuloY": "Distância (m)",
+      "legenda": "Tendência inversa entre idade e distância de leitura de sinal de trânsito"
+    },
+    "tags": ["estudos-de-caso"]
+  },
+  {
+    "id": "est-u3-c54",
+    "frente": "Quando uma mesma variável quantitativa (como salário) é comparada frente a duas variáveis qualitativas (como escolaridade e região), como decidir qual delas explica melhor o comportamento da quantitativa?",
+    "verso": "Comparam-se os deslocamentos entre os boxplots de cada fator e o $R^2$ descritivo: o fator que produz maior separação entre grupos e menor variância interna (maior $R^2$) tem associação mais forte.",
+    "tags": ["estudos-de-caso"]
+  },
+  {
+    "id": "est-u3-c55",
+    "frente": "Em um estudo de caso de análise de dados, por que nunca devemos confiar exclusivamente em medidas numéricas (média, DP e correlação $r$) sem inspecionar os gráficos?",
+    "verso": "Porque conjuntos de dados completamente diferentes (linear, curvilíneo, com outlier alavancando a reta ou bimodal) podem gerar exatamente as mesmas médias, desvios padrões e coeficientes de correlação.",
+    "tags": ["estudos-de-caso"]
+  },
+  {
+    "id": "est-u3-c56",
+    "frente": "Ao comparar gráficos de barras para a mesma tabela de contingência (ex.: gênero $\\times$ lazer), como escolher qual variável colocar no eixo horizontal e qual colocar na legenda?",
+    "verso": "Coloca-se no eixo horizontal a variável cujos grupos desejamos comparar (variável explicativa/condicionante) e na legenda as categorias da resposta cuja distribuição queremos observar dentro de cada grupo.",
+    "tags": ["estudos-de-caso"]
+  }
+]

@@ -1,1 +1,422 @@
-[]
+[
+  {
+    "id": "alg-u1-c1",
+    "frente": "O que é hardware em um sistema computacional?",
+    "verso": "É a parte física do computador, composta pelos componentes eletrônicos e mecânicos que podem ser tocados (ex.: teclado, monitor, memória RAM e processador).",
+    "tags": ["fundamentos-computacao"]
+  },
+  {
+    "id": "alg-u1-c2",
+    "frente": "O que é software em um sistema computacional?",
+    "verso": "É a parte lógica do computador, formada pelos programas e sequências de instruções que orientam o hardware sobre o que fazer (ex.: sistema operacional e navegador).",
+    "tags": ["fundamentos-computacao"]
+  },
+  {
+    "id": "alg-u1-c3",
+    "frente": "Qual é a função dos dispositivos de entrada em um computador?",
+    "verso": "Capturar dados do mundo externo e enviá-los ao computador para processamento (ex.: teclado, mouse, microfone, câmera e tela sensível ao toque).",
+    "tags": ["fundamentos-computacao"]
+  },
+  {
+    "id": "alg-u1-c4",
+    "frente": "Qual é a função dos dispositivos de saída em um computador?",
+    "verso": "Apresentar ao usuário, de forma compreensível, os resultados produzidos pelo computador (ex.: monitor, impressora e alto-falante).",
+    "tags": ["fundamentos-computacao"]
+  },
+  {
+    "id": "alg-u1-c5",
+    "frente": "Qual é o papel principal da CPU (Unidade Central de Processamento)?",
+    "verso": "Executar as instruções dos programas e realizar operações básicas sobre os dados (como somas, multiplicações e comparações), passo a passo ao ritmo do clock.",
+    "tags": ["fundamentos-computacao"]
+  },
+  {
+    "id": "alg-u1-c6",
+    "frente": "O que caracteriza uma memória volátil (memória principal)?",
+    "verso": "Armazena os dados em uso durante a execução dos programas e perde todo o conteúdo quando a energia elétrica é interrompida (ex.: memória RAM, cache e registradores).",
+    "tags": ["fundamentos-computacao"]
+  },
+  {
+    "id": "alg-u1-c7",
+    "frente": "O que caracteriza uma memória não volátil (memória secundária)?",
+    "verso": "Mantém os dados gravados de forma permanente mesmo quando o computador é desligado (ex.: SSD, HD e pen drive).",
+    "tags": ["fundamentos-computacao"]
+  },
+  {
+    "id": "alg-u1-c8",
+    "frente": "Qual é a função do Sistema Operacional (SO)?",
+    "verso": "Controlar os recursos de hardware (CPU, memória e dispositivos) e fornecer serviços básicos para a execução dos demais programas (ex.: Linux, Windows e Android).",
+    "tags": ["fundamentos-computacao"]
+  },
+  {
+    "id": "alg-u1-c9",
+    "frente": "O que é um bit na memória do computador?",
+    "verso": "É a menor unidade de informação digital, capaz de assumir apenas dois estados: $0$ ou $1$.",
+    "tags": ["fundamentos-computacao"]
+  },
+  {
+    "id": "alg-u1-c10",
+    "frente": "Quantos bits formam $1$ byte?",
+    "verso": "$8$ bits formam $1$ byte (nos múltiplos binários tradicionais, cada escala seguinte multiplica por $1024$: kB, MB e GB).",
+    "tags": ["fundamentos-computacao"]
+  },
+  {
+    "id": "alg-u1-c11",
+    "frente": "O que é um algoritmo?",
+    "verso": "É uma sequência finita de instruções bem definidas e não ambíguas que, executadas em tempo finito, resolvem um determinado problema.",
+    "tags": ["fundamentos-computacao"]
+  },
+  {
+    "id": "alg-u1-c12",
+    "frente": "Quais são as três etapas básicas do processamento de dados em um algoritmo?",
+    "verso": "Entrada (dados fornecidos ao algoritmo), processamento (cálculos e transformações) e saída (resultado gerado).",
+    "tags": ["fundamentos-computacao"]
+  },
+  {
+    "id": "alg-u1-c13",
+    "frente": "Quando um algoritmo computacional é considerado correto?",
+    "verso": "Quando sempre termina sua execução e produz a resposta correta para todas as ocorrências (entradas) válidas do problema.",
+    "tags": ["fundamentos-computacao"]
+  },
+  {
+    "id": "alg-u1-c14",
+    "frente": "O que é código-fonte?",
+    "verso": "É o conjunto de instruções de um programa escrito por humanos em uma linguagem de programação (como C), antes de ser traduzido para linguagem de máquina.",
+    "tags": ["fundamentos-computacao"]
+  },
+  {
+    "id": "alg-u1-c15",
+    "frente": "Qual é a função de um compilador?",
+    "verso": "Traduzir todo o código-fonte de uma vez para linguagem de máquina, gerando um programa executável antes de sua execução (modelo usado pela linguagem C).",
+    "tags": ["fundamentos-computacao"]
+  },
+  {
+    "id": "alg-u1-c16",
+    "frente": "Como funciona um interpretador em comparação a um compilador?",
+    "verso": "Traduz e executa o código-fonte instrução por instrução durante a execução, sem gerar previamente um arquivo executável independente.",
+    "tags": ["fundamentos-computacao"]
+  },
+  {
+    "id": "alg-u1-c17",
+    "frente": "Em um programa escrito em C, em qual função a execução sempre começa?",
+    "verso": "Na função `main()` (estruturada como `int main() { ... return 0; }`).",
+    "tags": ["variaveis-e-tipos"]
+  },
+  {
+    "id": "alg-u1-c18",
+    "frente": "Qual é a função do ponto e vírgula (`;`) ao final das instruções em C?",
+    "verso": "Delimitar o fim de cada comando, sinalizando ao compilador onde uma instrução termina.",
+    "tags": ["variaveis-e-tipos"]
+  },
+  {
+    "id": "alg-u1-c19",
+    "frente": "Em programação, o que é uma variável?",
+    "verso": "É uma região da memória com nome e tipo definidos que guarda um único valor por vez, podendo ter seu conteúdo alterado durante a execução do programa.",
+    "tags": ["variaveis-e-tipos"]
+  },
+  {
+    "id": "alg-u1-c20",
+    "frente": "Qual é a diferença entre uma variável e uma constante?",
+    "verso": "O valor de uma variável pode mudar ao longo da execução do algoritmo, enquanto o valor de uma constante permanece fixo.",
+    "tags": ["variaveis-e-tipos"]
+  },
+  {
+    "id": "alg-u1-c21",
+    "frente": "O que o tipo de um dado determina em programação?",
+    "verso": "O conjunto de valores que esse dado pode assumir e o conjunto de operações permitidas sobre ele.",
+    "tags": ["variaveis-e-tipos"]
+  },
+  {
+    "id": "alg-u1-c22",
+    "frente": "Que tipo de valores uma variável `int` armazena em C?",
+    "verso": "Números inteiros, sem casas decimais (positivos, negativos ou zero; ex.: `-5`, `0`, `12`).",
+    "tags": ["variaveis-e-tipos"]
+  },
+  {
+    "id": "alg-u1-c23",
+    "frente": "Que tipo de valores as variáveis `float` e `double` armazenam em C?",
+    "verso": "Números reais com casas decimais, separados por ponto (ex.: `-2.5`, `3.14`); o `double` armazena mais dígitos de precisão que o `float`.",
+    "tags": ["variaveis-e-tipos"]
+  },
+  {
+    "id": "alg-u1-c24",
+    "frente": "Que tipo de valor uma variável `char` armazena em C?",
+    "verso": "Um único caractere (letra, dígito ou símbolo), escrito no código entre aspas simples (ex.: `'a'`, `'7'`, `'?'`).",
+    "tags": ["variaveis-e-tipos"]
+  },
+  {
+    "id": "alg-u1-c25",
+    "frente": "Qual é a diferença em C entre `'a'` (aspas simples) e `\"a\"` (aspas duplas)?",
+    "verso": "`'a'` é um único caractere (`char`), enquanto `\"a\"` é uma sequência de caracteres (string).",
+    "tags": ["variaveis-e-tipos"]
+  },
+  {
+    "id": "alg-u1-c26",
+    "frente": "Como valores lógicos (verdadeiro e falso) são representados numericamente em C?",
+    "verso": "O valor $0$ representa falso e qualquer valor diferente de zero ($\\neq 0$, em geral $1$) representa verdadeiro.",
+    "tags": ["variaveis-e-tipos"]
+  },
+  {
+    "id": "alg-u1-c27",
+    "frente": "Qual é a diferença entre declarar e inicializar uma variável em C?",
+    "verso": "Declarar apenas cria a variável na memória (ex.: `int x;`), enquanto inicializar já define seu valor inicial no momento da criação (ex.: `int x = 0;`).",
+    "tags": ["variaveis-e-tipos"]
+  },
+  {
+    "id": "alg-u1-c28",
+    "frente": "O que contém uma variável local em C logo após ser declarada sem inicialização?",
+    "verso": "Um valor desconhecido (lixo de memória), resquício do que havia naquela posição da RAM; ela deve receber um valor antes de ser lida.",
+    "tags": ["variaveis-e-tipos"]
+  },
+  {
+    "id": "alg-u1-c29",
+    "frente": "Qual caractere pode aparecer na primeira posição do nome de uma variável em C?",
+    "verso": "Apenas uma letra ou o símbolo de sublinhado (`_`); nomes de variáveis nunca podem começar com um dígito numérico.",
+    "tags": ["variaveis-e-tipos"]
+  },
+  {
+    "id": "alg-u1-c30",
+    "frente": "Quais caracteres são permitidos após o primeiro caractere no nome de uma variável em C?",
+    "verso": "Apenas letras, dígitos e sublinhado (`_`), sem espaços nem símbolos especiais (e o nome não pode ser igual a uma palavra reservada como `int`, `if` ou `for`).",
+    "tags": ["variaveis-e-tipos"]
+  },
+  {
+    "id": "alg-u1-c31",
+    "frente": "Em C, os nomes `nota` e `Nota` se referem à mesma variável?",
+    "verso": "Não. A linguagem C diferencia letras maiúsculas de minúsculas (*case-sensitive*), tratando `nota` e `Nota` como variáveis distintas.",
+    "tags": ["variaveis-e-tipos"]
+  },
+  {
+    "id": "alg-u1-c32",
+    "frente": "Por que incluímos `#include <stdio.h>` no início de programas básicos em C?",
+    "verso": "Para importar a biblioteca padrão de entrada e saída, que fornece funções como `printf` e `scanf`.",
+    "tags": ["entrada-e-saida"]
+  },
+  {
+    "id": "alg-u1-c33",
+    "frente": "Qual é a função do comando `printf` em C?",
+    "verso": "Exibir mensagens de texto e valores de variáveis ou expressões na saída padrão (a tela).",
+    "tags": ["entrada-e-saida"]
+  },
+  {
+    "id": "alg-u1-c34",
+    "frente": "Qual é o efeito de escrever `\\n` dentro do texto de um `printf`?",
+    "verso": "Insere uma quebra de linha, movendo o cursor de saída para o início da linha seguinte.",
+    "tags": ["entrada-e-saida"]
+  },
+  {
+    "id": "alg-u1-c35",
+    "frente": "Qual é a função do comando `scanf` em C?",
+    "verso": "Ler dados fornecidos pelo usuário via entrada padrão (teclado) e armazená-los em variáveis previamente declaradas.",
+    "tags": ["entrada-e-saida"]
+  },
+  {
+    "id": "alg-u1-c36",
+    "frente": "Por que é necessário colocar `&` antes de uma variável numérica ou `char` no `scanf`?",
+    "verso": "Porque `&` fornece o endereço de memória da variável, permitindo que o `scanf` grave o valor digitado diretamente naquela posição.",
+    "tags": ["entrada-e-saida"]
+  },
+  {
+    "id": "alg-u1-c37",
+    "frente": "Qual especificador de formato representa o tipo `int` no `printf` e no `scanf`?",
+    "verso": "`%d` (inteiro decimal).",
+    "tags": ["entrada-e-saida"]
+  },
+  {
+    "id": "alg-u1-c38",
+    "frente": "Qual especificador de formato representa o tipo `char` no `printf` e no `scanf`?",
+    "verso": "`%c`.",
+    "tags": ["entrada-e-saida"]
+  },
+  {
+    "id": "alg-u1-c39",
+    "frente": "No `scanf`, qual é a diferença entre o especificador de formato para `float` e para `double`?",
+    "verso": "Usa-se `%f` para ler variáveis `float` e `%lf` para ler variáveis `double`.",
+    "tags": ["entrada-e-saida"]
+  },
+  {
+    "id": "alg-u1-c40",
+    "frente": "O que faz o especificador `%.2f` em um comando `printf`?",
+    "verso": "Imprime um número real formatado com exatamente $2$ casas decimais após o ponto.",
+    "tags": ["entrada-e-saida"]
+  },
+  {
+    "id": "alg-u1-c41",
+    "frente": "O que o operador `=` faz em uma instrução como `x = x + 1;` em C?",
+    "verso": "Realiza uma atribuição: primeiro calcula a expressão à direita (`x + 1`) e depois grava o resultado na variável à esquerda (`x`), substituindo o valor antigo.",
+    "tags": ["expressoes-e-operadores"]
+  },
+  {
+    "id": "alg-u1-c42",
+    "frente": "O que calcula o operador aritmético `%` (módulo) em C?",
+    "verso": "Calcula o resto da divisão inteira entre dois inteiros (ex.: `8 % 3` resulta em $2$, pois $8 = 3 \\times 2 + 2$).",
+    "tags": ["expressoes-e-operadores"]
+  },
+  {
+    "id": "alg-u1-c43",
+    "frente": "O operador `%` (resto) pode ser usado com valores `float` ou `double` em C?",
+    "verso": "Não. Em C, `%` exige operandos inteiros; aplicá-lo a números reais causa erro de compilação.",
+    "tags": ["expressoes-e-operadores"]
+  },
+  {
+    "id": "alg-u1-c44",
+    "frente": "Por que `5 / 2` resulta em $2$ em C, enquanto `5.0 / 2` resulta em $2.5$?",
+    "verso": "Porque entre dois inteiros o operador `/` executa divisão inteira (descartando a parte decimal); se ao menos um operando for real, executa divisão real.",
+    "tags": ["expressoes-e-operadores"]
+  },
+  {
+    "id": "alg-u1-c45",
+    "frente": "Qual é a regra de conversão implícita em expressões aritméticas de tipo misto (ex.: `int` com `float`)?",
+    "verso": "O operando de tipo mais simples (`int`) é convertido automaticamente para o tipo mais abrangente (`float` ou `double`) antes de a operação ocorrer.",
+    "tags": ["expressoes-e-operadores"]
+  },
+  {
+    "id": "alg-u1-c46",
+    "frente": "Qual é a ordem de precedência dos operadores aritméticos em C, da maior para a menor prioridade?",
+    "verso": "1) Parênteses `()`; 2) Sinais unários `+` e `-`; 3) Multiplicação `*`, divisão `/` e resto `%`; 4) Adição `+` e subtração `-`.",
+    "tags": ["expressoes-e-operadores"]
+  },
+  {
+    "id": "alg-u1-c47",
+    "frente": "Quando dois operadores aritméticos têm a mesma prioridade (ex.: `*`, `/` e `%`), em que ordem C os avalia?",
+    "verso": "Da esquerda para a direita (associatividade à esquerda). Ex.: `12 / 3 * 2` calcula primeiro `12 / 3 = 4` e depois `4 * 2 = 8`.",
+    "tags": ["expressoes-e-operadores"]
+  },
+  {
+    "id": "alg-u1-c48",
+    "frente": "Como testar em C se um número inteiro `n` é par usando operadores aritméticos e relacionais?",
+    "verso": "Com a expressão `n % 2 == 0` (o resto da divisão inteira de `n` por $2$ é igual a zero).",
+    "tags": ["expressoes-e-operadores"]
+  },
+  {
+    "id": "alg-u1-c49",
+    "frente": "Que tipo de resultado uma expressão relacional produz?",
+    "verso": "Um valor lógico: verdadeiro ($1$ em C) ou falso ($0$ em C), indicando se a comparação entre dois valores é satisfeita.",
+    "tags": ["expressoes-e-operadores"]
+  },
+  {
+    "id": "alg-u1-c50",
+    "frente": "Qual é a diferença entre `=` e `==` em C?",
+    "verso": "`=` é atribuição (armazena um valor em uma variável), enquanto `==` é comparação relacional (testa se dois valores são iguais).",
+    "tags": ["expressoes-e-operadores"]
+  },
+  {
+    "id": "alg-u1-c51",
+    "frente": "Quais são os seis operadores relacionais da linguagem C?",
+    "verso": "`==` (igual), `!=` (diferente), `>` (maior), `<` (menor), `>=` (maior ou igual) e `<=` (menor ou igual).",
+    "tags": ["expressoes-e-operadores"]
+  },
+  {
+    "id": "alg-u1-c52",
+    "frente": "Na expressão `a > b + c`, qual operação é avaliada primeiro?",
+    "verso": "A soma `b + c`, pois operadores aritméticos têm prioridade maior que operadores relacionais.",
+    "tags": ["expressoes-e-operadores"]
+  },
+  {
+    "id": "alg-u1-c53",
+    "frente": "Como a linguagem C compara caracteres com `<` ou `>`, como em `'A' < 'B'` ou `'Z' < 'a'`?",
+    "verso": "Comparando seus códigos numéricos na tabela ASCII/Unicode: dígitos (`48`–`57`) < maiúsculas (`65`–`90`) < minúsculas (`97`–`122`).",
+    "tags": ["expressoes-e-operadores"]
+  },
+  {
+    "id": "alg-u1-c54",
+    "frente": "Quando o operador lógico `&&` (conjunção / E) resulta em verdadeiro?",
+    "verso": "Somente quando ambas as expressões conectadas por ele são verdadeiras; basta uma ser falsa para o resultado ser falso.",
+    "tags": ["expressoes-e-operadores"]
+  },
+  {
+    "id": "alg-u1-c55",
+    "frente": "Quando o operador lógico `||` (disjunção / OU) resulta em falso?",
+    "verso": "Somente quando ambas as expressões conectadas por ele são falsas; basta uma ser verdadeira para o resultado ser verdadeiro.",
+    "tags": ["expressoes-e-operadores"]
+  },
+  {
+    "id": "alg-u1-c56",
+    "frente": "Qual é o efeito do operador lógico `!` (negação / NÃO)?",
+    "verso": "Inverte o valor lógico da expressão: transforma verdadeiro em falso ($0$) e falso ($0$) em verdadeiro ($1$).",
+    "tags": ["expressoes-e-operadores"]
+  },
+  {
+    "id": "alg-u1-c57",
+    "frente": "Qual é a ordem de precedência entre os operadores lógicos `!`, `&&` e `||` em C?",
+    "verso": "`!` tem a prioridade mais alta, seguido por `&&` e, por último, `||`.",
+    "tags": ["expressoes-e-operadores"]
+  },
+  {
+    "id": "alg-u1-c58",
+    "frente": "Como escrever corretamente em C a condição de que `x` está estritamente entre $10$ e $20$?",
+    "verso": "`(x > 10) && (x < 20)`. Escrever `10 < x < 20` não funciona porque `10 < x` vira $0$ ou $1$, que é sempre menor que $20$.",
+    "tags": ["expressoes-e-operadores"]
+  },
+  {
+    "id": "alg-u1-c59",
+    "frente": "O que afirmam as Leis de De Morgan para a negação de expressões lógicas compostas?",
+    "verso": "`!(p && q)` equivale a `(!p) || (!q)`, e `!(p || q)` equivale a `(!p) && (!q)` (nega-se cada proposição e inverte-se `&&` com `||`).",
+    "tags": ["expressoes-e-operadores"]
+  },
+  {
+    "id": "alg-u1-c60",
+    "frente": "O que são trechos mutuamente exclusivos em um algoritmo?",
+    "verso": "São blocos de instruções em que a execução de um garante que o outro não será executado naquela passagem.",
+    "tags": ["estruturas-condicionais"]
+  },
+  {
+    "id": "alg-u1-c61",
+    "frente": "Como funciona o comando condicional simples `if (condicao) { ... }`?",
+    "verso": "Avalia a condição lógica: se for verdadeira, executa o bloco entre chaves; se for falsa, ignora o bloco e continua o programa.",
+    "tags": ["estruturas-condicionais"]
+  },
+  {
+    "id": "alg-u1-c62",
+    "frente": "Como funciona o comando condicional composto `if (condicao) { A } else { B }`?",
+    "verso": "Executa o bloco `A` se a condição for verdadeira, ou o bloco `B` se for falsa — sempre executando exatamente um dos dois.",
+    "tags": ["estruturas-condicionais"]
+  },
+  {
+    "id": "alg-u1-c63",
+    "frente": "O que acontece em C se um comando `if` ou `else` for escrito sem chaves `{ }`?",
+    "verso": "Ele controla apenas a única instrução imediatamente seguinte; quaisquer comandos abaixo serão executados normalmente fora da condição, mesmo se indentados.",
+    "tags": ["estruturas-condicionais"]
+  },
+  {
+    "id": "alg-u1-c64",
+    "frente": "Em uma estrutura `if ... else if ... else`, o que ocorre quando mais de uma condição é verdadeira?",
+    "verso": "As condições são testadas em ordem de cima para baixo e apenas o bloco da primeira condição verdadeira é executado; os demais ramos são ignorados.",
+    "tags": ["estruturas-condicionais"]
+  },
+  {
+    "id": "alg-u1-c65",
+    "frente": "Qual é a diferença de execução entre dois `if` separados e um `if` seguido de `else if`?",
+    "verso": "Em dois `if` separados, ambos podem executar se forem verdadeiros; em `if - else if`, os ramos são mutuamente exclusivos e no máximo um executa.",
+    "tags": ["estruturas-condicionais"]
+  },
+  {
+    "id": "alg-u1-c66",
+    "frente": "Para que serve o comando de seleção múltipla `switch-case` em C?",
+    "verso": "Para comparar o valor de uma expressão de seleção contra várias constantes específicas (`case`), substituindo cadeias longas de `if - else if` por igualdade.",
+    "tags": ["estruturas-condicionais"]
+  },
+  {
+    "id": "alg-u1-c67",
+    "frente": "Quais tipos de dados a expressão de seleção do `switch` aceita em C?",
+    "verso": "Apenas tipos inteiros (`int`) e caracteres (`char`); não suporta números reais (`float`/`double`) nem strings.",
+    "tags": ["estruturas-condicionais"]
+  },
+  {
+    "id": "alg-u1-c68",
+    "frente": "Por que o `switch-case` não pode ser usado para testar faixas de valores (como `media >= 7`)?",
+    "verso": "Porque cada rótulo `case` só aceita valores constantes exatos para teste de igualdade, não variáveis nem comparações de intervalo.",
+    "tags": ["estruturas-condicionais"]
+  },
+  {
+    "id": "alg-u1-c69",
+    "frente": "O que acontece em um `switch-case` quando um `case` não termina com `break;`?",
+    "verso": "Ocorre *fall-through*: após executar aquele `case`, o programa continua executando os `case` seguintes até encontrar um `break;` ou o fim do `switch`.",
+    "tags": ["estruturas-condicionais"]
+  },
+  {
+    "id": "alg-u1-c70",
+    "frente": "Qual é a função do bloco `default:` em um `switch-case`?",
+    "verso": "É um bloco opcional executado quando o valor da expressão de seleção não corresponde a nenhum dos `case` declarados.",
+    "tags": ["estruturas-condicionais"]
+  }
+]

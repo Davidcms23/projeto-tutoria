@@ -1,15 +1,242 @@
 [
   {
     "id": "alg-u1-q1",
-    "unidade": 1,
-    "enunciado": "Considere as atribuições sequenciais com inteiros: $a \\leftarrow 5$, $b \\leftarrow 2$, $a \\leftarrow a + b$, $b \\leftarrow a - b$ e $a \\leftarrow a - b$. Ao final da execução, quais são os valores armazenados em $a$ e $b$, respectivamente?",
+    "enunciado": "Um estudante digitava um código em seu computador e ainda não havia salvo o arquivo no SSD quando houve uma queda de energia. Ao religar a máquina, o texto digitado desapareceu. Qual componente explica essa perda de dados?",
     "alternativas": [
-      "$a = 2$ e $b = 5$",
-      "$a = 7$ e $b = 5$",
-      "$a = 5$ e $b = 2$",
-      "$a = 2$ e $b = 7$"
+      "A memória RAM, que é volátil e mantém os dados em edição apenas enquanto há alimentação elétrica.",
+      "O SSD, que é uma memória principal e apaga arquivos recém-criados quando desligado.",
+      "A CPU, que armazena permanentemente os arquivos de texto apenas após a compilação.",
+      "O sistema operacional, que apaga a memória secundária sempre que ocorre um desligamento abrupto."
     ],
     "correta": 0,
-    "explicacao": "Executando passo a passo: inicialmente $a = 5$ e $b = 2$. Após $a \\leftarrow a + b$, temos $a = 7$. Em seguida, $b \\leftarrow 7 - 2 = 5$. Por fim, $a \\leftarrow 7 - 5 = 2$. A sequência realiza a troca de valores entre duas variáveis sem variável auxiliar."
+    "explicacao": "Enquanto um arquivo está sendo editado e ainda não foi salvo, seus dados ficam na memória RAM (memória principal e volátil), que perde todo o conteúdo sem energia elétrica. O SSD é memória secundária não volátil e preservaria os dados se tivessem sido gravados nele."
+  },
+  {
+    "id": "alg-u1-q2",
+    "enunciado": "Um programa em C que calcula a média aritmética de duas notas inteiras compila sem avisos, sempre termina a execução e acerta quando a soma das notas é par, mas produz erro de $0.5$ quando a soma é ímpar. Esse algoritmo pode ser classificado como correto?",
+    "alternativas": [
+      "Sim, pois compilar sem erros de sintaxe garante a corretude de um algoritmo.",
+      "Sim, pois ele sempre termina em tempo finito e acerta para metade das entradas.",
+      "Não, pois um algoritmo correto deve terminar e produzir a resposta certa para todas as entradas válidas do problema.",
+      "Não, pois um algoritmo só é considerado correto se for executado por um interpretador em vez de um compilador."
+    ],
+    "correta": 2,
+    "explicacao": "Pela definição de corretude, um algoritmo precisa terminar em tempo finito e produzir a resposta correta para todas as ocorrências válidas da entrada. Falhar em um subconjunto de entradas (como somas ímpares por causa de divisão inteira) torna o algoritmo incorreto, mesmo que o código compile normalmente."
+  },
+  {
+    "id": "alg-u1-q3",
+    "enunciado": "Qual das opções abaixo contém apenas nomes de variáveis válidos na linguagem C?",
+    "alternativas": [
+      "`1nota`, `media_final`, `_x`",
+      "`_nota1`, `valorTotal`, `media_2`",
+      "`valor-total`, `nota1`, `Media`",
+      "`int`, `soma2`, `peso_kg`"
+    ],
+    "correta": 1,
+    "explicacao": "Em C, nomes de variáveis devem começar com letra ou `_`, conter apenas letras, dígitos ou `_`, e não podem coincidir com palavras reservadas. `1nota` falha por começar com dígito, `valor-total` falha pelo hífen `-`, e `int` falha por ser palavra reservada."
+  },
+  {
+    "id": "alg-u1-q4",
+    "enunciado": "Considere o trecho em C abaixo, dentro da função `main()`:\n```c\nint a = 10, b;\nint resultado = a + b;\nprintf(\"%d\", resultado);\n```\nQual é o problema desse código?",
+    "alternativas": [
+      "O operador `+` não pode somar variáveis declaradas na mesma linha.",
+      "A variável `resultado` não pode ser declarada e inicializada na mesma instrução.",
+      "O especificador `%d` só funciona para variáveis inicializadas com zero.",
+      "A variável `b` foi usada sem ser inicializada ou lida, contendo lixo de memória e gerando um resultado imprevisível."
+    ],
+    "correta": 3,
+    "explicacao": "Variáveis locais em C não são zeradas automaticamente ao serem declaradas. Como `b` não recebeu valor por inicialização, atribuição ou `scanf`, ela guarda um valor desconhecido (lixo de memória), tornando `a + b` imprevisível."
+  },
+  {
+    "id": "alg-u1-q5",
+    "enunciado": "Para ler o raio de um círculo em uma variável `double raio;`, um aluno escreveu `scanf(\"%f\", raio);`. Quais dois erros existem nessa instrução?",
+    "alternativas": [
+      "Usou `%f` em vez de `%lf` para `double` e omitiu o operador `&` antes de `raio`.",
+      "Usou `%f` em vez de `%d` para números reais e esqueceu o `\\n` no final da string.",
+      "Omitiu as aspas simples em `raio` e colocou a variável depois da vírgula.",
+      "Usou `scanf` em vez de `printf` para ler do teclado e omitiu o tipo `double` dentro dos parênteses."
+    ],
+    "correta": 0,
+    "explicacao": "No `scanf`, o especificador correto para ler um `double` é `%lf` (`%f` é usado para `float`), e é obrigatório informar o endereço da variável com `&raio` para que o valor digitado seja gravado na memória."
+  },
+  {
+    "id": "alg-u1-q6",
+    "enunciado": "Um aluno tentou trocar os valores de duas variáveis escrevendo:\n```c\nint a = 4, b = 9;\na = b;\nb = a;\n```\nQuais serão os valores finais de `a` e `b`, respectivamente?",
+    "alternativas": [
+      "$9$ e $4$",
+      "$4$ e $9$",
+      "$4$ e $4$",
+      "$9$ e $9$"
+    ],
+    "correta": 3,
+    "explicacao": "A instrução `a = b;` copia o valor $9$ para `a`, sobrescrevendo e perdendo o valor $4$. Em seguida, `b = a;` copia o valor atual de `a` (que já é $9$) de volta para `b`. Para trocar duas variáveis corretamente, é necessária uma terceira variável auxiliar."
+  },
+  {
+    "id": "alg-u1-q7",
+    "enunciado": "Para calcular o volume de uma esfera $V = \\frac{4}{3}\\pi r^3$ usando `double r = 3.0, volume;`, um estudante escreveu:\n`volume = (4 / 3) * 3.14159 * r * r * r;`\nQual erro ocorre no cálculo de `volume`?",
+    "alternativas": [
+      "Erro de compilação, porque parênteses não podem envolver constantes literais.",
+      "A expressão `4 / 3` executa divisão inteira e resulta em $1$ em vez de $1.333\\dots$, subestimando o volume.",
+      "A multiplicação `r * r * r` é executada antes da divisão, causando estouro de memória.",
+      "O número `3.14159` é truncado para $3$ porque a expressão começa com números inteiros."
+    ],
+    "correta": 1,
+    "explicacao": "Como `4` e `3` são ambos literais inteiros, `(4 / 3)` é avaliado primeiro como divisão inteira, resultando em `1` (parte decimal descartada). Somente depois esse `1` é convertido para real na multiplicação por `3.14159`. O correto seria escrever `(4.0 / 3.0)`."
+  },
+  {
+    "id": "alg-u1-q8",
+    "enunciado": "Qual é o resultado da expressão aritmética em C `10 - 3 * 5 % 4 + 2`?",
+    "alternativas": [
+      "$9$",
+      "$7$",
+      "$11$",
+      "$15$"
+    ],
+    "correta": 0,
+    "explicacao": "Os operadores `*` e `%` têm prioridade sobre `+` e `-` e associatividade à esquerda: primeiro `3 * 5 = 15`; depois `15 % 4 = 3`. Em seguida, `+` e `-` são avaliados da esquerda para a direita: `10 - 3 = 7` e `7 + 2 = 9`."
+  },
+  {
+    "id": "alg-u1-q9",
+    "enunciado": "Analise as duas expressões em C abaixo:\nI) `(7 % 3) / 2.0`\nII) `(7.0 / 2) % 2`\nO que acontece ao compilar e avaliar cada uma delas?",
+    "alternativas": [
+      "I resulta em $0$ e II resulta em $1.5$.",
+      "I resulta em $0.5$ e II resulta em $1.5$.",
+      "I resulta em $0.5$ e II gera erro de compilação.",
+      "Ambas geram erro de compilação porque misturam inteiros e reais."
+    ],
+    "correta": 2,
+    "explicacao": "Em I, `7 % 3` resulta no inteiro $1$; na divisão por `2.0`, o $1$ é promovido para `1.0` e `1.0 / 2.0` resulta em $0.5$. Em II, `7.0 / 2` resulta no real `3.5`, e aplicar o operador `%` a um operando real é inválido em C, causando erro de compilação."
+  },
+  {
+    "id": "alg-u1-q10",
+    "enunciado": "Dadas as variáveis `double a, b, c;`, qual expressão em C traduz corretamente a fórmula matemática $\\frac{a + b}{2c}$?",
+    "alternativas": [
+      "`a + b / 2 * c`",
+      "`(a + b) / 2 * c`",
+      "`a + b / (2 * c)`",
+      "`(a + b) / (2 * c)`"
+    ],
+    "correta": 3,
+    "explicacao": "Parênteses são obrigatórios tanto no numerador quanto no denominador. Sem parênteses em `(2 * c)`, a expressão `(a + b) / 2 * c` seria avaliada da esquerda para a direita como $\\frac{a+b}{2} \\cdot c$, multiplicando por $c$ em vez de dividir por $2c$."
+  },
+  {
+    "id": "alg-u1-q11",
+    "enunciado": "Na tabela ASCII, os dígitos `'0'`–`'9'` ocupam os códigos $48$–$57$, as maiúsculas `'A'`–`'Z'` ocupam $65$–$90$ e as minúsculas `'a'`–`'z'` ocupam $97$–$122$. Qual expressão relacional em C avalia para verdadeiro ($1$)?",
+    "alternativas": [
+      "`'Z' < 'a'`",
+      "`'a' < 'B'`",
+      "`'9' > 'A'`",
+      "`'c' == 'C'`"
+    ],
+    "correta": 0,
+    "explicacao": "Caracteres em C são comparados pelos seus códigos numéricos. Como `'Z'` vale $90$ e `'a'` vale $97$, `'Z' < 'a'` ($90 < 97$) é verdadeiro. Nas demais opções, $97 < 66$, $57 > 65$ e $99 == 67$ são todas falsas."
+  },
+  {
+    "id": "alg-u1-q12",
+    "enunciado": "Considerando `int a = 5, b = 2;`, qual é o valor lógico da expressão em C:\n`(a < b) && (a + b == 7) || !(b == 3)`?",
+    "alternativas": [
+      "Falso ($0$), porque `a < b` já torna toda a expressão falsa.",
+      "Falso ($0$), porque `!(b == 3)` resulta em falso.",
+      "Verdadeiro ($1$), porque `&&` é avaliado antes de `||`, gerando `0 || 1`.",
+      "Verdadeiro ($1$), porque `a + b == 7` torna `(a < b) && (a + b == 7)` verdadeiro."
+    ],
+    "correta": 2,
+    "explicacao": "Avaliando as relações: `(5 < 2)` é $0$, `(5 + 2 == 7)` é $1$ e `(2 == 3)` é $0$. Pela precedência (`!` > `&&` > `||`), `!(0)` vira $1$ e `0 && 1` vira $0$. Por fim, `0 || 1` resulta em $1$ (verdadeiro)."
+  },
+  {
+    "id": "alg-u1-q13",
+    "enunciado": "Um sensor precisa disparar um alerta sempre que a temperatura `t` estiver fora da faixa permitida de $15$ a $30$ graus (isto é, menor que $15$ ou maior que $30$). Qual condição em C implementa corretamente essa regra?",
+    "alternativas": [
+      "`(t < 15) && (t > 30)`",
+      "`(t < 15) || (t > 30)`",
+      "`15 > t > 30`",
+      "`!(t < 15) || !(t > 30)`"
+    ],
+    "correta": 1,
+    "explicacao": "Um número não pode ser menor que $15$ e maior que $30$ ao mesmo tempo, portanto `(t < 15) && (t > 30)` é sempre falso. Usa-se o operador `||` (OU) porque basta uma das duas violações ocorrer para disparar o alerta."
+  },
+  {
+    "id": "alg-u1-q14",
+    "enunciado": "Um sistema considera aprovado o aluno que satisfaz `(media >= 6) && (faltas <= 25)`. Aplicando as Leis de De Morgan à negação `!(media >= 6 && faltas <= 25)`, qual condição equivalente identifica o aluno reprovado?",
+    "alternativas": [
+      "`(media < 6) && (faltas > 25)`",
+      "`(media <= 6) || (faltas >= 25)`",
+      "`(media < 6) || (faltas > 25)`",
+      "`(media >= 6) || (faltas <= 25)`"
+    ],
+    "correta": 2,
+    "explicacao": "Pela Lei de De Morgan, `!(p && q)` equivale a `(!p) || (!q)`. Negando `media >= 6` obtém-se `media < 6`, negando `faltas <= 25` obtém-se `faltas > 25`, e a conjunção `&&` transforma-se em disjunção `||`."
+  },
+  {
+    "id": "alg-u1-q15",
+    "enunciado": "Observe o trecho de código em C abaixo:\n```c\nint x = 12;\nif (x > 5) {\n    printf(\"A\");\n}\nif (x > 10) {\n    printf(\"B\");\n} else {\n    printf(\"C\");\n}\n```\nO que será exibido na tela?",
+    "alternativas": [
+      "`A`",
+      "`B`",
+      "`AB`",
+      "`AC`"
+    ],
+    "correta": 2,
+    "explicacao": "Existem duas estruturas condicionais independentes. No primeiro `if`, `12 > 5` é verdadeiro e imprime `A`. Em seguida, o programa testa o segundo `if`: `12 > 10` também é verdadeiro, imprime `B` e ignora o `else`. A saída final é `AB`."
+  },
+  {
+    "id": "alg-u1-q16",
+    "enunciado": "Um iniciante escreveu a seguinte classificação de notas:\n```c\nif (media >= 5.0) {\n    printf(\"Recuperacao\");\n} else if (media >= 7.0) {\n    printf(\"Aprovado\");\n} else {\n    printf(\"Reprovado\");\n}\n```\nSe `media` for `8.5`, qual será a saída do programa?",
+    "alternativas": [
+      "`Aprovado`, porque `8.5 >= 7.0` é mais específico.",
+      "`Recuperacao`, porque a primeira condição (`8.5 >= 5.0`) já é verdadeira e os demais ramos são pulados.",
+      "`RecuperacaoAprovado`, porque ambas as condições são verdadeiras.",
+      "`Reprovado`, porque as duas primeiras condições entram em conflito."
+    ],
+    "correta": 1,
+    "explicacao": "Em uma cadeia `if - else if - else`, os testes ocorrem na ordem escrita e apenas o primeiro ramo verdadeiro é executado. Como `8.5 >= 5.0` é verdadeiro, o programa imprime `Recuperacao` e nunca testa `media >= 7.0`. A faixa mais restritiva (`>= 7.0`) deveria vir primeiro."
+  },
+  {
+    "id": "alg-u1-q17",
+    "enunciado": "Analise o código em C abaixo, prestando atenção à ausência de chaves:\n```c\nint idade = 16;\nif (idade >= 18)\n    printf(\"Maior \");\n    printf(\"Permitido\");\n```\nO que será exibido na tela?",
+    "alternativas": [
+      "`Permitido`",
+      "Nada será exibido na tela.",
+      "`Maior Permitido`",
+      "Erro de compilação por indentação inválida."
+    ],
+    "correta": 0,
+    "explicacao": "Em C, a indentação não define blocos; sem chaves `{ }`, o `if` controla apenas o primeiro comando (`printf(\"Maior \");`). Como `16 >= 18` é falso, apenas esse primeiro `printf` é pulado, e `printf(\"Permitido\");` é executado normalmente."
+  },
+  {
+    "id": "alg-u1-q18",
+    "enunciado": "Um aluno pretendia verificar se `x` vale zero, mas digitou `=` em vez de `==`:\n```c\nint x = 0;\nif (x = 0) {\n    printf(\"Zero\");\n} else {\n    printf(\"Outro\");\n}\n```\nQual será a saída produzida?",
+    "alternativas": [
+      "`Zero`, pois `x` já começa valendo $0$.",
+      "`ZeroOutro`, pois a atribuição executa os dois blocos.",
+      "Erro de compilação, pois `=` nunca é aceito dentro de um `if`.",
+      "`Outro`, pois a atribuição `x = 0` resulta no valor $0$, interpretado como falso em C."
+    ],
+    "correta": 3,
+    "explicacao": "Em C, uma expressão de atribuição retorna o valor atribuído. Assim, `x = 0` grava $0$ em `x` e devolve $0$ para o `if`. Como $0$ representa falso em C, o fluxo desvia para o `else` e imprime `Outro`."
+  },
+  {
+    "id": "alg-u1-q19",
+    "enunciado": "Considere o trecho em C abaixo:\n```c\nint op = 2;\nswitch (op) {\n    case 1: printf(\"A\"); break;\n    case 2: printf(\"B\");\n    case 3: printf(\"C\"); break;\n    default: printf(\"D\");\n}\n```\nQual será a saída exibida na tela?",
+    "alternativas": [
+      "`B`",
+      "`BC`",
+      "`BCD`",
+      "`ABC`"
+    ],
+    "correta": 1,
+    "explicacao": "O valor `op = 2` entra em `case 2` e imprime `B`. Como não há `break;` no `case 2`, ocorre *fall-through* e o programa continua executando o `case 3`, imprimindo `C` e só então saindo do `switch` ao encontrar o `break;`."
+  },
+  {
+    "id": "alg-u1-q20",
+    "enunciado": "Em qual dos cenários abaixo o comando `switch-case` em C **não** pode ser utilizado diretamente, exigindo o uso de `if - else if`?",
+    "alternativas": [
+      "Escolher uma operação matemática de acordo com um caractere `char op` (`'+'`, `'-'`, `'*'` ou `'/'`).",
+      "Imprimir o nome do dia da semana a partir de um inteiro `int dia` de $1$ a $7$.",
+      "Agrupar meses inteiros (`4`, `6`, `9`, `11`) para exibir que possuem $30$ dias.",
+      "Classificar uma temperatura armazenada em `float temp` nas faixas abaixo de $18.0$, entre $18.0$ e $26.0$, ou acima de $26.0$."
+    ],
+    "correta": 3,
+    "explicacao": "Em C, o `switch-case` só aceita expressões dos tipos `int` ou `char` comparadas contra constantes exatas. Ele não suporta variáveis `float`/`double` nem testes de intervalos/faixas contínuas, casos que exigem `if - else if`."
   }
 ]

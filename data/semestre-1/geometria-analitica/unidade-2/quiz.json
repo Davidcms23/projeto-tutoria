@@ -1,1 +1,386 @@
-[]
+[
+  {
+    "id": "gav-u2-q1",
+    "enunciado": "Em um sistema ortogonal, qual é a distância do ponto $P = (1, 1, -1)$ à reta $r: X = (-1, -2, -3) + \\lambda(1, 1, 2)$?",
+    "alternativas": [
+      "$\\frac{\\sqrt{14}}{2}$",
+      "$\\sqrt{21}$",
+      "$\\frac{\\sqrt{21}}{6}$",
+      "$\\sqrt{7}$"
+    ],
+    "correta": 0,
+    "explicacao": "Tomando $A = (-1, -2, -3) \\in r$ e $\\vec{v} = (1, 1, 2)$, temos $\\vec{AP} = (2, 3, 2)$. O produto vetorial é $\\vec{AP} \\wedge \\vec{v} = (4, -2, -1)$, cuja norma é $\\sqrt{16 + 4 + 1} = \\sqrt{21}$. Como $\\|\\vec{v}\\| = \\sqrt{6}$, resulta $d(P, r) = \\frac{\\sqrt{21}}{\\sqrt{6}} = \\sqrt{\\frac{7}{2}} = \\frac{\\sqrt{14}}{2}$. O distrator $\\sqrt{21}$ esquece de dividir por $\\|\\vec{v}\\|$."
+  },
+  {
+    "id": "gav-u2-q2",
+    "enunciado": "Em sistema ortogonal, qual é a distância do ponto $P = (2, -1, 3)$ ao plano $\\pi: 2x - 2y + z - 1 = 0$?",
+    "alternativas": [
+      "$\\frac{4}{3}$",
+      "$\\frac{8}{3}$",
+      "$8$",
+      "$\\frac{8}{9}$"
+    ],
+    "correta": 1,
+    "explicacao": "Pela fórmula $d(P, \\pi) = \\frac{|ax_0+by_0+cz_0+d|}{\\sqrt{a^2+b^2+c^2}}$: o numerador vale $|2(2) - 2(-1) + 3 - 1| = |4 + 2 + 3 - 1| = 8$, e o denominador é $\\sqrt{2^2 + (-2)^2 + 1^2} = \\sqrt{9} = 3$. Logo, $d(P, \\pi) = \\frac{8}{3}$. O distrator $\\frac{8}{9}$ esquece a raiz quadrada no denominador, e $\\frac{4}{3}$ erra o sinal em $-2(-1)$."
+  },
+  {
+    "id": "gav-u2-q3",
+    "enunciado": "Em sistema ortogonal, qual é a distância entre as retas reversas $r: X = (1, 0, 0) + \\lambda(1, 1, 0)$ e $s: X = (0, 0, 2) + \\mu(0, 1, 1)$?",
+    "alternativas": [
+      "$1$",
+      "$\\frac{1}{3}$",
+      "$\\frac{\\sqrt{3}}{3}$",
+      "$\\sqrt{3}$"
+    ],
+    "correta": 2,
+    "explicacao": "Com $\\vec{u} = (1, 1, 0)$ e $\\vec{v} = (0, 1, 1)$, temos $\\vec{u} \\wedge \\vec{v} = (1, -1, 1)$ e $\\|\\vec{u} \\wedge \\vec{v}\\| = \\sqrt{3}$. Tomando $P = (1, 0, 0) \\in r$ e $Q = (0, 0, 2) \\in s$, temos $\\vec{QP} = (1, 0, -2)$ e $|\\vec{QP}\\cdot(\\vec{u}\\wedge\\vec{v})| = |1(1) + 0(-1) + (-2)(1)| = |-1| = 1$. Portanto, $d(r, s) = \\frac{1}{\\sqrt{3}} = \\frac{\\sqrt{3}}{3}$."
+  },
+  {
+    "id": "gav-u2-q4",
+    "enunciado": "Em sistema ortogonal, qual é a distância entre as retas $r: X = (1, 2, 0) + \\lambda(1, 2, 2)$ e $s: X = (2, 2, 1) + \\mu(2, 4, 4)$?",
+    "alternativas": [
+      "$0$, pois o produto misto $[\\vec{AB}, \\vec{u}, \\vec{v}]$ é nulo.",
+      "$3$",
+      "$\\frac{\\sqrt{2}}{3}$",
+      "$1$"
+    ],
+    "correta": 3,
+    "explicacao": "Os diretores $(1, 2, 2)$ e $(2, 4, 4)$ são LD (paralelos), portanto **não** se pode usar a fórmula de retas reversas (que daria $\\frac{0}{0}$). Calcula-se $d(r, s) = d(B, r)$ com $A = (1,2,0) \\in r$, $B = (2,2,1) \\in s$ e $\\vec{u} = (1,2,2)$: $\\vec{AB} = (1,0,1)$, $\\vec{AB} \\wedge \\vec{u} = (-2, -1, 2)$, cuja norma é $3$. Dividindo por $\\|\\vec{u}\\| = 3$, obtém-se $d(r, s) = \\frac{3}{3} = 1$."
+  },
+  {
+    "id": "gav-u2-q5",
+    "enunciado": "Em sistema ortogonal, qual é a distância entre os planos paralelos $\\pi_1: 2x - y + 2z - 3 = 0$ e $\\pi_2: 4x - 2y + 4z + 6 = 0$?",
+    "alternativas": [
+      "$2$",
+      "$3$",
+      "$1$",
+      "$6$"
+    ],
+    "correta": 0,
+    "explicacao": "Antes de subtrair os termos independentes, é obrigatório igualar os coeficientes $(a, b, c)$. Dividindo $\\pi_2$ por $2$, obtém-se $2x - y + 2z + 3 = 0$. Agora sim: $d(\\pi_1, \\pi_2) = \\frac{|3 - (-3)|}{\\sqrt{2^2 + (-1)^2 + 2^2}} = \\frac{6}{3} = 2$. Aplicar a fórmula diretamente com $d_1 = -3$ e $d_2 = 6$ leva ao erro clássico $\\frac{9}{3} = 3$."
+  },
+  {
+    "id": "gav-u2-q6",
+    "enunciado": "Em sistema ortogonal, considere a reta $r: X = (1, 0, 2) + \\lambda(2, 1, -1)$ e o plano $\\pi: x - y + z - 5 = 0$. Qual é a distância $d(r, \\pi)$?",
+    "alternativas": [
+      "$0$, pois $r$ é transversal a $\\pi$.",
+      "$\\frac{2\\sqrt{3}}{3}$",
+      "$2$",
+      "$\\frac{4\\sqrt{3}}{3}$"
+    ],
+    "correta": 1,
+    "explicacao": "Verificando o produto escalar entre o diretor $\\vec{v} = (2, 1, -1)$ e o normal $\\vec{n} = (1, -1, 1)$: $\\vec{v}\\cdot\\vec{n} = 2 - 1 - 1 = 0$, logo $r // \\pi$ (ou $r \\subset \\pi$). Tomando $P = (1, 0, 2) \\in r$: $d(r, \\pi) = d(P, \\pi) = \\frac{|1 - 0 + 2 - 5|}{\\sqrt{1^2 + (-1)^2 + 1^2}} = \\frac{2}{\\sqrt{3}} = \\frac{2\\sqrt{3}}{3}$."
+  },
+  {
+    "id": "gav-u2-q7",
+    "enunciado": "Em sistema ortogonal, quais são as equações gerais dos dois planos bissetores dos diedros formados por $\\pi_1: x + 2y - 2z - 1 = 0$ e $\\pi_2: 2x - y + 2z + 4 = 0$?",
+    "alternativas": [
+      "$x + 3y - 4z - 5 = 0$ e $3x + y - 3 = 0$",
+      "$x - 3y + 4z - 5 = 0$ e $3x - y + 3 = 0$",
+      "$x - 3y + 4z + 5 = 0$ e $3x + y + 3 = 0$",
+      "$x - 3y + 4z + 5 = 0$ e $3x + y - 4z + 3 = 0$"
+    ],
+    "correta": 2,
+    "explicacao": "Ambos os vetores normais têm norma $3$ ($\\sqrt{1+4+4} = \\sqrt{4+1+4} = 3$). Igualando $d(X, \\pi_1) = d(X, \\pi_2)$, temos $|x+2y-2z-1| = |2x-y+2z+4|$. Sinal $+$: $x+2y-2z-1 = 2x-y+2z+4 \\Rightarrow x - 3y + 4z + 5 = 0$. Sinal $-$: $x+2y-2z-1 = -2x+y-2z-4 \\Rightarrow 3x + y + 3 = 0$. Conferindo a perpendicularidade: $(1, -3, 4)\\cdot(3, 1, 0) = 0$."
+  },
+  {
+    "id": "gav-u2-q8",
+    "enunciado": "Em sistema ortogonal, qual é a altura $h$ do triângulo de vértices $A = (0, 0, 0)$, $B = (2, 0, 0)$ e $C = (1, 3, 4)$ relativa ao lado $AB$?",
+    "alternativas": [
+      "$10$",
+      "$\\frac{5}{2}$",
+      "$\\sqrt{26}$",
+      "$5$"
+    ],
+    "correta": 3,
+    "explicacao": "A altura relativa ao lado $AB$ coincide com a distância do vértice $C$ à reta suporte $AB$: $h = \\frac{\\|\\vec{AB} \\wedge \\vec{AC}\\|}{\\|\\vec{AB}\\|}$. Com $\\vec{AB} = (2, 0, 0)$ e $\\vec{AC} = (1, 3, 4)$, temos $\\vec{AB} \\wedge \\vec{AC} = (0, -8, 6)$, de norma $\\sqrt{64 + 36} = 10$. Dividindo por $\\|\\vec{AB}\\| = 2$, resulta $h = 5$."
+  },
+  {
+    "id": "gav-u2-q9",
+    "enunciado": "Quais são o centro $C$ e o raio $r$ da circunferência dada pela equação $2x^2 + 2y^2 - 8x + 12y + 10 = 0$?",
+    "alternativas": [
+      "$C = (2, -3)$ e $r = 2\\sqrt{2}$",
+      "$C = (4, -6)$ e $r = \\sqrt{42}$",
+      "$C = (-2, 3)$ e $r = 2\\sqrt{2}$",
+      "$C = (2, -3)$ e $r = 8$"
+    ],
+    "correta": 0,
+    "explicacao": "Primeiro divide-se toda a equação por $2$: $x^2 + y^2 - 4x + 6y + 5 = 0$. Completando quadrados: $(x - 2)^2 - 4 + (y + 3)^2 - 9 + 5 = 0 \\Rightarrow (x - 2)^2 + (y + 3)^2 = 8$. Logo, $C = (2, -3)$ e $r = \\sqrt{8} = 2\\sqrt{2}$. O distrator $(4, -6)$ ocorre ao esquecer de dividir por $2$ antes de ler $D$ e $E$."
+  },
+  {
+    "id": "gav-u2-q10",
+    "enunciado": "Considere a equação $x^2 + y^2 - 6x + 4y + k = 0$ em $E^2$. Para quais valores reais de $k$ ela representa (1) uma circunferência real, (2) um único ponto e (3) o conjunto vazio?",
+    "alternativas": [
+      "(1) $k > 13$; (2) $k = 13$; (3) $k < 13$.",
+      "(1) $k < 13$; (2) $k = 13$; (3) $k > 13$.",
+      "(1) $k < 52$; (2) $k = 52$; (3) $k > 52$.",
+      "(1) $k \\neq 13$; (2) $k = 13$; (3) nunca é vazia."
+    ],
+    "correta": 1,
+    "explicacao": "Completando quadrados: $(x - 3)^2 - 9 + (y + 2)^2 - 4 + k = 0 \\Rightarrow (x - 3)^2 + (y + 2)^2 = 13 - k$. Para circunferência real, exige-se $13 - k > 0 \\iff k < 13$; se $k = 13$, resta apenas o ponto $(3, -2)$; se $k > 13$, o lado direito é negativo e o conjunto é vazio."
+  },
+  {
+    "id": "gav-u2-q11",
+    "enunciado": "Qual é a posição relativa entre a reta $s: 3x + 4y - 20 = 0$ e a circunferência $\\mathcal{C}: (x - 1)^2 + (y + 2)^2 = 25$?",
+    "alternativas": [
+      "$s$ é secante a $\\mathcal{C}$, pois $d(C, s) = 1 < 5$.",
+      "$s$ é exterior a $\\mathcal{C}$, pois $d(C, s) = 7 > 5$.",
+      "$s$ é tangente a $\\mathcal{C}$, pois $d(C, s) = 5 = r$.",
+      "$s$ passa pelo centro $C$ da circunferência."
+    ],
+    "correta": 2,
+    "explicacao": "O centro é $C = (1, -2)$ e o raio é $r = \\sqrt{25} = 5$. A distância do centro à reta é $d(C, s) = \\frac{|3(1) + 4(-2) - 20|}{\\sqrt{3^2 + 4^2}} = \\frac{|3 - 8 - 20|}{5} = \\frac{25}{5} = 5$. Como $d(C, s) = r$, a reta é **tangente** à circunferência."
+  },
+  {
+    "id": "gav-u2-q12",
+    "enunciado": "Para a elipse de equação $25x^2 + 9y^2 = 225$, quais são seus focos e sua excentricidade $e$?",
+    "alternativas": [
+      "Focos $(\\pm 4, 0)$ e $e = \\frac{4}{5}$.",
+      "Focos $(0, \\pm 3)$ e $e = \\frac{3}{5}$.",
+      "Focos $(0, \\pm \\sqrt{34})$ e $e = \\frac{\\sqrt{34}}{5}$.",
+      "Focos $(0, \\pm 4)$ e $e = \\frac{4}{5}$."
+    ],
+    "correta": 3,
+    "explicacao": "Dividindo por $225$, obtém-se $\\frac{x^2}{9} + \\frac{y^2}{25} = 1$. Como o maior denominador ($25$) está sob $y^2$, os focos estão no eixo $Oy$, com $a = 5$ e $b = 3$. Pela relação da elipse $a^2 = b^2 + c^2$: $c = \\sqrt{25 - 9} = 4$. Logo, focos $(0, \\pm 4)$ e $e = \\frac{c}{a} = \\frac{4}{5}$. O distrator $\\sqrt{34}$ usa erroneamente a fórmula da hipérbole ($c^2 = a^2 + b^2$)."
+  },
+  {
+    "id": "gav-u2-q13",
+    "enunciado": "Qual é a equação reduzida da elipse com centro $C = (2, -1)$, um foco em $F_1 = (5, -1)$ e semieixo menor medindo $b = 4$?",
+    "alternativas": [
+      "$\\frac{(x - 2)^2}{25} + \\frac{(y + 1)^2}{16} = 1$",
+      "$\\frac{(x - 2)^2}{16} + \\frac{(y + 1)^2}{25} = 1$",
+      "$\\frac{(x - 2)^2}{16} + \\frac{(y + 1)^2}{7} = 1$",
+      "$\\frac{(x + 2)^2}{25} + \\frac{(y - 1)^2}{16} = 1$"
+    ],
+    "correta": 0,
+    "explicacao": "O centro $(2, -1)$ e o foco $(5, -1)$ têm a mesma ordenada ($y = -1$), portanto o eixo maior é paralelo a $Ox$ e $c = 5 - 2 = 3$. Como $a^2 = b^2 + c^2 = 16 + 9 = 25$, a equação é $\\frac{(x - 2)^2}{25} + \\frac{(y + 1)^2}{16} = 1$."
+  },
+  {
+    "id": "gav-u2-q14",
+    "enunciado": "Uma elipse tem focos $F_1 = (-3, 0)$ e $F_2 = (3, 0)$ e excentricidade $e = \\frac{3}{5}$. Qual é a sua equação reduzida?",
+    "alternativas": [
+      "$\\frac{x^2}{25} + \\frac{y^2}{9} = 1$",
+      "$\\frac{x^2}{25} + \\frac{y^2}{16} = 1$",
+      "$\\frac{x^2}{16} + \\frac{y^2}{25} = 1$",
+      "$\\frac{x^2}{9} + \\frac{y^2}{25} = 1$"
+    ],
+    "correta": 1,
+    "explicacao": "Dos focos em $Ox$, tem-se $c = 3$. De $e = \\frac{c}{a} = \\frac{3}{5}$, resulta $a = 5$ ($a^2 = 25$). Da relação $b^2 = a^2 - c^2 = 25 - 9 = 16$, segue $\\frac{x^2}{25} + \\frac{y^2}{16} = 1$. Um erro comum é colocar $c^2 = 9$ diretamente como denominador de $y^2$."
+  },
+  {
+    "id": "gav-u2-q15",
+    "enunciado": "Considere a hipérbole $9y^2 - 16x^2 = 144$. Quais são seus vértices, seus focos e suas assíntotas?",
+    "alternativas": [
+      "Vértices $(\\pm 4, 0)$, focos $(\\pm 5, 0)$ e assíntotas $y = \\pm \\frac{3}{4}x$.",
+      "Vértices $(0, \\pm 4)$, focos $(0, \\pm 5)$ e assíntotas $y = \\pm \\frac{3}{4}x$.",
+      "Vértices $(0, \\pm 4)$, focos $(0, \\pm 5)$ e assíntotas $y = \\pm \\frac{4}{3}x$.",
+      "Vértices $(0, \\pm 3)$, focos $(0, \\pm \\sqrt{7})$ e assíntotas $y = \\pm \\frac{4}{3}x$."
+    ],
+    "correta": 2,
+    "explicacao": "Dividindo por $144$: $\\frac{y^2}{16} - \\frac{x^2}{9} = 1$. Como o sinal positivo está em $y^2$, os focos e vértices estão em $Oy$, com $a = 4$, $b = 3$ e $c = \\sqrt{16 + 9} = 5$. Assim, vértices $(0, \\pm 4)$ e focos $(0, \\pm 5)$. Para as assíntotas, fazemos $\\frac{y^2}{16} - \\frac{x^2}{9} = 0 \\Rightarrow y = \\pm \\frac{4}{3}x$."
+  },
+  {
+    "id": "gav-u2-q16",
+    "enunciado": "Qual é a equação reduzida da hipérbole com focos $F_1 = (-5, 0)$ e $F_2 = (5, 0)$ e assíntotas $y = \\pm \\frac{4}{3}x$?",
+    "alternativas": [
+      "$\\frac{x^2}{16} - \\frac{y^2}{9} = 1$",
+      "$\\frac{y^2}{9} - \\frac{x^2}{16} = 1$",
+      "$\\frac{x^2}{25} - \\frac{y^2}{16} = 1$",
+      "$\\frac{x^2}{9} - \\frac{y^2}{16} = 1$"
+    ],
+    "correta": 3,
+    "explicacao": "Com focos em $Ox$, temos $c = 5$ e assíntotas $y = \\pm \\frac{b}{a}x$, donde $\\frac{b}{a} = \\frac{4}{3}$ ($b = 4k$, $a = 3k$). Como $c^2 = a^2 + b^2$, vem $25 = 9k^2 + 16k^2 = 25k^2 \\Rightarrow k = 1$, logo $a = 3$ e $b = 4$. A equação é $\\frac{x^2}{9} - \\frac{y^2}{16} = 1$ (note que na hipérbole $b$ pode ser maior que $a$)."
+  },
+  {
+    "id": "gav-u2-q17",
+    "enunciado": "Completando quadrados na equação $4x^2 - 9y^2 - 16x - 18y - 29 = 0$, qual é o centro $C$ e quais são os semieixos $a$ (transverso) e $b$ (conjugado) dessa hipérbole?",
+    "alternativas": [
+      "$C = (2, -1)$, $a = 3$ e $b = 2$ (eixo focal paralelo a $Ox$).",
+      "$C = (2, 1)$, $a = 3$ e $b = 2$ (eixo focal paralelo a $Ox$).",
+      "$C = (2, -1)$, $a = 2$ e $b = 3$ (eixo focal paralelo a $Oy$).",
+      "$C = (-2, 1)$, $a = 3$ e $b = 2$ (eixo focal paralelo a $Ox$)."
+    ],
+    "correta": 0,
+    "explicacao": "Agrupando: $4(x^2 - 4x) - 9(y^2 + 2y) = 29 \\Rightarrow 4[(x-2)^2 - 4] - 9[(y+1)^2 - 1] = 29 \\Rightarrow 4(x-2)^2 - 9(y+1)^2 = 29 + 16 - 9 = 36$. Dividindo por $36$: $\\frac{(x-2)^2}{9} - \\frac{(y+1)^2}{4} = 1$. Assim, $C = (2, -1)$, $a = 3$, $b = 2$ e eixo focal paralelo a $Ox$. Atenção ao sinal $+9$ ao multiplicar $-9$ por $-1$!"
+  },
+  {
+    "id": "gav-u2-q18",
+    "enunciado": "Qual propriedade caracteriza simultaneamente todas as **hipérboles equiláteras**?",
+    "alternativas": [
+      "Possuem excentricidade $e = 1$ e assíntotas paralelas.",
+      "Possuem $a = b$, assíntotas perpendiculares entre si e excentricidade $e = \\sqrt{2}$.",
+      "Possuem $a = c$ e passam necessariamente pela origem.",
+      "Possuem excentricidade $e = \\frac{\\sqrt{2}}{2}$ e centro único."
+    ],
+    "correta": 1,
+    "explicacao": "Na hipérbole equilátera, $a = b$. Portanto, $c = \\sqrt{a^2 + a^2} = a\\sqrt{2}$, donde $e = \\frac{c}{a} = \\sqrt{2}$. As assíntotas têm coeficientes angulares $+1$ e $-1$ (produto $-1$), sendo perpendiculares."
+  },
+  {
+    "id": "gav-u2-q19",
+    "enunciado": "Para a parábola de equação $x^2 = -12y$, quais são seu vértice $V$, seu foco $F$ e sua reta diretriz $r$?",
+    "alternativas": [
+      "$V = (0, 0)$, $F = (-3, 0)$ e diretriz $x = 3$.",
+      "$V = (0, 0)$, $F = (0, -6)$ e diretriz $y = 6$.",
+      "$V = (0, 0)$, $F = (0, -3)$ e diretriz $y = 3$.",
+      "$V = (0, 0)$, $F = (0, 3)$ e diretriz $y = -3$."
+    ],
+    "correta": 2,
+    "explicacao": "Comparando $x^2 = -12y$ com a forma $x^2 = -4py$ (convenção $2p = d(F, r)$), temos $4p = 12 \\Rightarrow p = 3$. Como a variável linear é $y$ com sinal negativo, o eixo de simetria é $Oy$ e a concavidade abre-se para baixo: $V = (0, 0)$, $F = (0, -3)$ e diretriz $y = 3$."
+  },
+  {
+    "id": "gav-u2-q20",
+    "enunciado": "Qual é a equação da parábola que tem foco $F = (2, 5)$ e reta diretriz $r: y = 1$?",
+    "alternativas": [
+      "$(x - 2)^2 = 4(y - 3)$",
+      "$(y - 3)^2 = 8(x - 2)$",
+      "$(x - 2)^2 = -8(y - 3)$",
+      "$(x - 2)^2 = 8(y - 3)$"
+    ],
+    "correta": 3,
+    "explicacao": "A diretriz $y = 1$ é horizontal, logo o eixo de simetria é vertical ($x = 2$). A distância do foco à diretriz é $2p = 5 - 1 = 4 \\Rightarrow p = 2$. O vértice é o ponto médio entre $(2, 5)$ e $(2, 1)$: $V = (2, 3)$. Como o foco está acima da diretriz, a concavidade é para cima: $(x - 2)^2 = 4(2)(y - 3) = 8(y - 3)$."
+  },
+  {
+    "id": "gav-u2-q21",
+    "enunciado": "Reduzindo a equação $y^2 - 6y - 8x + 1 = 0$ à forma padrão, quais são o vértice $V$ e o foco $F$ dessa parábola?",
+    "alternativas": [
+      "$V = (-1, 3)$ e $F = (1, 3)$",
+      "$V = (1, 3)$ e $F = (3, 3)$",
+      "$V = (-1, 3)$ e $F = (-3, 3)$",
+      "$V = (-1, -3)$ e $F = (1, -3)$"
+    ],
+    "correta": 0,
+    "explicacao": "Completando quadrados em $y$: $(y - 3)^2 - 9 = 8x - 1 \\Rightarrow (y - 3)^2 = 8x + 8 = 8(x + 1)$. Assim, $V = (-1, 3)$, $4p = 8 \\Rightarrow p = 2$, e a concavidade abre-se para a direita (sentido positivo de $Ox$). Logo, $F = (-1 + 2,\\; 3) = (1, 3)$ e a diretriz é $x = -3$."
+  },
+  {
+    "id": "gav-u2-q22",
+    "enunciado": "Ao aplicar a translação que elimina os termos de $1^\\circ$ grau na equação $9x^2 - 4y^2 - 18x - 16y - 7 = 0$, obtém-se $9u^2 - 4v^2 = 0$. O que essa equação representa geometricamente?",
+    "alternativas": [
+      "Uma hipérbole com centro $(1, -2)$ e assíntotas $3u = \\pm 2v$.",
+      "A reunião de duas retas concorrentes que se cruzam no ponto $(1, -2)$.",
+      "Um único ponto, localizado em $(1, -2)$.",
+      "O conjunto vazio."
+    ],
+    "correta": 1,
+    "explicacao": "A translação $h = 1$, $k = -2$ gera $G(1, -2) = 9 - 16 - 18 + 32 - 7 = 0$, resultando em $9u^2 - 4v^2 = 0$. Fatorando a diferença de quadrados: $(3u - 2v)(3u + 2v) = 0$, ou seja, a união das duas retas concorrentes $3(x-1) - 2(y+2) = 0$ e $3(x-1) + 2(y+2) = 0$ (cônica degenerada)."
+  },
+  {
+    "id": "gav-u2-q23",
+    "enunciado": "Para eliminar os termos de $1^\\circ$ grau de $G(x, y) = 4x^2 - 4xy + 7y^2 + 12x + 6y - 9 = 0$ por translação, quais são as coordenadas do centro $(h, k)$ e a nova equação nas variáveis $(u, v)$?",
+    "alternativas": [
+      "$(h, k) = (2, 1)$ e $4u^2 - 4uv + 7v^2 - 9 = 0$",
+      "$(h, k) = (-2, -1)$ e $4u^2 - 4uv + 7v^2 - 9 = 0$",
+      "$(h, k) = (-2, -1)$ e $4u^2 - 4uv + 7v^2 - 24 = 0$",
+      "$(h, k) = (-1, -2)$ e $4u^2 - 4uv + 7v^2 - 24 = 0$"
+    ],
+    "correta": 2,
+    "explicacao": "O sistema de eliminação é $\\begin{cases} 8h - 4k + 12 = 0 \\\\ -4h + 14k + 6 = 0 \\end{cases}$, que equivale a $2h - k = -3$ e $-2h + 7k = -3$. Somando, $6k = -6 \\Rightarrow k = -1$ e $h = -2$. Os termos de $2^\\circ$ grau não mudam, e o novo termo independente é $G(-2, -1) = 16 - 8 + 7 - 24 - 6 - 9 = -24$, gerando $4u^2 - 4uv + 7v^2 - 24 = 0$."
+  },
+  {
+    "id": "gav-u2-q24",
+    "enunciado": "Qual ângulo de rotação $\\theta \\in \\left(0, \\frac{\\pi}{2}\\right)$ elimina o termo misto $xy$ da equação $5x^2 + 6xy + 5y^2 - 8 = 0$, e qual é a equação obtida no novo sistema $(u, v)$?",
+    "alternativas": [
+      "$\\theta = \\frac{\\pi}{4}$ e $2u^2 + 8v^2 - 8 = 0$",
+      "$\\theta = \\frac{\\pi}{6}$ e $8u^2 + 2v^2 - 8 = 0$",
+      "$\\theta = \\frac{\\pi}{4}$ e $8u^2 - 2v^2 - 8 = 0$",
+      "$\\theta = \\frac{\\pi}{4}$ e $8u^2 + 2v^2 - 8 = 0$"
+    ],
+    "correta": 3,
+    "explicacao": "Como $A = C = 5$ e $B = 6 \\neq 0$, escolhe-se $\\theta = \\frac{\\pi}{4}$ ($45^\\circ$). Para $\\theta = \\frac{\\pi}{4}$, valem $A' = \\frac{A + B + C}{2} = \\frac{5 + 6 + 5}{2} = 8$ e $C' = \\frac{A - B + C}{2} = \\frac{5 - 6 + 5}{2} = 2$, mantendo $F' = F = -8$. Logo, $8u^2 + 2v^2 - 8 = 0$ (uma elipse)."
+  },
+  {
+    "id": "gav-u2-q25",
+    "enunciado": "Na equação $4u^2 - 4uv + 7v^2 - 24 = 0$, escolhemos o ângulo de rotação com $2\\theta$ no $1^\\circ$ quadrante ($\\operatorname{tg} 2\\theta = \\frac{4}{3}$, logo $\\cos 2\\theta > 0$). Sabendo que a equação característica fornece as raízes $3$ e $8$, qual é a equação correta no sistema rotacionado $(t, w)$?",
+    "alternativas": [
+      "$3t^2 + 8w^2 - 24 = 0$",
+      "$8t^2 + 3w^2 - 24 = 0$",
+      "$3t^2 - 8w^2 - 24 = 0$",
+      "$4t^2 + 7w^2 - 24 = 0$"
+    ],
+    "correta": 0,
+    "explicacao": "Da relação $\\cos 2\\theta = \\frac{A - C}{A' - C'} = \\frac{4 - 7}{A' - C'} = \\frac{-3}{A' - C'}$, como escolhemos $2\\theta$ no $1^\\circ$ quadrante ($\\cos 2\\theta > 0$), precisamos de $A' - C' < 0$, isto é, $A' < C'$. Portanto, $A' = 3$ e $C' = 8$, resultando em $3t^2 + 8w^2 - 24 = 0$."
+  },
+  {
+    "id": "gav-u2-q26",
+    "enunciado": "O ponto $P = (\\sqrt{3}, 1)$ está expresso no sistema ortogonal $(O, \\vec{i}, \\vec{j})$. Quais são as coordenadas $(u, v)$ de $P$ no novo sistema obtido por uma rotação anti-horária de $\\theta = \\frac{\\pi}{6}$ ($30^\\circ$)?",
+    "alternativas": [
+      "$(1, \\sqrt{3})$",
+      "$(2, 0)$",
+      "$(0, 2)$",
+      "$\\left(\\frac{\\sqrt{3}}{2}, \\frac{1}{2}\\right)$"
+    ],
+    "correta": 1,
+    "explicacao": "Usando as equações inversas da rotação: $u = x\\cos 30^\\circ + y\\operatorname{sen} 30^\\circ = \\sqrt{3}\\cdot\\frac{\\sqrt{3}}{2} + 1\\cdot\\frac{1}{2} = \\frac{3}{2} + \\frac{1}{2} = 2$; $v = -x\\operatorname{sen} 30^\\circ + y\\cos 30^\\circ = -\\sqrt{3}\\cdot\\frac{1}{2} + 1\\cdot\\frac{\\sqrt{3}}{2} = 0$. Logo, $P = (2, 0)$ no sistema rotacionado (o eixo $Ou$ passou exatamente sobre $P$)."
+  },
+  {
+    "id": "gav-u2-q27",
+    "enunciado": "Ao tentar eliminar os termos de $1^\\circ$ grau da equação $16x^2 - 24xy + 9y^2 - 85x - 30y + 175 = 0$ por meio de uma translação, o sistema linear para $(h, k)$ mostra-se incompatível. Qual é o motivo geométrico e algébrico disso?",
+    "alternativas": [
+      "O termo independente $175$ é positivo demais para permitir translação.",
+      "Houve erro de sinal: toda equação de $2^\\circ$ grau admite eliminação dos termos lineares por translação.",
+      "Como $B^2 - 4AC = (-24)^2 - 4(16)(9) = 0$, a cônica é do gênero parabólico (sem centro único); deve-se primeiro rotacionar para eliminar $xy$.",
+      "Como $B = -24 < 0$, a equação representa obrigatoriamente o conjunto vazio."
+    ],
+    "correta": 2,
+    "explicacao": "O determinante da matriz do sistema de translação é $4AC - B^2 = 576 - 576 = 0$. Para equações do gênero parabólico com $\\Delta_3 \\neq 0$ (parábolas), não existe centro de simetria; o procedimento correto é rotacionar primeiro para eliminar o termo $xy$ e depois completar o quadrado."
+  },
+  {
+    "id": "gav-u2-q28",
+    "enunciado": "Qual figura geométrica é representada pela equação $x^2 + 4xy + 4y^2 - 2x - 4y + 1 = 0$?",
+    "alternativas": [
+      "Uma parábola rotacionada.",
+      "Duas retas paralelas distintas.",
+      "Duas retas concorrentes.",
+      "Uma única reta."
+    ],
+    "correta": 3,
+    "explicacao": "Observando que $x^2 + 4xy + 4y^2 = (x + 2y)^2$, a equação reescreve-se como $(x + 2y)^2 - 2(x + 2y) + 1 = 0 \\iff (x + 2y - 1)^2 = 0 \\iff x + 2y - 1 = 0$, que é uma **única reta** (degeneração parabólica com $\\Delta_2 = 0$ e $\\Delta_3 = 0$)."
+  },
+  {
+    "id": "gav-u2-q29",
+    "enunciado": "Usando os invariantes ortogonais, como se classifica a cônica $3x^2 + 12xy + 8y^2 - 18x - 28y + 11 = 0$?",
+    "alternativas": [
+      "Hipérbole (não degenerada), pois $B^2 - 4AC = 48 > 0$ e $\\Delta_3 = 144 \\neq 0$.",
+      "Elipse, pois $A = 3 > 0$ e $C = 8 > 0$ têm o mesmo sinal.",
+      "Duas retas concorrentes, pois $B^2 - 4AC > 0$ e $\\Delta_3 = 0$.",
+      "Parábola, pois o termo $Bxy$ é dominante."
+    ],
+    "correta": 0,
+    "explicacao": "Calcula-se $B^2 - 4AC = 12^2 - 4(3)(8) = 144 - 96 = 48 > 0$ (gênero hiperbólico — note que $A > 0$ e $C > 0$ **não** garantem elipse quando há termo $xy$!). A matriz $M = \\begin{pmatrix} 3 & 6 & -9 \\\\ 6 & 8 & -14 \\\\ -9 & -14 & 11 \\end{pmatrix}$ tem $\\Delta_3 = \\det M = 144 \\neq 0$, confirmando uma **hipérbole** não degenerada."
+  },
+  {
+    "id": "gav-u2-q30",
+    "enunciado": "A equação $5x^2 + 4xy + y^2 - 6x - 2y + 2 = 0$ satisfaz $B^2 - 4AC = -4 < 0$ e $\\Delta_3 = \\det M = 0$. O que ela representa no plano $E^2$?",
+    "alternativas": [
+      "Uma elipse com centro na origem.",
+      "Um único ponto, o ponto $(1, -1)$.",
+      "Duas retas concorrentes passando por $(1, -1)$.",
+      "O conjunto vazio."
+    ],
+    "correta": 1,
+    "explicacao": "Com $\\Delta_2 > 0$ ($B^2 - 4AC < 0$) e $\\Delta_3 = 0$, a equação reduzida é $pX^2 + qY^2 = 0$ com $p, q$ de mesmo sinal, o que define um **único ponto**. De fato, reescrevendo diretamente: $(4x^2 + 4xy + y^2) - 2(2x + y) + 1 + (x^2 - 2x + 1) = (2x + y - 1)^2 + (x - 1)^2 = 0 \\iff x = 1$ e $y = -1$."
+  },
+  {
+    "id": "gav-u2-q31",
+    "enunciado": "Para a equação $x^2 - 2xy + y^2 - 2x - 2y + 1 = 0$, obtém-se $\\Delta_2 = 0$ e $\\Delta_3 = -4 \\neq 0$. Sem efetuar a rotação, qual é a classificação garantida dessa cônica?",
+    "alternativas": [
+      "Conjunto vazio.",
+      "Duas retas paralelas distintas.",
+      "Parábola.",
+      "Hipérbole equilátera."
+    ],
+    "correta": 2,
+    "explicacao": "Sempre que $\\Delta_2 = 0$ ($B^2 - 4AC = 0$) e $\\Delta_3 \\neq 0$, a equação reduz-se ortogonalmente à forma $pY^2 + qX = 0$ com $p \\neq 0$ e $q \\neq 0$, o que representa **obrigatoriamente uma parábola** (nenhum caso degenerado nem vazio ocorre quando $\\Delta_2 = 0$ e $\\Delta_3 \\neq 0$)."
+  },
+  {
+    "id": "gav-u2-q32",
+    "enunciado": "Um aluno afirmou: 'Se $\\Delta_3 = \\det M \\neq 0$, então a equação geral de $2^\\circ$ grau em $E^2$ representa obrigatoriamente uma cônica não degenerada (circunferência, elipse, parábola ou hipérbole).' Qual é o contraexemplo que refuta essa afirmação?",
+    "alternativas": [
+      "$x^2 - y^2 = 0$, que representa duas retas concorrentes e tem $\\Delta_3 \\neq 0$.",
+      "$x^2 + 1 = 0$, que representa o conjunto vazio e tem $\\Delta_3 = 1 \\neq 0$.",
+      "$x^2 + y^2 = 0$, que representa um ponto e tem $\\Delta_3 = 1 \\neq 0$.",
+      "$x^2 + y^2 + 1 = 0$, que representa o conjunto vazio e tem $\\Delta_3 = 1 \\neq 0$."
+    ],
+    "correta": 3,
+    "explicacao": "Para $x^2 + y^2 + 1 = 0$, a matriz associada é $M = I_3$, cujo determinante é $\\Delta_3 = 1 \\neq 0$, mas a equação não possui solução real (conjunto vazio). Nos demais itens, $x^2 - y^2 = 0$, $x^2 + 1 = 0$ e $x^2 + y^2 = 0$ têm todos $\\Delta_3 = 0$."
+  }
+]

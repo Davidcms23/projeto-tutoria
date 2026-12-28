@@ -1,1 +1,516 @@
-[]
+[
+  {
+    "id": "gav-u2-c1",
+    "frente": "Qual hipótese sobre o sistema de coordenadas é obrigatória para usar as fórmulas de distância em $E^3$?",
+    "verso": "O sistema de coordenadas $(O, \\vec{i}, \\vec{j}, \\vec{k})$ precisa ser **ortogonal** (base ortonormal positiva), pois todas as fórmulas de distância dependem de norma, produto escalar e produto vetorial em coordenadas.",
+    "tags": ["distancias"]
+  },
+  {
+    "id": "gav-u2-c2",
+    "frente": "Em sistema ortogonal, qual é a fórmula da distância entre dois pontos $A = (x_1, y_1, z_1)$ e $B = (x_2, y_2, z_2)$ em $E^3$?",
+    "verso": "$$d(A, B) = \\|\\vec{AB}\\| = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2 + (z_2 - z_1)^2}$$",
+    "tags": ["distancias"]
+  },
+  {
+    "id": "gav-u2-c3",
+    "frente": "Qual é o lugar geométrico dos pontos $X \\in E^3$ equidistantes de dois pontos distintos $A$ e $B$, e como ele se chama?",
+    "verso": "É o **plano mediador** do segmento $AB$: o único plano perpendicular ao segmento $AB$ (vetor normal $\\vec{n} = \\vec{AB}$) que passa pelo ponto médio $M$ de $AB$.",
+    "tags": ["distancias"]
+  },
+  {
+    "id": "gav-u2-c4",
+    "frente": "Como calcular a distância $d(P, r)$ de um ponto $P$ a uma reta $r$ (que passa por $A$ e tem vetor diretor $\\vec{v} \\neq \\vec{0}$) usando produto vetorial?",
+    "verso": "$$d(P, r) = \\frac{\\|\\vec{AP} \\wedge \\vec{v}\\|}{\\|\\vec{v}\\|}$$ Geometricamente, é a altura do paralelogramo definido por $\\vec{AP}$ e $\\vec{v}$ (área dividida pela base).",
+    "tags": ["distancias"]
+  },
+  {
+    "id": "gav-u2-c5",
+    "frente": "Como a distância $d(P, r)$ de um ponto $P$ à reta $r$ se relaciona com a projeção ortogonal $M$ de $P$ sobre $r$?",
+    "verso": "$d(P, r) = \\|\\vec{PM}\\|$, onde $M \\in r$ satisfaz $\\vec{PM} \\perp \\vec{v}$ ($\\vec{PM} \\cdot \\vec{v} = 0$). A fórmula com produto vetorial evita ter de achar $M$.",
+    "tags": ["distancias"]
+  },
+  {
+    "id": "gav-u2-c6",
+    "frente": "Como se obtém vetorialmente a distância $d(P, \\pi)$ de um ponto $P$ a um plano $\\pi$ (por um ponto $A \\in \\pi$ e vetor normal $\\vec{n}$)?",
+    "verso": "É a norma da projeção ortogonal de $\\vec{AP}$ sobre o vetor normal $\\vec{n}$: $$d(P, \\pi) = \\|\\operatorname{proj}_{\\vec{n}}\\vec{AP}\\| = \\frac{|\\vec{AP} \\cdot \\vec{n}|}{\\|\\vec{n}\\|}$$",
+    "tags": ["distancias"]
+  },
+  {
+    "id": "gav-u2-c7",
+    "frente": "Em coordenadas de um sistema ortogonal, qual é a fórmula da distância de $P = (x_0, y_0, z_0)$ ao plano $\\pi: ax + by + cz + d = 0$?",
+    "verso": "$$d(P, \\pi) = \\frac{|ax_0 + by_0 + cz_0 + d|}{\\sqrt{a^2 + b^2 + c^2}}$$ Basta substituir as coordenadas de $P$ na equação geral (em módulo) e dividir pela norma do vetor normal $\\vec{n} = (a, b, c)$.",
+    "tags": ["distancias"]
+  },
+  {
+    "id": "gav-u2-c8",
+    "frente": "Como se calcula a distância $d(r, s)$ entre duas retas quando elas são (a) concorrentes ou (b) paralelas?",
+    "verso": "(a) Se $r$ e $s$ são concorrentes, $d(r, s) = 0$. (b) Se $r // s$ (diretores LD), escolhe-se um ponto qualquer $P \\in r$ e calcula-se $d(r, s) = d(P, s)$.",
+    "tags": ["distancias"]
+  },
+  {
+    "id": "gav-u2-c9",
+    "frente": "Qual é a fórmula vetorial da distância $d(r, s)$ entre duas retas reversas $r$ (por $P$, diretor $\\vec{u}$) e $s$ (por $Q$, diretor $\\vec{v}$)?",
+    "verso": "$$d(r, s) = \\frac{|[\\vec{QP}, \\vec{u}, \\vec{v}]|}{\\|\\vec{u} \\wedge \\vec{v}\\|} = \\frac{|\\vec{QP} \\cdot (\\vec{u} \\wedge \\vec{v})|}{\\|\\vec{u} \\wedge \\vec{v}\\|}$$ É a norma da projeção de $\\vec{QP}$ sobre $\\vec{u} \\wedge \\vec{v}$ (volume do paralelepípedo dividido pela área da base).",
+    "tags": ["distancias"]
+  },
+  {
+    "id": "gav-u2-c10",
+    "frente": "Qual erro ocorre se aplicarmos a fórmula de distância entre retas reversas $\\frac{|[\\vec{QP}, \\vec{u}, \\vec{v}]|}{\\|\\vec{u} \\wedge \\vec{v}\\|}$ a duas retas **paralelas**?",
+    "verso": "Como $\\vec{u}$ e $\\vec{v}$ são LD, tem-se $\\vec{u} \\wedge \\vec{v} = \\vec{0}$, gerando divisão por zero ($\\frac{0}{0}$). Por isso, sempre verifique antes se $(\\vec{u}, \\vec{v})$ é LI ou LD.",
+    "tags": ["distancias"]
+  },
+  {
+    "id": "gav-u2-c11",
+    "frente": "Qual é o método geométrico alternativo para calcular a distância entre duas retas reversas $r$ e $s$ sem memorizar a fórmula do produto misto?",
+    "verso": "Determina-se o plano $\\pi$ que contém $r$ e é paralelo a $s$ (vetor normal $\\vec{n} = \\vec{u} \\wedge \\vec{v}$), escolhe-se um ponto qualquer $Q \\in s$ e calcula-se $d(r, s) = d(Q, \\pi)$.",
+    "tags": ["distancias"]
+  },
+  {
+    "id": "gav-u2-c12",
+    "frente": "Como calcular a distância $d(r, \\pi)$ entre uma reta $r$ (diretor $\\vec{v}$) e um plano $\\pi$ (normal $\\vec{n}$), e qual erro clássico deve ser evitado?",
+    "verso": "Se $\\vec{v} \\cdot \\vec{n} \\neq 0$ ($r \\pitchfork \\pi$), $d(r, \\pi) = 0$. Se $\\vec{v} \\cdot \\vec{n} = 0$ ($r // \\pi$ ou $r \\subset \\pi$), escolhe-se $P \\in r$ e calcula-se $d(P, \\pi)$. Nunca calcule $d(Q, r)$ para $Q \\in \\pi$, pois os pontos de $\\pi$ não equidistam de $r$.",
+    "tags": ["distancias"]
+  },
+  {
+    "id": "gav-u2-c13",
+    "frente": "Como calcular a distância $d(\\pi_1, \\pi_2)$ entre dois planos, e qual cuidado é obrigatório ao usar a fórmula $\\frac{|d_1 - d_2|}{\\sqrt{a^2 + b^2 + c^2}}$?",
+    "verso": "Se $\\pi_1 \\pitchfork \\pi_2$, $d(\\pi_1, \\pi_2) = 0$. Se $\\pi_1 // \\pi_2$, calcula-se $d(P, \\pi_2)$ para qualquer $P \\in \\pi_1$. Para usar $\\frac{|d_1 - d_2|}{\\sqrt{a^2 + b^2 + c^2}}$, os coeficientes $(a, b, c)$ das duas equações precisam ser **idênticos** (não apenas proporcionais).",
+    "tags": ["distancias"]
+  },
+  {
+    "id": "gav-u2-c14",
+    "frente": "Como se obtêm as equações dos dois planos bissetores dos diedros determinados por dois planos concorrentes $\\pi_1$ e $\\pi_2$?",
+    "verso": "Os bissetores são o lugar geométrico dos pontos equidistantes de $\\pi_1$ e $\\pi_2$: $$\\frac{|a_1x+b_1y+c_1z+d_1|}{\\sqrt{a_1^2+b_1^2+c_1^2}} = \\frac{|a_2x+b_2y+c_2z+d_2|}{\\sqrt{a_2^2+b_2^2+c_2^2}}$$ Os sinais $+$ e $-$ geram dois planos perpendiculares entre si.",
+    "tags": ["distancias"]
+  },
+  {
+    "id": "gav-u2-c15",
+    "frente": "Quais são os três produtos notáveis essenciais para manipular equações de circunferências e cônicas?",
+    "verso": "Quadrado da soma: $(x + h)^2 = x^2 + 2hx + h^2$. Quadrado da diferença: $(x - h)^2 = x^2 - 2hx + h^2$. Diferença de quadrados: $a^2 - b^2 = (a - b)(a + b)$.",
+    "tags": ["base-conicas-circunferencia"]
+  },
+  {
+    "id": "gav-u2-c16",
+    "frente": "Como funciona a técnica de completar quadrados para uma expressão do tipo $x^2 + bx$?",
+    "verso": "Divide-se o coeficiente $b$ por $2$, eleva-se ao quadrado e soma-se e subtrai-se esse valor: $$x^2 + bx = \\left(x + \\frac{b}{2}\\right)^2 - \\left(\\frac{b}{2}\\right)^2$$ Ex.: $x^2 - 6x = (x - 3)^2 - 9$.",
+    "tags": ["base-conicas-circunferencia"]
+  },
+  {
+    "id": "gav-u2-c17",
+    "frente": "Como completar quadrados quando o coeficiente de $x^2$ é diferente de $1$, como em $Ax^2 + Dx$ ($A \\neq 0$)?",
+    "verso": "Primeiro coloca-se $A$ em evidência antes de completar o quadrado dentro dos parênteses: $$Ax^2 + Dx = A\\left(x^2 + \\frac{D}{A}x\\right) = A\\left(x + \\frac{D}{2A}\\right)^2 - \\frac{D^2}{4A}$$ Atenção: ao sair dos parênteses, o termo subtraído é multiplicado por $A$.",
+    "tags": ["base-conicas-circunferencia"]
+  },
+  {
+    "id": "gav-u2-c18",
+    "frente": "Quais são as fórmulas trigonométricas do arco duplo para $\\operatorname{sen} 2\\theta$ e $\\cos 2\\theta$?",
+    "verso": "$$\\operatorname{sen} 2\\theta = 2\\operatorname{sen}\\theta\\cos\\theta$$ $$\\cos 2\\theta = \\cos^2\\theta - \\operatorname{sen}^2\\theta = 2\\cos^2\\theta - 1 = 1 - 2\\operatorname{sen}^2\\theta$$",
+    "tags": ["base-conicas-circunferencia"]
+  },
+  {
+    "id": "gav-u2-c19",
+    "frente": "Conhecendo $\\cos 2\\theta$ (na rotação de cônicas), como obter os valores de $\\cos\\theta$ e $\\operatorname{sen}\\theta$ para $\\theta$ no $1^\\circ$ quadrante?",
+    "verso": "Das identidades $\\cos^2\\theta + \\operatorname{sen}^2\\theta = 1$ e $\\cos^2\\theta - \\operatorname{sen}^2\\theta = \\cos 2\\theta$, obtém-se: $$\\cos\\theta = \\sqrt{\\frac{1 + \\cos 2\\theta}{2}} \\quad \\text{e} \\quad \\operatorname{sen}\\theta = \\sqrt{\\frac{1 - \\cos 2\\theta}{2}}$$",
+    "tags": ["base-conicas-circunferencia"]
+  },
+  {
+    "id": "gav-u2-c20",
+    "frente": "O que significa dizer que uma curva no plano $E^2$ é o **lugar geométrico** de uma equação $G(x, y) = 0$?",
+    "verso": "Significa que um ponto $P = (x, y)$ pertence à curva se, e somente se, suas coordenadas satisfazem a equação $G(x, y) = 0$ (nenhum ponto da curva falha na equação e nenhum ponto fora dela a satisfaz).",
+    "tags": ["base-conicas-circunferencia"]
+  },
+  {
+    "id": "gav-u2-c21",
+    "frente": "Como reconhecer rapidamente simetrias em relação aos eixos $Ox$, $Oy$ e à origem a partir de uma equação $G(x, y) = 0$?",
+    "verso": "Simétrica em relação a $Ox$: trocar $y$ por $-y$ não altera a equação (ex.: só potências pares de $y$). Em relação a $Oy$: trocar $x$ por $-x$ não altera a equação. Em relação à origem: trocar $(x, y)$ por $(-x, -y)$ não altera a equação.",
+    "tags": ["base-conicas-circunferencia"]
+  },
+  {
+    "id": "gav-u2-c22",
+    "frente": "Qual é a definição geométrica de circunferência no plano $E^2$?",
+    "verso": "Dados um ponto fixo $C$ (centro) e um número real $r > 0$ (raio), a circunferência é o lugar geométrico dos pontos $P$ do plano tais que $d(P, C) = r$.",
+    "tags": ["base-conicas-circunferencia"]
+  },
+  {
+    "id": "gav-u2-c23",
+    "frente": "Qual é a equação reduzida da circunferência de centro $C = (x_0, y_0)$ e raio $r > 0$?",
+    "verso": "$$(x - x_0)^2 + (y - y_0)^2 = r^2$$ Atenção aos sinais: em $(x + 2)^2 + (y - 3)^2 = 16$, o centro é $C = (-2, 3)$ e o raio é $r = \\sqrt{16} = 4$.",
+    "tags": ["base-conicas-circunferencia"]
+  },
+  {
+    "id": "gav-u2-c24",
+    "frente": "Qual é a equação geral da circunferência e como extrair diretamente o centro $C = (x_0, y_0)$ e o raio $r$?",
+    "verso": "Expandindo a reduzida, tem-se $x^2 + y^2 + Dx + Ey + F = 0$ (coeficientes de $x^2$ e $y^2$ iguais a $1$ e sem termo $xy$). Completando quadrados: $x_0 = -\\frac{D}{2}$, $y_0 = -\\frac{E}{2}$ e $r = \\sqrt{x_0^2 + y_0^2 - F}$.",
+    "tags": ["base-conicas-circunferencia"]
+  },
+  {
+    "id": "gav-u2-c25",
+    "frente": "Para uma equação $Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0$, quais condições algébricas são necessárias e suficientes para que ela represente uma circunferência real?",
+    "verso": "(1) $A = C \\neq 0$; (2) $B = 0$ (ausência do termo $xy$); (3) após dividir tudo por $A$ e completar quadrados, o termo do lado direito $r^2 = x_0^2 + y_0^2 - \\frac{F}{A}$ deve satisfazer $r^2 > 0$.",
+    "tags": ["base-conicas-circunferencia"]
+  },
+  {
+    "id": "gav-u2-c26",
+    "frente": "Ao completar quadrados em $x^2 + y^2 + Dx + Ey + F = 0$, obtém-se $(x - x_0)^2 + (y - y_0)^2 = k$. O que a equação representa se $k = 0$ ou se $k < 0$?",
+    "verso": "Se $k = 0$, representa apenas o **ponto único** $(x_0, y_0)$ (circunferência degenerada). Se $k < 0$, representa o **conjunto vazio** $\\emptyset$, pois soma de quadrados reais nunca é negativa.",
+    "tags": ["base-conicas-circunferencia"]
+  },
+  {
+    "id": "gav-u2-c27",
+    "frente": "Dada uma circunferência de centro $C$ e raio $r$, como classificar a posição de um ponto $P$ (interior, pertencente ou exterior) usando a equação reduzida?",
+    "verso": "Avaliando $d(P, C)^2 = (x_P - x_0)^2 + (y_P - y_0)^2$: se $< r^2$, $P$ é **interior**; se $= r^2$, $P$ **pertence** à circunferência; se $> r^2$, $P$ é **exterior**.",
+    "tags": ["base-conicas-circunferencia"]
+  },
+  {
+    "id": "gav-u2-c28",
+    "frente": "Como classificar a posição relativa entre uma reta $s: ax + by + c = 0$ e uma circunferência de centro $C$ e raio $r$ usando a distância $d(C, s)$?",
+    "verso": "Calcula-se $d = d(C, s) = \\frac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}$: se $d < r$, $s$ é **secante** (2 pontos); se $d = r$, $s$ é **tangente** (1 ponto, perpendicular ao raio no ponto de tangência); se $d > r$, $s$ é **exterior** (0 pontos).",
+    "tags": ["base-conicas-circunferencia"]
+  },
+  {
+    "id": "gav-u2-c29",
+    "frente": "Qual é a definição geométrica de **elipse** dados dois focos $F_1, F_2$ distantes $2c > 0$ e uma constante $2a$ com $a > c$?",
+    "verso": "É o conjunto dos pontos $P$ do plano tais que a **soma** das distâncias aos focos é constante e igual a $2a$: $$d(P, F_1) + d(P, F_2) = 2a \\quad (a > c > 0)$$",
+    "tags": ["elipse-e-hiperbole"]
+  },
+  {
+    "id": "gav-u2-c30",
+    "frente": "Em uma elipse, o que representam os parâmetros $a$, $b$ e $c$, e qual é a relação fundamental (pitagórica) entre eles?",
+    "verso": "$a$: semieixo maior ($2a$ = eixo maior); $b$: semieixo menor ($2b$ = eixo menor); $c$: semidistância focal ($2c$ = distância focal). Vale $$a^2 = b^2 + c^2$$ Logo, na elipse, **$a$ é sempre o maior** ($a > b > 0$ e $a > c > 0$).",
+    "tags": ["elipse-e-hiperbole"]
+  },
+  {
+    "id": "gav-u2-c31",
+    "frente": "Qual é a equação reduzida da elipse centrada na origem com focos no eixo $Ox$, e quais são seus focos e vértices?",
+    "verso": "$$\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1 \\quad (a > b > 0)$$ Focos: $F_1 = (-c, 0)$ e $F_2 = (c, 0)$. Vértices: $A_1 = (-a, 0)$, $A_2 = (a, 0)$, $B_1 = (0, -b)$ e $B_2 = (0, b)$.",
+    "tags": ["elipse-e-hiperbole"],
+    "graficoVerso": {
+      "tipo": "funcao",
+      "x": [-5, 5],
+      "y": [-4, 4],
+      "curvas": [
+        {
+          "pontos": [[4.0, 0.0], [3.92, 0.49], [3.7, 0.96], [3.33, 1.39], [2.83, 1.77], [2.22, 2.08], [1.53, 2.31], [0.78, 2.45], [0.0, 2.5], [-0.78, 2.45], [-1.53, 2.31], [-2.22, 2.08], [-2.83, 1.77], [-3.33, 1.39], [-3.7, 0.96], [-3.92, 0.49], [-4.0, 0.0]],
+          "cor": "azul",
+          "rotulo": "elipse"
+        },
+        {
+          "pontos": [[4.0, 0.0], [3.92, -0.49], [3.7, -0.96], [3.33, -1.39], [2.83, -1.77], [2.22, -2.08], [1.53, -2.31], [0.78, -2.45], [0.0, -2.5], [-0.78, -2.45], [-1.53, -2.31], [-2.22, -2.08], [-2.83, -1.77], [-3.33, -1.39], [-3.7, -0.96], [-3.92, -0.49], [-4.0, 0.0]],
+          "cor": "azul"
+        }
+      ],
+      "pontos": [
+        { "x": -3.12, "y": 0, "aberto": false, "cor": "vermelho", "rotulo": "F1" },
+        { "x": 3.12, "y": 0, "aberto": false, "cor": "vermelho", "rotulo": "F2" }
+      ],
+      "legenda": "Elipse com eixo maior em Ox: a = 4, b = 2.5"
+    }
+  },
+  {
+    "id": "gav-u2-c32",
+    "frente": "Qual é a equação reduzida da elipse centrada na origem com focos no eixo $Oy$, e como identificá-la rapidamente?",
+    "verso": "$$\\frac{x^2}{b^2} + \\frac{y^2}{a^2} = 1 \\quad (a > b > 0)$$ Na elipse, o eixo que contém os focos e o eixo maior é sempre o da variável com o **maior denominador** ($a^2$). Ex.: em $\\frac{x^2}{9} + \\frac{y^2}{25} = 1$, os focos estão em $Oy$.",
+    "tags": ["elipse-e-hiperbole"]
+  },
+  {
+    "id": "gav-u2-c33",
+    "frente": "Como se escreve a equação de uma elipse com centro fora da origem $C = (h, k)$ e eixos paralelos aos eixos coordenados?",
+    "verso": "Focos paralelos a $Ox$: $\\frac{(x - h)^2}{a^2} + \\frac{(y - k)^2}{b^2} = 1$. Focos paralelos a $Oy$: $\\frac{(x - h)^2}{b^2} + \\frac{(y - k)^2}{a^2} = 1$ (com $a > b > 0$).",
+    "tags": ["elipse-e-hiperbole"]
+  },
+  {
+    "id": "gav-u2-c34",
+    "frente": "Como se define a excentricidade $e$ de uma elipse, qual é o seu intervalo de valores e o que ela mede geometricamente?",
+    "verso": "$$e = \\frac{c}{a}, \\quad \\text{com } 0 < e < 1$$ Mede o grau de achatamento: quanto mais próximo de $0$, mais a elipse se assemelha a uma circunferência ($e = 0$); quanto mais próximo de $1$, mais alongada ela é.",
+    "tags": ["elipse-e-hiperbole"]
+  },
+  {
+    "id": "gav-u2-c35",
+    "frente": "Qual retângulo delimita o esboço da elipse $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$?",
+    "verso": "Como $\\frac{x^2}{a^2} \\le 1$ e $\\frac{y^2}{b^2} \\le 1$, todo ponto $(x, y)$ da elipse satisfaz $|x| \\le a$ e $|y| \\le b$, ficando contida no retângulo $[-a, a] \\times [-b, b]$ e tangenciando-o nos quatro vértices.",
+    "tags": ["elipse-e-hiperbole"]
+  },
+  {
+    "id": "gav-u2-c36",
+    "frente": "O que é o *latus rectum* (corda focal perpendicular ao eixo maior) de uma elipse e qual é o seu comprimento $L$?",
+    "verso": "É a corda que passa por um foco perpendicularmente ao eixo maior. Substituindo $x = c$ na equação reduzida, obtém-se $y = \\pm \\frac{b^2}{a}$, logo seu comprimento total é $L = \\frac{2b^2}{a}$.",
+    "tags": ["elipse-e-hiperbole"]
+  },
+  {
+    "id": "gav-u2-c37",
+    "frente": "Qual é a definição geométrica de **hipérbole** dados dois focos $F_1, F_2$ distantes $2c > 0$ e uma constante $2a$ com $0 < a < c$?",
+    "verso": "É o conjunto dos pontos $P$ do plano tais que o **módulo da diferença** das distâncias aos focos é constante e igual a $2a$: $$|d(P, F_1) - d(P, F_2)| = 2a \\quad (0 < a < c)$$",
+    "tags": ["elipse-e-hiperbole"]
+  },
+  {
+    "id": "gav-u2-c38",
+    "frente": "Em uma hipérbole, o que significam $2a$, $2b$ e $2c$, e qual é a relação fundamental entre $a$, $b$ e $c$?",
+    "verso": "$2a$: eixo transverso (real); $2b$: eixo conjugado (imaginário); $2c$: distância focal. Vale $$c^2 = a^2 + b^2$$ Logo, na hipérbole, **$c$ é sempre o maior** ($c > a$ e $c > b$), podendo ocorrer $a > b$, $a = b$ ou $a < b$.",
+    "tags": ["elipse-e-hiperbole"]
+  },
+  {
+    "id": "gav-u2-c39",
+    "frente": "Qual é a equação reduzida da hipérbole centrada na origem com focos no eixo $Ox$, quais são seus focos, vértices e qual região ela não atravessa?",
+    "verso": "$$\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$$ Focos: $(\\pm c, 0)$; vértices: $(\\pm a, 0)$. Como $\\frac{x^2}{a^2} = 1 + \\frac{y^2}{b^2} \\ge 1$, tem-se $|x| \\ge a$: a curva não entra na faixa vertical $-a < x < a$.",
+    "tags": ["elipse-e-hiperbole"],
+    "graficoVerso": {
+      "tipo": "funcao",
+      "x": [-5, 5],
+      "y": [-4, 4],
+      "curvas": [
+        {
+          "pontos": [[4.47, -3.0], [3.89, -2.5], [3.33, -2.0], [2.83, -1.5], [2.4, -1.0], [2.11, -0.5], [2.0, 0.0], [2.11, 0.5], [2.4, 1.0], [2.83, 1.5], [3.33, 2.0], [3.89, 2.5], [4.47, 3.0]],
+          "cor": "azul",
+          "rotulo": "ramo dir."
+        },
+        {
+          "pontos": [[-4.47, -3.0], [-3.89, -2.5], [-3.33, -2.0], [-2.83, -1.5], [-2.4, -1.0], [-2.11, -0.5], [-2.0, 0.0], [-2.11, 0.5], [-2.4, 1.0], [-2.83, 1.5], [-3.33, 2.0], [-3.89, 2.5], [-4.47, 3.0]],
+          "cor": "azul"
+        },
+        { "pontos": [[-5, -3.75], [5, 3.75]], "cor": "secundaria", "estilo": "tracejada" },
+        { "pontos": [[-5, 3.75], [5, -3.75]], "cor": "secundaria", "estilo": "tracejada" }
+      ],
+      "pontos": [
+        { "x": -2, "y": 0, "aberto": false, "cor": "verde", "rotulo": "A1" },
+        { "x": 2, "y": 0, "aberto": false, "cor": "verde", "rotulo": "A2" }
+      ],
+      "legenda": "Hipérbole x²/4 - y²/2.25 = 1 e suas assíntotas"
+    }
+  },
+  {
+    "id": "gav-u2-c40",
+    "frente": "Qual é a equação reduzida da hipérbole centrada na origem com focos no eixo $Oy$, e como distinguir se os focos estão em $Ox$ ou $Oy$?",
+    "verso": "$$-\\frac{x^2}{b^2} + \\frac{y^2}{a^2} = 1 \\quad \\left(\\text{ou } \\frac{y^2}{a^2} - \\frac{x^2}{b^2} = 1\\right)$$ Diferentemente da elipse, na hipérbole o eixo focal é determinado pelo **termo de sinal positivo** (e **não** pelo maior denominador).",
+    "tags": ["elipse-e-hiperbole"]
+  },
+  {
+    "id": "gav-u2-c41",
+    "frente": "Quais são as equações das **assíntotas** da hipérbole centrada na origem (a) com focos em $Ox$ e (b) com focos em $Oy$?",
+    "verso": "(a) Focos em $Ox$ ($\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$): $y = \\pm \\frac{b}{a}x$. (b) Focos em $Oy$ ($\\frac{y^2}{a^2} - \\frac{x^2}{b^2} = 1$): $y = \\pm \\frac{a}{b}x$. Regra prática sem decoreba: troque o $1$ por $0$ na equação reduzida e fatore.",
+    "tags": ["elipse-e-hiperbole"]
+  },
+  {
+    "id": "gav-u2-c42",
+    "frente": "Qual é a relação geométrica entre o retângulo auxiliar de lados $2a$ e $2b$ e as assíntotas de uma hipérbole?",
+    "verso": "As assíntotas são exatamente as retas suportes das duas diagonais do retângulo de centro $C$, largura paralela ao eixo transverso igual a $2a$ e altura paralela ao eixo conjugado igual a $2b$.",
+    "tags": ["elipse-e-hiperbole"]
+  },
+  {
+    "id": "gav-u2-c43",
+    "frente": "Como se escrevem a equação e as assíntotas de uma hipérbole com centro $C = (h, k)$ e eixo focal paralelo a $Ox$?",
+    "verso": "Equação: $\\frac{(x - h)^2}{a^2} - \\frac{(y - k)^2}{b^2} = 1$. Assíntotas: $y - k = \\pm \\frac{b}{a}(x - h)$ (passam pelo centro $C$).",
+    "tags": ["elipse-e-hiperbole"]
+  },
+  {
+    "id": "gav-u2-c44",
+    "frente": "O que é uma **hipérbole equilátera** e qual é o ângulo entre suas assíntotas?",
+    "verso": "É uma hipérbole em que $a = b$ (ex.: $x^2 - y^2 = a^2$). Suas assíntotas são $y = \\pm x$, formando ângulo reto ($90^\\circ$, perpendiculares), e sua excentricidade vale sempre $e = \\sqrt{2}$.",
+    "tags": ["elipse-e-hiperbole"]
+  },
+  {
+    "id": "gav-u2-c45",
+    "frente": "Qual é a fórmula e o intervalo da excentricidade $e$ de uma hipérbole, e o que ela indica sobre a abertura dos ramos?",
+    "verso": "$$e = \\frac{c}{a} = \\frac{\\sqrt{a^2 + b^2}}{a} > 1$$ Quanto mais próximo de $1$, mais fechados (estreitos) são os ramos; quanto maior o valor de $e$, mais abertos eles ficam.",
+    "tags": ["elipse-e-hiperbole"]
+  },
+  {
+    "id": "gav-u2-c46",
+    "frente": "Compare rapidamente a relação fundamental, a regra do eixo focal e a excentricidade entre elipse e hipérbole:",
+    "verso": "**Elipse:** $a^2 = b^2 + c^2$, eixo focal dado pelo maior denominador, $0 < e < 1$. **Hipérbole:** $c^2 = a^2 + b^2$, eixo focal dado pelo termo positivo, $e > 1$.",
+    "tags": ["elipse-e-hiperbole"]
+  },
+  {
+    "id": "gav-u2-c47",
+    "frente": "Qual é a definição geométrica de **parábola** dados um ponto fixo $F$ (foco) e uma reta fixa $r$ (diretriz), com $F \\notin r$?",
+    "verso": "É o conjunto dos pontos $P$ do plano equidistantes do foco $F$ e da reta diretriz $r$: $$d(P, F) = d(P, r)$$",
+    "tags": ["parabola"]
+  },
+  {
+    "id": "gav-u2-c48",
+    "frente": "Em uma parábola, o que são o eixo de simetria, o vértice $V$ e o parâmetro $2p$ (convenção de Boulos & Camargo)?",
+    "verso": "**Eixo de simetria:** reta perpendicular à diretriz $r$ passando por $F$. **Parâmetro:** $2p = d(F, r)$ ($p > 0$). **Vértice $V$:** ponto médio do segmento $HF$ (onde $H$ é a projeção de $F$ em $r$), distando $p$ tanto de $F$ quanto de $r$.",
+    "tags": ["parabola"]
+  },
+  {
+    "id": "gav-u2-c49",
+    "frente": "Qual é a equação reduzida da parábola com vértice na origem, foco $F = (p, 0)$ e diretriz $r: x = -p$ ($p > 0$)?",
+    "verso": "$$y^2 = 4px$$ A concavidade abre-se para a direita (sentido positivo de $Ox$). Como $4p \\cdot x = y^2 \\ge 0$, todos os pontos satisfazem $x \\ge 0$.",
+    "tags": ["parabola"],
+    "graficoVerso": {
+      "tipo": "funcao",
+      "x": [-2, 4],
+      "y": [-4, 4],
+      "curvas": [
+        {
+          "pontos": [[3.06, -3.5], [2.25, -3.0], [1.56, -2.5], [1.0, -2.0], [0.56, -1.5], [0.25, -1.0], [0.06, -0.5], [0.0, 0.0], [0.06, 0.5], [0.25, 1.0], [0.56, 1.5], [1.0, 2.0], [1.56, 2.5], [2.25, 3.0], [3.06, 3.5]],
+          "cor": "azul",
+          "rotulo": "y²=4x"
+        }
+      ],
+      "assintotas": [
+        { "x": -1, "rotulo": "x=-1" }
+      ],
+      "pontos": [
+        { "x": 0, "y": 0, "aberto": false, "cor": "verde", "rotulo": "V" },
+        { "x": 1, "y": 0, "aberto": false, "cor": "vermelho", "rotulo": "F(1,0)" }
+      ],
+      "legenda": "Parábola y² = 4px (p = 1): foco F(1,0) e diretriz x = -1"
+    }
+  },
+  {
+    "id": "gav-u2-c50",
+    "frente": "Quais são foco, diretriz e concavidade da parábola $y^2 = -4px$ ($p > 0$)?",
+    "verso": "Vértice $V = (0, 0)$, foco $F = (-p, 0)$, diretriz $r: x = p$ e concavidade voltada para a **esquerda** ($x \\le 0$).",
+    "tags": ["parabola"]
+  },
+  {
+    "id": "gav-u2-c51",
+    "frente": "Quais são as equações reduzidas, focos e diretrizes das parábolas com vértice na origem e eixo de simetria vertical ($Oy$)?",
+    "verso": "Concavidade para cima: $x^2 = 4py$ ($F = (0, p)$, diretriz $y = -p$). Concavidade para baixo: $x^2 = -4py$ ($F = (0, -p)$, diretriz $y = p$), com $p > 0$.",
+    "tags": ["parabola"]
+  },
+  {
+    "id": "gav-u2-c52",
+    "frente": "Como identificar imediatamente o eixo de simetria e o sentido da concavidade de uma parábola reduzida sem decorar as quatro tabelas?",
+    "verso": "O eixo de simetria é sempre paralelo à variável de **1º grau** (linear). O sinal do coeficiente dessa variável indica para qual lado do eixo a concavidade (e o foco) aponta.",
+    "tags": ["parabola"]
+  },
+  {
+    "id": "gav-u2-c53",
+    "frente": "Quais são as equações padrão de uma parábola com vértice transladado $V = (h, k)$ e eixo de simetria paralelo a $Ox$ ou a $Oy$?",
+    "verso": "Eixo paralelo a $Ox$: $(y - k)^2 = \\pm 4p(x - h)$ (foco em $(h \\pm p, k)$, diretriz $x = h \\mp p$). Eixo paralelo a $Oy$: $(x - h)^2 = \\pm 4p(y - k)$ (foco em $(h, k \\pm p)$, diretriz $y = k \\mp p$).",
+    "tags": ["parabola"]
+  },
+  {
+    "id": "gav-u2-c54",
+    "frente": "Qual é a excentricidade $e$ de toda parábola e o que ela tem de especial quanto ao centro de simetria?",
+    "verso": "A excentricidade da parábola é sempre $e = 1$ (pois $\\frac{d(P, F)}{d(P, r)} = 1$). Entre as cônicas não degeneradas, a parábola é a **única que não possui centro de simetria** (possui apenas eixo de simetria).",
+    "tags": ["parabola"]
+  },
+  {
+    "id": "gav-u2-c55",
+    "frente": "Como colocar uma equação do tipo $y^2 + Dy + Ex + F = 0$ ($E \\neq 0$) na forma padrão $(y - k)^2 = \\pm 4p(x - h)$?",
+    "verso": "Completa-se o quadrado na variável de 2º grau ($y$), isola-se esse quadrado no $1^\\circ$ membro e coloca-se o coeficiente de $x$ em evidência no $2^\\circ$ membro.",
+    "tags": ["parabola"]
+  },
+  {
+    "id": "gav-u2-c56",
+    "frente": "Dada uma equação geral sem termo misto $Ax^2 + Cy^2 + Dx + Ey + F = 0$, quando ela representa uma parábola (não degenerada)?",
+    "verso": "Quando exatamente **um** dos coeficientes $A$ ou $C$ é nulo e o coeficiente linear da variável que não está ao quadrado é **não nulo** (ex.: $A \\neq 0$, $C = 0$ e $E \\neq 0$; ou $A = 0$, $C \\neq 0$ e $D \\neq 0$).",
+    "tags": ["parabola"]
+  },
+  {
+    "id": "gav-u2-c57",
+    "frente": "Qual é a definição geral de uma **cônica** no plano $E^2$ (em sistema ortogonal)?",
+    "verso": "É o conjunto dos pontos $P = (x, y) \\in E^2$ que satisfazem a equação de $2^\\circ$ grau $$G(x, y) = Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0$$ com $A^2 + B^2 + C^2 \\neq 0$ (pelo menos um termo quadrático não nulo).",
+    "tags": ["transformacoes-e-classificacao"]
+  },
+  {
+    "id": "gav-u2-c58",
+    "frente": "Quais são os **9 tipos** possíveis de conjuntos representados pela equação geral de $2^\\circ$ grau em $E^2$?",
+    "verso": "**Não degeneradas (4):** circunferência, elipse, parábola e hipérbole. **Degeneradas (5):** conjunto vazio, um único ponto, uma reta, duas retas paralelas e duas retas concorrentes.",
+    "tags": ["transformacoes-e-classificacao"]
+  },
+  {
+    "id": "gav-u2-c59",
+    "frente": "Quais são as equações da **translação** de eixos em $E^2$ da origem $O = (0, 0)$ para a nova origem $O' = (h, k)$?",
+    "verso": "$$\\begin{cases} x = u + h \\\\ y = v + k \\end{cases} \\quad \\Longleftrightarrow \\quad \\begin{cases} u = x - h \\\\ v = y - k \\end{cases}$$ Os eixos $(O'u, O'v)$ permanecem paralelos e de mesmo sentido que $(Ox, Oy)$.",
+    "tags": ["transformacoes-e-classificacao"]
+  },
+  {
+    "id": "gav-u2-c60",
+    "frente": "Ao aplicar uma translação $x = u + h$, $y = v + k$ à equação geral $G(x, y) = Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0$, o que acontece com os coeficientes de $2^\\circ$ grau e com o termo independente?",
+    "verso": "Os coeficientes $A, B, C$ dos termos de $2^\\circ$ grau são **invariantes** (não mudam). O novo termo independente é simplesmente $F' = G(h, k)$.",
+    "tags": ["transformacoes-e-classificacao"]
+  },
+  {
+    "id": "gav-u2-c61",
+    "frente": "Qual sistema linear fornece o ponto $(h, k)$ para **eliminar os termos de $1^\\circ$ grau** ($u$ e $v$) de $Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0$ por translação?",
+    "verso": "$$\\begin{cases} 2Ah + Bk + D = 0 \\\\ Bh + 2Ck + E = 0 \\end{cases}$$ Quando existe solução única, $O' = (h, k)$ é o **centro de simetria** da cônica e a equação reduz-se a $Au^2 + Buv + Cv^2 + G(h, k) = 0$.",
+    "tags": ["transformacoes-e-classificacao"]
+  },
+  {
+    "id": "gav-u2-c62",
+    "frente": "Quando o sistema de eliminação dos termos de $1^\\circ$ grau por translação admite solução única e quando ele falha?",
+    "verso": "O determinante da matriz do sistema é $4AC - B^2$. Se $4AC - B^2 \\neq 0$, há solução única (elipses, hipérboles, etc.). Se $4AC - B^2 = 0$ (caso parabólico), o sistema é incompatível (parábola, sem centro) ou indeterminado (infinitos centros, ex.: retas paralelas).",
+    "tags": ["transformacoes-e-classificacao"]
+  },
+  {
+    "id": "gav-u2-c63",
+    "frente": "Quais são as equações da **rotação** de eixos em $E^2$ por um ângulo $\\theta$ (sentido anti-horário)?",
+    "verso": "$$\\begin{cases} x = u\\cos\\theta - v\\operatorname{sen}\\theta \\\\ y = u\\operatorname{sen}\\theta + v\\cos\\theta \\end{cases}$$ A transformação inversa é $u = x\\cos\\theta + y\\operatorname{sen}\\theta$ e $v = -x\\operatorname{sen}\\theta + y\\cos\\theta$.",
+    "tags": ["transformacoes-e-classificacao"]
+  },
+  {
+    "id": "gav-u2-c64",
+    "frente": "Qual coeficiente da equação geral $Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0$ permanece **sempre invariante** após uma rotação em torno da origem?",
+    "verso": "O **termo independente $F$** é invariante por rotações ($F' = F$). Além disso, os novos coeficientes lineares são $D' = D\\cos\\theta + E\\operatorname{sen}\\theta$ e $E' = -D\\operatorname{sen}\\theta + E\\cos\\theta$.",
+    "tags": ["transformacoes-e-classificacao"]
+  },
+  {
+    "id": "gav-u2-c65",
+    "frente": "Como escolher o ângulo de rotação $\\theta$ para **eliminar o termo misto $xy$** ($B' = 0$) em $Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0$ ($B \\neq 0$)?",
+    "verso": "Da condição $B' = (C - A)\\operatorname{sen} 2\\theta + B\\cos 2\\theta = 0$: se $A = C$, escolhe-se $\\theta = \\frac{\\pi}{4}$ ($45^\\circ$); se $A \\neq C$, escolhe-se $\\theta$ tal que $$\\operatorname{tg} 2\\theta = \\frac{B}{A - C}$$",
+    "tags": ["transformacoes-e-classificacao"]
+  },
+  {
+    "id": "gav-u2-c66",
+    "frente": "Após eliminar o termo misto por rotação, qual equação do $2^\\circ$ grau fornece diretamente os novos coeficientes $A'$ e $C'$ sem precisar substituir $x$ e $y$ na equação inteira?",
+    "verso": "$A'$ e $C'$ são as duas raízes reais da equação característica: $$\\lambda^2 - (A + C)\\lambda + \\frac{4AC - B^2}{4} = 0$$ (Soma das raízes $= A + C$; produto $= \\frac{4AC - B^2}{4}$.)",
+    "tags": ["transformacoes-e-classificacao"]
+  },
+  {
+    "id": "gav-u2-c67",
+    "frente": "Encontradas as raízes $\\lambda_1$ e $\\lambda_2$ para $A'$ e $C'$ na rotação, como decidir qual raiz é $A'$ (coeficiente de $u^2$) e qual é $C'$ (coeficiente de $v^2$)?",
+    "verso": "Usa-se a relação $$\\cos 2\\theta = \\frac{A - C}{A' - C'}$$ Escolhido o quadrante de $2\\theta$, o sinal de $\\cos 2\\theta$ determina o sinal de $A' - C'$ (se $A = C$ e $\\theta = \\frac{\\pi}{4}$, vale $A' = \\frac{A+B+C}{2}$ e $C' = \\frac{A-B+C}{2}$).",
+    "tags": ["transformacoes-e-classificacao"]
+  },
+  {
+    "id": "gav-u2-c68",
+    "frente": "Qual matriz simétrica $3 \\times 3$ está associada à equação geral $Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0$?",
+    "verso": "$$M = \\begin{pmatrix} A & B/2 & D/2 \\\\ B/2 & C & E/2 \\\\ D/2 & E/2 & F \\end{pmatrix}$$ Os termos fora da diagonal principal ($B, D, E$) entram divididos por $2$.",
+    "tags": ["transformacoes-e-classificacao"]
+  },
+  {
+    "id": "gav-u2-c69",
+    "frente": "Quais são os três **invariantes ortogonais** $\\Delta_1$, $\\Delta_2$ e $\\Delta_3$ de uma cônica (invariantes sob qualquer translação e rotação)?",
+    "verso": "$\\Delta_1 = A + C$ (traço da submatriz $2\\times 2$); $\\Delta_2 = AC - \\frac{B^2}{4} = \\frac{4AC - B^2}{4}$ (determinante da submatriz $2\\times 2$); $\\Delta_3 = \\det M$ (determinante da matriz $3\\times 3$).",
+    "tags": ["transformacoes-e-classificacao"]
+  },
+  {
+    "id": "gav-u2-c70",
+    "frente": "Como o sinal do discriminante $B^2 - 4AC$ (ou de $\\Delta_2 = -\\frac{B^2-4AC}{4}$) classifica a família da cônica?",
+    "verso": "$B^2 - 4AC < 0$ ($\\Delta_2 > 0$): **gênero elíptico** (elipse, circunferência, ponto ou vazio). $B^2 - 4AC > 0$ ($\\Delta_2 < 0$): **gênero hiperbólico** (hipérbole ou 2 retas concorrentes). $B^2 - 4AC = 0$ ($\\Delta_2 = 0$): **gênero parabólico** (parábola, 2 retas paralelas, 1 reta ou vazio).",
+    "tags": ["transformacoes-e-classificacao"]
+  },
+  {
+    "id": "gav-u2-c71",
+    "frente": "O que o invariante $\\Delta_3 = \\det M$ indica sobre uma cônica não vazia $\\Omega \\neq \\emptyset$?",
+    "verso": "Para $\\Omega \\neq \\emptyset$, $\\Delta_3 = 0 \\iff$ a cônica é **degenerada** (ponto, uma reta, duas retas paralelas ou duas retas concorrentes). Se $\\Delta_3 \\neq 0$ e $\\Omega \\neq \\emptyset$, trata-se de elipse, circunferência, hipérbole ou parábola.",
+    "tags": ["transformacoes-e-classificacao"]
+  },
+  {
+    "id": "gav-u2-c72",
+    "frente": "Por que o critério '$\\Delta_3 \\neq 0 \\Rightarrow$ cônica não degenerada' exige a ressalva $\\Omega \\neq \\emptyset$?",
+    "verso": "Porque o **conjunto vazio** escapa dessa dicotomia: $x^2 + y^2 + 1 = 0$ representa $\\emptyset$ com $\\Delta_3 = 1 \\neq 0$, enquanto $x^2 + 1 = 0$ também representa $\\emptyset$, mas com $\\Delta_3 = 0$.",
+    "tags": ["transformacoes-e-classificacao"]
+  },
+  {
+    "id": "gav-u2-c73",
+    "frente": "Quando $\\Delta_2 > 0$ ($B^2 - 4AC < 0$) e $\\Delta_3 \\neq 0$, como distinguir rapidamente entre **elipse/circunferência** e **conjunto vazio** usando $\\Delta_1$ e $\\Delta_3$?",
+    "verso": "Na forma reduzida $pX^2 + qY^2 + r = 0$, temos $\\Delta_1 = p+q$, $\\Delta_2 = pq > 0$ ($p, q$ de mesmo sinal) e $\\Delta_3 = pqr$. Se $\\Delta_1 \\cdot \\Delta_3 < 0$ ($r$ tem sinal oposto a $p, q$), é **elipse** (ou circunferência se $A=C$ e $B=0$). Se $\\Delta_1 \\cdot \\Delta_3 > 0$, é **vazio**.",
+    "tags": ["transformacoes-e-classificacao"]
+  },
+  {
+    "id": "gav-u2-c74",
+    "frente": "Quando $\\Delta_2 = 0$ ($B^2 - 4AC = 0$), qual é o roteiro correto para reduzir e esboçar a cônica?",
+    "verso": "Como a translação inicial geralmente falha, faz-se primeiro a **rotação** para eliminar $xy$ (zerando um dos termos quadráticos, ex.: $A' = 0$, $C' \\neq 0$), calcula-se $D', E'$, e depois usa-se **completamento de quadrados** (translação final) para chegar a $C'w^2 + D't = 0$ (parábola) ou $C'w^2 + q = 0$ (degenerada).",
+    "tags": ["transformacoes-e-classificacao"]
+  },
+  {
+    "id": "gav-u2-c75",
+    "frente": "Quando $\\Delta_2 \\neq 0$ ($B^2 - 4AC \\neq 0$), qual é a ordem mais prática de transformações para esboçar a cônica, e qual limitação tem o método puramente via invariantes?",
+    "verso": "Primeiro faz-se a **translação** para o centro $(h, k)$ (eliminando $Dx, Ey$), e depois a **rotação** de ângulo $\\theta$ (eliminando $uv$). O método só via invariantes ($\\Delta_1, \\Delta_2, \\Delta_3$) classifica a cônica e dá a forma reduzida, mas não fornece o ângulo $\\theta$ nem o centro $(h, k)$ necessários para esboçá-la.",
+    "tags": ["transformacoes-e-classificacao"]
+  }
+]

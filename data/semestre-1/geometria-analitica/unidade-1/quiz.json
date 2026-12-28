@@ -1,15 +1,444 @@
 [
   {
     "id": "gav-u1-q1",
-    "unidade": 1,
-    "enunciado": "Considere os vetores $\\vec{u} = (2, -1, 3)$ e $\\vec{v} = (k, 4, -2)$ em $\\mathbb{R}^3$. Para qual valor de $k$ os vetores $\\vec{u}$ e $\\vec{v}$ são ortogonais?",
+    "enunciado": "Para qual valor real de $k$ o sistema linear homogêneo $\\begin{cases} x + 2y + z = 0 \\\\ 2x + ky + 2z = 0 \\\\ 3x + y + 2z = 0 \\end{cases}$ admite infinitas soluções (isto é, soluções além da trivial)?",
     "alternativas": [
-      "$k = 1$",
-      "$k = 5$",
-      "$k = -5$",
-      "$k = 3$"
+      "$k = 2$",
+      "$k = 4$",
+      "$k = -4$",
+      "$k = 0$"
     ],
     "correta": 1,
-    "explicacao": "Dois vetores são ortogonais quando seu produto escalar é nulo: $\\vec{u} \\cdot \\vec{v} = 2k + (-1)(4) + (3)(-2) = 0$. Resolvendo, $2k - 10 = 0 \\implies k = 5$."
+    "explicacao": "Um sistema linear homogêneo $3 \\times 3$ admite soluções não triviais se, e somente se, o determinante da matriz dos coeficientes for nulo: $\\det\\begin{pmatrix} 1 & 2 & 1 \\\\ 2 & k & 2 \\\\ 3 & 1 & 2 \\end{pmatrix} = 1(2k - 2) - 2(4 - 6) + 1(2 - 3k) = 2k - 2 + 4 + 2 - 3k = 4 - k$. Igualando a zero, obtém-se $k = 4$."
+  },
+  {
+    "id": "gav-u1-q2",
+    "enunciado": "Considere a afirmação: 'Se dois vetores não nulos $\\vec{u}$ e $\\vec{v}$ satisfazem $\\|\\vec{u} + \\vec{v}\\| = \\|\\vec{u}\\| + \\|\\vec{v}\\|$, então $\\vec{u}$ e $\\vec{v}$ são paralelos.' Qual é a análise lógica correta sobre essa implicação e sua recíproca?",
+    "alternativas": [
+      "A afirmação é falsa, pois a soma das normas nunca iguala a norma da soma.",
+      "Tanto a afirmação quanto a recíproca são verdadeiras para quaisquer vetores paralelos não nulos.",
+      "A afirmação é verdadeira, mas a recíproca é falsa: vetores paralelos de sentidos contrários não satisfazem a igualdade.",
+      "A afirmação é falsa, mas a recíproca é verdadeira para vetores ortogonais."
+    ],
+    "correta": 2,
+    "explicacao": "Elevando ao quadrado, $\\|\\vec{u}+\\vec{v}\\|^2 = \\|\\vec{u}\\|^2 + 2\\|\\vec{u}\\|\\|\\vec{v}\\|\\cos\\theta + \\|\\vec{v}\\|^2 = (\\|\\vec{u}\\|+\\|\\vec{v}\\|)^2 \\iff \\cos\\theta = 1 \\iff \\theta = 0^\\circ$ (mesmo sentido, logo paralelos). Assim, a ida é verdadeira. Porém, a recíproca falha se $\\vec{u}$ e $\\vec{v}$ forem paralelos com sentidos opostos ($\\theta = 180^\\circ$): ex., $\\vec{v} = -\\vec{u} \\neq \\vec{0}$ dá $\\|\\vec{u}+\\vec{v}\\| = 0 \\neq 2\\|\\vec{u}\\|$."
+  },
+  {
+    "id": "gav-u1-q3",
+    "enunciado": "Um triângulo tem lados medindo $a = 7$, $b = 5$ e $c = 3$. Usando a Lei dos Cossenos, qual é o valor de $\\cos\\alpha$ (onde $\\alpha$ é o ângulo oposto ao lado $a = 7$) e como se classifica esse ângulo?",
+    "alternativas": [
+      "$\\cos\\alpha = -\\frac{1}{2}$ e $\\alpha = 120^\\circ$ (obtuso).",
+      "$\\cos\\alpha = \\frac{1}{2}$ e $\\alpha = 60^\\circ$ (agudo).",
+      "$\\cos\\alpha = -\\frac{\\sqrt{3}}{2}$ e $\\alpha = 150^\\circ$ (obtuso).",
+      "$\\cos\\alpha = 0$ e $\\alpha = 90^\\circ$ (reto)."
+    ],
+    "correta": 0,
+    "explicacao": "Pela Lei dos Cossenos, $a^2 = b^2 + c^2 - 2bc\\cos\\alpha \\Rightarrow 49 = 25 + 9 - 30\\cos\\alpha \\Rightarrow 30\\cos\\alpha = -15 \\Rightarrow \\cos\\alpha = -\\frac{1}{2}$. Como $\\cos\\alpha < 0$, o ângulo é obtuso e mede $\\alpha = 120^\\circ$. Um erro comum é inverter o sinal e obter $\\cos\\alpha = +\\frac{1}{2}$."
+  },
+  {
+    "id": "gav-u1-q4",
+    "enunciado": "Em um triângulo $ABC$, o ponto $X$ pertence ao segmento $AB$ de modo que a medida de $AX$ é metade da medida de $XB$. Qual expressão representa corretamente $\\vec{CX}$ em função de $\\vec{CA}$ e $\\vec{CB}$?",
+    "alternativas": [
+      "$\\vec{CX} = \\frac{1}{2}\\vec{CA} + \\frac{1}{2}\\vec{CB}$",
+      "$\\vec{CX} = \\frac{1}{3}\\vec{CA} + \\frac{2}{3}\\vec{CB}$",
+      "$\\vec{CX} = 2\\vec{CA} - \\vec{CB}$",
+      "$\\vec{CX} = \\frac{2}{3}\\vec{CA} + \\frac{1}{3}\\vec{CB}$"
+    ],
+    "correta": 3,
+    "explicacao": "Como $X$ está entre $A$ e $B$, $\\vec{AX}$ e $\\vec{XB}$ têm o mesmo sentido, logo $\\vec{AX} = \\frac{1}{2}\\vec{XB}$. Fazendo aparecer $C$: $\\vec{CX} - \\vec{CA} = \\frac{1}{2}(\\vec{CB} - \\vec{CX}) \\Rightarrow \\frac{3}{2}\\vec{CX} = \\vec{CA} + \\frac{1}{2}\\vec{CB} \\Rightarrow \\vec{CX} = \\frac{2}{3}\\vec{CA} + \\frac{1}{3}\\vec{CB}$. O distrator $2\\vec{CA}-\\vec{CB}$ ocorre ao escrever incorretamente $\\vec{AX} = \\frac{1}{2}\\vec{BX}$ (sentidos opostos)."
+  },
+  {
+    "id": "gav-u1-q5",
+    "enunciado": "Em uma base ortonormal, qual vetor $\\vec{u}$ é paralelo a $\\vec{v} = (2, -1, 2)$, possui sentido **contrário** ao de $\\vec{v}$ e tem norma igual a $6$?",
+    "alternativas": [
+      "$\\vec{u} = (4, -2, 4)$",
+      "$\\vec{u} = (-4, 2, -4)$",
+      "$\\vec{u} = (-12, 6, -12)$",
+      "$\\vec{u} = \\left(-\\frac{2}{3}, \\frac{1}{3}, -\\frac{2}{3}\\right)$"
+    ],
+    "correta": 1,
+    "explicacao": "Primeiro calcula-se a norma de $\\vec{v}$: $\\|\\vec{v}\\| = \\sqrt{2^2 + (-1)^2 + 2^2} = \\sqrt{9} = 3$. O versor de $\\vec{v}$ é $\\frac{\\vec{v}}{3} = \\left(\\frac{2}{3}, -\\frac{1}{3}, \\frac{2}{3}\\right)$. Para obter sentido contrário e norma $6$, multiplica-se o versor por $-6$: $\\vec{u} = -6\\left(\\frac{2}{3}, -\\frac{1}{3}, \\frac{2}{3}\\right) = (-4, 2, -4)$. Multiplicar $\\vec{v}$ diretamente por $-6$ sem normalizar gera $(-12, 6, -12)$, cuja norma é $18$."
+  },
+  {
+    "id": "gav-u1-q6",
+    "enunciado": "Fixada uma base $E$ de $V^3$, considere os vetores $\\vec{u} = (1, 1, 0)_E$, $\\vec{v} = (2, m, 1)_E$ e $\\vec{w} = (1, 3, 1)_E$. Para qual valor de $m$ a tripla $(\\vec{u}, \\vec{v}, \\vec{w})$ é linearmente dependente (LD)?",
+    "alternativas": [
+      "$m = 4$",
+      "$m = 2$",
+      "$m = -4$",
+      "$m = 0$"
+    ],
+    "correta": 0,
+    "explicacao": "Três vetores em $V^3$ são LD se, e somente se, o determinante de suas coordenadas for zero: $\\det\\begin{pmatrix} 1 & 1 & 0 \\\\ 2 & m & 1 \\\\ 1 & 3 & 1 \\end{pmatrix} = 1(m - 3) - 1(2 - 1) + 0 = m - 4 = 0 \\Rightarrow m = 4$. Para $m = 4$, tem-se $\\vec{v} = \\vec{u} + \\vec{w}$."
+  },
+  {
+    "id": "gav-u1-q7",
+    "enunciado": "Um aluno verificou que os vetores $\\vec{v}_1, \\vec{v}_2, \\vec{v}_3 \\in V^3$ e os escalares $\\alpha_1, \\alpha_2, \\alpha_3 \\in \\mathbb{R}$ satisfazem $\\alpha_1\\vec{v}_1 + \\alpha_2\\vec{v}_2 + \\alpha_3\\vec{v}_3 = \\vec{0}$ com $\\alpha_1 = \\alpha_2 = \\alpha_3 = 0$. Com base **exclusivamente** nessa informação, o que se pode concluir sobre $(\\vec{v}_1, \\vec{v}_2, \\vec{v}_3)$?",
+    "alternativas": [
+      "A sequência é obrigatoriamente LI.",
+      "A sequência é obrigatoriamente LD.",
+      "Nenhum dos vetores pode ser o vetor nulo.",
+      "Nada se pode concluir sobre a sequência ser LI ou LD."
+    ],
+    "correta": 3,
+    "explicacao": "Qualquer sequência de vetores (seja LI ou LD) satisfaz $0\\vec{v}_1 + 0\\vec{v}_2 + 0\\vec{v}_3 = \\vec{0}$. Para provar independência linear, é necessário mostrar que a solução trivial é a **única** possível, não apenas que ela funciona."
+  },
+  {
+    "id": "gav-u1-q8",
+    "enunciado": "Sejam $E = (\\vec{e}_1, \\vec{e}_2, \\vec{e}_3)$ e $F = (\\vec{f}_1, \\vec{f}_2, \\vec{f}_3)$ bases de $V^3$ tais que $\\vec{f}_1 = \\vec{e}_1 + \\vec{e}_2$, $\\vec{f}_2 = \\vec{e}_2 + \\vec{e}_3$ e $\\vec{f}_3 = \\vec{e}_1 - \\vec{e}_3$. Se $\\vec{v} = (2, -1, 3)_F$, quais são as coordenadas de $\\vec{v}$ na base $E$?",
+    "alternativas": [
+      "$(1, 2, -1)_E$",
+      "$(5, -1, 4)_E$",
+      "$(5, 1, -4)_E$",
+      "$(2, -1, 3)_E$"
+    ],
+    "correta": 2,
+    "explicacao": "A matriz $M$ de mudança de $E$ para $F$ coloca as coordenadas de $\\vec{f}_1, \\vec{f}_2, \\vec{f}_3$ em $E$ nas **colunas**: $M = \\begin{pmatrix} 1 & 0 & 1 \\\\ 1 & 1 & 0 \\\\ 0 & 1 & -1 \\end{pmatrix}$. Usando $[\\vec{v}]_E = M[\\vec{v}]_F$, obtemos $M\\begin{pmatrix} 2 \\\\ -1 \\\\ 3 \\end{pmatrix} = \\begin{pmatrix} 2 + 0 + 3 \\\\ 2 - 1 + 0 \\\\ 0 - 1 - 3 \\end{pmatrix} = \\begin{pmatrix} 5 \\\\ 1 \\\\ -4 \\end{pmatrix}$. O distrator $(1, 2, -1)_E$ resulta do erro clássico de montar $M$ por linhas ($M^t$)."
+  },
+  {
+    "id": "gav-u1-q9",
+    "enunciado": "A figura mostra os vetores $\\vec{u} = (3, 1)$ e $\\vec{v} = (1, 3)$ no plano cartesiano. Quais são as coordenadas do vetor $\\vec{w} = 2\\vec{u} - \\vec{v}$?",
+    "grafico": {
+      "tipo": "vetores",
+      "x": [-1, 6],
+      "y": [-2, 4],
+      "vetores": [
+        { "para": [3, 1], "rotulo": "u", "cor": "azul" },
+        { "para": [1, 3], "rotulo": "v", "cor": "verde" }
+      ],
+      "legenda": "Vetores u = (3, 1) e v = (1, 3) na base canônica"
+    },
+    "alternativas": [
+      "$(5, -1)$",
+      "$(7, 5)$",
+      "$(5, 5)$",
+      "$(2, -2)$"
+    ],
+    "correta": 0,
+    "explicacao": "Em coordenadas, $2\\vec{u} = 2(3, 1) = (6, 2)$. Subtraindo $\\vec{v} = (1, 3)$ coordenada a coordenada: $\\vec{w} = (6 - 1,\\; 2 - 3) = (5, -1)$. O distrator $(7, 5)$ calcula $2\\vec{u} + \\vec{v}$ e $(2, -2)$ calcula $\\vec{u} - \\vec{v}$."
+  },
+  {
+    "id": "gav-u1-q10",
+    "enunciado": "Em uma base ortonormal, considere os vetores $\\vec{u} = (x,\\; x - 1,\\; 2)$ e $\\vec{v} = (2,\\; 3,\\; -1)$. Qual valor de $x$ torna $\\vec{u}$ e $\\vec{v}$ ortogonais?",
+    "alternativas": [
+      "$x = -1$",
+      "$x = 1$",
+      "$x = \\frac{1}{5}$",
+      "$x = 5$"
+    ],
+    "correta": 1,
+    "explicacao": "Dois vetores são ortogonais se, e somente se, $\\vec{u}\\cdot\\vec{v} = 0$. Em base ortonormal: $2x + 3(x - 1) + 2(-1) = 0 \\Rightarrow 2x + 3x - 3 - 2 = 0 \\Rightarrow 5x = 5 \\Rightarrow x = 1$. Esquecer de distribuir o $3$ no $-1$ leva ao erro $5x = 3$ ou $5x = 1$."
+  },
+  {
+    "id": "gav-u1-q11",
+    "enunciado": "Sabendo que $\\|\\vec{u}\\| = 2$, $\\|\\vec{v}\\| = 3$ e que o ângulo entre $\\vec{u}$ e $\\vec{v}$ é $\\theta = 60^\\circ$, qual é o valor de $\\|2\\vec{u} - \\vec{v}\\|$?",
+    "alternativas": [
+      "$1$",
+      "$5$",
+      "$\\sqrt{13}$",
+      "$\\sqrt{37}$"
+    ],
+    "correta": 2,
+    "explicacao": "Primeiro calcula-se $\\vec{u}\\cdot\\vec{v} = \\|\\vec{u}\\|\\|\\vec{v}\\|\\cos 60^\\circ = 2 \\cdot 3 \\cdot \\frac{1}{2} = 3$. Expandindo a norma ao quadrado: $\\|2\\vec{u} - \\vec{v}\\|^2 = 4\\|\\vec{u}\\|^2 - 4(\\vec{u}\\cdot\\vec{v}) + \\|\\vec{v}\\|^2 = 4(4) - 4(3) + 9 = 16 - 12 + 9 = 13$. Portanto, $\\|2\\vec{u} - \\vec{v}\\| = \\sqrt{13}$. O distrator $1$ vem do erro $\\|2\\vec{u}-\\vec{v}\\| = 2\\|\\vec{u}\\| - \\|\\vec{v}\\|$, e $5$ vem de esquecer o termo cruzado $-4(\\vec{u}\\cdot\\vec{v})$."
+  },
+  {
+    "id": "gav-u1-q12",
+    "enunciado": "Em uma base ortonormal, dados $\\vec{w} = (5, 2, 0)$ e $\\vec{v} = (1, 2, 2)$, qual é a projeção ortogonal $\\operatorname{proj}_{\\vec{v}}\\vec{w}$ e qual é a parcela $\\vec{w}_2$ ortogonal a $\\vec{v}$ tal que $\\vec{w} = \\operatorname{proj}_{\\vec{v}}\\vec{w} + \\vec{w}_2$?",
+    "alternativas": [
+      "$\\operatorname{proj}_{\\vec{v}}\\vec{w} = (3, 6, 6)$ e $\\vec{w}_2 = (2, -4, -6)$",
+      "$\\operatorname{proj}_{\\vec{v}}\\vec{w} = (1, 2, 2)$ e $\\vec{w}_2 = (4, 0, -2)$",
+      "$\\operatorname{proj}_{\\vec{v}}\\vec{w} = (5, 2, 0)$ e $\\vec{w}_2 = (0, 0, 0)$",
+      "$\\operatorname{proj}_{\\vec{v}}\\vec{w} = \\left(\\frac{45}{29}, \\frac{18}{29}, 0\\right)$ e $\\vec{w}_2 = \\left(\\frac{100}{29}, \\frac{40}{29}, 0\\right)$"
+    ],
+    "correta": 1,
+    "explicacao": "Calculando: $\\vec{w}\\cdot\\vec{v} = 5(1) + 2(2) + 0(2) = 9$ e $\\|\\vec{v}\\|^2 = 1^2 + 2^2 + 2^2 = 9$. Logo, $\\operatorname{proj}_{\\vec{v}}\\vec{w} = \\frac{9}{9}\\vec{v} = (1, 2, 2)$. A parcela ortogonal é $\\vec{w}_2 = \\vec{w} - \\operatorname{proj}_{\\vec{v}}\\vec{w} = (4, 0, -2)$ (confira: $\\vec{w}_2\\cdot\\vec{v} = 4 + 0 - 4 = 0$). O distrator $(3, 6, 6)$ surge ao dividir por $\\|\\vec{v}\\| = 3$ em vez de $\\|\\vec{v}\\|^2 = 9$."
+  },
+  {
+    "id": "gav-u1-q13",
+    "enunciado": "Sejam $\\vec{u}, \\vec{v}, \\vec{w} \\in V^3$ com $\\vec{u} \\neq \\vec{0}$. Se $\\vec{u} \\cdot \\vec{v} = \\vec{u} \\cdot \\vec{w}$, qual conclusão é **sempre** verdadeira?",
+    "alternativas": [
+      "$\\vec{v} = \\vec{w}$",
+      "$\\vec{v}$ e $\\vec{w}$ são paralelos.",
+      "$\\|\\vec{v}\\| = \\|\\vec{w}\\|$",
+      "$\\vec{u}$ é ortogonal ao vetor $\\vec{v} - \\vec{w}$."
+    ],
+    "correta": 3,
+    "explicacao": "Passando tudo para um lado e usando a distributividade do produto escalar: $\\vec{u}\\cdot\\vec{v} - \\vec{u}\\cdot\\vec{w} = 0 \\iff \\vec{u}\\cdot(\\vec{v} - \\vec{w}) = 0 \\iff \\vec{u} \\perp (\\vec{v} - \\vec{w})$. Não existe lei do cancelamento para o produto escalar: por exemplo, com $\\vec{u} = (1,0,0)$, $\\vec{v} = (4,2,1)$ e $\\vec{w} = (4,1,1)$, temos $\\vec{u}\\cdot\\vec{v} = \\vec{u}\\cdot\\vec{w} = 4$, mas $\\vec{v} \\neq \\vec{w}$ e $\\|\\vec{v}\\| \\neq \\|\\vec{w}\\|$."
+  },
+  {
+    "id": "gav-u1-q14",
+    "enunciado": "Seja $E = (\\vec{e}_1, \\vec{e}_2, \\vec{e}_3)$ uma base positiva de $V^3$. Considere a base $F = (\\vec{f}_1, \\vec{f}_2, \\vec{f}_3)$ definida por $\\vec{f}_1 = \\vec{e}_2$, $\\vec{f}_2 = \\vec{e}_1 + \\vec{e}_3$ e $\\vec{f}_3 = \\vec{e}_3$. Qual é a classificação da orientação de $F$?",
+    "alternativas": [
+      "$F$ é negativa, pois o determinante da matriz de mudança de $E$ para $F$ é $-1$.",
+      "$F$ é positiva, pois o determinante da matriz de mudança de $E$ para $F$ é $+1$.",
+      "$F$ é positiva, pois todos os coeficientes que definem $\\vec{f}_1, \\vec{f}_2, \\vec{f}_3$ são positivos.",
+      "$F$ não possui orientação definida, pois não é uma base ortonormal."
+    ],
+    "correta": 0,
+    "explicacao": "A matriz de mudança de $E$ para $F$ é $M = \\begin{pmatrix} 0 & 1 & 0 \\\\ 1 & 0 & 0 \\\\ 0 & 1 & 1 \\end{pmatrix}$ (vetores de $F$ nas colunas). Seu determinante é $\\det M = 1\\cdot(0 - 1) = -1 < 0$. Como $\\det M < 0$, $F$ tem orientação oposta à de $E$, sendo uma base **negativa**. A orientação independe de a base ser ortonormal."
+  },
+  {
+    "id": "gav-u1-q15",
+    "enunciado": "Em um sistema ortogonal positivo, os vértices de um triângulo são $A = (1, 0, 1)$, $B = (2, 2, 1)$ e $C = (1, 1, 3)$. Qual é a área do triângulo $ABC$?",
+    "alternativas": [
+      "$\\sqrt{21}$",
+      "$\\frac{\\sqrt{17}}{2}$",
+      "$\\frac{\\sqrt{21}}{2}$",
+      "$\\frac{21}{2}$"
+    ],
+    "correta": 2,
+    "explicacao": "Calculam-se dois lados a partir de $A$: $\\vec{AB} = (1, 2, 0)$ e $\\vec{AC} = (0, 1, 2)$. O produto vetorial é $\\vec{AB} \\wedge \\vec{AC} = \\begin{vmatrix} \\vec{i} & \\vec{j} & \\vec{k} \\\\ 1 & 2 & 0 \\\\ 0 & 1 & 2 \\end{vmatrix} = (4, -2, 1)$. Sua norma é $\\|\\vec{AB} \\wedge \\vec{AC}\\| = \\sqrt{4^2 + (-2)^2 + 1^2} = \\sqrt{21}$ (área do paralelogramo). A área do triângulo é metade: $\\frac{\\sqrt{21}}{2}$."
+  },
+  {
+    "id": "gav-u1-q16",
+    "enunciado": "Sobre o produto vetorial $\\vec{u} \\wedge \\vec{v}$ em $V^3$ (com orientação positiva fixada), assinale a única igualdade que é **sempre verdadeira** para quaisquer vetores $\\vec{u}, \\vec{v}, \\vec{w} \\in V^3$:",
+    "alternativas": [
+      "$\\vec{u} \\wedge \\vec{v} = \\|\\vec{u}\\|\\|\\vec{v}\\|\\operatorname{sen}\\theta$",
+      "$(\\vec{u} \\wedge \\vec{v}) \\wedge \\vec{w} = \\vec{u} \\wedge (\\vec{v} \\wedge \\vec{w})$",
+      "$\\vec{u} \\wedge \\vec{v} + \\vec{v} \\wedge \\vec{w} = \\vec{v} \\wedge (\\vec{u} + \\vec{w})$",
+      "$(\\vec{u} + \\vec{v}) \\wedge (\\vec{u} - \\vec{v}) = 2(\\vec{v} \\wedge \\vec{u})$"
+    ],
+    "correta": 3,
+    "explicacao": "Expandindo pela distributividade: $(\\vec{u}+\\vec{v})\\wedge(\\vec{u}-\\vec{v}) = \\vec{u}\\wedge\\vec{u} - \\vec{u}\\wedge\\vec{v} + \\vec{v}\\wedge\\vec{u} - \\vec{v}\\wedge\\vec{v} = \\vec{0} + \\vec{v}\\wedge\\vec{u} + \\vec{v}\\wedge\\vec{u} - \\vec{0} = 2(\\vec{v}\\wedge\\vec{u})$. As demais falham porque: (A) iguala vetor a escalar; (B) o produto vetorial não é associativo; (C) ignorou o sinal negativo da anticomutatividade ao pôr $\\vec{v}$ em evidência (o correto é $\\vec{v}\\wedge(-\\vec{u}+\\vec{w})$)."
+  },
+  {
+    "id": "gav-u1-q17",
+    "enunciado": "Em um sistema ortogonal positivo, qual é o volume do tetraedro de vértices $A = (1, 0, 1)$, $B = (2, 2, 1)$, $C = (3, 1, 1)$ e $D = (2, 1, 5)$?",
+    "alternativas": [
+      "$2$",
+      "$12$",
+      "$-2$",
+      "$4$"
+    ],
+    "correta": 0,
+    "explicacao": "Determinam-se três arestas partindo de $A$: $\\vec{AB} = (1, 2, 0)$, $\\vec{AC} = (2, 1, 0)$ e $\\vec{AD} = (1, 1, 4)$. O produto misto é $[\\vec{AB}, \\vec{AC}, \\vec{AD}] = \\begin{vmatrix} 1 & 2 & 0 \\\\ 2 & 1 & 0 \\\\ 1 & 1 & 4 \\end{vmatrix} = 4(1 - 4) = -12$. O volume do tetraedro é $V = \\frac{1}{6}|-12| = 2$. O distrator $12$ esquece o fator $\\frac{1}{6}$ (volume do paralelepípedo) e $-2$ esquece o módulo."
+  },
+  {
+    "id": "gav-u1-q18",
+    "enunciado": "Para qual valor de $k$ os quatro pontos $A = (0, 1, 0)$, $B = (1, 2, 1)$, $C = (2, 1, 3)$ e $D = (1, k, 4)$ são coplanares?",
+    "alternativas": [
+      "$k = 4$",
+      "$k = -4$",
+      "$k = 0$",
+      "$k = 2$"
+    ],
+    "correta": 1,
+    "explicacao": "Quatro pontos são coplanares $\\iff$ os vetores $\\vec{AB} = (1, 1, 1)$, $\\vec{AC} = (2, 0, 3)$ e $\\vec{AD} = (1, k-1, 4)$ são LD, ou seja, $[\\vec{AB}, \\vec{AC}, \\vec{AD}] = 0$. Calculando o determinante: $1(0 - 3(k-1)) - 1(8 - 3) + 1(2(k-1) - 0) = -3k + 3 - 5 + 2k - 2 = -k - 4 = 0 \\Rightarrow k = -4$."
+  },
+  {
+    "id": "gav-u1-q19",
+    "enunciado": "Quais são as coordenadas do ponto $P'$, simétrico do ponto $P = (2, -1, 4)$ em relação ao ponto $M = (1, 2, 1)$?",
+    "alternativas": [
+      "$\\left(\\frac{3}{2}, \\frac{1}{2}, \\frac{5}{2}\\right)$",
+      "$(-1, 3, -3)$",
+      "$(0, 5, -2)$",
+      "$(3, -4, 7)$"
+    ],
+    "correta": 2,
+    "explicacao": "Como $M$ é o ponto médio de $PP'$, vale $\\vec{MP'} = \\vec{PM} = (-1, 3, -3)$ e $P' = M + \\vec{PM} = (1 - 1,\\; 2 + 3,\\; 1 - 3) = (0, 5, -2)$ (ou diretamente $P' = 2M - P$). O distrator $(-1, 3, -3)$ é o vetor $\\vec{PM}$, e $\\left(\\frac{3}{2}, \\frac{1}{2}, \\frac{5}{2}\\right)$ é o ponto médio de $PM$."
+  },
+  {
+    "id": "gav-u1-q20",
+    "enunciado": "Uma reta $r$ é dada pelas equações $\\frac{2x - 4}{6} = \\frac{1 - y}{2} = z + 3$. Qual alternativa exibe corretamente um ponto $A \\in r$ e um vetor diretor $\\vec{v}$ de $r$?",
+    "alternativas": [
+      "$A = (4, 1, -3)$ e $\\vec{v} = (6, 2, 1)$",
+      "$A = (2, -1, 3)$ e $\\vec{v} = (3, 2, 1)$",
+      "$A = (-2, -1, 3)$ e $\\vec{v} = (3, -2, 1)$",
+      "$A = (2, 1, -3)$ e $\\vec{v} = (3, -2, 1)$"
+    ],
+    "correta": 3,
+    "explicacao": "Para passar à forma simétrica padrão, o coeficiente de $x, y, z$ no numerador deve ser $+1$: $\\frac{2(x-2)}{6} = \\frac{-(y-1)}{2} = \\frac{z - (-3)}{1} \\iff \\frac{x - 2}{3} = \\frac{y - 1}{-2} = \\frac{z - (-3)}{1}$. Assim, $A = (2, 1, -3)$ e $\\vec{v} = (3, -2, 1)$. Ler diretamente os denominadores $(6, 2, 1)$ sem ajustar o sinal de $-y$ e o fator $2$ em $2x$ é um erro clássico."
+  },
+  {
+    "id": "gav-u1-q21",
+    "enunciado": "Para qual valor de $k$ o ponto $P = (5, k, -1)$ pertence à reta $r: X = (1, 2, 3) + \\lambda(2, -1, -2)$?",
+    "alternativas": [
+      "$k = 0$",
+      "$k = 4$",
+      "$k = 1$",
+      "Não existe valor de $k$ que faça $P$ pertencer a $r$."
+    ],
+    "correta": 0,
+    "explicacao": "Igualando coordenada a coordenada: $1 + 2\\lambda = 5 \\Rightarrow \\lambda = 2$. Verificando a cota $z$: $3 - 2(2) = -1$ (compatível!). Logo, usando o mesmo $\\lambda = 2$ na ordenada: $k = 2 - 1(2) = 0$. Se a cota não batesse para $\\lambda = 2$, nenhum $k$ serviria."
+  },
+  {
+    "id": "gav-u1-q22",
+    "enunciado": "Em um sistema ortogonal, qual é a equação geral do plano $\\pi$ que passa pelos pontos não colineares $A = (1, 0, 0)$, $B = (0, 2, 0)$ e $C = (0, 0, 3)$?",
+    "alternativas": [
+      "$x + 2y + 3z - 1 = 0$",
+      "$6x + 3y + 2z - 6 = 0$",
+      "$6x + 3y + 2z + 6 = 0$",
+      "$2x + 3y + 6z - 6 = 0$"
+    ],
+    "correta": 1,
+    "explicacao": "Com $\\vec{AB} = (-1, 2, 0)$ e $\\vec{AC} = (-1, 0, 3)$, o vetor normal é $\\vec{n} = \\vec{AB} \\wedge \\vec{AC} = (6, 3, 2)$. A equação é $6x + 3y + 2z + d = 0$. Substituindo $A = (1, 0, 0)$: $6(1) + d = 0 \\Rightarrow d = -6$, logo $6x + 3y + 2z - 6 = 0$ (equivalente à forma segmentária $\\frac{x}{1} + \\frac{y}{2} + \\frac{z}{3} = 1$)."
+  },
+  {
+    "id": "gav-u1-q23",
+    "enunciado": "Em sistema ortogonal, a reta $r$ é a interseção dos planos $\\pi_1: x + y - z = 2$ e $\\pi_2: 2x - y + z = 1$. Qual é uma equação vetorial correta para $r$?",
+    "alternativas": [
+      "$X = (1, 1, 0) + \\lambda(1, 1, -1)$",
+      "$X = (2, 1, 0) + \\lambda(0, 1, 1)$",
+      "$X = (1, 1, 0) + \\lambda(0, 1, 1)$",
+      "$X = (1, 1, 0) + \\lambda(0, 1, -1)$"
+    ],
+    "correta": 2,
+    "explicacao": "O vetor diretor de $r$ é paralelo a $\\vec{n}_1 \\wedge \\vec{n}_2 = (1, 1, -1) \\wedge (2, -1, 1) = (0, -3, -3)$, que é paralelo a $(0, 1, 1)$. Para achar um ponto de $r$, somamos as equações: $3x = 3 \\Rightarrow x = 1$; fazendo $z = 0$ em $\\pi_1$, vem $y = 1$, logo $P = (1, 1, 0) \\in \\pi_1 \\cap \\pi_2$. Assim, $r: X = (1, 1, 0) + \\lambda(0, 1, 1)$."
+  },
+  {
+    "id": "gav-u1-q24",
+    "enunciado": "Considere a reta $r$ dada pela interseção de $\\pi_1: x - y + 2 = 0$ e $\\pi_2: x + y + z = 0$. Usando o feixe de planos por $r$, qual é a equação geral do plano $\\pi$ que contém $r$ e passa pelo ponto $P = (1, 1, -3)$?",
+    "alternativas": [
+      "$x + 3y + 2z + 2 = 0$",
+      "$3x - y + 2z + 4 = 0$",
+      "$2x + z + 1 = 0$",
+      "$3x + y + 2z + 2 = 0$"
+    ],
+    "correta": 3,
+    "explicacao": "O feixe de planos por $r$ é $\\alpha(x - y + 2) + \\beta(x + y + z) = 0$. Impondo $P = (1, 1, -3) \\in \\pi$: $\\alpha(1 - 1 + 2) + \\beta(1 + 1 - 3) = 0 \\Rightarrow 2\\alpha - \\beta = 0 \\Rightarrow \\beta = 2\\alpha$. Substituindo com $\\alpha = 1$ ($\\beta = 2$): $(x - y + 2) + 2(x + y + z) = 0 \\Rightarrow 3x + y + 2z + 2 = 0$."
+  },
+  {
+    "id": "gav-u1-q25",
+    "enunciado": "Em um sistema de coordenadas $(O, \\vec{e}_1, \\vec{e}_2, \\vec{e}_3)$ cuja base **não** é ortonormal, qual das operações abaixo continua **sempre válida**?",
+    "alternativas": [
+      "Verificar se um ponto $P = (x, y, z)$ pertence ao plano $ax + by + cz + d = 0$ substituindo suas coordenadas.",
+      "Garantir que o vetor $(a, b, c)$ é ortogonal ao plano $ax + by + cz + d = 0$.",
+      "Calcular a distância entre $A = (x_1, y_1, z_1)$ e $B = (x_2, y_2, z_2)$ por $\\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}$.",
+      "Garantir que $\\vec{u} = (x_1, y_1, z_1)$ e $\\vec{v} = (x_2, y_2, z_2)$ são ortogonais quando $x_1x_2 + y_1y_2 + z_1z_2 = 0$."
+    ],
+    "correta": 0,
+    "explicacao": "Propriedades afins (pertinência a retas e planos, paralelismo, ponto médio, dependência linear e equações gerais via determinante) valem em **qualquer** sistema de coordenadas. Já propriedades métricas (norma, distância, produto escalar por coordenadas e vetor normal $(a, b, c)$) exigem obrigatoriamente sistema ortogonal (base ortonormal)."
+  },
+  {
+    "id": "gav-u1-q26",
+    "enunciado": "Qual é a posição relativa entre as retas $r: X = (1, 0, 0) + \\lambda(1, 1, 0)$ e $s: X = (0, 1, 1) + \\mu(0, 1, 1)$?",
+    "alternativas": [
+      "Paralelas distintas, pois o sistema $r \\cap s$ não tem solução.",
+      "Reversas, pois seus diretores são LI e o determinante com $\\vec{AB}$ é não nulo.",
+      "Concorrentes, pois seus vetores diretores são LI.",
+      "Coincidentes, pois ambas passam por pontos com soma de coordenadas igual a $1$."
+    ],
+    "correta": 1,
+    "explicacao": "Os diretores $\\vec{u} = (1, 1, 0)$ e $\\vec{v} = (0, 1, 1)$ não são proporcionais, logo são LI (descarta paralelismo). Com $A = (1, 0, 0) \\in r$ e $B = (0, 1, 1) \\in s$, temos $\\vec{AB} = (-1, 1, 1)$ e $\\det\\begin{pmatrix} 1 & 1 & 0 \\\\ 0 & 1 & 1 \\\\ -1 & 1 & 1 \\end{pmatrix} = 1(1 - 1) - 1(0 + 1) = -1 \\neq 0$. Como $(\\vec{u}, \\vec{v}, \\vec{AB})$ é LI, as retas são **reversas**. Um erro frequente é ver que o sistema é incompatível e concluir paralelismo sem checar os diretores."
+  },
+  {
+    "id": "gav-u1-q27",
+    "enunciado": "Considere as retas $r: X = (1, 2, 0) + \\lambda(1, -1, 2)$ e $s: X = (4, 1, 4) + \\mu(1, 1, 0)$. Ao tentar achar $r \\cap s$, um aluno usou o mesmo parâmetro $\\lambda$ nas duas retas, obteve $1 + \\lambda = 4 + \\lambda$ e concluiu que não há interseção. Qual é a análise correta?",
+    "alternativas": [
+      "O aluno acertou: as retas são paralelas distintas.",
+      "O aluno acertou: as retas são reversas.",
+      "O aluno errou ao igualar os parâmetros: as retas são concorrentes no ponto $(3, 0, 4)$.",
+      "O aluno errou ao igualar os parâmetros: as retas são coincidentes."
+    ],
+    "correta": 2,
+    "explicacao": "Com parâmetros distintos: $\\begin{cases} 1 + \\lambda = 4 + \\mu \\\\ 2 - \\lambda = 1 + \\mu \\\\ 2\\lambda = 4 \\end{cases}$. Da terceira equação, $\\lambda = 2$. Substituindo na primeira, $3 = 4 + \\mu \\Rightarrow \\mu = -1$. Conferindo na segunda: $2 - 2 = 0$ e $1 + (-1) = 0$ (bate!). Logo, são concorrentes em $P = (1+2,\\; 2-2,\\; 2\\cdot 2) = (3, 0, 4)$."
+  },
+  {
+    "id": "gav-u1-q28",
+    "enunciado": "Para quais valores de $m$ e $n$ a reta $r: X = (n, 2, 0) + \\lambda(2, m, m)$ está **contida** no plano $\\pi: x - 3y + z = 1$?",
+    "alternativas": [
+      "$m = 1$ e qualquer $n \\in \\mathbb{R}$",
+      "$m = -1$ e $n = 7$",
+      "$m = 1$ e $n = 5$",
+      "$m = 1$ e $n = 7$"
+    ],
+    "correta": 3,
+    "explicacao": "Para que $r \\subset \\pi$, são necessárias duas condições: (1) $am + bn + cp = 0$ para o diretor $\\vec{v} = (2, m, m)$ e coeficientes $(1, -3, 1)$, ou seja, $1(2) - 3(m) + 1(m) = 0 \\Rightarrow 2 - 2m = 0 \\Rightarrow m = 1$; (2) o ponto $A = (n, 2, 0) \\in r$ deve satisfazer $\\pi$: $n - 3(2) + 0 = 1 \\Rightarrow n = 7$. Para $m = 1$ e $n \\neq 7$, a reta é apenas paralela distinta."
+  },
+  {
+    "id": "gav-u1-q29",
+    "enunciado": "Considere os planos $\\pi_1: 2x - 4y + 6z - 5 = 0$ e $\\pi_2: x - 2y + mz + 3 = 0$. Para qual valor de $m$ os planos são paralelos distintos?",
+    "alternativas": [
+      "$m = 3$",
+      "$m = -3$",
+      "$m = 6$",
+      "Para $m = 3$ os planos são coincidentes, portanto não existe tal $m$."
+    ],
+    "correta": 0,
+    "explicacao": "Para paralelismo, $(2, -4, 6)$ deve ser proporcional a $(1, -2, m)$: $\\frac{2}{1} = \\frac{-4}{-2} = \\frac{6}{m} \\Rightarrow 2 = \\frac{6}{m} \\Rightarrow m = 3$. Verificando os termos independentes: $\\frac{-5}{3} \\neq 2$, portanto não são coincidentes — são **paralelos distintos**."
+  },
+  {
+    "id": "gav-u1-q30",
+    "enunciado": "Em um sistema ortogonal, considere as retas $r: X = (1, 1, 1) + \\lambda(2, 1, -3)$ e $s: X = (0, 1, 0) + \\mu(-1, 2, 0)$. Qual afirmação descreve corretamente a relação entre $r$ e $s$?",
+    "alternativas": [
+      "$r$ e $s$ são perpendiculares, pois $(2, 1, -3)\\cdot(-1, 2, 0) = 0$.",
+      "$r$ e $s$ são ortogonais, mas **não** são perpendiculares, pois são reversas.",
+      "$r$ e $s$ são concorrentes, mas não ortogonais.",
+      "$r$ e $s$ não são ortogonais nem coplanares."
+    ],
+    "correta": 1,
+    "explicacao": "Os diretores satisfazem $\\vec{u}\\cdot\\vec{v} = 2(-1) + 1(2) + (-3)(0) = 0$, logo $r$ e $s$ são **ortogonais**. Porém, com $P = (1,1,1) \\in r$, $Q = (0,1,0) \\in s$ e $\\vec{QP} = (1,0,1)$, tem-se $\\det\\begin{pmatrix} 2 & 1 & -3 \\\\ -1 & 2 & 0 \\\\ 1 & 0 & 1 \\end{pmatrix} = 2(2) - 1(-1) - 3(-2) = 11 \\neq 0$. Como são reversas (não concorrentes), **não são perpendiculares**."
+  },
+  {
+    "id": "gav-u1-q31",
+    "enunciado": "Em sistema ortogonal, qual é a projeção ortogonal $M$ do ponto $P = (2, 3, 1)$ sobre o plano $\\pi: x + y + z - 3 = 0$?",
+    "alternativas": [
+      "$M = (3, 4, 2)$",
+      "$M = (0, 1, -1)$",
+      "$M = (1, 2, 0)$",
+      "$M = (1, 1, 1)$"
+    ],
+    "correta": 2,
+    "explicacao": "A reta perpendicular a $\\pi$ passando por $P$ tem diretor $\\vec{n} = (1, 1, 1)$: $X = (2 + \\lambda,\\; 3 + \\lambda,\\; 1 + \\lambda)$. Substituindo em $\\pi$: $(2 + \\lambda) + (3 + \\lambda) + (1 + \\lambda) - 3 = 0 \\Rightarrow 3\\lambda + 3 = 0 \\Rightarrow \\lambda = -1$. Logo, $M = (1, 2, 0)$. O distrator $(0, 1, -1)$ corresponde ao ponto simétrico $P'$ ($\\lambda = -2$)."
+  },
+  {
+    "id": "gav-u1-q32",
+    "enunciado": "Em sistema ortogonal, para qual valor de $m$ os planos $\\pi_1: 2x - y + mz - 1 = 0$ e $\\pi_2: x + 4y - 2z + 5 = 0$ são perpendiculares?",
+    "alternativas": [
+      "$m = 1$",
+      "$m = -4$",
+      "$m = 3$",
+      "$m = -1$"
+    ],
+    "correta": 3,
+    "explicacao": "Dois planos são perpendiculares se, e somente se, $\\vec{n}_1 \\cdot \\vec{n}_2 = 0$. Com $\\vec{n}_1 = (2, -1, m)$ e $\\vec{n}_2 = (1, 4, -2)$: $2(1) + (-1)(4) + m(-2) = 0 \\Rightarrow 2 - 4 - 2m = 0 \\Rightarrow -2m = 2 \\Rightarrow m = -1$."
+  },
+  {
+    "id": "gav-u1-q33",
+    "enunciado": "Em sistema ortogonal, qual é a medida do ângulo entre a reta $r$ de vetor diretor $\\vec{u} = (1, -1, 0)$ e a reta $s$ de vetor diretor $\\vec{v} = (-1, 0, 1)$?",
+    "alternativas": [
+      "$60^\\circ$ ($\\frac{\\pi}{3}\\text{ rad}$)",
+      "$120^\\circ$ ($\\frac{2\\pi}{3}\\text{ rad}$)",
+      "$30^\\circ$ ($\\frac{\\pi}{6}\\text{ rad}$)",
+      "$45^\\circ$ ($\\frac{\\pi}{4}\\text{ rad}$)"
+    ],
+    "correta": 0,
+    "explicacao": "Calculando: $\\vec{u}\\cdot\\vec{v} = -1$, $\\|\\vec{u}\\| = \\sqrt{2}$ e $\\|\\vec{v}\\| = \\sqrt{2}$. Para o ângulo entre retas (sempre agudo ou reto), usa-se o módulo: $\\cos\\theta = \\frac{|-1|}{\\sqrt{2}\\cdot\\sqrt{2}} = \\frac{1}{2} \\Rightarrow \\theta = 60^\\circ$ ($\\frac{\\pi}{3}\\text{ rad}$). Esquecer o módulo produz $\\cos\\theta = -\\frac{1}{2}$ e o distrator $120^\\circ$."
+  },
+  {
+    "id": "gav-u1-q34",
+    "enunciado": "Em sistema ortogonal, qual é a medida do ângulo $\\theta$ entre a reta $r: X = (0, 1, 0) + \\lambda(-1, -1, 0)$ e o plano $\\pi: y + z - 10 = 0$?",
+    "alternativas": [
+      "$\\frac{\\pi}{3}\\text{ rad}$ ($60^\\circ$)",
+      "$\\frac{\\pi}{6}\\text{ rad}$ ($30^\\circ$)",
+      "$\\frac{\\pi}{4}\\text{ rad}$ ($45^\\circ$)",
+      "$0\\text{ rad}$ ($0^\\circ$)"
+    ],
+    "correta": 1,
+    "explicacao": "O diretor de $r$ é $\\vec{u} = (-1, -1, 0)$ ($\\|\\vec{u}\\| = \\sqrt{2}$) e o normal de $\\pi$ é $\\vec{n} = (0, 1, 1)$ ($\\|\\vec{n}\\| = \\sqrt{2}$). Para o ângulo entre reta e plano, usa-se o **seno**: $\\operatorname{sen}\\theta = \\frac{|\\vec{u}\\cdot\\vec{n}|}{\\|\\vec{u}\\|\\|\\vec{n}\\|} = \\frac{|-1|}{\\sqrt{2}\\cdot\\sqrt{2}} = \\frac{1}{2} \\Rightarrow \\theta = \\frac{\\pi}{6}\\text{ rad}$ ($30^\\circ$). O distrator $60^\\circ$ vem do erro clássico de usar $\\cos\\theta$ em vez de $\\operatorname{sen}\\theta$."
+  },
+  {
+    "id": "gav-u1-q35",
+    "enunciado": "Considere o plano $\\pi: 2x - 3y - z = 0$ e os pontos $A = (1, 2, 4)$, $B = (2, -1, -3)$ e $C = (0, 1, -5)$. Como esses pontos se distribuem nos semi-espaços determinados por $\\pi$?",
+    "alternativas": [
+      "$A$, $B$ e $C$ pertencem todos ao mesmo semi-espaço.",
+      "$A$ e $B$ estão no mesmo semi-espaço, e $C$ está no semi-espaço oposto.",
+      "$B$ e $C$ estão no mesmo semi-espaço, e $A$ está no semi-espaço oposto.",
+      "$A$ e $C$ estão no mesmo semi-espaço, e $B$ pertence ao próprio plano $\\pi$."
+    ],
+    "correta": 2,
+    "explicacao": "Avaliando $f(x,y,z) = 2x - 3y - z$ em cada ponto: $f(A) = 2(1) - 3(2) - 4 = -8 < 0$; $f(B) = 2(2) - 3(-1) - (-3) = 10 > 0$; $f(C) = 2(0) - 3(1) - (-5) = 2 > 0$. Como $f(B)$ e $f(C)$ têm o mesmo sinal (positivo), $B$ e $C$ estão no mesmo semi-espaço, enquanto $A$ ($f(A) < 0$) está no semi-espaço oposto."
+  },
+  {
+    "id": "gav-u1-q36",
+    "enunciado": "Em sistema ortogonal, qual é a equação geral do plano $\\pi$ que passa por $P = (1, 0, 2)$ e é perpendicular à reta $r: X = (0, 1, -1) + \\lambda(2, -1, 3)$?",
+    "alternativas": [
+      "$y - z + 2 = 0$",
+      "$2x - y + 3z + 8 = 0$",
+      "$2x - y + 3z + 4 = 0$",
+      "$2x - y + 3z - 8 = 0$"
+    ],
+    "correta": 3,
+    "explicacao": "Como $\\pi \\perp r$, o vetor diretor $\\vec{v} = (2, -1, 3)$ de $r$ é um vetor normal a $\\pi$. Logo, a equação tem forma $2x - y + 3z + d = 0$. Como $P = (1, 0, 2) \\in \\pi$, substituímos: $2(1) - 0 + 3(2) + d = 0 \\Rightarrow 8 + d = 0 \\Rightarrow d = -8$. Portanto, $\\pi: 2x - y + 3z - 8 = 0$. Usar o ponto $(0, 1, -1)$ de $r$ em vez de $P$ gera o distrator $d = +4$."
   }
 ]

@@ -1,1 +1,410 @@
-[]
+[
+  {
+    "id": "alg-u2-c1",
+    "frente": "Para que servem as estruturas de repetição (laços) em um algoritmo?",
+    "verso": "Para executar um mesmo bloco de comandos várias vezes automaticamente, sem precisar reescrever o código repetidas vezes.",
+    "tags": ["estruturas-repeticao"]
+  },
+  {
+    "id": "alg-u2-c2",
+    "frente": "O que é uma iteração em um laço de repetição?",
+    "verso": "É cada execução individual (cada volta) completa do bloco de comandos dentro do laço.",
+    "tags": ["estruturas-repeticao"]
+  },
+  {
+    "id": "alg-u2-c3",
+    "frente": "O que é a condição de parada (ou condição de continuação) de um laço?",
+    "verso": "É a expressão lógica avaliada a cada ciclo que decide se o laço deve continuar repetindo ou encerrar sua execução.",
+    "tags": ["estruturas-repeticao"]
+  },
+  {
+    "id": "alg-u2-c4",
+    "frente": "O que causa um laço infinito (loop infinito)?",
+    "verso": "Ocorre quando a condição do laço permanece sempre verdadeira, geralmente porque a variável de controle não é atualizada ou é atualizada na direção errada.",
+    "tags": ["estruturas-repeticao"]
+  },
+  {
+    "id": "alg-u2-c5",
+    "frente": "Quais são as três estruturas de repetição disponíveis na linguagem C?",
+    "verso": "`while` (pré-teste), `do-while` (pós-teste) e `for` (laço contado/estruturado).",
+    "tags": ["estruturas-repeticao"]
+  },
+  {
+    "id": "alg-u2-c6",
+    "frente": "Por que o laço `while` é classificado como um laço de pré-teste?",
+    "verso": "Porque a expressão lógica é testada antes de cada execução do bloco; se já for falsa no início, o bloco executa $0$ vezes.",
+    "tags": ["estruturas-repeticao"]
+  },
+  {
+    "id": "alg-u2-c7",
+    "frente": "Qual é a sintaxe básica do comando `while` em C?",
+    "verso": "`while (expressao_logica) { comandos; }`: enquanto a expressão for verdadeira, o bloco entre chaves é executado e a condição é reavaliada.",
+    "tags": ["estruturas-repeticao"]
+  },
+  {
+    "id": "alg-u2-c8",
+    "frente": "O que é uma variável contadora em um laço?",
+    "verso": "É uma variável usada para contar quantas iterações já ocorreram, variando em passos fixos (ex.: `i = i + 1;` ou `i = i - 1;`).",
+    "tags": ["estruturas-repeticao"]
+  },
+  {
+    "id": "alg-u2-c9",
+    "frente": "Quais são as três operações essenciais para controlar um laço com contador?",
+    "verso": "1) Inicialização antes do laço (`i = 1;`); 2) Teste na condição (`i <= n`); 3) Atualização dentro do laço (`i = i + 1;`).",
+    "tags": ["estruturas-repeticao"]
+  },
+  {
+    "id": "alg-u2-c10",
+    "frente": "O que fazem os operadores `i++` e `i += k` em C?",
+    "verso": "`i++` soma $1$ à variável `i` (equivalente a `i = i + 1;`) e `i += k` soma `k` ao valor atual de `i` (equivalente a `i = i + k;`).",
+    "tags": ["estruturas-repeticao"]
+  },
+  {
+    "id": "alg-u2-c11",
+    "frente": "O que é uma variável acumuladora em um laço?",
+    "verso": "É uma variável que guarda um resultado parcial atualizado a cada iteração (ex.: `soma = soma + x;` ou `fat = fat * i;`).",
+    "tags": ["estruturas-repeticao"]
+  },
+  {
+    "id": "alg-u2-c12",
+    "frente": "Com qual valor inicial deve ser inicializado um acumulador de soma e por quê?",
+    "verso": "Com $0$, pois $0$ é o elemento neutro da adição e evita somar lixo de memória ao total.",
+    "tags": ["estruturas-repeticao"]
+  },
+  {
+    "id": "alg-u2-c13",
+    "frente": "Com qual valor inicial deve ser inicializado um acumulador de multiplicação (como fatorial) e por quê?",
+    "verso": "Com $1$, pois $1$ é o elemento neutro da multiplicação (inicializar com $0$ zeraria todo o produto).",
+    "tags": ["estruturas-repeticao"]
+  },
+  {
+    "id": "alg-u2-c14",
+    "frente": "Por que o laço `do-while` é classificado como um laço de pós-teste?",
+    "verso": "Porque executa o bloco de comandos primeiro e só testa a condição ao final, garantindo que o bloco rode pelo menos $1$ vez.",
+    "tags": ["estruturas-repeticao"]
+  },
+  {
+    "id": "alg-u2-c15",
+    "frente": "Qual detalhe de sintaxe obrigatório aparece no final de um laço `do-while` em C?",
+    "verso": "Um ponto e vírgula (`;`) logo após `while (condicao)`: `do { ... } while (condicao);`.",
+    "tags": ["estruturas-repeticao"]
+  },
+  {
+    "id": "alg-u2-c16",
+    "frente": "Em qual situação prática o laço `do-while` é especialmente indicado?",
+    "verso": "Na validação de entrada do usuário ou em menus, quando o programa precisa ler um dado ao menos uma vez e repetir enquanto ele for inválido.",
+    "tags": ["estruturas-repeticao"]
+  },
+  {
+    "id": "alg-u2-c17",
+    "frente": "Quais são as três partes dentro dos parênteses do laço `for (A; B; C)` em C?",
+    "verso": "`A`: inicialização (roda uma vez no início); `B`: condição de continuação (testada antes de cada volta); `C`: atualização (roda ao final de cada volta).",
+    "tags": ["estruturas-repeticao"]
+  },
+  {
+    "id": "alg-u2-c18",
+    "frente": "Em que ordem as partes `for (init; cond; atual)` e o corpo do laço são executados?",
+    "verso": "1) `init` (apenas uma vez); 2) testa `cond`; se verdadeira, 3) executa o corpo; 4) executa `atual`; e volta ao passo 2.",
+    "tags": ["estruturas-repeticao"]
+  },
+  {
+    "id": "alg-u2-c19",
+    "frente": "Quando costuma ser mais adequado escolher `for` em vez de `while`?",
+    "verso": "Use `for` quando o número de repetições (ou o intervalo de um contador) é conhecido; use `while` quando a parada depende de uma condição indefinida a priori.",
+    "tags": ["estruturas-repeticao"]
+  },
+  {
+    "id": "alg-u2-c20",
+    "frente": "Qual é o efeito do comando `break;` dentro de um laço de repetição?",
+    "verso": "Encerra imediatamente o laço mais interno onde está inserido, pulando para o primeiro comando após o fim do laço.",
+    "tags": ["estruturas-repeticao"]
+  },
+  {
+    "id": "alg-u2-c21",
+    "frente": "Qual é o efeito do comando `continue;` dentro de um laço de repetição?",
+    "verso": "Interrompe apenas a iteração atual, ignorando o restante do bloco e avançando diretamente para a próxima volta (no `for`, executa a atualização antes do novo teste).",
+    "tags": ["estruturas-repeticao"]
+  },
+  {
+    "id": "alg-u2-c22",
+    "frente": "Como funciona a execução de dois laços aninhados (um laço dentro de outro)?",
+    "verso": "Para cada única iteração do laço externo, o laço interno executa todas as suas iterações do início ao fim.",
+    "tags": ["estruturas-repeticao"]
+  },
+  {
+    "id": "alg-u2-c23",
+    "frente": "O que é um vetor (array unidimensional) em C?",
+    "verso": "É uma estrutura homogênea que armazena uma sequência fixa de elementos do mesmo tipo em posições consecutivas da memória, sob um único nome.",
+    "tags": ["vetores"]
+  },
+  {
+    "id": "alg-u2-c24",
+    "frente": "Por que um vetor é chamado de estrutura de dados homogênea?",
+    "verso": "Porque todos os seus elementos devem possuir obrigatoriamente o mesmo tipo de dado (todos `int`, todos `float`, ou todos `char`).",
+    "tags": ["vetores"]
+  },
+  {
+    "id": "alg-u2-c25",
+    "frente": "Como declarar em C um vetor chamado `notas` capaz de armazenar $5$ números reais `float`?",
+    "verso": "`float notas[5];` (tipo dos elementos, nome do vetor e tamanho fixo entre colchetes).",
+    "tags": ["vetores"]
+  },
+  {
+    "id": "alg-u2-c26",
+    "frente": "Em C, qual é o índice do primeiro elemento de qualquer vetor?",
+    "verso": "O índice $0$ (ex.: o primeiro elemento de `v` é acessado como `v[0]`).",
+    "tags": ["vetores"]
+  },
+  {
+    "id": "alg-u2-c27",
+    "frente": "Para um vetor declarado como `int v[N];`, qual é o intervalo de índices válidos?",
+    "verso": "De $0$ até $N - 1$ (inclusive). O índice `N` já está fora do vetor.",
+    "tags": ["vetores"]
+  },
+  {
+    "id": "alg-u2-c28",
+    "frente": "Como acessar ou modificar o quarto elemento de um vetor `v` em C?",
+    "verso": "Usando o índice $3$: `v[3]` (pois a contagem começa em $0$: `0`, `1`, `2`, `3`).",
+    "tags": ["vetores"]
+  },
+  {
+    "id": "alg-u2-c29",
+    "frente": "Como declarar e inicializar um vetor `int v` com os valores $10$, $20$ e $30$ ao mesmo tempo?",
+    "verso": "`int v[3] = {10, 20, 30};` (ou `int v[] = {10, 20, 30};`, deixando o compilador contar o tamanho).",
+    "tags": ["vetores"]
+  },
+  {
+    "id": "alg-u2-c30",
+    "frente": "O que acontece em C com as posições restantes quando se inicializa um vetor parcialmente, como em `int v[5] = {7, 2};`?",
+    "verso": "As duas primeiras posições recebem $7$ e $2$, e todas as posições restantes são preenchidas automaticamente com $0$.",
+    "tags": ["vetores"]
+  },
+  {
+    "id": "alg-u2-c31",
+    "frente": "Como inicializar todas as posições de um vetor `int v[100]` com zero na declaração?",
+    "verso": "`int v[100] = {0};` (ao inicializar o primeiro elemento com $0$, C preenche todos os demais com $0$).",
+    "tags": ["vetores"]
+  },
+  {
+    "id": "alg-u2-c32",
+    "frente": "O que ocorre em C se um programa acessar um índice fora dos limites de um vetor (ex.: `v[5]` em `int v[5]`)?",
+    "verso": "C não verifica os limites automaticamente; ocorre comportamento indefinido (lê lixo de memória, altera outras variáveis ou trava o programa).",
+    "tags": ["vetores"]
+  },
+  {
+    "id": "alg-u2-c33",
+    "frente": "Qual é o padrão de laço `for` para percorrer todos os elementos de um vetor de tamanho `n`?",
+    "verso": "`for (int i = 0; i < n; i++) { ... v[i] ... }` (começa em `0` e usa `< n`, nunca `<= n`).",
+    "tags": ["vetores"]
+  },
+  {
+    "id": "alg-u2-c34",
+    "frente": "Como ler um número inteiro do teclado diretamente para a posição `i` de um vetor `int v[10]`?",
+    "verso": "`scanf(\"%d\", &v[i]);` (é necessário usar `&` porque `v[i]` é um elemento `int` individual).",
+    "tags": ["vetores"]
+  },
+  {
+    "id": "alg-u2-c35",
+    "frente": "Para encontrar o maior elemento de um vetor `v` (que pode conter números negativos), com qual valor a variável `maior` deve ser inicializada?",
+    "verso": "Com `v[0]` (o primeiro elemento do próprio vetor), e não com $0$, pois se todos os elementos forem negativos o resultado $0$ seria falso.",
+    "tags": ["vetores"]
+  },
+  {
+    "id": "alg-u2-c36",
+    "frente": "Em C, é possível copiar todos os elementos de um vetor `a` para outro vetor `b` escrevendo `b = a;`?",
+    "verso": "Não. A linguagem C não permite atribuição direta entre vetores inteiros; é preciso copiar elemento por elemento usando um laço (`b[i] = a[i];`).",
+    "tags": ["vetores"]
+  },
+  {
+    "id": "alg-u2-c37",
+    "frente": "Como verificar em C se dois vetores `a` e `b` de mesmo tamanho `n` têm exatamente o mesmo conteúdo?",
+    "verso": "Percorrendo ambos com um laço e comparando cada par `a[i] != b[i]`; escrever `a == b` não compara os elementos do vetor.",
+    "tags": ["vetores"]
+  },
+  {
+    "id": "alg-u2-c38",
+    "frente": "Como percorrer um vetor `v` de tamanho `n` de trás para frente (do último ao primeiro elemento)?",
+    "verso": "`for (int i = n - 1; i >= 0; i--) { ... v[i] ... }`.",
+    "tags": ["vetores"]
+  },
+  {
+    "id": "alg-u2-c39",
+    "frente": "Como uma string (cadeia de caracteres) é representada na linguagem C?",
+    "verso": "Como um vetor de caracteres (`char`) encerrado obrigatoriamente pelo caractere nulo `'\\0'`.",
+    "tags": ["strings"]
+  },
+  {
+    "id": "alg-u2-c40",
+    "frente": "Qual é a função do caractere nulo `'\\0'` ao final de uma string em C?",
+    "verso": "Marcar exatamente onde o texto termina na memória, para que funções como `printf` e `strlen` saibam quando parar de ler.",
+    "tags": ["strings"]
+  },
+  {
+    "id": "alg-u2-c41",
+    "frente": "Qual deve ser o tamanho mínimo de um vetor `char` para armazenar uma palavra de até $10$ letras em C?",
+    "verso": "$11$ posições (`char palavra[11];`): $10$ para os caracteres do texto mais $1$ posição reservada para o terminador `'\\0'`.",
+    "tags": ["strings"]
+  },
+  {
+    "id": "alg-u2-c42",
+    "frente": "O que acontece com o `'\\0'` ao inicializar uma string com aspas duplas, como em `char s[10] = \"C\";`?",
+    "verso": "O compilador insere automaticamente `'\\0'` logo após os caracteres da literal (`s[0]` recebe `'C'` e `s[1]` recebe `'\\0'`).",
+    "tags": ["strings"]
+  },
+  {
+    "id": "alg-u2-c43",
+    "frente": "Qual é a diferença em C entre `'0'` e `'\\0'`?",
+    "verso": "`'0'` é o caractere do dígito zero (código ASCII $48$), enquanto `'\\0'` é o caractere nulo (valor numérico $0$) usado para terminar strings.",
+    "tags": ["strings"]
+  },
+  {
+    "id": "alg-u2-c44",
+    "frente": "Como imprimir uma string armazenada em `char nome[50]` com `printf`?",
+    "verso": "Usando o especificador `%s`: `printf(\"%s\", nome);`.",
+    "tags": ["strings"]
+  },
+  {
+    "id": "alg-u2-c45",
+    "frente": "Por que não se coloca `&` antes do nome do vetor ao ler uma string com `scanf(\"%s\", nome);`?",
+    "verso": "Porque em C o nome de um vetor já representa o endereço de memória de seu primeiro elemento.",
+    "tags": ["strings"]
+  },
+  {
+    "id": "alg-u2-c46",
+    "frente": "Qual é a principal limitação de ler texto usando `scanf(\"%s\", texto)`?",
+    "verso": "O `%s` interrompe a leitura no primeiro espaço em branco, tabulação ou quebra de linha, capturando apenas uma única palavra.",
+    "tags": ["strings"]
+  },
+  {
+    "id": "alg-u2-c47",
+    "frente": "Qual função padrão da `<stdio.h>` permite ler uma linha inteira com espaços de forma segura em C?",
+    "verso": "`fgets(texto, tamanho, stdin);`, que lê espaços e respeita o limite máximo do vetor (incluindo o `'\\n'` do Enter, se couber).",
+    "tags": ["strings"]
+  },
+  {
+    "id": "alg-u2-c48",
+    "frente": "Qual condição de parada permite percorrer cada caractere de uma string `s` manualmente com um laço?",
+    "verso": "`s[i] != '\\0'` (ex.: `for (int i = 0; s[i] != '\\0'; i++)`), parando ao encontrar o terminador nulo.",
+    "tags": ["strings"]
+  },
+  {
+    "id": "alg-u2-c49",
+    "frente": "Qual biblioteca deve ser incluída para usar funções de manipulação de strings como `strlen`, `strcpy` e `strcmp`?",
+    "verso": "`#include <string.h>`.",
+    "tags": ["strings"]
+  },
+  {
+    "id": "alg-u2-c50",
+    "frente": "O que a função `strlen(s)` retorna?",
+    "verso": "A quantidade de caracteres efetivos da string `s` antes do `'\\0'`, sem contar o `'\\0'` nem as posições livres do vetor.",
+    "tags": ["strings"]
+  },
+  {
+    "id": "alg-u2-c51",
+    "frente": "Por que não podemos atribuir um novo texto a uma string já declarada usando `nome = \"Ana\";`?",
+    "verso": "Porque strings são vetores em C e vetores não aceitam atribuição direta; deve-se usar `strcpy(nome, \"Ana\");`.",
+    "tags": ["strings"]
+  },
+  {
+    "id": "alg-u2-c52",
+    "frente": "Qual é a ordem dos argumentos na função `strcpy(destino, origem)`?",
+    "verso": "O primeiro argumento é o vetor de destino (que receberá a cópia) e o segundo é a string de origem.",
+    "tags": ["strings"]
+  },
+  {
+    "id": "alg-u2-c53",
+    "frente": "Como testar se duas strings `s1` e `s2` têm o mesmo conteúdo usando `strcmp`?",
+    "verso": "Testando `strcmp(s1, s2) == 0` (retorna $0$ quando são iguais; negativo se `s1` vem antes na ordem ASCII e positivo se vem depois).",
+    "tags": ["strings"]
+  },
+  {
+    "id": "alg-u2-c54",
+    "frente": "O que faz a função `strcat(destino, origem)` e qual cuidado ela exige?",
+    "verso": "Anexa o conteúdo de `origem` ao final de `destino` (sobrescrevendo o `'\\0'` antigo); exige que `destino` tenha espaço suficiente para a soma dos tamanhos mais `'\\0'`.",
+    "tags": ["strings"]
+  },
+  {
+    "id": "alg-u2-c55",
+    "frente": "O que é uma matriz (array bidimensional) em programação?",
+    "verso": "É uma estrutura homogênea organizada em linhas e colunas (como uma tabela), onde cada elemento é identificado por dois índices.",
+    "tags": ["matrizes"]
+  },
+  {
+    "id": "alg-u2-c56",
+    "frente": "Na declaração `int mat[3][4];`, o que representam os números $3$ e $4$?",
+    "verso": "O primeiro índice ($3$) define a quantidade de linhas e o segundo ($4$) define a quantidade de colunas.",
+    "tags": ["matrizes"]
+  },
+  {
+    "id": "alg-u2-c57",
+    "frente": "Quantos elementos ao todo cabem em uma matriz declarada como `float m[L][C];`?",
+    "verso": "$L \\times C$ elementos (ex.: `float m[3][4];` armazena $3 \\times 4 = 12$ valores).",
+    "tags": ["matrizes"]
+  },
+  {
+    "id": "alg-u2-c58",
+    "frente": "Para uma matriz `int mat[3][4];`, quais são os intervalos de índices válidos para linha `i` e coluna `j`?",
+    "verso": "Linhas de `0` a `2` ($0 \\leq i < 3$) e colunas de `0` a `3` ($0 \\leq j < 4$).",
+    "tags": ["matrizes"]
+  },
+  {
+    "id": "alg-u2-c59",
+    "frente": "Como acessar o elemento localizado na $2^{\\text{a}}$ linha e $3^{\\text{a}}$ coluna de uma matriz `mat` em C?",
+    "verso": "Com `mat[1][2]`, pois tanto as linhas quanto as colunas são numeradas a partir de $0$.",
+    "tags": ["matrizes"]
+  },
+  {
+    "id": "alg-u2-c60",
+    "frente": "Como inicializar na declaração uma matriz `int m[2][3]` com a primeira linha `{1, 2, 3}` e a segunda `{4, 5, 6}`?",
+    "verso": "`int m[2][3] = {{1, 2, 3}, {4, 5, 6}};` (chaves internas agrupam cada linha).",
+    "tags": ["matrizes"]
+  },
+  {
+    "id": "alg-u2-c61",
+    "frente": "Qual estrutura de controle é usada para percorrer todos os elementos de uma matriz $L \\times C$?",
+    "verso": "Dois laços aninhados: o laço externo percorre as linhas (`i` de `0` a `L - 1`) e o laço interno percorre as colunas (`j` de `0` a `C - 1`).",
+    "tags": ["matrizes"]
+  },
+  {
+    "id": "alg-u2-c62",
+    "frente": "Ao imprimir uma matriz em formato de tabela com dois laços `for`, onde deve ficar o `printf(\"\\n\");`?",
+    "verso": "Dentro do laço externo (das linhas), logo após o encerramento do laço interno (das colunas), para quebrar a linha ao fim de cada fila.",
+    "tags": ["matrizes"]
+  },
+  {
+    "id": "alg-u2-c63",
+    "frente": "Como calcular a soma de cada linha separadamente em uma matriz usando dois laços `for`?",
+    "verso": "Zerando o acumulador `soma = 0;` no início de cada iteração do laço externo (antes do laço das colunas) e imprimindo ou salvando `soma` ao final do laço interno.",
+    "tags": ["matrizes"]
+  },
+  {
+    "id": "alg-u2-c64",
+    "frente": "Como somar apenas os elementos de uma coluna fixa `k` em uma matriz `m` com `L` linhas?",
+    "verso": "Mantendo a coluna fixa em `k` e variando apenas a linha `i` em um único laço: `for (int i = 0; i < L; i++) soma += m[i][k];`.",
+    "tags": ["matrizes"]
+  },
+  {
+    "id": "alg-u2-c65",
+    "frente": "Quando uma matriz é chamada de matriz quadrada de ordem $n$?",
+    "verso": "Quando possui o mesmo número de linhas e de colunas ($n$ linhas e $n$ colunas, declarada como `m[n][n]`).",
+    "tags": ["matrizes"]
+  },
+  {
+    "id": "alg-u2-c66",
+    "frente": "Qual relação entre os índices `i` (linha) e `j` (coluna) caracteriza os elementos da diagonal principal de uma matriz quadrada?",
+    "verso": "`i == j` (elementos `m[0][0]`, `m[1][1]`, ..., `m[n-1][n-1]`).",
+    "tags": ["matrizes"]
+  },
+  {
+    "id": "alg-u2-c67",
+    "frente": "Qual relação entre os índices `i` e `j` caracteriza os elementos da diagonal secundária de uma matriz quadrada de ordem $n$ (com índices de $0$ a $n - 1$)?",
+    "verso": "`i + j == n - 1` (ou equivalentemente `j == n - 1 - i`).",
+    "tags": ["matrizes"]
+  },
+  {
+    "id": "alg-u2-c68",
+    "frente": "Como construir a matriz transposta `T` a partir de uma matriz `A` de dimensões $L \\times C$?",
+    "verso": "Declarando `T[C][L]` e atribuindo `T[j][i] = A[i][j];` para todo $0 \\leq i < L$ e $0 \\leq j < C$ (trocando linhas por colunas).",
+    "tags": ["matrizes"]
+  }
+]
