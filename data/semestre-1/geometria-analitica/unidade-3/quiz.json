@@ -1,1 +1,386 @@
-[]
+[
+  {
+    "id": "gav-u3-q1",
+    "enunciado": "Quais são o centro $C$ e o raio $r$ da superfície esférica dada pela equação $x^2 + y^2 + z^2 - 4x + 6y - 2z + 5 = 0$?",
+    "alternativas": [
+      "$C = (2, -3, 1)$ e $r = 3$",
+      "$C = (-2, 3, -1)$ e $r = 3$",
+      "$C = (2, -3, 1)$ e $r = 9$",
+      "$C = (4, -6, 2)$ e $r = \\sqrt{51}$"
+    ],
+    "correta": 0,
+    "explicacao": "Completando quadrados: $(x - 2)^2 - 4 + (y + 3)^2 - 9 + (z - 1)^2 - 1 + 5 = 0 \\Rightarrow (x - 2)^2 + (y + 3)^2 + (z - 1)^2 = 9$. Logo, $C = (2, -3, 1)$ e $r = \\sqrt{9} = 3$."
+  },
+  {
+    "id": "gav-u3-q2",
+    "enunciado": "Para quais valores reais de $k$ a equação $x^2 + y^2 + z^2 - 2x + 4y - 6z + k = 0$ representa uma superfície esférica real (não degenerada)?",
+    "alternativas": [
+      "$k > 14$",
+      "$k < 14$",
+      "$k \\le 14$",
+      "$k < 56$"
+    ],
+    "correta": 1,
+    "explicacao": "Completando quadrados: $(x - 1)^2 + (y + 2)^2 + (z - 3)^2 = 1 + 4 + 9 - k = 14 - k$. Para raio positivo $r > 0$, exige-se estritamente $14 - k > 0 \\iff k < 14$ ($k = 14$ gera um único ponto; $k > 14$ gera conjunto vazio)."
+  },
+  {
+    "id": "gav-u3-q3",
+    "enunciado": "Em sistema ortogonal, qual é a equação geral do plano $\\pi$ tangente à esfera $S: x^2 + y^2 + z^2 - 2x - 1 = 0$ no ponto $T = (1, -1, 1) \\in S$?",
+    "alternativas": [
+      "$x - y + z - 3 = 0$",
+      "$y + z = 0$",
+      "$y - z + 2 = 0$",
+      "$y - z - 2 = 0$"
+    ],
+    "correta": 2,
+    "explicacao": "Em $S$: $(x - 1)^2 + y^2 + z^2 = 2$, logo $C = (1, 0, 0)$. O vetor $\\vec{CT} = (0, -1, 1)$ é normal a $\\pi$, gerando $-y + z + d = 0$. Como $T = (1, -1, 1) \\in \\pi$, temos $1 + 1 + d = 0 \\Rightarrow d = -2$, logo $y - z + 2 = 0$."
+  },
+  {
+    "id": "gav-u3-q4",
+    "enunciado": "O plano $\\pi: 2x - 2y - z + 9 = 0$ intercepta a esfera $S: x^2 + y^2 + z^2 - 6x + 4y - 2z - 86 = 0$ segundo uma circunferência. Quais são seu centro $P$ e seu raio $\\rho$?",
+    "alternativas": [
+      "$P = (3, -2, 1)$ e $\\rho = 6$",
+      "$P = (-1, 2, 3)$ e $\\rho = 6$",
+      "$P = (1, -2, -3)$ e $\\rho = 8$",
+      "$P = (-1, 2, 3)$ e $\\rho = 8$"
+    ],
+    "correta": 3,
+    "explicacao": "Em $S$: $(x - 3)^2 + (y + 2)^2 + (z - 1)^2 = 100$ ($C = (3, -2, 1)$, $r = 10$). A distância ao plano é $d(C, \\pi) = \\frac{|6 + 4 - 1 + 9|}{3} = 6$, logo $\\rho = \\sqrt{100 - 36} = 8$. Projetando $C$ em $\\pi$ via $(3 + 2\\lambda, -2 - 2\\lambda, 1 - \\lambda)$, obtém-se $18 + 9\\lambda = 0 \\Rightarrow \\lambda = -2 \\Rightarrow P = (-1, 2, 3)$."
+  },
+  {
+    "id": "gav-u3-q5",
+    "enunciado": "Os pontos $A = (2, -3, -5)$ e $B = (4, 1, -3)$ são extremidades de um diâmetro de uma superfície esférica $S$. Qual é a equação reduzida de $S$?",
+    "alternativas": [
+      "$(x - 3)^2 + (y + 1)^2 + (z + 4)^2 = 6$",
+      "$(x - 3)^2 + (y + 1)^2 + (z + 4)^2 = 24$",
+      "$(x - 3)^2 + (y + 1)^2 + (z + 4)^2 = \\sqrt{6}$",
+      "$(x + 3)^2 + (y - 1)^2 + (z - 4)^2 = 6$"
+    ],
+    "correta": 0,
+    "explicacao": "O centro é o ponto médio $C = (3, -1, -4)$. O diâmetro mede $\\|\\vec{AB}\\| = \\|(2, 4, 2)\\| = \\sqrt{24} = 2\\sqrt{6}$, logo o raio é $r = \\sqrt{6}$ e $r^2 = 6$."
+  },
+  {
+    "id": "gav-u3-q6",
+    "enunciado": "Considere a esfera $S: x^2 + y^2 + z^2 = 25$ e a reta $t: X = (3, 0, 0) + \\lambda(0, 1, 0)$. Qual é a posição relativa entre $t$ e $S$, e o comprimento da corda (se for secante)?",
+    "alternativas": [
+      "Tangente, interceptando $S$ em um único ponto.",
+      "Secante, determinando uma corda de comprimento $8$.",
+      "Secante, determinando uma corda de comprimento $4$.",
+      "Exterior, sem pontos em comum com $S$."
+    ],
+    "correta": 1,
+    "explicacao": "Com $O = (0, 0, 0)$ e $r = 5$, a reta $t$ ($x = 3, y = \\lambda, z = 0$) dista $d = 3 < 5$ da origem (secante). A meia-corda vale $\\sqrt{25 - 9} = 4$, logo a corda mede $2 \\cdot 4 = 8$."
+  },
+  {
+    "id": "gav-u3-q7",
+    "enunciado": "Considere o elipsoide $4x^2 + 9y^2 + 36z^2 = 36$. Qual é o resultado da interseção desse elipsoide com os planos (1) $z = 0$ e (2) $z = 2$?",
+    "alternativas": [
+      "(1) elipse de semieixos $2$ e $3$; (2) elipse de semieixos $1$ e $2$.",
+      "(1) circunferência de raio $6$; (2) ponto $(0, 0, 2)$.",
+      "(1) elipse de semieixos $3$ e $2$; (2) conjunto vazio.",
+      "(1) hipérbole no plano $Oxy$; (2) conjunto vazio."
+    ],
+    "correta": 2,
+    "explicacao": "Dividindo por $36$: $\\frac{x^2}{9} + \\frac{y^2}{4} + \\frac{z^2}{1} = 1$ ($a = 3, b = 2, c = 1$). Em $z = 0$, temos a elipse de semieixos $3$ e $2$. Como $|z| \\le 1$, o plano $z = 2$ não corta a superfície (vazio)."
+  },
+  {
+    "id": "gav-u3-q8",
+    "enunciado": "Qual quádrica é representada por $\\frac{x^2}{4} - \\frac{y^2}{9} + \\frac{z^2}{16} = 1$, qual é seu eixo de simetria e qual é seu traço em $y = 0$?",
+    "alternativas": [
+      "Hiperboloide de duas folhas, eixo $Oy$ e traço vazio em $y = 0$.",
+      "Hiperboloide de uma folha, eixo $Oz$ e traço hipérbole em $y = 0$.",
+      "Cone elíptico, eixo $Oy$ e traço ponto $(0, 0, 0)$ em $y = 0$.",
+      "Hiperboloide de uma folha, eixo $Oy$ e traço elipse $\\frac{x^2}{4} + \\frac{z^2}{16} = 1$ em $y = 0$."
+    ],
+    "correta": 3,
+    "explicacao": "Com $+1$ no $2^\\circ$ membro, há dois sinais positivos e um negativo (em $y^2$): **hiperboloide de uma folha** de eixo $Oy$. Fazendo $y = 0$, resta a elipse $\\frac{x^2}{4} + \\frac{z^2}{16} = 1$."
+  },
+  {
+    "id": "gav-u3-q9",
+    "enunciado": "Para a quádrica $\\frac{x^2}{4} - \\frac{y^2}{9} - \\frac{z^2}{16} = 1$, qual afirmação sobre sua classificação e cortes por $x = k$ é verdadeira?",
+    "alternativas": [
+      "É um hiperboloide de duas folhas de eixo $Ox$; o corte por $x = k$ é vazio para $|k| < 2$ e elipse para $|k| > 2$.",
+      "É um hiperboloide de uma folha de eixo $Ox$; o corte por $x = k$ é sempre uma elipse para todo $k \\in \\mathbb{R}$.",
+      "É um hiperboloide de duas folhas de eixo $Oz$; o corte por $x = k$ é sempre vazio.",
+      "É um elipsoide com eixo maior em $Oz$; o corte por $x = k$ só existe para $|k| \\le 2$."
+    ],
+    "correta": 0,
+    "explicacao": "Com $+1$ no $2^\\circ$ membro, há dois sinais negativos e um positivo (em $x^2$): **hiperboloide de duas folhas** de eixo $Ox$. Em $x = k$, $\\frac{y^2}{9} + \\frac{z^2}{16} = \\frac{k^2}{4} - 1$ é vazio para $|k| < 2$ e elipse para $|k| > 2$."
+  },
+  {
+    "id": "gav-u3-q10",
+    "enunciado": "Como se classifica a quádrica de equação $4x^2 - y^2 - 4z^2 + 16 = 0$, e qual é o seu eixo de simetria?",
+    "alternativas": [
+      "Hiperboloide de duas folhas com eixo de simetria $Ox$.",
+      "Hiperboloide de uma folha com eixo de simetria $Ox$.",
+      "Hiperboloide de uma folha com eixo de simetria $Oy$.",
+      "Cone elíptico com eixo de simetria $Ox$."
+    ],
+    "correta": 1,
+    "explicacao": "Isolando o termo independente: $4x^2 - y^2 - 4z^2 = -16$. Dividindo por $-16$ para deixar $+1$ no $2^\\circ$ membro: $-\\frac{x^2}{4} + \\frac{y^2}{16} + \\frac{z^2}{4} = 1$. Há apenas **um** sinal negativo (em $x^2$): **hiperboloide de uma folha** de eixo $Ox$."
+  },
+  {
+    "id": "gav-u3-q11",
+    "enunciado": "Considere a quádrica $y = \\frac{x^2}{4} + \\frac{z^2}{9}$. Qual descrição dos seus traços e da sua forma está correta?",
+    "alternativas": [
+      "Paraboloide hiperbólico de eixo $Oy$, com cortes $y = k$ sempre hiperbólicos.",
+      "Elipsoide centrado na origem, com cortes $y = k$ elípticos para $|k| < 1$.",
+      "Paraboloide elíptico de eixo $Oy$ aberto para $y \\ge 0$, com cortes elípticos em $y = k > 0$ e parabólicos em $x = 0$ e $z = 0$.",
+      "Cilindro parabólico com geratrizes paralelas ao eixo $Oy$."
+    ],
+    "correta": 2,
+    "explicacao": "$y$ aparece no $1^\\circ$ grau e $x^2/4, z^2/9$ têm o mesmo sinal positivo: **paraboloide elíptico** de eixo $Oy$ ($y \\ge 0$), com cortes elípticos em $y = k > 0$ e parabólicos em $x = 0$ e $z = 0$."
+  },
+  {
+    "id": "gav-u3-q12",
+    "enunciado": "Sobre o paraboloide hiperbólico $z = \\frac{y^2}{4} - \\frac{x^2}{9}$, o que se obtém nos cortes (1) $z = 0$, (2) $x = 0$ e (3) $y = 0$?",
+    "alternativas": [
+      "(1) ponto $(0,0,0)$; (2) parábola para cima; (3) parábola para cima.",
+      "(1) elipse; (2) hipérbole; (3) hipérbole.",
+      "(1) par de retas paralelas; (2) parábola para baixo; (3) parábola para cima.",
+      "(1) par de retas concorrentes na origem; (2) parábola para cima; (3) parábola para baixo."
+    ],
+    "correta": 3,
+    "explicacao": "(1) $z = 0 \\Rightarrow \\frac{y^2}{4} - \\frac{x^2}{9} = 0$, duas retas concorrentes na origem. (2) $x = 0 \\Rightarrow z = \\frac{y^2}{4}$ (parábola para cima). (3) $y = 0 \\Rightarrow z = -\\frac{x^2}{9}$ (parábola para baixo)."
+  },
+  {
+    "id": "gav-u3-q13",
+    "enunciado": "No espaço tridimensional $E^3$, qual superfície é representada pela equação $z = y^2$?",
+    "alternativas": [
+      "Um cilindro parabólico com geratrizes paralelas ao eixo $Ox$.",
+      "Um paraboloide elíptico com eixo de simetria $Oz$.",
+      "Apenas uma parábola contida no plano $Oyz$.",
+      "Um cilindro parabólico com geratrizes paralelas ao eixo $Oz$."
+    ],
+    "correta": 0,
+    "explicacao": "Em $E^3$, a variável $x$ está ausente (livre). A diretriz $z = y^2$ em $Oyz$ gera um **cilindro parabólico** com geratrizes paralelas ao eixo $Ox$."
+  },
+  {
+    "id": "gav-u3-q14",
+    "enunciado": "Qual é a equação da superfície cilíndrica de diretriz $C: \\begin{cases} x^2 + y^2 = 4 \\\\ z = 0 \\end{cases}$ e geratrizes paralelas a $\\vec{v} = (1, 1, 2)$?",
+    "alternativas": [
+      "$(x + 2z)^2 + (y + 2z)^2 = 4$",
+      "$\\left(x - \\frac{z}{2}\\right)^2 + \\left(y - \\frac{z}{2}\\right)^2 = 4$",
+      "$x^2 + y^2 + 2z^2 = 4$",
+      "$(x - z)^2 + (y - z)^2 = 4$"
+    ],
+    "correta": 1,
+    "explicacao": "Com $x = X + \\lambda$, $y = Y + \\lambda$, $z = Z + 2\\lambda$ e $z = 0$, obtém-se $\\lambda = -\\frac{Z}{2}$. Substituindo em $x^2 + y^2 = 4$: $\\left(X - \\frac{Z}{2}\\right)^2 + \\left(Y - \\frac{Z}{2}\\right)^2 = 4$."
+  },
+  {
+    "id": "gav-u3-q15",
+    "enunciado": "Considere $S: \\frac{x^2}{4} + \\frac{y^2}{9} - z^2 = 0$. Qual é a classificação de $S$ e o seu traço no plano $z = 3$?",
+    "alternativas": [
+      "Hiperboloide de uma folha; elipse de semieixos $2$ e $3$.",
+      "Paraboloide elíptico; elipse de semieixos $2\\sqrt{3}$ e $3\\sqrt{3}$.",
+      "Cone elíptico de vértice $(0,0,0)$ e eixo $Oz$; elipse de semieixos $6$ e $9$.",
+      "Cone circular de vértice $(0,0,0)$ e eixo $Oz$; circunferência de raio $3$."
+    ],
+    "correta": 2,
+    "explicacao": "Equação quadrática homogênea ($= 0$) com sinal isolado em $z^2$: **cone elíptico** de eixo $Oz$. Em $z = 3$: $\\frac{x^2}{4} + \\frac{y^2}{9} = 9 \\iff \\frac{x^2}{36} + \\frac{y^2}{81} = 1$, elipse de semieixos $6$ e $9$."
+  },
+  {
+    "id": "gav-u3-q16",
+    "enunciado": "Considere a hipérbole $C: \\begin{cases} \\frac{x^2}{4} - \\frac{z^2}{9} = 1 \\\\ y = 0 \\end{cases}$. Quais superfícies resultam ao girar $C$ (1) em torno de $Oz$ e (2) em torno de $Ox$?",
+    "alternativas": [
+      "(1) hiperboloide de duas folhas; (2) hiperboloide de uma folha.",
+      "(1) cone circular; (2) elipsoide de revolução.",
+      "(1) hiperboloide de uma folha; (2) hiperboloide de uma folha.",
+      "(1) hiperboloide de uma folha; (2) hiperboloide de duas folhas."
+    ],
+    "correta": 3,
+    "explicacao": "(1) Em torno de $Oz$: $\\frac{x^2+y^2}{4} - \\frac{z^2}{9} = 1$ (um sinal menos $\\Rightarrow$ **uma folha**). (2) Em torno de $Ox$: $\\frac{x^2}{4} - \\frac{y^2+z^2}{9} = 1$ (dois sinais menos $\\Rightarrow$ **duas folhas**)."
+  },
+  {
+    "id": "gav-u3-q17",
+    "enunciado": "Entre as quádricas abaixo, qual representa uma **superfície de revolução em torno do eixo $Oy$**?",
+    "alternativas": [
+      "$\\frac{x^2}{9} + \\frac{y^2}{4} + \\frac{z^2}{9} = 1$",
+      "$\\frac{x^2}{9} + \\frac{y^2}{9} + \\frac{z^2}{4} = 1$",
+      "$\\frac{x^2}{4} + \\frac{y^2}{9} + \\frac{z^2}{16} = 1$",
+      "$z = \\frac{x^2}{4} + \\frac{y^2}{4}$"
+    ],
+    "correta": 0,
+    "explicacao": "Revolução em torno de $Oy$ exige cortes circulares em $y = k$, ou seja, coeficientes idênticos em $x^2$ e $z^2$. Apenas $\\frac{x^2}{9} + \\frac{y^2}{4} + \\frac{z^2}{9} = 1$ cumpre essa condição."
+  },
+  {
+    "id": "gav-u3-q18",
+    "enunciado": "Girando a reta $r: \\begin{cases} z = 2x \\\\ y = 0 \\end{cases}$ em torno do eixo $Oz$, qual equação e qual superfície são obtidas?",
+    "alternativas": [
+      "$z = 2(x^2 + y^2)$, um paraboloide circular.",
+      "$z^2 = 4(x^2 + y^2)$, um cone circular reto de vértice na origem e eixo $Oz$.",
+      "$x^2 + y^2 = 4z$, um paraboloide circular.",
+      "$z^2 = 2(x^2 + y^2)$, um cone circular reto."
+    ],
+    "correta": 1,
+    "explicacao": "Trocando $x$ por $\\pm\\sqrt{x^2 + y^2}$ em $z = 2x$ e elevando ao quadrado, obtém-se $z^2 = 4(x^2 + y^2)$, um **cone circular reto** de duas folhas com vértice na origem e eixo $Oz$."
+  },
+  {
+    "id": "gav-u3-q19",
+    "enunciado": "Qual é o domínio natural da função vetorial $\\vec{r}(t) = \\left(\\sqrt{t + 2},\\; \\frac{1}{t - 1},\\; \\ln(5 - t)\\right)$?",
+    "alternativas": [
+      "$[-2, 5]$",
+      "$(-2, 1) \\cup (1, 5)$",
+      "$[-2, 1) \\cup (1, 5)$",
+      "$[-2, 5) \\cup \\{1\\}$"
+    ],
+    "correta": 2,
+    "explicacao": "Intersectando as restrições: $t + 2 \\ge 0 \\iff t \\ge -2$; $t - 1 \\neq 0 \\iff t \\neq 1$; $5 - t > 0 \\iff t < 5$. Resultado: $[-2, 5) \\setminus \\{1\\} = [-2, 1) \\cup (1, 5)$."
+  },
+  {
+    "id": "gav-u3-q20",
+    "enunciado": "Qual curva espacial é o traço da função vetorial $\\vec{r}(t) = (2\\cos t,\\; 3\\operatorname{sen} t,\\; 4)$ para $0 \\le t \\le 2\\pi$?",
+    "alternativas": [
+      "Uma hélice elíptica subindo ao longo do eixo $Oz$.",
+      "Uma circunferência de raio $4$ contida no plano $Oxy$.",
+      "Um cilindro elíptico paralelo ao eixo $Oz$.",
+      "Uma elipse de semieixos $2$ e $3$ contida no plano horizontal $z = 4$."
+    ],
+    "correta": 3,
+    "explicacao": "Como $z(t) = 4$ é constante e $\\frac{x^2}{4} + \\frac{y^2}{9} = \\cos^2 t + \\operatorname{sen}^2 t = 1$, o traço é uma **elipse** de semieixos $2$ e $3$ no plano $z = 4$."
+  },
+  {
+    "id": "gav-u3-q21",
+    "enunciado": "A hélice circular $\\vec{r}(t) = (3\\cos t,\\; 3\\operatorname{sen} t,\\; 2t)$ ($t \\in \\mathbb{R}$) está inteiramente contida sobre qual superfície?",
+    "alternativas": [
+      "O cilindro circular reto $x^2 + y^2 = 9$.",
+      "A superfície esférica $x^2 + y^2 + z^2 = 9$.",
+      "O cone circular $x^2 + y^2 = z^2$.",
+      "O paraboloide circular $z = x^2 + y^2$."
+    ],
+    "correta": 0,
+    "explicacao": "Tem-se $x(t)^2 + y(t)^2 = 9(\\cos^2 t + \\operatorname{sen}^2 t) = 9$ para todo $t \\in \\mathbb{R}$, enquanto $z = 2t$ varia em $\\mathbb{R}$. Logo, a curva jaz sobre o cilindro $x^2 + y^2 = 9$."
+  },
+  {
+    "id": "gav-u3-q22",
+    "enunciado": "Qual função vetorial parametriza a curva interseção do cilindro $x^2 + y^2 = 4$ com o plano $y + z = 5$?",
+    "alternativas": [
+      "$\\vec{r}(t) = (4\\cos t,\\; 4\\operatorname{sen} t,\\; 5 - 4\\operatorname{sen} t)$, $0 \\le t \\le 2\\pi$",
+      "$\\vec{r}(t) = (2\\cos t,\\; 2\\operatorname{sen} t,\\; 5 - 2\\operatorname{sen} t)$, $0 \\le t \\le 2\\pi$",
+      "$\\vec{r}(t) = (2\\cos t,\\; 2\\operatorname{sen} t,\\; 5 + 2\\operatorname{sen} t)$, $0 \\le t \\le 2\\pi$",
+      "$\\vec{r}(t) = (2\\cos t,\\; 2\\operatorname{sen} t,\\; 5 - 2\\cos t)$, $0 \\le t \\le 2\\pi$"
+    ],
+    "correta": 1,
+    "explicacao": "De $x^2 + y^2 = 2^2$, faz-se $x = 2\\cos t$, $y = 2\\operatorname{sen} t$ ($0 \\le t \\le 2\\pi$). Do plano $y + z = 5$, resulta $z = 5 - y = 5 - 2\\operatorname{sen} t$."
+  },
+  {
+    "id": "gav-u3-q23",
+    "enunciado": "Qual é o valor do limite vetorial $\\lim_{t \\to 0}\\left(\\frac{e^t - 1}{t},\\; \\frac{\\operatorname{sen}(3t)}{t},\\; t^2 + 2\\right)$?",
+    "alternativas": [
+      "$(0, 0, 2)$",
+      "$(1, 1, 2)$",
+      "$(1, 3, 2)$",
+      "O limite não existe, pois há divisão por zero nas duas primeiras componentes."
+    ],
+    "correta": 2,
+    "explicacao": "Componente a componente: $\\lim_{t \\to 0}\\frac{e^t - 1}{t} = 1$, $\\lim_{t \\to 0}\\frac{\\operatorname{sen}(3t)}{t} = 3$ e $\\lim_{t \\to 0}(t^2 + 2) = 2$. Logo, o limite vale $(1, 3, 2)$."
+  },
+  {
+    "id": "gav-u3-q24",
+    "enunciado": "Analise $\\lim_{t \\to 2}\\vec{r}(t)$ para $\\vec{r}(t) = \\left(\\frac{t^2 - 4}{t - 2},\\; \\frac{1}{t - 2},\\; t + 1\\right)$. Qual é a conclusão correta?",
+    "alternativas": [
+      "O limite vale $(4, 0, 3)$.",
+      "O limite vale $(0, 0, 3)$.",
+      "O limite existe apenas nas duas componentes convergentes, valendo $(4, 3)$.",
+      "O limite não existe, pois a segunda componente diverge quando $t \\to 2$."
+    ],
+    "correta": 3,
+    "explicacao": "Embora a $1^{\\text{a}}$ componente tenda a $4$ e a $3^{\\text{a}}$ a $3$, a $2^{\\text{a}}$ componente $\\frac{1}{t - 2}$ diverge para $\\pm\\infty$. Como todas as componentes precisam convergir, o limite vetorial **não existe**."
+  },
+  {
+    "id": "gav-u3-q25",
+    "enunciado": "Considere $\\vec{r}(t) = \\left(\\frac{\\operatorname{sen} t}{t},\\; t^2 + 1,\\; \\cos t\\right)$ para $t \\neq 0$, e $\\vec{r}(0) = (a, b, c)$. Qual vetor $(a, b, c)$ torna $\\vec{r}(t)$ contínua em $t = 0$?",
+    "alternativas": [
+      "$(1, 1, 1)$",
+      "$(0, 1, 1)$",
+      "$(1, 1, 0)$",
+      "Nenhum vetor torna $\\vec{r}(t)$ contínua em $t = 0$."
+    ],
+    "correta": 0,
+    "explicacao": "Para continuidade em $t = 0$, exige-se $\\vec{r}(0) = \\lim_{t \\to 0}\\vec{r}(t) = (1, 1, 1)$."
+  },
+  {
+    "id": "gav-u3-q26",
+    "enunciado": "Dada a curva suave $\\vec{r}(t) = \\left(t^2,\\; 2t,\\; \\frac{t^2}{2}\\right)$, qual é o **vetor tangente unitário** $\\vec{T}(1)$ em $t = 1$?",
+    "alternativas": [
+      "$(2, 2, 1)$",
+      "$\\left(\\frac{2}{3},\\; \\frac{2}{3},\\; \\frac{1}{3}\\right)$",
+      "$\\left(\\frac{1}{3},\\; \\frac{2}{3},\\; \\frac{1}{6}\\right)$",
+      "$\\left(\\frac{2}{9},\\; \\frac{2}{9},\\; \\frac{1}{9}\\right)$"
+    ],
+    "correta": 1,
+    "explicacao": "$\\vec{r}'(t) = (2t, 2, t) \\Rightarrow \\vec{r}'(1) = (2, 2, 1)$, com norma $\\sqrt{4 + 4 + 1} = 3$. Normalizando: $\\vec{T}(1) = \\left(\\frac{2}{3},\\; \\frac{2}{3},\\; \\frac{1}{3}\\right)$."
+  },
+  {
+    "id": "gav-u3-q27",
+    "enunciado": "Qual é uma equação vetorial da **reta tangente** à curva $\\vec{r}(t) = (t^3,\\; t^2 + 1,\\; 2t - 1)$ no ponto correspondente a $t = 1$?",
+    "alternativas": [
+      "$X = (3, 2, 2) + \\lambda(1, 2, 1)$",
+      "$X = (1, 2, 1) + \\lambda(3t^2, 2t, 2)$",
+      "$X = (1, 2, 1) + \\lambda(3, 2, 2)$",
+      "$X = (1, 1, -1) + \\lambda(3, 2, 2)$"
+    ],
+    "correta": 2,
+    "explicacao": "O ponto é $\\vec{r}(1) = (1, 2, 1)$ e o vetor diretor fixo é $\\vec{r}'(1) = (3, 2, 2)$ (de $\\vec{r}'(t) = (3t^2, 2t, 2)$). Logo, $X = (1, 2, 1) + \\lambda(3, 2, 2)$."
+  },
+  {
+    "id": "gav-u3-q28",
+    "enunciado": "Uma partícula move-se segundo $\\vec{r}(t) = (\\cos 2t,\\; \\operatorname{sen} 2t,\\; 3t)$. Qual é sua rapidez escalar $\\|\\vec{v}(t)\\|$ e o valor de $\\vec{v}(t) \\cdot \\vec{a}(t)$?",
+    "alternativas": [
+      "$\\|\\vec{v}(t)\\| = \\sqrt{10}$ e $\\vec{v}(t) \\cdot \\vec{a}(t) = 4$.",
+      "$\\|\\vec{v}(t)\\| = \\sqrt{13}$ e $\\vec{v}(t) \\cdot \\vec{a}(t) = 13$.",
+      "$\\|\\vec{v}(t)\\| = 5$ e $\\vec{v}(t) \\cdot \\vec{a}(t) = 0$.",
+      "$\\|\\vec{v}(t)\\| = \\sqrt{13}$ e $\\vec{v}(t) \\cdot \\vec{a}(t) = 0$."
+    ],
+    "correta": 3,
+    "explicacao": "$\\vec{v}(t) = (-2\\operatorname{sen} 2t,\\; 2\\cos 2t,\\; 3) \\Rightarrow \\|\\vec{v}(t)\\| = \\sqrt{4 + 9} = \\sqrt{13}$ (constante). Como $\\|\\vec{v}(t)\\|$ é constante, $\\vec{v}(t) \\perp \\vec{v}'(t) = \\vec{a}(t)$, logo $\\vec{v}(t) \\cdot \\vec{a}(t) = 0$."
+  },
+  {
+    "id": "gav-u3-q29",
+    "enunciado": "Uma partícula desloca-se sobre a esfera $x^2 + y^2 + z^2 = 25$ segundo uma função vetorial derivável $\\vec{r}(t)$. Qual afirmação é **sempre verdadeira**?",
+    "alternativas": [
+      "O vetor posição $\\vec{r}(t)$ é ortogonal ao vetor velocidade $\\vec{r}'(t)$, isto é, $\\vec{r}(t) \\cdot \\vec{r}'(t) = 0$.",
+      "O vetor velocidade $\\vec{r}'(t)$ é necessariamente o vetor nulo $\\vec{0}$.",
+      "O vetor posição $\\vec{r}(t)$ é paralelo ao vetor velocidade $\\vec{r}'(t)$.",
+      "O vetor velocidade $\\vec{r}'(t)$ tem norma constante igual a $5$."
+    ],
+    "correta": 0,
+    "explicacao": "Como $\\|\\vec{r}(t)\\|^2 = \\vec{r}(t)\\cdot\\vec{r}(t) = 25$ é constante, derivar ambos os lados fornece $2\\vec{r}(t)\\cdot\\vec{r}'(t) = 0 \\Rightarrow \\vec{r}(t) \\perp \\vec{r}'(t)$."
+  },
+  {
+    "id": "gav-u3-q30",
+    "enunciado": "Qual é o comprimento de arco $L$ de uma volta completa da hélice $\\vec{r}(t) = (3\\cos t,\\; 3\\operatorname{sen} t,\\; 4t)$ para $0 \\le t \\le 2\\pi$?",
+    "alternativas": [
+      "$6\\pi$",
+      "$10\\pi$",
+      "$14\\pi$",
+      "$5\\pi$"
+    ],
+    "correta": 1,
+    "explicacao": "$\\vec{r}'(t) = (-3\\operatorname{sen} t,\\; 3\\cos t,\\; 4)$, logo $\\|\\vec{r}'(t)\\| = \\sqrt{9 + 16} = 5$. Integrando em $[0, 2\\pi]$: $L = \\int_0^{2\\pi} 5\\,dt = 10\\pi$."
+  },
+  {
+    "id": "gav-u3-q31",
+    "enunciado": "Qual é o valor da integral definida vetorial $\\int_0^1 \\left(3t^2,\\; 2t + 1,\\; e^t\\right)\\,dt$?",
+    "alternativas": [
+      "$(1,\\; 2,\\; e)$",
+      "$(3,\\; 3,\\; e - 1)$",
+      "$(1,\\; 2,\\; e - 1)$",
+      "$3 + e$"
+    ],
+    "correta": 2,
+    "explicacao": "Integrando cada componente: $[t^3]_0^1 = 1$, $[t^2 + t]_0^1 = 2$ e $[e^t]_0^1 = e^1 - e^0 = e - 1$, obtendo $(1, 2, e - 1)$ (atenção: $e^0 = 1$, não $0$)."
+  },
+  {
+    "id": "gav-u3-q32",
+    "enunciado": "Uma função vetorial $\\vec{r}(t)$ satisfaz $\\vec{r}'(t) = (2t,\\; 3t^2,\\; \\cos t)$ e $\\vec{r}(0) = (1, -2, 4)$. Qual é a expressão de $\\vec{r}(t)$?",
+    "alternativas": [
+      "$\\vec{r}(t) = (t^2 + 1,\\; t^3 - 2,\\; -\\operatorname{sen} t + 4)$",
+      "$\\vec{r}(t) = (t^2,\\; t^3,\\; \\operatorname{sen} t) + (1, -2, 3)$",
+      "$\\vec{r}(t) = (2t^2 + 1,\\; 3t^3 - 2,\\; \\operatorname{sen} t + 4)$",
+      "$\\vec{r}(t) = (t^2 + 1,\\; t^3 - 2,\\; \\operatorname{sen} t + 4)$"
+    ],
+    "correta": 3,
+    "explicacao": "Integrando indefinidamente: $\\vec{r}(t) = (t^2 + c_1,\\; t^3 + c_2,\\; \\operatorname{sen} t + c_3)$. Usando $\\vec{r}(0) = (1, -2, 4)$ e $\\operatorname{sen} 0 = 0$, tem-se $\\vec{C} = (1, -2, 4)$, logo $\\vec{r}(t) = (t^2 + 1,\\; t^3 - 2,\\; \\operatorname{sen} t + 4)$."
+  }
+]

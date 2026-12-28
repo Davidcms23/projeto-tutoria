@@ -1,1 +1,491 @@
-[]
+[
+  {
+    "id": "gav-u3-c1",
+    "frente": "Em $E^3$, qual é a diferença geométrica e algébrica básica entre uma **superfície** e uma **curva**?",
+    "verso": "Uma superfície é bidimensional ($2$ graus de liberdade) e costuma ser descrita por **uma** equação $F(x, y, z) = 0$. Uma curva é unidimensional ($1$ grau de liberdade) e descreve-se como a **interseção de duas superfícies** ou por uma função vetorial $\\vec{r}(t)$.",
+    "tags": ["superficie-esferica"]
+  },
+  {
+    "id": "gav-u3-c2",
+    "frente": "O que são os **traços** (ou seções planas) de uma superfície $F(x, y, z) = 0$ e para que servem?",
+    "verso": "São as curvas planas obtidas ao interceptar a superfície com os planos coordenados ($x = 0$, $y = 0$, $z = 0$) ou planos paralelos a eles ($x = k$, $y = k$, $z = k$). Analisar essas fatias permite identificar e esboçar superfícies em $E^3$.",
+    "tags": ["superficie-esferica"]
+  },
+  {
+    "id": "gav-u3-c3",
+    "frente": "Qual é a definição geométrica de **superfície esférica** $S$ em $E^3$?",
+    "verso": "Dados um ponto fixo $C \\in E^3$ (centro) e um número real $r > 0$ (raio), a superfície esférica $S$ é o lugar geométrico dos pontos $P \\in E^3$ tais que $d(P, C) = r$.",
+    "tags": ["superficie-esferica"]
+  },
+  {
+    "id": "gav-u3-c4",
+    "frente": "Em sistema ortogonal, qual é a **equação reduzida** da superfície esférica de centro $C = (x_0, y_0, z_0)$ e raio $r > 0$?",
+    "verso": "$$(x - x_0)^2 + (y - y_0)^2 + (z - z_0)^2 = r^2$$ Se o centro está na origem $O = (0, 0, 0)$, tem-se $x^2 + y^2 + z^2 = r^2$.",
+    "tags": ["superficie-esferica"]
+  },
+  {
+    "id": "gav-u3-c5",
+    "frente": "Qual é a **equação geral** da superfície esférica e quais são as fórmulas do centro $C$ e do raio $r$?",
+    "verso": "$$x^2 + y^2 + z^2 + ax + by + cz + d = 0$$ Completando os três quadrados, obtém-se $C = \\left(-\\frac{a}{2},\\; -\\frac{b}{2},\\; -\\frac{c}{2}\\right)$ e $r = \\frac{1}{2}\\sqrt{a^2 + b^2 + c^2 - 4d}$.",
+    "tags": ["superficie-esferica"]
+  },
+  {
+    "id": "gav-u3-c6",
+    "frente": "Para a equação $x^2 + y^2 + z^2 + ax + by + cz + d = 0$, o que determina o sinal de $\\Delta = a^2 + b^2 + c^2 - 4d$?",
+    "verso": "$\\Delta > 0$: **superfície esférica** real ($r > 0$). $\\Delta = 0$: um **único ponto** $\\{C\\}$. $\\Delta < 0$: **conjunto vazio** $\\emptyset$.",
+    "tags": ["superficie-esferica"]
+  },
+  {
+    "id": "gav-u3-c7",
+    "frente": "Como localizar um ponto $P = (x_1, y_1, z_1)$ em relação à esfera $S: F(x, y, z) = x^2 + y^2 + z^2 + ax + by + cz + d = 0$?",
+    "verso": "Como $F(P) = d(P, C)^2 - r^2$: se $F(P) < 0$, $P$ é **interior** a $S$; se $F(P) = 0$, $P \\in S$; se $F(P) > 0$, $P$ é **exterior** a $S$.",
+    "tags": ["superficie-esferica"]
+  },
+  {
+    "id": "gav-u3-c8",
+    "frente": "Conhecidas as extremidades $P_1 = (x_1, y_1, z_1)$ e $P_2 = (x_2, y_2, z_2)$ de um diâmetro de uma superfície esférica, como obter sua equação?",
+    "verso": "O centro é o ponto médio $C = \\frac{P_1 + P_2}{2}$ e o raio é $r = \\frac{1}{2}d(P_1, P_2)$. Equivalentemente, por $\\vec{P_1X} \\perp \\vec{P_2X}$: $(x-x_1)(x-x_2) + (y-y_1)(y-y_2) + (z-z_1)(z-z_2) = 0$.",
+    "tags": ["superficie-esferica"]
+  },
+  {
+    "id": "gav-u3-c9",
+    "frente": "O que caracteriza um feixe de superfícies esféricas **concêntricas** na forma geral?",
+    "verso": "Como $a, b, c$ dependem apenas do centro $C$, variar somente o termo independente em $x^2 + y^2 + z^2 + ax + by + cz + \\lambda = 0$ (com $a^2+b^2+c^2 - 4\\lambda > 0$) gera todas as esferas com o mesmo centro $C$.",
+    "tags": ["superficie-esferica"]
+  },
+  {
+    "id": "gav-u3-c10",
+    "frente": "Como classificar a interseção entre uma **reta** $t$ e uma superfície esférica $S$ (centro $C$, raio $r$) usando $d = d(C, t)$?",
+    "verso": "$d < r$: **secante** ($2$ pontos, corda de comprimento $2\\sqrt{r^2 - d^2}$). $d = r$: **tangente** ($1$ ponto $T$, com $\\vec{CT} \\perp t$). $d > r$: **exterior** ($t \\cap S = \\emptyset$).",
+    "tags": ["superficie-esferica"]
+  },
+  {
+    "id": "gav-u3-c11",
+    "frente": "Como classificar a interseção entre um **plano** $\\pi$ e uma superfície esférica $S$ (centro $C$, raio $r$) usando $d = d(C, \\pi)$?",
+    "verso": "$d < r$: **secante** ($\\pi \\cap S$ é uma circunferência). $d = r$: **tangente** ($\\pi \\cap S = \\{T\\}$, um único ponto). $d > r$: **exterior** ($\\pi \\cap S = \\emptyset$).",
+    "tags": ["superficie-esferica"]
+  },
+  {
+    "id": "gav-u3-c12",
+    "frente": "Quais são as três condições equivalentes que caracterizam um plano $\\pi$ **tangente** à esfera $S$ (centro $C$, raio $r$) no ponto $T \\in S$?",
+    "verso": "(1) $\\pi \\cap S = \\{T\\}$; (2) $\\vec{CT} \\perp \\pi$ (o vetor $\\vec{CT}$ é normal a $\\pi$); (3) $d(C, \\pi) = r$.",
+    "tags": ["superficie-esferica"]
+  },
+  {
+    "id": "gav-u3-c13",
+    "frente": "Qual é a equação do plano tangente à esfera $x^2 + y^2 + z^2 = r^2$ no ponto $T = (x_1, y_1, z_1) \\in S$?",
+    "verso": "Como $\\vec{OT} = (x_1, y_1, z_1)$ é normal ao plano e $x_1^2 + y_1^2 + z_1^2 = r^2$, obtém-se: $$x_1x + y_1y + z_1z = r^2$$",
+    "tags": ["superficie-esferica"]
+  },
+  {
+    "id": "gav-u3-c14",
+    "frente": "Quando um plano secante $\\pi$ corta a esfera $S$ (centro $C$, raio $r$, $d = d(C, \\pi) < r$), como obter o centro $P$ e o raio $\\rho$ da circunferência interseção?",
+    "verso": "O centro $P$ é a **projeção ortogonal** de $C$ sobre $\\pi$ (interseção de $\\pi$ com $X = C + \\lambda\\vec{n}$). Pelo Teorema de Pitágoras: $$\\rho = \\sqrt{r^2 - d^2}$$",
+    "tags": ["superficie-esferica"]
+  },
+  {
+    "id": "gav-u3-c15",
+    "frente": "Qual é a definição geral de uma **superfície quádrica** em $E^3$?",
+    "verso": "É o conjunto dos pontos $P = (x, y, z) \\in E^3$ que satisfazem $ax^2 + by^2 + cz^2 + dxy + exz + fyz + gx + hy + iz + j = 0$, com $a, b, c, d, e, f$ não simultaneamente nulos.",
+    "tags": ["quadricas-classicas"]
+  },
+  {
+    "id": "gav-u3-c16",
+    "frente": "Qual é a equação reduzida do **elipsoide** centrado na origem e o que indicam $a, b, c > 0$?",
+    "verso": "$$\\frac{x^2}{a^2} + \\frac{y^2}{b^2} + \\frac{z^2}{c^2} = 1$$ Os três termos quadráticos são **positivos** e somam $1$. $a, b, c$ são os semieixos (interceptos em $(\\pm a, 0, 0)$, $(0, \\pm b, 0)$, $(0, 0, \\pm c)$). Se $a = b = c$, é uma esfera.",
+    "tags": ["quadricas-classicas"]
+  },
+  {
+    "id": "gav-u3-c17",
+    "frente": "Como são os traços (cortes por $z = k$, $x = k$, $y = k$) do elipsoide $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} + \\frac{z^2}{c^2} = 1$?",
+    "verso": "Fica limitado à caixa $[-a, a] \\times [-b, b] \\times [-c, c]$. Para $z = k$: **elipse** se $|k| < c$, ponto se $|k| = c$ e vazio se $|k| > c$. O mesmo vale para $x = k$ e $y = k$.",
+    "tags": ["quadricas-classicas"]
+  },
+  {
+    "id": "gav-u3-c18",
+    "frente": "Qual é a equação reduzida do **hiperboloide de uma folha** com eixo $Oz$, e como identificar o eixo em outras orientações?",
+    "verso": "$$\\frac{x^2}{a^2} + \\frac{y^2}{b^2} - \\frac{z^2}{c^2} = 1$$ Com $+1$ no $2^\\circ$ membro, há **dois sinais positivos e um negativo**. O eixo de simetria é sempre o da variável com **sinal negativo**.",
+    "tags": ["quadricas-classicas"]
+  },
+  {
+    "id": "gav-u3-c19",
+    "frente": "Como são os cortes horizontais ($z = k$) do hiperboloide de uma folha $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} - \\frac{z^2}{c^2} = 1$, e por que ele é conexo?",
+    "verso": "Para todo $k \\in \\mathbb{R}$, o corte é $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1 + \\frac{k^2}{c^2} \\ge 1$, **sempre uma elipse** não vazia. A menor elipse ('cintura') ocorre em $z = 0$ e cresce com $|k|$.",
+    "tags": ["quadricas-classicas"]
+  },
+  {
+    "id": "gav-u3-c20",
+    "frente": "O que ocorre ao cortar o hiperboloide de uma folha $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} - \\frac{z^2}{c^2} = 1$ por planos verticais $y = k$?",
+    "verso": "Resulta em $\\frac{x^2}{a^2} - \\frac{z^2}{c^2} = 1 - \\frac{k^2}{b^2}$: para $|k| \\neq b$, são **hipérboles**; para $k = \\pm b$, o corte é um **par de retas concorrentes** (superfície regrada).",
+    "tags": ["quadricas-classicas"]
+  },
+  {
+    "id": "gav-u3-c21",
+    "frente": "Qual é a equação reduzida do **hiperboloide de duas folhas** com eixo $Oz$, e como identificar seu eixo em outras orientações?",
+    "verso": "$$-\\frac{x^2}{a^2} - \\frac{y^2}{b^2} + \\frac{z^2}{c^2} = 1$$ Com $+1$ no $2^\\circ$ membro, há **dois sinais negativos e um positivo**. O eixo de simetria é o da única variável **positiva**.",
+    "tags": ["quadricas-classicas"]
+  },
+  {
+    "id": "gav-u3-c22",
+    "frente": "Por que o hiperboloide de duas folhas $-\\frac{x^2}{a^2} - \\frac{y^2}{b^2} + \\frac{z^2}{c^2} = 1$ possui duas peças desconexas?",
+    "verso": "Os cortes $z = k$ dão $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = \\frac{k^2}{c^2} - 1$: para $|k| < c$, o corte é **vazio**; para $k = \\pm c$, há os dois vértices $(0, 0, \\pm c)$; para $|k| > c$, surgem elipses.",
+    "tags": ["quadricas-classicas"]
+  },
+  {
+    "id": "gav-u3-c23",
+    "frente": "Qual cuidado é indispensável antes de contar sinais negativos para distinguir hiperboloide de 1 folha e de 2 folhas?",
+    "verso": "Deixar o termo independente no $2^\\circ$ membro igual a **$+1$**. Ex.: $x^2 - y^2 - z^2 = -1$ equivale a $-x^2 + y^2 + z^2 = 1$, que tem apenas $1$ sinal menos, sendo de **uma folha** (eixo $Ox$).",
+    "tags": ["quadricas-classicas"]
+  },
+  {
+    "id": "gav-u3-c24",
+    "frente": "Qual é a equação reduzida do **paraboloide elíptico** de eixo $Oz$, e como identificar eixo e abertura?",
+    "verso": "$$z = \\frac{x^2}{a^2} + \\frac{y^2}{b^2} \\quad (a, b > 0)$$ Uma variável aparece no **$1^\\circ$ grau** (eixo) e as outras duas ao quadrado com o **mesmo sinal**. Com sinal negativo nos quadrados, abre-se para $z \\le 0$.",
+    "tags": ["quadricas-classicas"]
+  },
+  {
+    "id": "gav-u3-c25",
+    "frente": "Como são os traços do paraboloide elíptico $z = \\frac{x^2}{a^2} + \\frac{y^2}{b^2}$ nos planos $z = k$, $x = k$ e $y = k$?",
+    "verso": "Em $z = k$: **vazio** se $k < 0$; vértice $(0, 0, 0)$ se $k = 0$; **elipses** (circunferências se $a = b$) se $k > 0$. Em $x = k$ e $y = k$: **parábolas** voltadas para cima.",
+    "tags": ["quadricas-classicas"]
+  },
+  {
+    "id": "gav-u3-c26",
+    "frente": "Qual é a equação reduzida do **paraboloide hiperbólico** (sela) com eixo $Oz$?",
+    "verso": "$$z = \\frac{y^2}{b^2} - \\frac{x^2}{a^2} \\quad \\left(\\text{ou } z = \\frac{x^2}{a^2} - \\frac{y^2}{b^2}\\right)$$ Uma variável aparece no **$1^\\circ$ grau** e as outras duas ao quadrado com **sinais opostos**.",
+    "tags": ["quadricas-classicas"]
+  },
+  {
+    "id": "gav-u3-c27",
+    "frente": "Como se comportam os traços horizontais ($z = k$) do paraboloide hiperbólico $z = \\frac{y^2}{b^2} - \\frac{x^2}{a^2}$?",
+    "verso": "Para $k > 0$: hipérboles de eixo focal paralelo a $Oy$. Para $k < 0$: hipérboles de eixo focal paralelo a $Ox$. Para $k = 0$: $\\frac{y^2}{b^2} - \\frac{x^2}{a^2} = 0$, **duas retas concorrentes** na origem.",
+    "tags": ["quadricas-classicas"]
+  },
+  {
+    "id": "gav-u3-c28",
+    "frente": "Como se comportam os traços verticais ($x = k$ e $y = k$) de $z = \\frac{y^2}{b^2} - \\frac{x^2}{a^2}$, e por que a origem é ponto de sela?",
+    "verso": "Em $x = k$: parábolas voltadas **para cima**. Em $y = k$: parábolas voltadas **para baixo**. A origem é ponto de mínimo em uma direção e de máximo na direção ortogonal.",
+    "tags": ["quadricas-classicas"]
+  },
+  {
+    "id": "gav-u3-c29",
+    "frente": "O que é uma **superfície regrada**, e quais duas quádricas clássicas (além de cilindros e cones) possuem essa propriedade?",
+    "verso": "É uma superfície gerada pelo movimento de uma reta (por cada ponto passa ao menos uma reta contida na superfície). Tanto o **hiperboloide de uma folha** quanto o **paraboloide hiperbólico** são duplamente regradas.",
+    "tags": ["quadricas-classicas"]
+  },
+  {
+    "id": "gav-u3-c30",
+    "frente": "Com as **3 variáveis ao quadrado** e termo independente $+1$ no $2^\\circ$ membro, como identificar a quádrica pelos sinais?",
+    "verso": "$+++$: **elipsoide**. $++-$: **hiperboloide de uma folha**. $+--$: **hiperboloide de duas folhas**. $---$: **conjunto vazio**.",
+    "tags": ["quadricas-classicas"]
+  },
+  {
+    "id": "gav-u3-c31",
+    "frente": "Com **2 variáveis ao quadrado** e a $3^{\\text{a}}$ no **$1^\\circ$ grau** isolada, como identificar o tipo de paraboloide?",
+    "verso": "Quadrados com o **mesmo sinal** ($++$ ou $--$): **paraboloide elíptico**. Quadrados com **sinais opostos** ($+-$ ou $-+$): **paraboloide hiperbólico** (sela).",
+    "tags": ["quadricas-classicas"]
+  },
+  {
+    "id": "gav-u3-c32",
+    "frente": "Qual é a definição geométrica de **superfície cilíndrica** em $E^3$?",
+    "verso": "Dadas uma curva fixa $C$ (**diretriz**) e um vetor $\\vec{v} \\neq \\vec{0}$, é a reunião de todas as retas (**geratrizes**) paralelas a $\\vec{v}$ que passam pelos pontos de $C$.",
+    "tags": ["cilindricas-conicas-rotacao"]
+  },
+  {
+    "id": "gav-u3-c33",
+    "frente": "Como achar a equação de uma superfície cilíndrica de diretriz $C: \\{f(x,y,z)=0,\\; g(x,y,z)=0\\}$ e geratrizes paralelas a $\\vec{v} = (m, n, p)$?",
+    "verso": "Escreve-se $x = X + m\\lambda$, $y = Y + n\\lambda$, $z = Z + p\\lambda$ para $Q = (x, y, z) \\in C$, substitui-se nas equações de $C$ e elimina-se $\\lambda$, obtendo $F(X, Y, Z) = 0$.",
+    "tags": ["cilindricas-conicas-rotacao"]
+  },
+  {
+    "id": "gav-u3-c34",
+    "frente": "Em $E^3$, o que representa uma equação com apenas **duas** coordenadas, como $F(x, y) = 0$ ($z$ ausente)?",
+    "verso": "Uma **superfície cilíndrica reta** cuja diretriz é $F(x, y) = 0$ no plano $Oxy$ e cujas geratrizes são paralelas ao eixo da **variável ausente** ($Oz$).",
+    "tags": ["cilindricas-conicas-rotacao"]
+  },
+  {
+    "id": "gav-u3-c35",
+    "frente": "Por que é incorreto afirmar que $x^2 + y^2 = 9$ representa uma circunferência no espaço $E^3$?",
+    "verso": "Porque em $E^3$ a coordenada $z$ é livre, formando um **cilindro circular reto** de raio $3$ em torno de $Oz$. Para obter uma circunferência, é preciso interceptá-lo com um plano (ex.: $z = 0$).",
+    "tags": ["cilindricas-conicas-rotacao"]
+  },
+  {
+    "id": "gav-u3-c36",
+    "frente": "Quais são os três tipos de **quádricas cilíndricas** com geratrizes paralelas a $Oz$?",
+    "verso": "**Cilindro elíptico** (circular se $a = b$): $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} = 1$. **Cilindro hiperbólico:** $\\frac{x^2}{a^2} - \\frac{y^2}{b^2} = 1$. **Cilindro parabólico:** $y = ax^2$ ou $x = ay^2$ ($a \\neq 0$).",
+    "tags": ["cilindricas-conicas-rotacao"]
+  },
+  {
+    "id": "gav-u3-c37",
+    "frente": "Qual é a definição geométrica de **superfície cônica** em $E^3$?",
+    "verso": "Dadas uma curva fixa $C$ (**diretriz**) e um ponto fixo $V \\notin C$ (**vértice**), é a reunião de todas as retas (**geratrizes**) que ligam $V$ aos pontos $Q \\in C$.",
+    "tags": ["cilindricas-conicas-rotacao"]
+  },
+  {
+    "id": "gav-u3-c38",
+    "frente": "Como obter a equação da superfície cônica de vértice $V = (x_0, y_0, z_0)$ e diretriz $C: \\{f(x,y,z)=0,\\; g(x,y,z)=0\\}$?",
+    "verso": "Para $P = (X, Y, Z) \\neq V$, impõe-se $Q = V + \\lambda\\vec{VP}$, isto é, $x = x_0 + \\lambda(X - x_0)$, $y = y_0 + \\lambda(Y - y_0)$, $z = z_0 + \\lambda(Z - z_0)$, substitui-se em $C$ e elimina-se $\\lambda$.",
+    "tags": ["cilindricas-conicas-rotacao"]
+  },
+  {
+    "id": "gav-u3-c39",
+    "frente": "Qual é a equação reduzida do **cone quádrico** de vértice na origem e eixo $Oz$, e o que o diferencia dos hiperboloides?",
+    "verso": "$$\\frac{x^2}{a^2} + \\frac{y^2}{b^2} - \\frac{z^2}{c^2} = 0$$ Diferentemente dos hiperboloides ($= \\pm 1$), a equação é **homogênea** ($= 0$). O eixo do cone é o da variável de sinal isolado.",
+    "tags": ["cilindricas-conicas-rotacao"]
+  },
+  {
+    "id": "gav-u3-c40",
+    "frente": "Como são os traços do cone quádrico $\\frac{x^2}{a^2} + \\frac{y^2}{b^2} - \\frac{z^2}{c^2} = 0$ em $z = k$, $x = 0$ e $x = k \\neq 0$?",
+    "verso": "Em $z = k$: **elipses** (se $k \\neq 0$) e o **vértice** $(0, 0, 0)$ (se $k = 0$). Em $x = 0$ ou $y = 0$: **duas retas concorrentes** na origem. Em $x = k \\neq 0$ ou $y = k \\neq 0$: **hipérboles**.",
+    "tags": ["cilindricas-conicas-rotacao"]
+  },
+  {
+    "id": "gav-u3-c41",
+    "frente": "O que é uma **superfície de rotação** (revolução), e o que são seus **paralelos** e **meridianos**?",
+    "verso": "É a superfície gerada pela rotação completa de uma curva $C$ (**geratriz**) em torno de uma reta fixa $r$ (**eixo**). **Paralelos:** circunferências em planos perpendiculares a $r$. **Meridianos:** cortes por semiplanos contendo $r$.",
+    "tags": ["cilindricas-conicas-rotacao"]
+  },
+  {
+    "id": "gav-u3-c42",
+    "frente": "Qual é o método geral para achar a equação de uma superfície de rotação de geratriz $C$ em torno de uma reta arbitrária $r$ (por $P_0$, diretor $\\vec{v}$)?",
+    "verso": "Cada paralelo é interseção de um plano perpendicular a $r$ ($\\vec{v} \\cdot \\vec{P_0P} = \\lambda$) com uma esfera centrada em $P_0$ ($d(P, P_0)^2 = \\rho^2$). Impõe-se que um ponto $Q \\in C$ pertença ao mesmo paralelo que $P$ e eliminam-se as coordenadas de $Q$.",
+    "tags": ["cilindricas-conicas-rotacao"]
+  },
+  {
+    "id": "gav-u3-c43",
+    "frente": "Qual é a regra prática para obter a equação ao girar a curva plana $f(x, z) = 0$ ($y = 0$) em torno do eixo $Oz$?",
+    "verso": "Mantém-se intacta a variável do eixo ($z$) e troca-se a variável radial ($x$) por $\\pm\\sqrt{x^2 + y^2}$: $$f\\left(\\pm\\sqrt{x^2 + y^2},\\; z\\right) = 0$$ (Em torno de $Ox$: $\\pm\\sqrt{y^2 + z^2}$; em torno de $Oy$: $\\pm\\sqrt{x^2 + z^2}$.)",
+    "tags": ["cilindricas-conicas-rotacao"]
+  },
+  {
+    "id": "gav-u3-c44",
+    "frente": "Como reconhecer se uma quádrica reduzida é uma **superfície de revolução** e qual é seu eixo?",
+    "verso": "Quando **duas** variáveis ao quadrado têm exatamente o **mesmo coeficiente** e mesmo sinal (ex.: $k(x^2 + z^2)$): os cortes perpendiculares à terceira variável são circunferências, logo o eixo de rotação é o da **terceira variável**.",
+    "tags": ["cilindricas-conicas-rotacao"]
+  },
+  {
+    "id": "gav-u3-c45",
+    "frente": "Na revisão de funções reais $f(t)$, quais são as três restrições básicas que definem o **domínio** em $\\mathbb{R}$?",
+    "verso": "(1) **Denominador** diferente de zero ($q(t) \\neq 0$); (2) **Radicando** de raiz de índice par não negativo ($g(t) \\ge 0$); (3) **Logaritmando** de $\\ln(h(t))$ estritamente positivo ($h(t) > 0$).",
+    "tags": ["funcoes-vetoriais-curvas"]
+  },
+  {
+    "id": "gav-u3-c46",
+    "frente": "Qual é a definição de **função vetorial** de uma variável real em $\\mathbb{R}^3$ e o que são suas funções componentes?",
+    "verso": "É uma função $\\vec{r}: I \\subseteq \\mathbb{R} \\to \\mathbb{R}^3$ que a cada parâmetro $t \\in I$ associa o vetor $$\\vec{r}(t) = (x(t),\\; y(t),\\; z(t)) = x(t)\\vec{i} + y(t)\\vec{j} + z(t)\\vec{k}$$ As funções reais $x(t), y(t), z(t)$ são as **funções componentes**.",
+    "tags": ["funcoes-vetoriais-curvas"]
+  },
+  {
+    "id": "gav-u3-c47",
+    "frente": "Como se determina o **domínio** natural $\\operatorname{Dom}(\\vec{r})$ de $\\vec{r}(t) = (x(t), y(t), z(t))$?",
+    "verso": "É a **interseção** dos domínios das três componentes: $$\\operatorname{Dom}(\\vec{r}) = \\operatorname{Dom}(x) \\cap \\operatorname{Dom}(y) \\cap \\operatorname{Dom}(z)$$ Um valor $t$ só pertence ao domínio se for válido em todas as coordenadas simultaneamente.",
+    "tags": ["funcoes-vetoriais-curvas"]
+  },
+  {
+    "id": "gav-u3-c48",
+    "frente": "O que é o **traço** (curva imagem) de uma função vetorial $\\vec{r}(t) = (x(t), y(t), z(t))$?",
+    "verso": "É o conjunto dos pontos $P = (x(t), y(t), z(t))$ em $E^3$ descritos pela extremidade do vetor posição $\\vec{OP} = \\vec{r}(t)$ quando $t$ percorre o domínio $I$.",
+    "tags": ["funcoes-vetoriais-curvas"]
+  },
+  {
+    "id": "gav-u3-c49",
+    "frente": "Qual é a diferença entre uma **função vetorial** (parametrização) e o seu **traço** geométrico?",
+    "verso": "O traço é apenas o conjunto de pontos da curva. A parametrização define também a **orientação** (sentido) e a **rapidez** de percurso; funções distintas como $(\\cos t, \\operatorname{sen} t)$ e $(\\cos 2t, \\operatorname{sen} 2t)$ têm o mesmo traço.",
+    "tags": ["funcoes-vetoriais-curvas"]
+  },
+  {
+    "id": "gav-u3-c50",
+    "frente": "Como escrever uma reta $X = A + t\\vec{v}$ e o segmento orientado de $A$ até $B$ como funções vetoriais?",
+    "verso": "Reta: $\\vec{r}(t) = \\vec{OA} + t\\vec{v}$ ($t \\in \\mathbb{R}$). Segmento de $A$ até $B$: $$\\vec{r}(t) = (1 - t)\\vec{OA} + t\\vec{OB}, \\quad 0 \\le t \\le 1$$",
+    "tags": ["funcoes-vetoriais-curvas"]
+  },
+  {
+    "id": "gav-u3-c51",
+    "frente": "Qual é a parametrização padrão (anti-horária) da circunferência de raio $R$ e da elipse de semieixos $a, b$ em $Oxy$?",
+    "verso": "Circunferência: $\\vec{r}(t) = (R\\cos t,\\; R\\operatorname{sen} t)$, $0 \\le t \\le 2\\pi$. Elipse: $\\vec{r}(t) = (a\\cos t,\\; b\\operatorname{sen} t)$, $0 \\le t \\le 2\\pi$.",
+    "tags": ["funcoes-vetoriais-curvas"],
+    "graficoVerso": {
+      "tipo": "funcao",
+      "x": [-4, 4],
+      "y": [-4, 4],
+      "curvas": [
+        {
+          "pontos": [[3.0, 0.0], [2.6, 1.5], [1.5, 2.6], [0.0, 3.0], [-1.5, 2.6], [-2.6, 1.5], [-3.0, 0.0], [-2.6, -1.5], [-1.5, -2.6], [0.0, -3.0], [1.5, -2.6], [2.6, -1.5], [3.0, 0.0]],
+          "cor": "azul",
+          "rotulo": "r(t)"
+        }
+      ],
+      "pontos": [
+        { "x": 3, "y": 0, "aberto": false, "cor": "verde", "rotulo": "t=0" },
+        { "x": 0, "y": 3, "aberto": false, "cor": "vermelho", "rotulo": "t=π/2" }
+      ],
+      "legenda": "Traço de r(t) = (3 cos t, 3 sen t) no sentido anti-horário"
+    }
+  },
+  {
+    "id": "gav-u3-c52",
+    "frente": "O que é a **hélice circular** $\\vec{r}(t) = (a\\cos t,\\; a\\operatorname{sen} t,\\; bt)$ ($a > 0, b \\neq 0$), e em qual superfície ela está contida?",
+    "verso": "Como $x(t)^2 + y(t)^2 = a^2$, toda a curva jaz sobre o **cilindro circular reto** $x^2 + y^2 = a^2$, subindo ($b > 0$) ou descendo ($b < 0$) em espiral ao longo de $Oz$.",
+    "tags": ["funcoes-vetoriais-curvas"]
+  },
+  {
+    "id": "gav-u3-c53",
+    "frente": "Como identificar geometricamente o traço de $\\vec{r}(t) = (x(t), y(t), z(t))$ eliminando o parâmetro $t$?",
+    "verso": "Procuram-se identidades entre $x, y, z$ independentes de $t$ (ex.: $\\cos^2 t + \\operatorname{sen}^2 t = 1$ ou isolar $t$ em uma coordenada) para identificar as superfícies que contêm a curva.",
+    "tags": ["funcoes-vetoriais-curvas"]
+  },
+  {
+    "id": "gav-u3-c54",
+    "frente": "Como parametrizar a interseção do cilindro $x^2 + y^2 = R^2$ com o plano $z = ax + by + c$?",
+    "verso": "Parametriza-se o cilindro por $x = R\\cos t$, $y = R\\operatorname{sen} t$ ($t \\in [0, 2\\pi]$) e substitui-se no plano: $z = aR\\cos t + bR\\operatorname{sen} t + c$.",
+    "tags": ["funcoes-vetoriais-curvas"]
+  },
+  {
+    "id": "gav-u3-c55",
+    "frente": "Como parametrizar o gráfico plano $y = f(x)$ ou a interseção das superfícies explícitas $y = g(x)$ e $z = h(x)$?",
+    "verso": "Adota-se $x = t$ como parâmetro: no plano, $\\vec{r}(t) = (t, f(t))$; no espaço, $\\vec{r}(t) = (t,\\; g(t),\\; h(t))$.",
+    "tags": ["funcoes-vetoriais-curvas"]
+  },
+  {
+    "id": "gav-u3-c56",
+    "frente": "Qual é o tipo de resultado (escalar ou vetorial) de $\\vec{u}+\\vec{v}$, $f(t)\\vec{u}(t)$, $\\vec{u}(t)\\cdot\\vec{v}(t)$ e $\\vec{u}(t)\\wedge\\vec{v}(t)$?",
+    "verso": "$\\vec{u}+\\vec{v}$, $f(t)\\vec{u}(t)$ e $\\vec{u}\\wedge\\vec{v}$ são **funções vetoriais**. O produto escalar $\\vec{u}(t)\\cdot\\vec{v}(t)$ produz uma **função escalar** (real).",
+    "tags": ["funcoes-vetoriais-curvas"]
+  },
+  {
+    "id": "gav-u3-c57",
+    "frente": "Como identificar o traço da cúbica reversa $\\vec{r}(t) = (t,\\; t^2,\\; t^3)$ pelas suas projeções nos planos coordenados?",
+    "verso": "Em $Oxy$: parábola $y = x^2$. Em $Oxz$: cúbica $z = x^3$. Em $Oyz$: $z^2 = y^3$. A curva é a interseção dos cilindros $y = x^2$ e $z = x^3$ e não está contida em nenhum plano.",
+    "tags": ["funcoes-vetoriais-curvas"]
+  },
+  {
+    "id": "gav-u3-c58",
+    "frente": "Na revisão de Cálculo 1, quais são as derivadas básicas de $c$, $t^n$, $e^t$, $\\ln t$, $\\operatorname{sen} t$ e $\\cos t$?",
+    "verso": "$(c)' = 0$; $(t^n)' = nt^{n-1}$; $(e^t)' = e^t$; $(\\ln t)' = \\frac{1}{t}$ ($t > 0$); $(\\operatorname{sen} t)' = \\cos t$; $(\\cos t)' = -\\operatorname{sen} t$. Com fator $kt$: $(\\operatorname{sen} kt)' = k\\cos kt$ e $(e^{kt})' = ke^{kt}$.",
+    "tags": ["calculo-funcoes-vetoriais"]
+  },
+  {
+    "id": "gav-u3-c59",
+    "frente": "Na revisão de Cálculo 1, quais são as primitivas básicas de $t^n$ ($n \\neq -1$), $\\frac{1}{t}$, $e^t$, $\\operatorname{sen} t$ e $\\cos t$?",
+    "verso": "$\\int t^n\\,dt = \\frac{t^{n+1}}{n+1} + C$; $\\int \\frac{1}{t}\\,dt = \\ln|t| + C$; $\\int e^t\\,dt = e^t + C$; $\\int \\operatorname{sen} t\\,dt = -\\cos t + C$; $\\int \\cos t\\,dt = \\operatorname{sen} t + C$.",
+    "tags": ["calculo-funcoes-vetoriais"]
+  },
+  {
+    "id": "gav-u3-c60",
+    "frente": "Como se define e como se calcula o **limite** de $\\vec{r}(t) = (x(t), y(t), z(t))$ quando $t \\to t_0$?",
+    "verso": "$\\lim_{t \\to t_0}\\vec{r}(t) = \\vec{L} \\iff \\lim_{t \\to t_0}\\|\\vec{r}(t) - \\vec{L}\\| = 0$. Calcula-se **componente a componente**: $$\\lim_{t \\to t_0}\\vec{r}(t) = \\left(\\lim_{t \\to t_0}x(t),\\; \\lim_{t \\to t_0}y(t),\\; \\lim_{t \\to t_0}z(t)\\right)$$",
+    "tags": ["calculo-funcoes-vetoriais"]
+  },
+  {
+    "id": "gav-u3-c61",
+    "frente": "Qual é a condição necessária e suficiente para que $\\lim_{t \\to t_0}\\vec{r}(t)$ **exista**?",
+    "verso": "Os limites das **três funções componentes** devem existir e ser finitos em $t_0$. Basta **uma** componente divergir ou não ter limite para que $\\lim_{t \\to t_0}\\vec{r}(t)$ não exista.",
+    "tags": ["calculo-funcoes-vetoriais"]
+  },
+  {
+    "id": "gav-u3-c62",
+    "frente": "Quais limites fundamentais escalares reaparecem em funções vetoriais diante da indeterminação $\\frac{0}{0}$?",
+    "verso": "$\\lim_{t \\to 0}\\frac{\\operatorname{sen}(kt)}{t} = k$, $\\lim_{t \\to 0}\\frac{e^t - 1}{t} = 1$, $\\lim_{t \\to 0}\\frac{1 - \\cos t}{t} = 0$, além de fatoração algébrica e Regra de L'Hôpital em cada componente.",
+    "tags": ["calculo-funcoes-vetoriais"]
+  },
+  {
+    "id": "gav-u3-c63",
+    "frente": "Quando uma função vetorial $\\vec{r}(t) = (x(t), y(t), z(t))$ é **contínua** em $t = t_0$?",
+    "verso": "Quando $\\lim_{t \\to t_0}\\vec{r}(t) = \\vec{r}(t_0)$ ($t_0$ no domínio, limite existente e igual ao valor da função). Equivale a $x(t), y(t), z(t)$ serem **todas contínuas** em $t_0$.",
+    "tags": ["calculo-funcoes-vetoriais"]
+  },
+  {
+    "id": "gav-u3-c64",
+    "frente": "Qual é a definição formal da **derivada** $\\vec{r}'(t)$ de uma função vetorial e como calculá-la em coordenadas?",
+    "verso": "$$\\vec{r}'(t) = \\lim_{h \\to 0}\\frac{\\vec{r}(t + h) - \\vec{r}(t)}{h}$$ Deriva-se componente a componente: $\\vec{r}'(t) = (x'(t),\\; y'(t),\\; z'(t))$ (existe $\\iff$ todas as componentes são deriváveis em $t$).",
+    "tags": ["calculo-funcoes-vetoriais"]
+  },
+  {
+    "id": "gav-u3-c65",
+    "frente": "Qual é a interpretação geométrica de $\\vec{r}'(t_0)$ (quando $\\vec{r}'(t_0) \\neq \\vec{0}$)?",
+    "verso": "É um **vetor tangente** à curva em $P_0 = \\vec{r}(t_0)$, apontando no sentido crescente de $t$. O **vetor tangente unitário** é $\\vec{T}(t_0) = \\frac{\\vec{r}'(t_0)}{\\|\\vec{r}'(t_0)\\|}$.",
+    "tags": ["calculo-funcoes-vetoriais"],
+    "graficoVerso": {
+      "tipo": "funcao",
+      "x": [-3, 3],
+      "y": [-0.5, 4],
+      "curvas": [
+        {
+          "pontos": [[-2.5, 3.12], [-2.0, 2.0], [-1.5, 1.12], [-1.0, 0.5], [-0.5, 0.12], [0.0, 0.0], [0.5, 0.12], [1.0, 0.5], [1.5, 1.12], [2.0, 2.0], [2.5, 3.12]],
+          "cor": "azul",
+          "rotulo": "r(t)"
+        },
+        {
+          "pontos": [[0, -0.5], [2.5, 2.0]],
+          "cor": "vermelho",
+          "estilo": "tracejada",
+          "rotulo": "tangente"
+        }
+      ],
+      "pontos": [
+        { "x": 1, "y": 0.5, "aberto": false, "cor": "verde", "rotulo": "r(1)" }
+      ],
+      "legenda": "Reta tangente na direção de r'(1) = (1, 1) à curva r(t) = (t, t²/2)"
+    }
+  },
+  {
+    "id": "gav-u3-c66",
+    "frente": "Qual é a equação vetorial da **reta tangente** à curva $\\vec{r}(t)$ no ponto correspondente a $t = t_0$ (com $\\vec{r}'(t_0) \\neq \\vec{0}$)?",
+    "verso": "$$X = \\vec{r}(t_0) + \\lambda\\vec{r}'(t_0) \\quad (\\lambda \\in \\mathbb{R})$$ Atenção: $\\vec{r}'(t_0)$ deve ser avaliado no número $t_0$ (vetor constante, **não** função de $t$).",
+    "tags": ["calculo-funcoes-vetoriais"]
+  },
+  {
+    "id": "gav-u3-c67",
+    "frente": "O que é uma **curva suave** (regular) em um intervalo $I$, e por que se exige $\\vec{r}'(t) \\neq \\vec{0}$?",
+    "verso": "É uma curva com $\\vec{r}'(t)$ **contínua** e **nunca nula** em $I$. Se $\\vec{r}'(t_0) = \\vec{0}$, a partícula para e pode mudar abruptamente de direção, gerando cúspides (bicos).",
+    "tags": ["calculo-funcoes-vetoriais"]
+  },
+  {
+    "id": "gav-u3-c68",
+    "frente": "Na interpretação cinemática de $\\vec{r}(t)$, o que são velocidade, rapidez escalar e aceleração?",
+    "verso": "**Velocidade:** $\\vec{v}(t) = \\vec{r}'(t)$. **Rapidez:** $v(t) = \\|\\vec{v}(t)\\| = \\|\\vec{r}'(t)\\|$. **Aceleração:** $\\vec{a}(t) = \\vec{v}'(t) = \\vec{r}''(t)$.",
+    "tags": ["calculo-funcoes-vetoriais"]
+  },
+  {
+    "id": "gav-u3-c69",
+    "frente": "Quais são as regras de derivação para soma, produto por escalar $f(t)\\vec{u}(t)$ e regra da cadeia $\\vec{r}(g(t))$?",
+    "verso": "$(\\vec{u} + \\vec{v})' = \\vec{u}' + \\vec{v}'$; $(f\\vec{u})' = f'\\vec{u} + f\\vec{u}'$; $(\\vec{r}(g(t)))' = g'(t)\\vec{r}'(g(t))$.",
+    "tags": ["calculo-funcoes-vetoriais"]
+  },
+  {
+    "id": "gav-u3-c70",
+    "frente": "Quais são as regras de derivação para $\\vec{u}(t)\\cdot\\vec{v}(t)$ e $\\vec{u}(t)\\wedge\\vec{v}(t)$?",
+    "verso": "$(\\vec{u}\\cdot\\vec{v})' = \\vec{u}'\\cdot\\vec{v} + \\vec{u}\\cdot\\vec{v}'$ e $(\\vec{u}\\wedge\\vec{v})' = \\vec{u}'\\wedge\\vec{v} + \\vec{u}\\wedge\\vec{v}'$. No produto vetorial, preserve sempre a **ordem** dos fatores.",
+    "tags": ["calculo-funcoes-vetoriais"]
+  },
+  {
+    "id": "gav-u3-c71",
+    "frente": "Se uma função vetorial derivável $\\vec{r}(t)$ tem **norma constante** ($\\|\\vec{r}(t)\\| = c$), qual relação existe entre $\\vec{r}(t)$ e $\\vec{r}'(t)$?",
+    "verso": "$\\vec{r}(t) \\perp \\vec{r}'(t)$ ($\\vec{r}(t)\\cdot\\vec{r}'(t) = 0$). Derivando $\\vec{r}(t)\\cdot\\vec{r}(t) = c^2$, tem-se $2\\vec{r}(t)\\cdot\\vec{r}'(t) = 0$.",
+    "tags": ["calculo-funcoes-vetoriais"]
+  },
+  {
+    "id": "gav-u3-c72",
+    "frente": "Qual é a fórmula do **comprimento de arco** $L$ de uma curva suave $\\vec{r}(t)$ percorrida uma vez para $a \\le t \\le b$?",
+    "verso": "$$L = \\int_a^b \\|\\vec{r}'(t)\\|\\,dt = \\int_a^b \\sqrt{(x'(t))^2 + (y'(t))^2 + (z'(t))^2}\\,dt$$",
+    "tags": ["calculo-funcoes-vetoriais"]
+  },
+  {
+    "id": "gav-u3-c73",
+    "frente": "Como se define a **integral indefinida** de $\\vec{r}(t) = (x(t), y(t), z(t))$, e qual é a natureza da constante de integração?",
+    "verso": "$$\\int \\vec{r}(t)\\,dt = \\left(\\int x(t)\\,dt,\\; \\int y(t)\\,dt,\\; \\int z(t)\\,dt\\right) + \\vec{C}$$ A constante $\\vec{C} = (c_1, c_2, c_3)$ é um **vetor constante**, não um escalar único.",
+    "tags": ["calculo-funcoes-vetoriais"]
+  },
+  {
+    "id": "gav-u3-c74",
+    "frente": "Como se calcula a **integral definida** $\\int_a^b \\vec{r}(t)\\,dt$ pelo Teorema Fundamental do Cálculo?",
+    "verso": "Integra-se componente a componente: $$\\int_a^b \\vec{r}(t)\\,dt = \\left(\\int_a^b x(t)\\,dt,\\; \\int_a^b y(t)\\,dt,\\; \\int_a^b z(t)\\,dt\\right) = \\vec{R}(b) - \\vec{R}(a)$$ com $\\vec{R}'(t) = \\vec{r}(t)$.",
+    "tags": ["calculo-funcoes-vetoriais"]
+  },
+  {
+    "id": "gav-u3-c75",
+    "frente": "Dados o vetor velocidade $\\vec{v}(t)$ e a posição inicial $\\vec{r}(t_0)$, como determinar univocamente $\\vec{r}(t)$?",
+    "verso": "Calcula-se a integral indefinida $\\vec{r}(t) = \\int \\vec{v}(t)\\,dt + \\vec{C}$ e substitui-se $t = t_0$ para determinar cada coordenada do vetor constante $\\vec{C}$.",
+    "tags": ["calculo-funcoes-vetoriais"]
+  }
+]
